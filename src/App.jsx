@@ -116,7 +116,7 @@ export default function App() {
     if (data.remote || isNative()) return;
     const fromPath = roleForPath(location.pathname);
     if (fromPath) setRole(fromPath);
-  }, [location.pathname]);
+  }, [location.pathname, data.remote]);
 
   /** After a successful sign in, adopt the role stored on the account. */
   const handleConnect = async (session) => {
@@ -177,6 +177,7 @@ export default function App() {
         sessionStorage.removeItem("cc-connected");
         settleRestore();
       });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run session restore once on mount
   }, []);
 
   /* ------------------------------------------------------------------ *
@@ -185,7 +186,7 @@ export default function App() {
   useEffect(() => {
     if (!isNative() && !data.remote && !saveData(data))
       fail("Browser storage is full. Changes may not persist.");
-  }, [data]);
+  }, [data, fail]);
 
   /* ------------------------------------------------------------------ *
    * Toast auto-dismiss

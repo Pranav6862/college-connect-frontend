@@ -13,7 +13,7 @@
 .premium-landing-hero h1 {
   font-size: clamp(36px, 3.65vw, 52px);
   line-height: 1.13;
-  letter-spacing: -1.9px;
+  letter-spacing: -0.025em;
 }
 .premium-landing-hero .eyebrow {
   color: #527044;
@@ -331,7 +331,7 @@
   background: #eaf1e2;
   color: #315d3d;
   font-size: var(--fs-21);
-  font-weight: 650;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   box-shadow: 0 3px 0 #d6e2c9;
 }

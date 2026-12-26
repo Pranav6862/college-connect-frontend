@@ -75,7 +75,7 @@ export function ProjectCard({ project: p }) {
         <ArrowUpRight size={17} />
       </Link>
       <p className="summary">{p.summary}</p>
-      <Tags items={p.skills} />
+      <Tags items={(p.skills || []).slice(0, 3)} />
       <div className="card-bottom">
         <span>
           <Avatar name={p.initials} small />

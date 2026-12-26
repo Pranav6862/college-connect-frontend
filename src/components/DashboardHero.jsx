@@ -15,24 +15,9 @@ import { Button } from "./ui/button";
 import { Input } from "@/components/ui/input";
 
 const shortcuts = [
-  {
-    to: "/projects",
-    icon: Compass,
-    title: "Explore projects",
-    subtitle: "Find your next opportunity",
-  },
-  {
-    to: "/teams",
-    icon: FolderKanban,
-    title: "Your teams",
-    subtitle: "Keep your work moving",
-  },
-  {
-    to: "/skills",
-    icon: Handshake,
-    title: "Skill Exchange",
-    subtitle: "Learn something. Share something.",
-  },
+  { to: "/projects", icon: Compass, title: "Explore projects" },
+  { to: "/teams", icon: FolderKanban, title: "Your teams" },
+  { to: "/skills", icon: Handshake, title: "Skill Exchange" },
 ];
 
 export default function DashboardHero({ name, open }) {
@@ -42,9 +27,6 @@ export default function DashboardHero({ name, open }) {
       <section className="dashboard-hero" aria-label="Workspace overview">
         <DepthMark className="dashboard-depth-mark" />
         <div className="hero-eyebrow">
-          <span className="workspace-label">
-            <span /> YOUR CAMPUS WORKSPACE
-          </span>
           <span className="date-label">
             {new Intl.DateTimeFormat("en", {
               weekday: "long",
@@ -55,13 +37,7 @@ export default function DashboardHero({ name, open }) {
         </div>
         <div className="dashboard-heading">
           <div>
-            <h1>
-              Welcome back, {name.split(" ")[0]}
-              <span className="greeting-dot">.</span>
-            </h1>
-            <p className="dashboard-subtitle">
-              Good ideas start with the right people.
-            </p>
+            <h1>Welcome back, {name.split(" ")[0]}</h1>
           </div>
           <div className="heading-actions home-create-actions">
             <Button  variant="secondary" onClick={() => open("requirement")}>
@@ -104,14 +80,13 @@ export default function DashboardHero({ name, open }) {
         </form>
       </section>
       <nav className="workspace-shortcuts" aria-label="Workspace shortcuts">
-        {shortcuts.map(({ to, icon: Icon, title, subtitle }) => (
+        {shortcuts.map(({ to, icon: Icon, title }) => (
           <Link to={to} key={to}>
             <span className="shortcut-icon">
-              <Icon size={21} />
+              <Icon size={20} />
             </span>
             <span>
               <strong>{title}</strong>
-              <small>{subtitle}</small>
             </span>
             <ArrowUpRight size={16} />
           </Link>

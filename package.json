@@ -5,8 +5,9 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "serve": "npm run build && python3 scripts/serve-preview.py",
-    "start": "vite --host 0.0.0.0"
+    "serve": "npm run build && python3 serve-preview.py",
+    "start": "vite --host 0.0.0.0",
+    "lint": "eslint ."
   },
   "dependencies": {
     "@capacitor/app": "8.1.2",

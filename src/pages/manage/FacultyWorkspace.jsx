@@ -54,7 +54,7 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
           />
         ) : (
           <div className="panel">
-            <h2>Campus energy monitor</h2>
+            <h2>Applicants</h2>
             {people.slice(0, 3).map((p) => (
               <div className="list-row" key={p.id}>
                 <div>
