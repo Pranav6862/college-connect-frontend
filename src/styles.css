@@ -4,17 +4,17 @@
    them, leaving two competing palettes. Both are now merged here so there is
    exactly one source of truth. */
 :root {
-  --bg: #f5f6f0;
+  --bg: #f7f8f4;
   --surface: #fff;
   --ink: #243b2e;
   --muted: #617064;
   --green: #276549;
   --green-dark: #20543d;
   --green-light: #eaf1e8;
-  --border: #dde4d9;
+  --border: #e4eae0;
   --forest: #193e30;
   --sidebar-width: 248px;
-  --surface-soft: #edf1e7;
+  --surface-soft: #f0f4ec;
   /* Type scale. These are the sizes this stylesheet already used — naming
      them changes nothing on screen. They are named by pixel value rather than
      xs/sm/md because the sheet never used one consistent semantic scale; a
@@ -1392,15 +1392,15 @@ main {
 }
 .tabs {
   display: flex;
-  gap: 20px;
+  gap: 24px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 25px;
+  margin-bottom: 26px;
   padding-bottom: 0;
 }
 .tabs > button {
-  padding: 0 0 15px;
+  padding: 4px 2px 14px;
   color: var(--muted);
-  font-size: var(--fs-12);
+  font-size: var(--fs-13);
   border-bottom: 2px solid transparent;
   display: flex;
   align-items: center;
