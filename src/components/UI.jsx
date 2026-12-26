@@ -147,7 +147,7 @@ export function Heading({ title, description, children }) {
     <div className="page-heading">
       <div>
         <h1>{title}</h1>
-        {description && <p className="page-description">{description}</p>}
+        {description && <p className="text-[15px] text-muted-foreground mt-[6px] leading-6">{description}</p>}
       </div>
       <div className="heading-actions">{children}</div>
     </div>

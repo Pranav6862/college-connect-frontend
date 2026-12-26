@@ -367,7 +367,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
           )}
           {type === "post" && (
             <>
-              <p className="post-form-notice">
+              <p className="text-sm bg-[#f1f5eb] p-[12px] px-[15px] rounded-[4px] text-[#5d7350] mb-5">
                 Share personal work or learning. This post will appear in
                 Student Posts and your Activity & Learning profile.
               </p>
@@ -453,7 +453,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   accept="image/png,image/jpeg,image/webp,video/mp4,.pdf,.txt"
                 />
               </label>
-              <p className="form-notice">
+              <p className="!text-xs text-[#909986] leading-6 my-3">
                 {data.remote
                   ? "PDF, PNG, JPEG, WebP, MP4 or UTF-8 text. Up to 10 MB per file; access follows post visibility."
                   : "Prototype: only file names are saved, not file contents."}
@@ -569,7 +569,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                 Why are you interested?
                 <Textarea name="note" required maxLength={1000} />
               </label>
-              <p className="form-notice">
+              <p className="!text-xs text-[#909986] leading-6 my-3">
                 Your profile is included. No resume required.
               </p>
             </>
@@ -608,7 +608,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                 Message
                 <Textarea name="message" required />
               </label>
-              <p className="form-notice">
+              <p className="!text-xs text-[#909986] leading-6 my-3">
                 {data.remote
                   ? "The recipient can accept or decline in their account."
                   : "Prototype: invitations stay in this browser; no messages are delivered."}
@@ -640,7 +640,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   placeholder="What would you like to work on together?"
                 />
               </label>
-              <p className="form-notice">
+              <p className="!text-xs text-[#909986] leading-6 my-3">
                 {data.remote
                   ? "Sent to the exchange owner’s account."
                   : "Prototype: this request stays in your browser."}

@@ -11,7 +11,7 @@ export default function LandingPage() {
     <div className="landing">
       <nav>
         <Link to="/" className="brand">
-          <span className="brand-mark">
+          <span className="inline-flex items-center justify-center bg-brand rounded-lg w-[34px] h-9 text-white">
             <GraduationCap />
           </span>
           college<span>connect</span>

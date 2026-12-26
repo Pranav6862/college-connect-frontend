@@ -47,7 +47,7 @@ export default function Notifications({ items, update, saving, dismissKey }) {
     }
   }
   return (
-    <div className="notification-wrap" ref={container}>
+    <div className="relative" ref={container}>
       <Button
         ref={trigger}
          variant="ghost" className="icon-button notification-button"

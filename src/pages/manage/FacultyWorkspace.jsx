@@ -93,7 +93,7 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
           ).map((p) => (
             <div key={p.id}>
               <ProjectCard project={p} />
-              <div className="manage-row">
+              <div className="flex items-center justify-between gap-3 mt-[14px]">
                 <Link className="text-link" to="/faculty/applicants">
                   Review applicants <ArrowRight size={15} />
                 </Link>

@@ -109,7 +109,7 @@ export default function ProjectDetail({ data, open }) {
                 : "Join the team"}
             </h2>
             {(!data.remote || p.ownerId === data.user.id) && (
-              <a className="recommend-jump" href="#recommended-members">
+              <a className="flex items-center gap-2 text-sm text-brand border border-line p-3 rounded-lg bg-[#f2f6eb] mb-5" href="#recommended-members">
                 <Users size={16} />
                 Recommended Members <ArrowUpRight size={15} />
               </a>
@@ -126,7 +126,7 @@ export default function ProjectDetail({ data, open }) {
               <Check size={18} />
               {p.level}
             </div>
-            {p.reason && <div className="match-reason">{p.reason}</div>}
+            {p.reason && <div className="text-sm text-muted-foreground bg-surface-soft rounded-lg p-[12px] mt-3 leading-6">{p.reason}</div>}
             <Button asChild variant="secondary" className="w-full"><Link style={{ marginBottom: 12 }} to={`/projects/${p.id}/skill-gaps`}>
               Your Skill Gaps <ArrowUpRight size={15} />
             </Link></Button>

@@ -35,7 +35,7 @@ export default function Dashboard({ data, open }) {
         <div className="home-attention-links">
           {pendingInvites > 0 && (
             <Link to="/applications?tab=invitations">
-              <span className="notification-count">{pendingInvites}</span>{" "}
+              <span className="bg-[#f2eee0] text-[#b3995e] px-[5px] py-[2px] text-[11px] rounded-[4px]">{pendingInvites}</span>{" "}
               {pendingInvites === 1 ? "Team invitation" : "Team invitations"}
               <ArrowRight size={14} />
             </Link>
@@ -52,7 +52,7 @@ export default function Dashboard({ data, open }) {
         </div>
       )}
       <div className="dashboard-columns">
-        <div className="main-column">
+        <div className="min-w-0">
           <section className="team-section home-workspace">
             <div className="section-heading">
               <h2>Your workspace</h2>
@@ -62,7 +62,7 @@ export default function Dashboard({ data, open }) {
             </div>
             {currentTeam ? (
               <div className="workspace">
-                <div className="workspace-icon">
+                <div className="bg-[#edf0e7] text-[#899872] rounded-lg flex p-[10px]">
                   <BookIcon />
                 </div>
                 <div>
@@ -125,7 +125,7 @@ export default function Dashboard({ data, open }) {
             </section>
           )}
           {communityPosts.length > 0 && (
-          <section className="dashboard-posts-section">
+          <section className="mt-6">
             <div className="section-heading">
               <h2>Student Posts</h2>
               <Link to="/student-posts">
@@ -156,7 +156,7 @@ export default function Dashboard({ data, open }) {
           </section>
           )}
           {people.length > 0 && (
-          <section className="teammate-section">
+          <section className="mt-6">
             <div className="section-heading">
               <h2>Meet your next teammate</h2>
               <Link to="/teammates">
@@ -185,7 +185,7 @@ export default function Dashboard({ data, open }) {
           <section className="attention-panel">
             <div className="section-heading">
               <h2>Needs your attention</h2>
-              <span className="notification-count">
+              <span className="bg-[#f2eee0] text-[#b3995e] px-[5px] py-[2px] text-[11px] rounded-[4px]">
                 {data.invitations.filter((x) => x.status === "Pending").length +
                   data.applications.filter((x) => x.status === "Under review")
                     .length}
@@ -196,7 +196,7 @@ export default function Dashboard({ data, open }) {
               .slice(0, 1)
               .map((x) => (
                 <div className="attention-item" key={x.id}>
-                  <div className="attention-type">
+                  <div className="flex items-center gap-2 text-[10px] tracking-[0.6px] text-[#8a7845] mb-[13px]">
                     <span className="inline-flex bg-[#f7f4e9] p-[5px] rounded-[4px]">
                       <Users size={15} />
                     </span>
@@ -293,7 +293,7 @@ export default function Dashboard({ data, open }) {
             : "Local prototype · Changes saved in this browser"}
         </span>
         <span>
-          College Connect <span className="footer-dot">·</span> Campus workspace
+          College Connect <span className="px-[5px]">·</span> Campus workspace
         </span>
       </footer>
     </>

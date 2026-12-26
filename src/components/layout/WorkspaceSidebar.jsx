@@ -63,16 +63,16 @@ export default function WorkspaceSidebar({
         <X size={20} />
       </Button>
       <Link className="brand" to="/">
-        <span className="brand-mark">
+        <span className="inline-flex items-center justify-center bg-brand rounded-lg w-[34px] h-9 text-white">
           <GraduationCap size={24} />
         </span>
         <span>
-          college<span className="brand-light">connect</span>
+          college<span className="font-normal">connect</span>
           <small>CAMPUS COLLABORATION</small>
         </span>
       </Link>
       <div className="campus-switch">
-        <span className="campus-icon">
+        <span className="flex bg-white border border-line rounded-[4px] p-[7px] text-[#667260]">
           <GraduationCap size={17} />
         </span>
         <div>

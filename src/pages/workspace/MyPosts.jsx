@@ -57,7 +57,7 @@ export default function MyPosts({ data, open, update, notify }) {
               <span>{p.category}</span>
               {p.visibility === "private" && <span>Only me</span>}
               <time>{p.date}</time>
-              <div className="row-actions">
+              <div className="ml-auto flex">
                 <Button
                    variant="ghost" className="icon-button"
                   aria-label={`Edit ${p.title}`}

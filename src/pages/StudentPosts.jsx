@@ -117,7 +117,7 @@ export default function StudentPosts({ data, open }) {
                     .filter(Boolean)}
                 />
                 {data.remote && <EvidenceFiles files={p.files} />}
-                <div className="campus-post-footer">
+                <div className="border-t border-line pt-[17px] mt-5 flex justify-between">
                   <Link
                     className="text-link"
                     to={p.isOwn ? "/profile" : `/people/${p.authorId}`}
@@ -163,7 +163,7 @@ export default function StudentPosts({ data, open }) {
         </div>
         <aside className="posts-aside">
           <section className="panel">
-            <span className="aside-icon">
+            <span className="inline-flex p-[10px] text-brand bg-brand-soft rounded-lg">
               <FileText size={21} />
             </span>
             <h2>Your evolving profile</h2>
@@ -171,11 +171,11 @@ export default function StudentPosts({ data, open }) {
               Published work and learning updates appear on your profile
               automatically.
             </p>
-            <div className="profile-source-row">
+            <div className="flex justify-between text-[13px] py-3 border-b border-line text-[#66755c]">
               <span>Published posts</span>
               <strong>{data.posts.length}</strong>
             </div>
-            <div className="profile-source-row">
+            <div className="flex justify-between text-[13px] py-3 border-b border-line text-[#66755c]">
               <span>Activity topics</span>
               <strong>
                 {
@@ -198,7 +198,7 @@ export default function StudentPosts({ data, open }) {
             </p>
           </section>
           <section className="panel">
-            <span className="aside-icon">
+            <span className="inline-flex p-[10px] text-brand bg-brand-soft rounded-lg">
               <Users size={21} />
             </span>
             <h2>Looking for teammates?</h2>

@@ -203,7 +203,7 @@ export default function SkillGaps({ data, open }) {
                   </th>
                   <td>
                     <button
-                       className="gap-number"
+                       className="border-b border-dotted border-[#8b9f7a] min-w-[27px] min-h-8 text-sm"
                       aria-label={`${r.demand} projects requesting ${r.name}`}
                       onClick={() => setSelectedKey(r.key)}
                     >
@@ -212,7 +212,7 @@ export default function SkillGaps({ data, open }) {
                   </td>
                   <td>
                     <button
-                       className="gap-number"
+                       className="border-b border-dotted border-[#8b9f7a] min-w-[27px] min-h-8 text-sm"
                       aria-label={`${r.supply} students listing ${r.name}`}
                       onClick={() => setSelectedKey(r.key)}
                     >

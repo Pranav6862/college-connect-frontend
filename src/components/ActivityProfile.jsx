@@ -42,13 +42,13 @@ export default function ActivityProfile({ posts, own = false }) {
               to={`${own ? "/posts" : "/student-posts"}#post-${post.id}`}
               key={post.id}
             >
-              <span className="timeline-marker" />
+              <span className="w-[7px] h-[7px] flex-shrink-0 bg-[#8aa574] rounded-full mt-[5px]" />
               <div>
                 <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">
                   {post.category} · {post.date}
                 </span>
                 <h3>{post.title}</h3>
-                <span className="timeline-skills">{post.skills}</span>
+                <span className="text-[13px] text-[#68795b]">{post.skills}</span>
               </div>
               <ArrowUpRight size={15} />
             </Link>

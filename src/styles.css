@@ -92,10 +92,6 @@
 .text-link:hover {
   text-decoration: underline;
 }
-.app-shell {
-  display: flex;
-  min-height: 100vh;
-}
 .sidebar {
   width: 248px;
   position: fixed;
@@ -116,19 +112,6 @@
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
-.brand-mark {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  background: var(--green);
-  border-radius: 8px;
-  width: 34px;
-  height: 36px;
-  color: white;
-}
-.brand-light {
-  font-weight: 400;
-}
 .brand small {
   display: block;
   font-size: 7.5px;
@@ -146,14 +129,6 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   margin-top: 32px;
-}
-.campus-icon {
-  display: flex;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 7px;
-  color: #667260;
 }
 .campus-switch div {
   flex: 1;
@@ -364,9 +339,6 @@
   right: 7px;
   border: 1px solid #fff;
 }
-.notification-wrap {
-  position: relative;
-}
 .notification-popover {
   position: absolute;
   top: 45px;
@@ -454,9 +426,6 @@ main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 283px;
   gap: 24px;
-}
-.main-column {
-  min-width: 0;
 }
 .section-heading {
   display: flex;
@@ -647,9 +616,6 @@ main {
   color: #7d8e6b;
   white-space: nowrap;
 }
-.teammate-section {
-  margin-top: 24px;
-}
 .people-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -697,9 +663,6 @@ main {
   gap: 6px;
   margin-top: 16px;
 }
-.team-section {
-  margin-top: 24px;
-}
 .workspace {
   display: flex;
   align-items: center;
@@ -708,13 +671,6 @@ main {
   background: white;
   border: 1px solid var(--border);
   border-radius: 8px;
-}
-.workspace-icon {
-  background: #edf0e7;
-  color: #899872;
-  border-radius: 8px;
-  display: flex;
-  padding: 10px;
 }
 .workspace strong {
   font-size: var(--fs-11);
@@ -756,24 +712,8 @@ main {
 .attention-panel h2 {
   font-size: var(--fs-12);
 }
-.notification-count {
-  background: #f2eee0;
-  color: #b3995e;
-  padding: 2px 5px;
-  font-size: var(--fs-9);
-  border-radius: 4px;
-}
 .attention-item {
   padding: 16px;
-}
-.attention-type {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--fs-8);
-  letter-spacing: 0.6px;
-  color: #8a7845;
-  margin-bottom: 13px;
 }
 .attention-item > strong {
   display: block;
@@ -966,21 +906,12 @@ main {
   color: #a4ad99;
   font-size: var(--fs-9);
 }
-.footer-dot {
-  padding: 0 5px;
-}
 .page-heading {
   display: flex;
   justify-content: space-between;
   gap: 20px;
   align-items: center;
   margin-bottom: 32px;
-}
-.page-description {
-  font-size: var(--fs-13);
-  color: var(--muted);
-  margin: 6px 0 0;
-  line-height: 1.5;
 }
 .heading-actions {
   display: flex;
@@ -1098,15 +1029,6 @@ main {
   font-size: var(--fs-13);
   margin: 6px 0 0;
   color: var(--muted);
-}
-.match-reason {
-  font-size: var(--fs-12);
-  color: var(--muted);
-  background: var(--surface-soft);
-  border-radius: 8px;
-  padding: 12px 14px;
-  margin-top: 12px;
-  line-height: 1.5;
 }
 .member-list {
   display: flex;
@@ -1247,9 +1169,6 @@ main {
 }
 /* Profile panel footer action: sits inside the panel so it shares the panel's
    padding, with breathing room after the activity list above it. */
-.portfolio-link {
-  margin-top: 17px;
-}
 .activity-link h3 {
   margin: 0 0 5px;
 }
@@ -1292,10 +1211,6 @@ main {
   background: var(--surface-soft);
   padding: 5px 8px;
   border-radius: 6px;
-}
-.row-actions {
-  margin-left: auto;
-  display: flex;
 }
 .post p {
   white-space: pre-wrap;
@@ -1436,13 +1351,6 @@ td select {
   font-size: var(--fs-11);
   padding: 7px;
 }
-.manage-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 14px;
-}
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1474,12 +1382,6 @@ td select {
 .modal-heading h2 {
   margin: 0;
   font-size: var(--fs-20);
-}
-.form-notice {
-  font-size: var(--fs-10) !important;
-  color: #909986;
-  line-height: 1.6;
-  margin: 12px 0;
 }
 .toast {
   position: fixed;
@@ -2295,9 +2197,6 @@ td select {
   display: block;
   margin-top: 5px;
 }
-.dashboard-posts-section {
-  margin-top: 24px;
-}
 .dashboard-post-list {
   background: white;
   border: 1px solid var(--border);
@@ -2415,13 +2314,6 @@ td select {
   color: #6a785e;
   padding-left: 0;
 }
-.campus-post-footer {
-  border-top: 1px solid var(--border);
-  padding-top: 17px;
-  margin-top: 20px;
-  display: flex;
-  justify-content: space-between;
-}
 .campus-post {
   scroll-margin-top: 20px;
 }
@@ -2439,21 +2331,6 @@ td select {
 }
 .posts-aside p {
   font-size: var(--fs-12);
-}
-.aside-icon {
-  display: inline-flex;
-  padding: 10px;
-  color: var(--green);
-  background: var(--green-light);
-  border-radius: 8px;
-}
-.profile-source-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: var(--fs-11);
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
-  color: #66755c;
 }
 .posts-aside .secondary {
   margin-top: 19px;
@@ -2492,14 +2369,6 @@ td select {
   display: flex;
   gap: 5px;
   align-items: center;
-}
-.post-form-notice {
-  font-size: var(--fs-12);
-  background: #f1f5eb;
-  padding: 12px 15px;
-  border-radius: 4px;
-  color: #5d7350;
-  margin-bottom: 20px;
 }
 .recruitment-intro {
   display: flex;
@@ -2653,18 +2522,6 @@ td select {
   color: #6b795e;
   margin-right: auto;
 }
-.recommend-jump {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--fs-12);
-  color: var(--green);
-  border: 1px solid var(--border);
-  padding: 12px;
-  border-radius: 8px;
-  background: #f2f6eb;
-  margin-bottom: 20px;
-}
 .activity-profile .section-heading h2 {
   display: flex;
   align-items: center;
@@ -2689,18 +2546,6 @@ td select {
 .profile-timeline h3 {
   margin-bottom: 8px;
   font-size: var(--fs-14);
-}
-.timeline-skills {
-  font-size: var(--fs-11);
-  color: #68795b;
-}
-.timeline-marker {
-  width: 7px;
-  height: 7px;
-  flex-shrink: 0;
-  background: #8aa574;
-  border-radius: 50%;
-  margin-top: 5px;
 }
 .profile-timeline > a > svg {
   color: #8ba079;
@@ -2966,15 +2811,6 @@ td select {
 }
 .gap-table td {
   padding: 15px 10px;
-}
-.gap-number {
-  border-bottom: 1px dotted #8b9f7a;
-  min-width: 27px;
-  min-height: 32px;
-  font-size: var(--fs-14);
-}
-.gap-shortage {
-  color: #96712c;
 }
 .gap-table .secondary {
   font-size: var(--fs-11);
@@ -3455,11 +3291,6 @@ td select {
 }
 
 /* Desktop toggle is independent of the mobile drawer and bottom navigation. */
-.desktop-menu {
-  display: inline-flex;
-  margin-right: 14px;
-  flex-shrink: 0;
-}
 .topbar > .breadcrumb {
   margin-right: auto;
 }
