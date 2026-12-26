@@ -57,7 +57,7 @@ export default function DashboardHero({ name, open }) {
           <div>
             <h1>
               Welcome back, {name.split(" ")[0]}
-              <span className="greeting-dot">.</span>
+              <span className="text-brand">.</span>
             </h1>
             <p className="dashboard-subtitle">
               Good ideas start with the right people.

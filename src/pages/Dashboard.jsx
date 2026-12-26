@@ -197,7 +197,7 @@ export default function Dashboard({ data, open }) {
               .map((x) => (
                 <div className="attention-item" key={x.id}>
                   <div className="attention-type">
-                    <span className="tiny-icon">
+                    <span className="inline-flex bg-[#f7f4e9] p-[5px] rounded-[4px]">
                       <Users size={15} />
                     </span>
                     TEAM INVITATION

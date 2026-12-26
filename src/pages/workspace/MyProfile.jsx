@@ -108,7 +108,7 @@ export default function MyProfile({ data, update, notify }) {
             profile and hides you from Find Teammates.
           </label>
           {error && (
-            <p className="error" role="alert">
+            <p className="!text-[#a83d36] !text-sm" role="alert">
               {error}
             </p>
           )}

@@ -18,7 +18,7 @@ export default function MyPortfolio({ data }) {
           Manage posts
         </Link></Button>
       </Heading>
-      <h2 className="section-title">Selected work</h2>
+      <h2 className="my-[30px] mb-[18px]">Selected work</h2>
       <div className="portfolio-grid">
         {data.posts.filter(isFeatured).map((p) => (
           <article className="panel portfolio-card" key={p.id}>
@@ -51,7 +51,7 @@ export default function MyPortfolio({ data }) {
         </Empty>
       )}
       {data.teams.some((t) => t.status === "Completed") && (
-        <h2 className="section-title">Completed team projects</h2>
+        <h2 className="my-[30px] mb-[18px]">Completed team projects</h2>
       )}
       {data.teams
         .filter((t) => t.status === "Completed")

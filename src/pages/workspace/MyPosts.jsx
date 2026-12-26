@@ -50,7 +50,7 @@ export default function MyPosts({ data, open, update, notify }) {
           ))}
         </select>
       </div>
-      <div className="feed">
+      <div className="max-w-[850px]">
         {posts.map((p) => (
           <article className="panel post" id={`post-${p.id}`} key={p.id}>
             <div className="post-meta">

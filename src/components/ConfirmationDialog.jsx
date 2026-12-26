@@ -35,7 +35,7 @@ export default function ConfirmationDialog({
     >
       {children}
       {error && (
-        <p className="error" role="alert">
+        <p className="!text-[#a83d36] !text-sm" role="alert">
           {error}
         </p>
       )}

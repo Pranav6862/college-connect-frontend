@@ -99,7 +99,7 @@ export default function WorkspaceSidebar({
             <Icon size={19} />
             <span>{label}</span>
             {id === "teams" && pending > 0 && (
-              <span className="nav-count">{pending}</span>
+              <span className="ml-auto bg-[#e6ebe0] text-muted-foreground rounded-[6px] px-[7px] py-[2px] text-xs font-medium">{pending}</span>
             )}
           </Link>
         ))}

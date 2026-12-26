@@ -327,7 +327,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
         <>
           <p>Delete “{item.title}”? This cannot be undone.</p>
           {error && (
-            <p role="alert" className="error">
+            <p role="alert" className="!text-[#a83d36] !text-sm">
               {error}
             </p>
           )}
@@ -663,7 +663,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
             </>
           )}
           {error && (
-            <p className="error" role="alert">
+            <p className="!text-[#a83d36] !text-sm" role="alert">
               {error}
             </p>
           )}

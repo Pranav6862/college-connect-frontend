@@ -78,7 +78,7 @@ export default function StudentPosts({ data, open }) {
               )}
             </select>
           </div>
-          <div className="feed">
+          <div className="max-w-[850px]">
             {filtered.map((p) => (
               <article
                 className="panel post campus-post"
