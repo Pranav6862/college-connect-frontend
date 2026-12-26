@@ -213,14 +213,14 @@ button:not([data-slot="button"]):focus-visible {
   min-height: 100vh;
 }
 .sidebar {
-  width: 239px;
+  width: 248px;
   position: fixed;
   inset: 0 auto 0 0;
-  background: #fff;
+  background: var(--surface);
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  padding: 30px 18px 0;
+  padding: 32px 20px 0;
   z-index: 30;
 }
 .brand {
@@ -376,10 +376,10 @@ button:not([data-slot="button"]):focus-visible {
 }
 .sidebar-profile {
   border-top: 1px solid var(--border);
-  margin: 0 -18px;
-  padding: 20px 16px;
+  margin: 0 -20px;
+  padding: 20px 18px;
   display: flex;
-  gap: 8px;
+  gap: 10px;
   align-items: center;
 }
 .sidebar-profile > div {
@@ -679,11 +679,13 @@ main {
   display: inline-block;
 }
 .eyebrow {
-  font-size: var(--fs-9);
-  letter-spacing: 0.3px;
-  color: #6d765f;
+  font-size: var(--fs-10);
+  letter-spacing: 0.5px;
+  color: var(--muted);
   margin-bottom: 8px;
   display: block;
+  font-weight: 600;
+  text-transform: uppercase;
 }
 .card-title {
   display: flex;
@@ -703,30 +705,30 @@ main {
   font-size: var(--fs-11);
   line-height: 1.6;
   margin: 10px 0 16px;
-  min-height: 60px;
-  color: #858b7d;
+  min-height: 48px;
+  color: var(--muted);
 }
 .tags {
   display: flex;
-  gap: 5px;
+  gap: 6px;
   flex-wrap: wrap;
+  margin-top: 4px;
 }
 .tags > span {
-  font-size: var(--fs-9);
-  color: #7b846d;
-  border: 1px solid var(--border);
-  background: #f9faf6;
-  border-radius: 4px;
-  padding: 4px 7px;
+  font-size: var(--fs-10);
+  color: var(--muted);
+  background: var(--surface-soft);
+  border-radius: 6px;
+  padding: 4px 8px;
   white-space: nowrap;
 }
 .card-bottom {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 20px 0 15px;
-  color: #8a927e;
-  font-size: var(--fs-9);
+  margin: 18px 0 14px;
+  color: var(--muted);
+  font-size: var(--fs-10);
   gap: 5px;
 }
 .card-bottom > span {
@@ -735,9 +737,9 @@ main {
   align-items: center;
 }
 .card-bottom .avatar {
-  width: 23px;
-  height: 23px;
-  font-size: var(--fs-8);
+  width: 24px;
+  height: 24px;
+  font-size: var(--fs-9);
 }
 .card-foot {
   border-top: 1px solid var(--border);
@@ -745,8 +747,9 @@ main {
   align-items: center;
   justify-content: space-between;
   padding: 12px 0;
-  font-size: var(--fs-10);
-  color: #738561;
+  font-size: var(--fs-11);
+  color: var(--muted);
+  transition: color var(--t-fast);
 }
 .wide-project {
   display: flex;
@@ -1015,20 +1018,18 @@ main {
   align-items: center;
 }
 .workshop-panel {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 16px;
+  background: var(--surface-soft);
+  border-radius: 12px;
+  padding: 18px;
   display: flow-root;
 }
 .workshop-panel .section-heading {
   color: #a1ad90;
 }
 .workshop-panel .section-heading h2 {
-  /* Matched to .attention-panel h2 (14px) so both right-rail panels share one
-     heading size. 12px here outranked the 14px intent and left them mismatched. */
-  font-size: var(--fs-14);
-  color: var(--ink);
+  font-size: var(--fs-13);
+  color: var(--muted);
+  font-weight: 600;
 }
 .workshop-date {
   float: left;
@@ -1116,7 +1117,13 @@ main {
   justify-content: space-between;
   gap: 20px;
   align-items: center;
-  margin-bottom: 29px;
+  margin-bottom: 32px;
+}
+.page-description {
+  font-size: var(--fs-13);
+  color: var(--muted);
+  margin: 6px 0 0;
+  line-height: 1.5;
 }
 .heading-actions {
   display: flex;
@@ -1164,11 +1171,11 @@ main {
 }
 .results-line {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
   font-size: var(--fs-12);
   color: var(--muted);
-  margin-bottom: 18px;
 }
 .results-line select {
   background: transparent;
@@ -1192,6 +1199,7 @@ main {
 }
 .panel h2 {
   font-size: var(--fs-17);
+  letter-spacing: -0.01em;
 }
 .panel h2:not(:first-child) {
   margin-top: 25px;
@@ -1202,7 +1210,12 @@ main {
   gap: 24px;
 }
 .detail-main > h2 {
-  margin-top: 28px;
+  margin-top: 32px;
+  font-size: var(--fs-17);
+  letter-spacing: -0.01em;
+}
+.detail-main > h2:first-of-type {
+  margin-top: 16px;
 }
 .back-link {
   display: inline-flex;
@@ -1240,26 +1253,26 @@ main {
 .fact {
   display: flex;
   align-items: center;
-  gap: 11px;
-  color: #6c7963;
+  gap: 12px;
+  color: var(--muted);
   font-size: var(--fs-12);
-  margin: 20px 0;
+  margin: 16px 0;
 }
 .match-reason {
-  padding: 14px;
-  background: #edf3e8;
-  border-radius: 8px;
   font-size: var(--fs-12);
-  line-height: 1.6;
-  color: #6e835c;
-  margin-bottom: 20px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  line-height: 1.5;
 }
 .member-list {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  font-size: var(--fs-12);
+  font-size: var(--fs-13);
 }
 .member-list p {
   margin: 5px 0;
@@ -1385,7 +1398,11 @@ main {
 .activity-link {
   display: block;
   border-top: 1px solid var(--border);
-  padding: 16px 0;
+  padding: 18px 0;
+  transition: background var(--t-fast);
+}
+.activity-link:hover {
+  background: var(--surface-soft);
 }
 /* Profile panel footer action: sits inside the panel so it shares the panel's
    padding, with breathing room after the activity list above it. */
@@ -1397,7 +1414,7 @@ main {
 }
 .muted {
   color: var(--muted);
-  font-size: var(--fs-11);
+  font-size: var(--fs-12);
 }
 .tabs {
   display: flex;
@@ -1435,12 +1452,12 @@ main {
   align-items: center;
   gap: 16px;
   color: var(--muted);
-  font-size: var(--fs-10);
+  font-size: var(--fs-11);
 }
 .post-meta > span {
-  background: #eef2e8;
-  padding: 5px 7px;
-  border-radius: 4px;
+  background: var(--surface-soft);
+  padding: 5px 8px;
+  border-radius: 6px;
 }
 .row-actions {
   margin-left: auto;
@@ -1469,17 +1486,20 @@ main {
   display: flex;
   align-items: center;
   gap: 20px;
+  transition: border-color var(--t-normal);
 }
 .application-card > div:first-child {
   flex: 1;
 }
 .application-card h2 {
   font-size: var(--fs-16);
-  margin: 0 0 7px;
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
 }
 .application-card p {
   margin: 0;
-  font-size: var(--fs-11);
+  font-size: var(--fs-12);
+  color: var(--muted);
 }
 .team-card h2 {
   margin: 8px 0 0 !important;
@@ -1487,12 +1507,16 @@ main {
 .team-details {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
-  gap: 36px;
-  padding-top: 14px;
+  gap: 40px;
+  padding-top: 20px;
 }
 .team-details h3 {
-  font-size: var(--fs-12);
-  margin-bottom: 5px;
+  font-size: var(--fs-11);
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
 }
 .team-details > div > .secondary {
   display: flex;
@@ -1586,11 +1610,10 @@ td select {
 }
 .manage-row {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 0 24px;
-  gap: 10px 14px;
+  gap: 12px;
+  margin-top: 14px;
 }
 .modal-backdrop {
   position: fixed;
@@ -3215,14 +3238,19 @@ td select {
 }
 .faculty-gap-link {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
-  padding: 20px 22px;
+  background: var(--surface-soft);
   border: 1px solid var(--border);
-  background: #f4f7ef;
   border-radius: 12px;
+  padding: 16px 20px;
   margin-bottom: 24px;
+  transition: border-color var(--t-normal), box-shadow var(--t-normal);
+}
+.faculty-gap-link:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
 }
 .faculty-gap-link strong {
   font-size: var(--fs-14);
@@ -3361,6 +3389,17 @@ td select {
 }
 .home-workspace {
   margin: 0 0 24px;
+}
+.home-workspace .workspace {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color var(--t-normal), box-shadow var(--t-normal);
+}
+.home-workspace .workspace:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
 }
 .home-attention-links {
   display: none;
