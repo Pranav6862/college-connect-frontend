@@ -27,7 +27,7 @@ export default function ApplicantReview({
             <p>{a.note}</p>
           </div>
           {a.status !== "Under review" ? (
-            <span className="state">{a.status}</span>
+            <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{a.status}</span>
           ) : (
             <div className="button-row">
               {["Declined", "Accepted"].map((status) => (

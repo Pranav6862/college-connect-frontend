@@ -27,7 +27,7 @@ export default function ConnectionRequests({ data, update, notify }) {
               </p>
             )}
           </div>
-          <span className="state">{c.status}</span>
+          <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{c.status}</span>
           {c.status === "Pending" &&
             (c.direction === "incoming" ? (
               <div className="button-row">

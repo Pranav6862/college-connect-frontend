@@ -37,7 +37,7 @@ export default function SkillExchange({ data, open, update, notify }) {
             className={tab === "requests" ? "active" : ""}
           >
             Connection requests{" "}
-            <span className="count">{(data.connections || []).length}</span>
+            <span className="inline-flex items-center justify-center rounded-[4px] bg-[#e7eedb] px-[6px] py-[2px] text-[10px] font-medium text-[#476437]">{(data.connections || []).length}</span>
           </TabsTrigger>
         </TabsList>
         <TabsContent value={tab}>
@@ -66,7 +66,7 @@ export default function SkillExchange({ data, open, update, notify }) {
             {list.map((x) => (
               <article className="panel exchange-card" key={x.id}>
                 <span
-                  className={`state ${x.type === "Requesting" ? "amber" : ""}`}
+                  className={`inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px] ${x.type === "Requesting" ? "bg-[#f4ecd8] text-[#80652f]" : ""}`}
                 >
                   {x.type} help
                 </span>

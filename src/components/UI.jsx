@@ -46,7 +46,7 @@ export const Tags = ({ items = [] }) => {
 // Whether a person wants to be put forward for new projects. One component so
 // the wording and the amber "not available" styling stay the same everywhere.
 export const AvailabilityBadge = ({ open = true }) => (
-  <span className={`state${open ? "" : " amber"}`}>
+  <span className={`inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]${open ? "" : " bg-[#f4ecd8] text-[#80652f]"}`}>
     {open ? "Available for projects" : "Not available"}
   </span>
 );

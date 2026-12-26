@@ -540,11 +540,6 @@ main {
   color: #5d7053;
   font-size: var(--fs-10);
 }
-.count {
-  background: #e7eedb;
-  color: #476437;
-  font-size: var(--fs-10);
-}
 .recommend-note {
   color: #5c764b;
   font-size: var(--fs-11);
@@ -1027,16 +1022,6 @@ main {
 }
 .portfolio-preview > span {
   font-size: 27px;
-}
-.state {
-  background: #eaf2df;
-  color: #54713e;
-  border-radius: 6px;
-  font-size: var(--fs-11);
-}
-.state.amber {
-  background: #f4ecd8;
-  color: #80652f;
 }
 .table-wrap {
   padding: 0;

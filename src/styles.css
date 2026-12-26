@@ -591,17 +591,6 @@ main {
   color: #728063;
   white-space: nowrap;
 }
-.count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #ecefe6;
-  color: #829075;
-  border-radius: 4px;
-  font-size: var(--fs-10);
-  padding: 2px 6px;
-  font-weight: 500;
-}
 .recommend-note {
   display: flex;
   align-items: center;
@@ -1471,20 +1460,6 @@ main {
 .application-card p {
   margin: 0;
   font-size: var(--fs-11);
-}
-.state {
-  display: inline-flex;
-  align-items: center;
-  font-size: var(--fs-10);
-  white-space: nowrap;
-  color: #67814e;
-  background: #edf3e6;
-  padding: 6px 9px;
-  border-radius: 4px;
-}
-.state.amber {
-  color: #9d8548;
-  background: #f8f2df;
 }
 .team-card h2 {
   margin: 8px 0 0 !important;

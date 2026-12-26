@@ -68,7 +68,7 @@ export default function Notifications({ items, update, saving, dismissKey }) {
           <div className="section-heading">
             <h3>
               Notifications{" "}
-              {unread > 0 && <span className="count">{unread}</span>}
+              {unread > 0 && <span className="inline-flex items-center justify-center rounded-[4px] bg-[#e7eedb] px-[6px] py-[2px] text-[10px] font-medium text-[#476437]">{unread}</span>}
             </h3>
             <button
                className="text-link"

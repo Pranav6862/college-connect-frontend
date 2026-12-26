@@ -61,7 +61,7 @@ export default function AdminConsole({ data, update, notify, view }) {
                     </details>
                   )}
                 </div>
-                <span className="state">Report: {r.status}</span>
+                <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">Report: {r.status}</span>
                 {data.remote && r.moderation_hidden !== null && (
                   <Button
                      variant="secondary"

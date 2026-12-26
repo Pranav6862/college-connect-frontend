@@ -72,7 +72,7 @@ export default function Workshops({ data, update, open, role, notify }) {
                 <span className="eyebrow">{w.date}</span>
                 <h2>{w.title}</h2>
               </div>
-              <span className="state">{status}</span>
+              <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{status}</span>
             </div>
             <p>
               {w.host} · {w.skills}

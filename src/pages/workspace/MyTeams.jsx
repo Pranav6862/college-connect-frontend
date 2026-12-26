@@ -41,7 +41,7 @@ export default function MyTeams({ data, open }) {
               <span className="eyebrow">{t.category}</span>
               <h2>{t.title}</h2>
             </div>
-            <span className="state">{t.status}</span>
+            <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{t.status}</span>
           </div>
           <div className="team-details">
             <div>

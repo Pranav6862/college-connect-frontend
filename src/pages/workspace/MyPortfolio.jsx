@@ -59,7 +59,7 @@ export default function MyPortfolio({ data }) {
           <article className="panel" key={t.id}>
             <div className="section-heading">
               <h2>{t.title}</h2>
-              <span className="state">Completed</span>
+              <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">Completed</span>
             </div>
             <p>
               <strong>Your role:</strong> {t.role}

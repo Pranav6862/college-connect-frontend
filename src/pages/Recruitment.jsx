@@ -46,7 +46,7 @@ export default function Recruitment({
               className={t.value === active ? "active" : ""}
             >
               {t.label}
-              <span className="count">
+              <span className="inline-flex items-center justify-center rounded-[4px] bg-[#e7eedb] px-[6px] py-[2px] text-[10px] font-medium text-[#476437]">
                 {t.value === "requirements"
                   ? data.requirements.length
                   : (data.sentInvitations || []).length}
@@ -79,7 +79,7 @@ export default function Recruitment({
                     </Link>
                   </h2>
                 </div>
-                <span className="state">{p.status}</span>
+                <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{p.status}</span>
               </div>
               <p>{p.summary}</p>
               <Tags items={p.skills} />
@@ -165,7 +165,7 @@ export default function Recruitment({
                 </p>
                 <p>{i.message}</p>
               </div>
-              <span className="state">
+              <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">
                 {i.status === "Sent"
                   ? data.remote
                     ? "Pending"

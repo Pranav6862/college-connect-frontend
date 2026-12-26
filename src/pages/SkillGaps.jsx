@@ -228,7 +228,7 @@ export default function SkillGaps({ data, open }) {
                     </strong>
                   </td>
                   <td>
-                    <span className={`state ${r.gap ? "amber" : ""}`}>
+                    <span className={`inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px] ${r.gap ? "bg-[#f4ecd8] text-[#80652f]" : ""}`}>
                       {r.status}
                     </span>
                   </td>
@@ -270,7 +270,7 @@ export default function SkillGaps({ data, open }) {
               <strong>{selected.suppressed ? "—" : selected.supply}</strong>
               <span>Students listing skill</span>
             </div>
-            <span className={`state ${selected.gap ? "amber" : ""}`}>
+            <span className={`inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px] ${selected.gap ? "bg-[#f4ecd8] text-[#80652f]" : ""}`}>
               {selected.status}
             </span>
           </div>
