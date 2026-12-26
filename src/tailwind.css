@@ -1,0 +1,81 @@
+/*
+ * Tailwind CSS — loaded last, after every hand-written stylesheet.
+ *
+ * Two deliberate choices:
+ *
+ * 1. Preflight (Tailwind's CSS reset) is NOT imported yet. The existing
+ *    stylesheets were written without it, so switching it on would silently
+ *    change list bullets, heading sizes, button chrome and image display on
+ *    pages that were never checked against a reset. It gets enabled only when
+ *    an actual component is migrated and verified.
+ *
+ * 2. The project palette is re-exposed as Tailwind theme values, so utilities
+ *    such as bg-surface, text-ink and border-line use exactly the same
+ *    colours as the hand-written CSS. One palette, two ways to write it.
+ *
+ * Until components are migrated, existing markup is untouched and nothing
+ * renders differently.
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  /* ---- the project's own palette, as utilities ---- */
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-brand: var(--green);
+  --color-brand-dark: var(--green-dark);
+  --color-brand-soft: var(--green-light);
+  --color-line: var(--border);
+  --radius-card: var(--radius);
+  /* The card surfaces in stylesheets use 12px (workspace.css loads after
+     styles.css and wins). Named explicitly so card utilities cannot silently
+     fall back to Tailwind's own `rounded`, which is 4px. */
+  --radius-panel: 12px;
+
+  /* ---- the names shadcn/ui components expect, pointing at the SAME
+     colours above. There is one palette here, not a second one: adding a
+     shadcn component can never introduce a colour the app does not already
+     use. ---- */
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-primary: var(--green);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--green-light);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: #eef1ec;
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--green-light);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: #b42318;
+  --color-destructive-foreground: #ffffff;
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--green);
+}
+
+/*
+ * Breakpoints — why there are no breakpoint tokens here.
+ *
+ * The sheets use 14 raw values (390, 500, 640, 700, 701, 850, 950, 1000,
+ * 1020, 1050, 1100, 1150, 1250, 1450) across 35 media queries, and 22 of them
+ * are max-width. Naming them as CSS custom properties is not possible:
+ *
+ *   @media (max-width: var(--bp))   -> ignored by the browser entirely
+ *
+ * was verified against a real browser — the rule never applies. Media query
+ * preludes cannot read custom properties, so a "--bp-950: 950px" variable
+ * could not replace any of these without changing behaviour.
+ *
+ * Tailwind's own breakpoints do not help either. Verified by compiling a probe:
+ * a custom `--breakpoint-950: 950px` generates `@media (width >= 950px)` —
+ * a min-width query, the opposite direction from this app's max-width rules,
+ * and on a different scale (Tailwind's md is 768px, this app's are 700/950/1020).
+ *
+ * So the breakpoints stay as literals in the stylesheets, where they work.
+ * The type scale above is a different case: font-size accepts var(), so those
+ * really are tokens.
+ */
