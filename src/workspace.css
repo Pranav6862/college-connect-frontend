@@ -98,7 +98,7 @@ button:focus-visible {
   background: #244b3b;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
-  padding: 13px 11px;
+  padding: 12px 11px;
   margin: 30px 0 0;
 }
 .workspace-v2 .campus-icon {
@@ -125,11 +125,11 @@ button:focus-visible {
 }
 .workspace-v2 .main-nav a {
   color: #c6d5bd;
-  padding: 13px 14px;
+  padding: 12px 14px;
   min-height: 46px;
   font-size: var(--fs-13);
   border-radius: 8px;
-  gap: 13px;
+  gap: 12px;
   border: 1px solid transparent;
 }
 .workspace-v2 .main-nav a.active {
@@ -150,7 +150,7 @@ button:focus-visible {
 .workspace-v2 .sidebar-create {
   border-color: rgba(255, 255, 255, 0.14);
   color: #e3edd6;
-  margin: 22px 7px 0;
+  margin: 20px 7px 0;
   padding: 20px 7px 10px;
   font-size: var(--fs-12);
 }
@@ -190,7 +190,7 @@ button:focus-visible {
 .workspace-v2 .sidebar-profile {
   background: #143728;
   border-color: #365741;
-  padding: 21px 18px;
+  padding: 20px 18px;
   margin: 0 -18px;
 }
 .workspace-v2 .sidebar-profile strong {
@@ -344,19 +344,19 @@ main {
   border: 1px solid var(--border);
   border-radius: 16px;
   box-shadow: var(--shadow-xs);
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 .hero-eyebrow {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   margin-bottom: 24px;
 }
 .workspace-label {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   font-size: var(--fs-9);
   color: #486143;
   font-weight: 600;
@@ -396,7 +396,7 @@ main {
   line-height: 1.6;
 }
 .home-create-actions {
-  gap: 9px;
+  gap: 8px;
   flex-wrap: wrap;
   justify-content: flex-end;
 }
@@ -519,7 +519,7 @@ main {
   margin-bottom: 24px;
 }
 .workspace {
-  padding: 19px;
+  padding: 20px;
   background: #fff;
   border-radius: 12px;
   border-left: 3px solid #759b58;
@@ -548,7 +548,7 @@ main {
 }
 .recommendations-placeholder {
   display: flex;
-  gap: 15px;
+  gap: 16px;
   align-items: center;
   padding: 24px 0 8px;
   border-top: 1px solid var(--border);
@@ -728,7 +728,7 @@ main {
 }
 .explore-grid,
 .project-grid {
-  gap: 18px;
+  gap: 16px;
   align-items: stretch;
 }
 .filter-panel {
@@ -752,7 +752,7 @@ main {
   background: #f9fbf5;
 }
 .results-line {
-  margin: 22px 0 18px;
+  margin: 20px 0 18px;
   font-size: var(--fs-12);
   color: #5d7053;
 }
@@ -769,15 +769,16 @@ main {
   background: #fff;
   border-color: var(--border);
   border-radius: 12px;
-  padding: 28px;
-  margin-bottom: 24px;
+  padding: 32px;
+  margin-bottom: 28px;
   box-shadow: var(--shadow-xs);
 }
 .panel h2 {
-  font-size: var(--fs-18);
+  font-size: var(--fs-19);
 }
 .panel p {
-  font-size: var(--fs-13);
+  font-size: var(--fs-14);
+  line-height: 1.6;
 }
 .eyebrow {
   color: #647b52;
@@ -816,7 +817,7 @@ main {
 .attention-item p {
   font-size: var(--fs-12);
   color: #786f58;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 .attention-item .secondary {
   font-size: var(--fs-11);
@@ -831,7 +832,7 @@ main {
   background: #eee5cc;
 }
 .application-note {
-  padding: 19px 20px;
+  padding: 20px 20px;
   color: #8c825f;
   border-color: var(--border);
 }
@@ -868,7 +869,7 @@ main {
      line under a full-width divider — the only list on the page that did. */
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  column-gap: 14px;
+  column-gap: 12px;
   align-items: start;
 }
 .workshop-panel > .section-heading {
@@ -926,7 +927,7 @@ main {
   padding: 0 18px;
 }
 .dashboard-post-list > a {
-  padding: 18px 0;
+  padding: 16px 0;
 }
 /* Matched to the teammate and workshop rows beside it: 14px titles, 12px
    meta. These sat at 13/10px and read smaller than its neighbours. */
@@ -980,7 +981,7 @@ main {
 }
 .person-card {
   border-top: 4px solid #a4bc8c;
-  padding: 25px;
+  padding: 24px;
 }
 .person-card > .avatar {
   width: 56px;
@@ -1088,7 +1089,7 @@ td select {
   box-shadow: var(--shadow-md);
 }
 .notification-popover .section-heading {
-  padding: 18px;
+  padding: 16px;
   margin: 0;
 }
 .notification-popover h3 {
@@ -1200,7 +1201,7 @@ td select {
     gap: 20px;
   }
   .workspace-shortcuts > a {
-    padding: 17px 13px;
+    padding: 16px 13px;
     gap: 10px;
   }
   .workspace-shortcuts small {
@@ -1224,8 +1225,8 @@ td select {
   .person-mini {
     grid-template-columns: 37px minmax(0, 1fr) auto;
     align-items: center;
-    column-gap: 14px;
-    padding: 18px 20px;
+    column-gap: 12px;
+    padding: 16px 20px;
     border-right: 0;
     border-bottom: 1px solid var(--border);
   }
@@ -1269,7 +1270,7 @@ td select {
   .right-column {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
   }
   .right-column section {
     margin-bottom: 0;
@@ -1316,14 +1317,14 @@ td select {
     padding: 0 17px;
   }
   .topbar-right {
-    gap: 9px;
+    gap: 8px;
   }
   .breadcrumb {
     font-size: var(--fs-11);
     gap: 8px;
   }
   main {
-    padding: 21px 17px 22px;
+    padding: 20px 17px 22px;
   }
   h1,
   .page-heading h1 {
@@ -1349,7 +1350,7 @@ td select {
     min-height: 39px;
   }
   .dashboard-hero {
-    padding: 22px 19px 20px;
+    padding: 20px 19px 20px;
     border-radius: 12px;
   }
   .hero-eyebrow {
@@ -1393,14 +1394,14 @@ td select {
   .dashboard-search {
     height: 49px;
     padding-left: 11px;
-    gap: 9px;
+    gap: 8px;
     margin: 0;
   }
   .dashboard-search input {
     font-size: var(--fs-12);
   }
   .workspace-shortcuts {
-    margin-bottom: 26px;
+    margin-bottom: 24px;
     grid-template-columns: 1fr;
     border-radius: 12px;
   }
@@ -1441,8 +1442,8 @@ td select {
     font-size: var(--fs-11);
   }
   .workspace {
-    padding: 17px;
-    gap: 13px;
+    padding: 16px;
+    gap: 12px;
   }
   .workspace strong {
     font-size: var(--fs-13);
@@ -1487,7 +1488,7 @@ td select {
   }
   .filter-row {
     flex-wrap: wrap;
-    gap: 9px;
+    gap: 8px;
   }
   .filter-row > input,
   .filter-row > select {
@@ -1499,7 +1500,7 @@ td select {
     gap: 10px;
   }
   .panel {
-    padding: 21px;
+    padding: 20px;
   }
   .panel.table-wrap {
     padding: 0;
@@ -1553,7 +1554,7 @@ td select {
     white-space: nowrap;
   }
   .profile-header {
-    padding: 23px;
+    padding: 24px;
   }
   .profile-header > .avatar {
     width: 62px;
@@ -1581,7 +1582,7 @@ td select {
     max-height: 75vh;
   }
   .modal {
-    padding: 23px 19px;
+    padding: 24px 19px;
   }
   .modal input,
   .modal select,
@@ -1609,7 +1610,7 @@ td select {
   }
   .page-footer {
     font-size: var(--fs-9);
-    line-height: 1.7;
+    line-height: 1.6;
   }
 }
 @media (prefers-reduced-motion: reduce) {

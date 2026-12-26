@@ -22,7 +22,7 @@
 }
 .premium-landing-hero p {
   max-width: 420px;
-  line-height: 1.75;
+  line-height: 1.65;
   margin: 24px 0;
 }
 .collaboration-visual {
@@ -321,7 +321,7 @@
 .compatibility-depth {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 12px;
   margin: 14px 0 18px;
 }
 .compatibility-score {

@@ -52,7 +52,7 @@
 .account-story-copy p {
   max-width: 290px;
   font-size: var(--fs-12);
-  line-height: 1.85;
+  line-height: 1.65;
   color: #5e6d54;
   margin: 0 0 28px;
 }
@@ -72,7 +72,7 @@
 }
 .account-form-kicker {
   display: flex;
-  gap: 7px;
+  gap: 8px;
   align-items: center;
   color: #697860;
   font-size: var(--fs-9);
@@ -89,7 +89,7 @@
 .account-form-intro {
   font-size: var(--fs-12);
   color: #6c7764;
-  line-height: 1.8;
+  line-height: 1.6;
   margin: 0 0 16px;
 }
 .account-server-status {
@@ -239,7 +239,7 @@
   align-items: flex-start;
   gap: 8px;
   font-size: var(--fs-9);
-  line-height: 1.7;
+  line-height: 1.6;
   color: #6f7667;
   margin: 24px 0 0;
   padding-top: 18px;
@@ -257,7 +257,7 @@
   border-radius: 8px;
   padding: 12px;
   font-size: var(--fs-11);
-  line-height: 1.7;
+  line-height: 1.6;
   color: #87452f;
   margin: 0 0 20px;
   overflow-wrap: anywhere;
@@ -305,7 +305,7 @@
   letter-spacing: -1px;
 }
 .account-connected > p {
-  line-height: 1.8;
+  line-height: 1.6;
 }
 .account-identity {
   padding: 20px;
@@ -407,7 +407,7 @@
 }
 .account-art-sheet.front {
   transform: translateZ(12px);
-  padding: 23px;
+  padding: 24px;
 }
 .account-art-icon {
   display: grid;
