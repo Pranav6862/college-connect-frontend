@@ -17,18 +17,46 @@
  * renders differently.
  */
 @import "tailwindcss/theme.css" layer(theme);
+@import "./base.css" layer(base);
 @import "tailwindcss/utilities.css" layer(utilities);
 
 @theme {
-  /* ---- the project's own palette, as utilities ---- */
+  /* ---- the project's own palette, as utilities ----
+     Every token from styles.css :root is re-exposed here so Tailwind
+     utilities (bg-surface, text-ink, border-line, shadow-md, etc.) use
+     exactly the same values as the hand-written CSS. One source of truth
+     in :root, mirrored here so both styling systems stay in sync. */
   --color-canvas: var(--bg);
   --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
   --color-ink: var(--ink);
+  --color-muted: var(--muted);
   --color-brand: var(--green);
   --color-brand-dark: var(--green-dark);
+  --color-brand-light: var(--green-light);
   --color-brand-soft: var(--green-light);
   --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-forest: var(--forest);
+  --color-ring: var(--ring);
+
+  /* Shadows — so shadow-xs/sm/md/lg utilities resolve to the project scale */
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  /* Transitions — so duration-fast/normal utilities resolve */
+  --transition-fast: var(--t-fast);
+  --transition-normal: var(--t-normal);
+
+  /* Radius — cards, panels, inputs all snap to the same scale */
+  --radius-sm: var(--radius-sm);
   --radius-card: var(--radius);
+  --radius-panel: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
   /* The card surfaces in stylesheets use 12px (workspace.css loads after
      styles.css and wins). Named explicitly so card utilities cannot silently
      fall back to Tailwind's own `rounded`, which is 4px. */
@@ -46,7 +74,7 @@
   --color-primary-foreground: #ffffff;
   --color-secondary: var(--green-light);
   --color-secondary-foreground: var(--ink);
-  --color-muted: #eef1ec;
+  --color-muted: var(--surface-soft);
   --color-muted-foreground: var(--muted);
   --color-accent: var(--green-light);
   --color-accent-foreground: var(--ink);
@@ -54,7 +82,6 @@
   --color-destructive-foreground: #ffffff;
   --color-border: var(--border);
   --color-input: var(--border);
-  --color-ring: var(--green);
 }
 
 /*
