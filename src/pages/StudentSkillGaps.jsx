@@ -48,7 +48,7 @@ export default function StudentSkillGaps({ data, open }) {
         </Link></Button>
       </Heading>
       <div className="panel">
-        <label className="field-label">
+        <label className="flex flex-col gap-[9px] text-sm max-w-[400px] mb-5">
           Project role
           <select
             aria-label="Project role"
