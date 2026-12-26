@@ -64,7 +64,7 @@ export function ProjectCard({ project: p }) {
         <span className={`project-icon ${p.color}`}>
           <Icon size={24} />
         </span>
-        <span className="project-category">{p.category}</span>
+        <span className="text-[#586d49] text-[12px] font-medium leading-[1.4] flex-1 min-w-0">{p.category}</span>
         <span className="status" data-status={p.status}>
           <i />
           {p.status}
@@ -90,7 +90,7 @@ export function ProjectCard({ project: p }) {
         <span>
           {openRoles} open {openRoles === 1 ? "role" : "roles"}
         </span>
-        <span className="card-view">
+        <span className="inline-flex items-center gap-[6px] text-[13px] font-semibold text-[#345f35]">
           View project <ArrowRight size={15} />
         </span>
       </Link>

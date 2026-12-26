@@ -84,7 +84,7 @@ export default function Notifications({ items, update, saving, dismissKey }) {
             </button>
           </div>
           {items.length ? (
-            <div className="notification-list">
+            <div className="max-h-[min(420px,60vh)] overflow-y-auto">
               {items.map((item) => (
                 <button
                   className={`notification-entry ${item.read ? "read" : ""}`}

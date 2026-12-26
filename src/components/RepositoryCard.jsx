@@ -57,7 +57,7 @@ export default function RepositoryCard({ projectId, url, remote }) {
         <Github size={18} /> Repository
       </h2>
 
-      <p className="repository-link">
+      <p className="[overflow-wrap:anywhere] mt-[4px] mb-[10px]">
         <a href={url} target="_blank" rel="noreferrer noopener">
           {url}
         </a>
@@ -72,7 +72,7 @@ export default function RepositoryCard({ projectId, url, remote }) {
 
       {repo?.state === "ok" && (
         <>
-          <p className="repository-name">
+          <p className="my-[6px] mb-[10px]">
             <strong>{repo.full_name}</strong>
             {repo.description && <span> — {repo.description}</span>}
           </p>
@@ -100,7 +100,7 @@ export default function RepositoryCard({ projectId, url, remote }) {
                 Read from the repository, not from your profile. Accept the ones
                 you actually used.
               </p>
-              <div className="tag-row">
+              <div className="flex flex-wrap gap-2 my-2">
                 {repo.suggested_skills.map((skill) => (
                   <button
                     key={skill}
