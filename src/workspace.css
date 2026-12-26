@@ -300,7 +300,7 @@ main {
   gap: 20px;
 }
 .page-heading h1 {
-  font-size: 34px;
+  font-size: 26px;
 }
 .page-description {
   font-size: var(--fs-13);
@@ -338,10 +338,11 @@ main {
 }
 /* A new dashboard composition, not just new card borders. */
 .dashboard-hero {
-  padding: 30px 32px;
-  background: #e8eddd;
+  padding: 28px 32px;
+  background: #fff;
   border: 1px solid var(--border);
   border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(25, 62, 48, 0.04);
   margin-bottom: 22px;
 }
 .hero-eyebrow {
@@ -379,10 +380,10 @@ main {
   align-items: center;
 }
 .dashboard-heading h1 {
-  font-size: clamp(30px, 2.9vw, 43px);
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-  color: #23432e;
+  font-size: clamp(24px, 2.2vw, 30px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #1f3629;
 }
 .greeting-dot {
   color: #6f8b4a;
@@ -615,23 +616,17 @@ main {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 83px;
-  padding: 18px 20px;
-  margin: 0 -21px 21px;
-  background: #eef2e6;
+  min-height: 60px;
+  padding: 14px 20px;
+  margin: 0 -21px 18px;
+  background: #f8faf6;
   border-bottom: 1px solid #e6ece1;
 }
-.project-cover[data-theme="shield"] {
-  background: #f2eee3;
-}
-.project-cover[data-theme="brain"] {
-  background: #e9eee4;
-}
-.project-cover[data-theme="bus"] {
-  background: #e8efe8;
-}
+.project-cover[data-theme="shield"],
+.project-cover[data-theme="brain"],
+.project-cover[data-theme="bus"],
 .project-cover[data-theme="leaf"] {
-  background: #eaf0dc;
+  background: #f8faf6;
 }
 .project-cover .project-icon {
   width: 35px;
@@ -797,8 +792,8 @@ main {
   margin-bottom: 28px;
 }
 .attention-panel {
-  border-color: #e2ddcb;
-  background: #fbfaf4;
+  border-color: var(--border);
+  background: #fff;
 }
 .attention-panel > .section-heading {
   padding: 20px;
@@ -999,22 +994,23 @@ main {
   color: #4f6b3d;
 }
 .profile-header {
-  padding: 30px;
-  background: #e7eddb;
-  border: 1px solid #d9e2cb;
+  padding: 28px 30px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   margin-bottom: 24px;
 }
 .profile-header > .avatar {
-  width: 76px;
-  height: 76px;
-  font-size: 24px;
-  background: #fffdf6;
+  width: 72px;
+  height: 72px;
+  font-size: 22px;
+  background: var(--green-light);
   border: 2px solid #fff;
-  color: #58753e;
+  color: var(--green);
 }
 .profile-header h1 {
-  font-size: 32px;
-  color: #29472f;
+  font-size: 24px;
+  color: var(--ink);
 }
 .profile-header p {
   font-size: var(--fs-13);
