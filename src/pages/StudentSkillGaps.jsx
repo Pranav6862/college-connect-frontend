@@ -38,7 +38,7 @@ export default function StudentSkillGaps({ data, open }) {
   const develop = gaps.skills.filter((s) => s.status !== "Self-declared");
   return (
     <>
-      <Link className="back-link" to={`/projects/${p.id}`}>
+      <Link className="inline-flex items-center gap-2 text-muted-foreground text-sm mb-[22px]" to={`/projects/${p.id}`}>
         <ArrowLeft size={16} />
         {p.title}
       </Link>

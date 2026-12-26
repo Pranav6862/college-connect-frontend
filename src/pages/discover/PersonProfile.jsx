@@ -16,7 +16,7 @@ export default function PersonProfile({ data, open }) {
   if (!p) return <Empty title="Student not found" />;
   return (
     <>
-      <Link className="back-link" to={location.state?.from || "/teammates"}>
+      <Link className="inline-flex items-center gap-2 text-muted-foreground text-sm mb-[22px]" to={location.state?.from || "/teammates"}>
         <ArrowLeft size={16} />
         {location.state?.from?.startsWith("/student-posts")
           ? "Student Posts"

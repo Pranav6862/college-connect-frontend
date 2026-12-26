@@ -40,7 +40,7 @@ export default function ProjectDetail({ data, open }) {
   );
   return (
     <>
-      <Link className="back-link" to={from}>
+      <Link className="inline-flex items-center gap-2 text-muted-foreground text-sm mb-[22px]" to={from}>
         <ArrowLeft size={16} />
         {from.startsWith("/recruitment")
           ? "Project Recruitment"
@@ -114,15 +114,15 @@ export default function ProjectDetail({ data, open }) {
                 Recommended Members <ArrowUpRight size={15} />
               </a>
             )}
-            <div className="fact">
+            <div className="flex items-center gap-3 text-muted-foreground text-sm my-4">
               <Users size={18} />
               {p.members} of {p.size} members
             </div>
-            <div className="fact">
+            <div className="flex items-center gap-3 text-muted-foreground text-sm my-4">
               <Clock size={18} />
               {p.availability}
             </div>
-            <div className="fact">
+            <div className="flex items-center gap-3 text-muted-foreground text-sm my-4">
               <Check size={18} />
               {p.level}
             </div>

@@ -150,7 +150,7 @@ export default function Workshops({ data, update, open, role, notify }) {
             Existing registration records will remain, marked with the cancelled
             workshop.
           </p>
-          <div className="modal-actions">
+          <div className="flex gap-[10px] justify-end pt-[18px] mt-2 border-t border-line">
             <Button variant="secondary" onClick={() => setCancel(null)}>
               Keep workshop
             </Button>

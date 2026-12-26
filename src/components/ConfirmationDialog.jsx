@@ -39,7 +39,7 @@ export default function ConfirmationDialog({
           {error}
         </p>
       )}
-      <div className="modal-actions">
+      <div className="flex gap-[10px] justify-end pt-[18px] mt-2 border-t border-line">
         <Button  variant="secondary" disabled={busy} onClick={onClose}>
           Cancel
         </Button>

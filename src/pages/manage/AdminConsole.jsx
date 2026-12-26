@@ -111,7 +111,7 @@ export default function AdminConsole({ data, update, notify, view }) {
           </div>
         </>
       ) : view === "projects" ? (
-        <div className="panel table-wrap">
+        <div className="panel overflow-auto">
           <table>
             <thead>
               <tr>

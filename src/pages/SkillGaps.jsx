@@ -177,7 +177,7 @@ export default function SkillGaps({ data, open }) {
       </div>
       <div className="results-line">{result.length} requested skills</div>
       {result.length ? (
-        <section className="panel table-wrap gap-table">
+        <section className="panel gap-table sr-only">
           <table>
             <thead>
               <tr>
@@ -339,7 +339,7 @@ export default function SkillGaps({ data, open }) {
             This is an aggregate planning report, not an individual skill
             assessment or vacancy count.
           </p>
-          <div className="modal-actions">
+          <div className="flex gap-[10px] justify-end pt-[18px] mt-2 border-t border-line">
             <Button  variant="secondary" onClick={() => setSelectedKey(null)}>
               Close
             </Button>

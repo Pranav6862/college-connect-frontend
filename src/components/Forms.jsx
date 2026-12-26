@@ -331,7 +331,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
               {error}
             </p>
           )}
-          <div className="modal-actions">
+          <div className="flex gap-[10px] justify-end pt-[18px] mt-2 border-t border-line">
             <Button  variant="secondary" onClick={close}>
               Cancel
             </Button>
@@ -667,7 +667,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
               {error}
             </p>
           )}
-          <div className="modal-actions">
+          <div className="flex gap-[10px] justify-end pt-[18px] mt-2 border-t border-line">
             <Button type="button"  variant="secondary" onClick={close}>
               Cancel
             </Button>
