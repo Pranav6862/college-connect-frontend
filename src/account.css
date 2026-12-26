@@ -10,7 +10,7 @@
   border: 1px solid var(--border);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 12px 32px #193e3008;
+  box-shadow: var(--shadow-lg);
 }
 .account-story {
   background: #eaf0df;
@@ -62,7 +62,7 @@
   align-items: center;
   margin-top: auto;
   padding-top: 18px;
-  border-top: 1px solid #d6e0c8;
+  border-top: 1px solid var(--border);
   font-size: var(--fs-9);
   color: #5f6e53;
 }
@@ -159,7 +159,7 @@
 }
 .account-form-panel input:focus {
   border-color: #6e9356;
-  outline: 3px solid #6e935619;
+  outline: 3px solid var(--ring);
   outline-offset: 1px;
 }
 .account-form-panel input[aria-invalid="true"] {

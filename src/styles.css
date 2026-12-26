@@ -6,15 +6,28 @@
 :root {
   --bg: #f7f8f4;
   --surface: #fff;
-  --ink: #243b2e;
-  --muted: #617064;
+  --ink: #1f3326;
+  --muted: #5e6e5d;
   --green: #276549;
-  --green-dark: #20543d;
+  --green-dark: #1e4f3a;
   --green-light: #eaf1e8;
-  --border: #e4eae0;
+  --border: #d9e3d4;
+  --border-strong: #c4d3ba;
   --forest: #193e30;
   --sidebar-width: 248px;
-  --surface-soft: #f0f4ec;
+  --surface-soft: #eef3ea;
+  /* Focus ring — a soft green ring that reads clearly on any surface. */
+  --ring: #5b9a78;
+  /* Shadow scale. Three levels so cards, popovers and dropdowns each get
+     the right elevation without ad-hoc values scattered across sheets. */
+  --shadow-xs: 0 1px 2px rgba(25, 62, 48, 0.04);
+  --shadow-sm: 0 1px 3px rgba(25, 62, 48, 0.06), 0 1px 2px rgba(25, 62, 48, 0.04);
+  --shadow-md: 0 4px 12px rgba(25, 62, 48, 0.08), 0 2px 4px rgba(25, 62, 48, 0.04);
+  --shadow-lg: 0 12px 32px rgba(25, 62, 48, 0.10), 0 4px 8px rgba(25, 62, 48, 0.06);
+  /* Interactive transition — applies to borders, backgrounds and shadows on
+     buttons, cards and inputs so state changes feel instant but smooth. */
+  --t-fast: 120ms ease;
+  --t-normal: 180ms ease;
   /* Type scale. These are the sizes this stylesheet already used — naming
      them changes nothing on screen. They are named by pixel value rather than
      xs/sm/md because the sheet never used one consistent semantic scale; a
@@ -161,12 +174,12 @@ select {
 input:focus,
 textarea:focus,
 select:focus {
-  outline: 2px solid #7caa8f;
+  outline: 2px solid var(--ring);
   outline-offset: 1px;
 }
 a:not([data-slot="button"]):focus-visible,
 button:not([data-slot="button"]):focus-visible {
-  outline: 3px solid #6b997d;
+  outline: 3px solid var(--ring);
   outline-offset: 4px;
 }
 .icon-button {
@@ -176,6 +189,7 @@ button:not([data-slot="button"]):focus-visible {
   min-width: 34px;
   min-height: 34px;
   border-radius: 4px;
+  transition: background var(--t-fast);
 }
 .icon-button:hover {
   background: #edf1e9;
@@ -188,6 +202,7 @@ button:not([data-slot="button"]):focus-visible {
   font-size: var(--fs-12);
   font-weight: 600;
   padding: 0;
+  transition: color var(--t-fast);
 }
 .text-link:hover {
   text-decoration: underline;
@@ -482,7 +497,7 @@ button:not([data-slot="button"]):focus-visible {
   background: white;
   border: 1px solid var(--border);
   border-radius: 8px;
-  box-shadow: 0 10px 35px #253a2620;
+  box-shadow: var(--shadow-md);
   z-index: 40;
   padding: 18px;
 }
@@ -541,7 +556,7 @@ main {
   margin-bottom: 31px;
   height: 49px;
   color: #8c9681;
-  box-shadow: 0 2px 3px #1b291503;
+  box-shadow: var(--shadow-sm);
 }
 .dashboard-search input {
   border: 0;
@@ -626,7 +641,7 @@ main {
     transform 0.2s;
 }
 .project-card:hover {
-  border-color: #b2c3a6;
+  border-color: var(--border-strong);
   transform: translateY(-2px);
 }
 .card-top {
@@ -1167,6 +1182,7 @@ main {
   border-radius: 8px;
   padding: 24px;
   margin-bottom: 20px;
+  transition: border-color var(--t-normal), box-shadow var(--t-normal);
 }
 .panel p {
   font-size: var(--fs-13);
@@ -1590,7 +1606,7 @@ td select {
   max-height: 90vh;
   overflow: auto;
   padding: 25px;
-  box-shadow: 0 24px 70px #152b1930;
+  box-shadow: var(--shadow-lg);
 }
 .modal-heading {
   display: flex;
@@ -1634,7 +1650,7 @@ td select {
   color: white;
   padding: 15px 18px;
   border-radius: 8px;
-  box-shadow: 0 8px 35px #223a2433;
+  box-shadow: var(--shadow-md);
   font-size: var(--fs-12);
   max-width: 90vw;
 }
@@ -2322,7 +2338,7 @@ td select {
 }
 .dashboard-search:focus-within,
 .search-field:focus-within {
-  outline: 2px solid #7caa8f;
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 @media (max-width: 700px) {

@@ -326,7 +326,7 @@
 }
 .compatibility-score {
   padding: 10px 12px;
-  border: 1px solid #c8d9b9;
+  border: 1px solid var(--border);
   border-radius: 8px;
   background: #eaf1e2;
   color: #315d3d;
@@ -366,11 +366,11 @@
     box-shadow:
       0 9px 20px #193e3010,
       0 3px 0 #dfe7d6;
-    border-color: #c0d0b4;
+    border-color: var(--border-strong);
   }
   .workspace-v2 .project-card:focus-within,
   .landing .project-card:focus-within {
-    box-shadow: 0 5px 12px #193e3010;
+    box-shadow: var(--shadow-sm);
     border-color: #a5bd94;
   }
 }
