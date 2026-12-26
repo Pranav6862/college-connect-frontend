@@ -9,6 +9,7 @@ import {
   Users,
   CalendarDays,
   ChevronRight,
+  Sparkles,
   CircleCheck as CheckCircleIcon,
 } from "lucide-react";
 import { allProjects, allPeople, campusActivity } from "../services/workspaceCatalog";
@@ -30,6 +31,26 @@ export default function Dashboard({ data, open }) {
   return (
     <>
       <DashboardHero name={data.profile.name} open={open} />
+      {(pendingInvites > 0 || pendingApplications > 0) && (
+        <div className="home-attention-links">
+          {pendingInvites > 0 && (
+            <Link to="/applications?tab=invitations">
+              <span className="notification-count">{pendingInvites}</span>{" "}
+              {pendingInvites === 1 ? "Team invitation" : "Team invitations"}
+              <ArrowRight size={14} />
+            </Link>
+          )}
+          {pendingApplications > 0 && (
+            <Link to="/applications">
+              <Clock size={15} />
+              {pendingApplications}{" "}
+              {pendingApplications === 1 ? "application" : "applications"} under
+              review
+              <ArrowRight size={14} />
+            </Link>
+          )}
+        </div>
+      )}
       <div className="dashboard-columns">
         <div className="main-column">
           <section className="team-section home-workspace">
@@ -91,6 +112,10 @@ export default function Dashboard({ data, open }) {
                 <Link to="/projects">
                   Explore all <ArrowRight size={15} />
                 </Link>
+              </div>
+              <div className="recommend-note">
+                <Sparkles size={15} /> Curated project preview{" "}
+                <Link to="/profile">Edit profile</Link>
               </div>
               <div className="project-grid">
                 {projects.slice(0, 2).map((p) => (

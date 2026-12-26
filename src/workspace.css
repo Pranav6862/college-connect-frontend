@@ -683,12 +683,8 @@ main {
   color: #5b6b53;
   line-height: 1.65;
   min-height: 0;
-  margin: 10px 0 16px;
+  margin: 12px 0 18px;
   flex: 1;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 .tags {
   gap: 6px;

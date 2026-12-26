@@ -68,6 +68,7 @@ export default function WorkspaceSidebar({
         </span>
         <span>
           college<span className="brand-light">connect</span>
+          <small>CAMPUS COLLABORATION</small>
         </span>
       </Link>
       <div className="campus-switch">
@@ -75,13 +76,14 @@ export default function WorkspaceSidebar({
           <GraduationCap size={17} />
         </span>
         <div>
-          <strong>
+          <strong>Campus workspace</strong>
+          <span>
             {role === "student"
-              ? "Student workspace"
+              ? "Discover. Build. Learn."
               : role === "faculty"
-                ? "Faculty workspace"
-                : "Admin workspace"}
-          </strong>
+                ? "Academic management"
+                : "Platform management"}
+          </span>
         </div>
       </div>
       <div className="nav-label">WORKSPACE</div>
