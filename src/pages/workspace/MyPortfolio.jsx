@@ -26,7 +26,7 @@ export default function MyPortfolio({ data }) {
               <span>&lt;/&gt;</span>
               <strong>{p.title}</strong>
             </div>
-            <span className="eyebrow">
+            <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">
               {p.category} · {p.status}
             </span>
             <h2>{p.title}</h2>

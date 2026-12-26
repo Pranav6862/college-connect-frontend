@@ -173,7 +173,7 @@ export default function MyProfile({ data, update, notify }) {
                 !p.availability &&
                 !p.portfolio &&
                 !(p.links?.length > 0) && (
-                  <p className="muted">
+                  <p className="text-muted-foreground text-sm">
                     Your profile is empty. Add a course, your skills and
                     availability so teammates can find you.
                   </p>
@@ -184,9 +184,9 @@ export default function MyProfile({ data, update, notify }) {
               <h2>Recent work & activity</h2>
               {data.posts.slice(0, 3).map((post) => (
                 <Link className="activity-link" to="/posts" key={post.id}>
-                  <span className="eyebrow">{post.category}</span>
+                  <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">{post.category}</span>
                   <h3>{post.title}</h3>
-                  <span className="muted">{post.date}</span>
+                  <span className="text-muted-foreground text-sm">{post.date}</span>
                 </Link>
               ))}
               {!data.posts.length && (
@@ -210,7 +210,7 @@ export default function MyProfile({ data, update, notify }) {
           <section className="panel">
             <h2>Recorded project participation</h2>
             {!data.teams.some((t) => t.status === "Completed") && (
-              <p className="muted">
+              <p className="text-muted-foreground text-sm">
                 No completed team projects yet. Contributions appear here once a
                 project you joined is completed.
               </p>

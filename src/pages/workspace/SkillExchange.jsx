@@ -76,7 +76,7 @@ export default function SkillExchange({ data, open, update, notify }) {
                   <Avatar name={x.initials} small />
                   <strong>{x.name}</strong>
                 </div>
-                <p className="muted">
+                <p className="text-muted-foreground text-sm">
                   <Clock size={14} />
                   {x.availability}
                 </p>

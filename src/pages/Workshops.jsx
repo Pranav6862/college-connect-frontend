@@ -69,7 +69,7 @@ export default function Workshops({ data, update, open, role, notify }) {
           <section className="panel" key={w.id}>
             <div className="section-heading">
               <div>
-                <span className="eyebrow">{w.date}</span>
+                <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">{w.date}</span>
                 <h2>{w.title}</h2>
               </div>
               <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{status}</span>

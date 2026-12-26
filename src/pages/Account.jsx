@@ -21,7 +21,7 @@ export default function Account({ data, ...props }) {
           <span className="account-connected-icon">
             <CheckCircle2 size={30} />
           </span>
-          <span className="eyebrow">YOU’RE ALL SET</span>
+          <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">YOU’RE ALL SET</span>
           <h2>You’re signed in.</h2>
           <p>Your campus workspace is ready, {data.user.name.split(" ")[0]}.</p>
           <div className="account-identity">

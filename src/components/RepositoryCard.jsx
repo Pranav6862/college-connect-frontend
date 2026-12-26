@@ -63,11 +63,11 @@ export default function RepositoryCard({ projectId, url, remote }) {
         </a>
       </p>
 
-      {!remote && <p className="muted">Sign in to load repository details.</p>}
-      {loading && <p className="muted">Loading repository details…</p>}
+      {!remote && <p className="text-muted-foreground text-sm">Sign in to load repository details.</p>}
+      {loading && <p className="text-muted-foreground text-sm">Loading repository details…</p>}
 
       {repo && MESSAGES[repo.state] && (
-        <p className="muted">{repo.detail || MESSAGES[repo.state]}</p>
+        <p className="text-muted-foreground text-sm">{repo.detail || MESSAGES[repo.state]}</p>
       )}
 
       {repo?.state === "ok" && (
@@ -90,13 +90,13 @@ export default function RepositoryCard({ projectId, url, remote }) {
             </li>
           </ul>
           {repo.topics?.length > 0 && (
-            <p className="muted small">Topics: {repo.topics.join(" · ")}</p>
+            <p className="text-muted-foreground text-sm small">Topics: {repo.topics.join(" · ")}</p>
           )}
 
           {repo.suggested_skills?.length > 0 && (
             <div className="suggested-skills">
               <h3>Suggested skills</h3>
-              <p className="muted small">
+              <p className="text-muted-foreground text-sm small">
                 Read from the repository, not from your profile. Accept the ones
                 you actually used.
               </p>
@@ -114,7 +114,7 @@ export default function RepositoryCard({ projectId, url, remote }) {
                 ))}
               </div>
               {accepted.length > 0 && (
-                <p className="muted small">
+                <p className="text-muted-foreground text-sm small">
                   {accepted.length} selected. Add them on your profile page — this
                   card never edits your skills for you.
                 </p>

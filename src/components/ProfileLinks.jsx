@@ -48,7 +48,7 @@ export function LinkEditor({ value = [], onChange }) {
   return (
     <fieldset className="profile-links-editor">
       <legend>Links (optional)</legend>
-      <p className="muted small">
+      <p className="text-muted-foreground text-sm small">
         Your website, GitHub, LinkedIn or anything else you want people to see.
         Leave these blank if you would rather not share them.
       </p>
@@ -99,7 +99,7 @@ export function LinkEditor({ value = [], onChange }) {
         <Plus size={15} /> Add another link
       </Button>
       {rows.length >= MAX_LINKS && (
-        <p className="muted small">That is the maximum of {MAX_LINKS} links.</p>
+        <p className="text-muted-foreground text-sm small">That is the maximum of {MAX_LINKS} links.</p>
       )}
     </fieldset>
   );

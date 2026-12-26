@@ -38,7 +38,7 @@ export default function MyTeams({ data, open }) {
         <section className="panel team-card" key={t.id}>
           <div className="section-heading">
             <div>
-              <span className="eyebrow">{t.category}</span>
+              <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">{t.category}</span>
               <h2>{t.title}</h2>
             </div>
             <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{t.status}</span>
@@ -76,7 +76,7 @@ export default function MyTeams({ data, open }) {
                   : "Latest activity"}
               </h3>
               <p>{t.status === "Completed" ? t.contribution : t.activity}</p>
-              <span className="muted">{t.date}</span>
+              <span className="text-muted-foreground text-sm">{t.date}</span>
               {t.status !== "Completed" && (
                 <Button
                    variant="secondary"

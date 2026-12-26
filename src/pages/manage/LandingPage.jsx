@@ -25,7 +25,7 @@ export default function LandingPage() {
       </nav>
       <section className="landing-hero premium-landing-hero">
         <div className="landing-hero-copy">
-          <span className="eyebrow">YOUR CAMPUS. YOUR COLLABORATORS.</span>
+          <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">YOUR CAMPUS. YOUR COLLABORATORS.</span>
           <h1>
             Good projects start
             <br />
@@ -80,7 +80,7 @@ export default function LandingPage() {
         ))}
       </div>
       <section className="panel">
-        <span className="eyebrow">STUDENT SHOWCASE</span>
+        <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">STUDENT SHOWCASE</span>
         <h2>A more accessible campus map</h2>
         <p>A keyboard-friendly campus map built with React and CSS.</p>
         <Link className="text-link" to="/portfolio">

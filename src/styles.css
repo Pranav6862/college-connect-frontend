@@ -562,15 +562,6 @@ main {
   border-radius: 50%;
   display: inline-block;
 }
-.eyebrow {
-  font-size: var(--fs-10);
-  letter-spacing: 0.5px;
-  color: var(--muted);
-  margin-bottom: 8px;
-  display: block;
-  font-weight: 600;
-  text-transform: uppercase;
-}
 .card-title {
   display: flex;
   align-items: flex-start;
@@ -1295,10 +1286,6 @@ main {
 }
 .activity-link h3 {
   margin: 0 0 5px;
-}
-.muted {
-  color: var(--muted);
-  font-size: var(--fs-12);
 }
 .tabs {
   display: flex;
@@ -2148,10 +2135,6 @@ td select {
   color: #68715f;
   font-size: var(--fs-12);
   min-height: 66px;
-}
-.eyebrow {
-  color: #68745e;
-  font-size: var(--fs-10);
 }
 .card-title {
   font-size: var(--fs-16);

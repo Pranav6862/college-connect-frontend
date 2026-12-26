@@ -264,7 +264,7 @@ export default function Dashboard({ data, open }) {
               </span>
             </div>
             <div className="workshop-info">
-              <span className="eyebrow">WORKSHOP</span>
+              <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">WORKSHOP</span>
               <h3>
                 {data.workshops[0]?.title ||
                   (data.remote

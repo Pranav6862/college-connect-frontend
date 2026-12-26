@@ -69,7 +69,7 @@ export default function Recruitment({
             <article className="panel recruitment-card" key={p.id}>
               <div className="section-heading">
                 <div>
-                  <span className="eyebrow">{p.category}</span>
+                  <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">{p.category}</span>
                   <h2>
                     <Link
                       to={`/projects/${p.id}?context=recruitment`}
@@ -221,7 +221,7 @@ export default function Recruitment({
             list. Applications, memberships and contributions stay in the
             database, so nothing is lost.
           </p>
-          <p className="muted">
+          <p className="text-muted-foreground text-sm">
             A project with members can only be withdrawn by an administrator.
           </p>
         </ConfirmationDialog>

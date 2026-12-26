@@ -167,7 +167,7 @@ export default function StudentSkillGaps({ data, open }) {
             .map((w) => (
               <Link className="activity-link" to="/workshops" key={w.id}>
                 <h3>{w.title}</h3>
-                <span className="muted">
+                <span className="text-muted-foreground text-sm">
                   {w.date} · {w.skills}
                 </span>
               </Link>
