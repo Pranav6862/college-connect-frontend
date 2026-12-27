@@ -92,7 +92,7 @@ export default function Teammates({ data, open }) {
             <strong>{p.role}</strong>
             <Tags items={p.skills} />
             <p>{p.interests}</p>
-            <div className="person-facts">
+            <div className="person-facts border-t border-line pt-[15px] flex justify-between gap-[10px] text-[12px] text-muted-foreground m-[20px_0]">
               <span>
                 <Clock size={15} />
                 {p.availability}

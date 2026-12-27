@@ -939,16 +939,7 @@ main {
   display: block;
   margin: 18px 0 12px;
 }
-.person-facts {
-  border-top: 1px solid var(--border);
-  padding-top: 15px;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: var(--fs-10);
-  color: var(--muted);
-  margin: 20px 0;
-}
+/* person-facts base migrated to utilities (Phase 3N); marker + descendants/media retained. */
 .person-facts span {
   display: flex;
   align-items: center;
@@ -1080,12 +1071,7 @@ main {
 .team-card h2 {
   margin: 8px 0 0 !important;
 }
-.team-details {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 40px;
-  padding-top: 20px;
-}
+/* team-details base migrated to utilities (Phase 3N); marker + descendants/media retained. */
 .team-details h3 {
   font-size: var(--fs-11);
   margin-bottom: 8px;

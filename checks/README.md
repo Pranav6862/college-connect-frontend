@@ -188,3 +188,8 @@ fix before committing.
   deletion un-deadened it). Probe14 (incl. click-opened popover at both
   widths) identical modulo benign TW shadow serialization; screenshots
   vs 3L set: 44/48 exact 0%, rest known jitter.
+- **3N batch:** `person-facts` and `team-details` bases to utilities
+  (markers + descendants/media retained). `person-card`, `team-card`,
+  `exchange-card` confirmed pure markers now (descendant rules only —
+  no-op, same category as activity-profile). Probe15 identical;
+  screenshots vs 3M set: 45/48 exact 0%, rest known jitter.
