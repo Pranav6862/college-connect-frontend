@@ -338,3 +338,17 @@ fix before committing.
   (explore-grid twin keeps its workspace ≤700px rule). Shots vs Phase 4:
   exact everywhere except the intentional faculty-skill-gaps change and the
   jitter family.
+- **`MAIN-HOTFIX.patch` (repo root)** — generated against `origin/main` HEAD
+  (b690f0b) and verified to apply cleanly (`git apply --check`): restores the
+  responsive media rules deleted by main's Batch 2/3 conversions
+  (`.posts-layout`/`.posts-aside` ≤1050px, `.team-details`/`.portfolio-grid`
+  ≤950px, `.skill-gap-overview` ≤850px, `.form-grid`/`.landing-steps` ≤700px —
+  values copied verbatim from the pre-batch stylesheet), restores
+  `NativeLifecycle` + `mobile.css` in `main.jsx` (dropped in main's 98ef7ef,
+  never restored), and re-adds the `topbar-divider` class so its ≤700px hide
+  rule applies again. Verified in a detached worktree of main (probe32:
+  computed columns/gaps at 1440/1000/900/800/390 all match the original
+  winners; modal `.form-grid` included). Apply on main with
+  `git apply MAIN-HOTFIX.patch`. This branch does not contain the regressions
+  (its conversions retained/probed the media behavior), so merging needs no
+  equivalent change here.

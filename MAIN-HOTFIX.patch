@@ -1,0 +1,88 @@
+diff --git a/src/components/layout/WorkspaceTopbar.jsx b/src/components/layout/WorkspaceTopbar.jsx
+index b04996f..59750e1 100644
+--- a/src/components/layout/WorkspaceTopbar.jsx
++++ b/src/components/layout/WorkspaceTopbar.jsx
+@@ -73,7 +73,7 @@ export default function WorkspaceTopbar({
+               : "Student"}{" "}
+           workspace
+         </Link>
+-        <span className="h-[19px] w-px bg-line" />
++        <span className="topbar-divider h-[19px] w-px bg-line" />
+         <Notifications
+           items={data.notifications}
+           update={update}
+diff --git a/src/main.jsx b/src/main.jsx
+index ccd6c17..8df27d2 100644
+--- a/src/main.jsx
++++ b/src/main.jsx
+@@ -2,6 +2,8 @@ import React from "react";
+ import { createRoot } from "react-dom/client";
+ import { BrowserRouter, HashRouter } from "react-router-dom";
+ import App from "./App";
++import NativeLifecycle from "./mobile/NativeLifecycle";
++import "./mobile/mobile.css";
+ import "./tailwind.css";
+ import "./styles.css";
+ import "./workspace.css";
+@@ -25,6 +27,7 @@ const routerProps = useHashRouting ? {} : { basename: base };
+ 
+ createRoot(document.getElementById("root")).render(
+   <Router {...routerProps}>
++    <NativeLifecycle />
+     <App />
+   </Router>,
+ );
+diff --git a/src/styles.css b/src/styles.css
+index 4756303..61c2947 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -3156,3 +3156,49 @@ td select {
+ @media(max-width:700px){#profile-updates .list-row{align-items:flex-start;flex-wrap:wrap}.profile-review-form{flex-direction:column;align-items:stretch}.profile-review-form .primary{align-self:stretch}}
+ .learning-path>p{font-size:var(--fs-12)}.panel h2>svg{vertical-align:middle;margin-right:6px}
+ .member-contribution legend{font-size:var(--fs-13);font-weight:600;padding:0 6px}.team-details>div>.secondary+.secondary{margin-top:10px}
++
++/* HOTFIX: responsive rules deleted during the Batch 2/3 class conversions,
++   restored verbatim from the pre-batch stylesheet. Converted components
++   carry base-layout Tailwind utilities; these unlayered media copies
++   retain the original small-screen behavior (unlayered CSS wins over the
++   utilities layer, exactly as it did over the original base rules). */
++@media (max-width: 1050px) {
++  .posts-layout {
++    grid-template-columns: 1fr;
++  }
++  .posts-aside {
++    display: grid;
++    grid-template-columns: 1fr 1fr;
++    gap: 20px;
++  }
++}
++@media (max-width: 950px) {
++  .team-details {
++    grid-template-columns: 1fr;
++    gap: 20px;
++  }
++  .portfolio-grid {
++    grid-template-columns: 1fr;
++  }
++}
++@media (max-width: 850px) {
++  .skill-gap-overview {
++    gap: 12px;
++  }
++  .skill-gap-overview > div {
++    padding: 16px;
++  }
++}
++@media (max-width: 700px) {
++  .form-grid {
++    grid-template-columns: 1fr;
++  }
++  .form-grid {
++    gap: 0;
++  }
++  .landing-steps {
++    grid-template-columns: 1fr;
++    gap: 20px;
++    padding-top: 35px;
++  }
++}
