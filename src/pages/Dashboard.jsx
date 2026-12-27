@@ -113,7 +113,7 @@ export default function Dashboard({ data, open }) {
                   Explore all <ArrowRight size={15} />
                 </Link>
               </div>
-              <div className="recommend-note flex items-center gap-[8px] text-[#5c764b] text-[13px] mb-[16px]">
+              <div className="recommend-note flex items-center gap-[8px] text-[#5c764b] text-[13px] mt-[-6px] mb-[16px]">
                 <Sparkles size={15} /> Curated project preview{" "}
                 <Link to="/profile">Edit profile</Link>
               </div>
