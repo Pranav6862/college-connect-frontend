@@ -54,7 +54,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
         </p>
       )}
       {pending.map((s) => (
-        <div className="list-row" key={s.id}>
+        <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={s.id}>
           <div>
             <strong>{s.skill}</strong>
             <p>
@@ -120,7 +120,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
         <>
           <h3>Reviewed activity updates</h3>
           {accepted.map((s) => (
-            <div className="list-row" key={s.id}>
+            <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={s.id}>
               <div>
                 <strong>{s.skill}</strong>
                 <p>

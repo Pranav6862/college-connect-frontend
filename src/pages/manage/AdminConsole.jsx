@@ -23,7 +23,7 @@ export default function AdminConsole({ data, update, notify, view }) {
           <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             <h2>Reports</h2>
             {data.reports.map((r) => (
-              <div className="list-row" key={r.id} style={{ flexWrap: "wrap" }}>
+              <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={r.id} style={{ flexWrap: "wrap" }}>
                 <div
                   style={{
                     minWidth: 0,

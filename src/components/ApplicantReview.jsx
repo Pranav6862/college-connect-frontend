@@ -17,7 +17,7 @@ export default function ApplicantReview({
       <h2>Applications to your projects</h2>
       {incoming.length === 0 && <p>No applications yet.</p>}
       {incoming.map((a) => (
-        <div className="list-row" key={a.id}>
+        <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={a.id}>
           <div>
             <strong>
               <Link to={`/people/${a.studentId}`}>{a.student_name}</Link>

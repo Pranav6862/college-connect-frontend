@@ -46,7 +46,7 @@ export default function MyTeams({ data, open }) {
             <div>
               <h3>Members & roles</h3>
               {teamParticipants(t, data.profile).map((member, index) => (
-                <div className="list-row" key={index}>
+                <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={index}>
                   <div>
                     <span className="member-list">
                       <Avatar

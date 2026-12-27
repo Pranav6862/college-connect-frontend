@@ -11,7 +11,7 @@ export default function EvidenceFiles({ files = [], own = false }) {
       {files
         .filter((f) => !deleted.includes(f.id))
         .map((file) => (
-          <div className="list-row" key={file.id}>
+          <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={file.id}>
             <a
               className="text-link"
               href={isNative() ? "#" : apiUrl(`/files/${file.id}`)}

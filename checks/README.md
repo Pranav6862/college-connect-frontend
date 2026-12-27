@@ -119,3 +119,9 @@ fix before committing.
   active/inactive triggers, select all identical. Caught en route:
   `--fs-13` is 15px, not 13px. Screenshots vs 3C set: 45/48 exact 0%
   (rest = known artwork/jitter family).
+- **3E list-row:** base box to utilities at 13 sites (marker retained for
+  `:last-child`, `> span`, `p` descendants and the `.team-details` /
+  `#profile-updates` ≤700px contextual overrides, which still win as
+  unlayered rules — probe-confirmed at mobile). Probe6 (9 jobs) identical.
+  Screenshots vs 3D set: 45/48 exact 0%; `mobile-welcome` 0.58% proven
+  same-code jitter (re-shots of identical code differ 2.89% there).

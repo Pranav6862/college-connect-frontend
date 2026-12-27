@@ -71,7 +71,7 @@ export default function StudentSkillGaps({ data, open }) {
           </p>
         )}
         {gaps.skills.map((row) => (
-          <div className="list-row" key={row.skill}>
+          <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={row.skill}>
             <div>
               <strong>{row.skill}</strong>
               <p>
@@ -122,7 +122,7 @@ export default function StudentSkillGaps({ data, open }) {
                 <h3>{row.skill}</h3>
                 {offers.length ? (
                   offers.map((offer) => (
-                    <div className="list-row" key={offer.id}>
+                    <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={offer.id}>
                       <div>
                         <strong>{offer.name}</strong>
                         <p>

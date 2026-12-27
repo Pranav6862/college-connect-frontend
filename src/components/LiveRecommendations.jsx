@@ -57,7 +57,7 @@ export function MatchExplanation({ match }) {
           performance.
         </p>
         {Object.entries(match.components).map(([key, value]) => (
-          <div className="list-row" key={key}>
+          <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={key}>
             <span>{labels[key]}</span>
             <span>
               {value.toFixed(3)} × {match.weights[key].toFixed(3)}

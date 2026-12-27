@@ -188,7 +188,7 @@ export default function Workshops({ data, update, open, role, notify }) {
           {registrations
             .filter((r) => r.workshopId === attendees.id)
             .map((r) => (
-              <div className="list-row" key={r.id}>
+              <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={r.id}>
                 <div>
                   <strong>{r.name}</strong>
                   <p>{r.status}</p>

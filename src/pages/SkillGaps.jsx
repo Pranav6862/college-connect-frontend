@@ -321,7 +321,7 @@ export default function SkillGaps({ data, open }) {
                 .some((s) => normalizeSkill(s) === selected.key),
             )
             .map((w) => (
-              <div className="list-row" key={w.id}>
+              <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={w.id}>
                 <Link to="/workshops" onClick={() => setSelectedKey(null)}>
                   {w.title}
                 </Link>

@@ -56,7 +56,7 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
           <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             <h2>Applicants</h2>
             {people.slice(0, 3).map((p) => (
-              <div className="list-row" key={p.id}>
+              <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={p.id}>
                 <div>
                   <strong>{p.name}</strong>
                   <p>

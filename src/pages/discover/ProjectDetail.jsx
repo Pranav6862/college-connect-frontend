@@ -72,7 +72,7 @@ export default function ProjectDetail({ data, open }) {
           <Tags items={p.skills} />
           <h2>{data.remote ? "Roles" : "Open roles"}</h2>
           {p.roles.map((r) => (
-            <div className="list-row" key={r}>
+            <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={r}>
               <strong>{r}</strong>
               <span>
                 {data.remote
