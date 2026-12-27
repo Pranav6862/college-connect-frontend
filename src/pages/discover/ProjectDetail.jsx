@@ -57,7 +57,7 @@ export default function ProjectDetail({ data, open }) {
           {p.status}
         </span>
       </Heading>
-      <div className="detail-grid">
+      <div className="detail-grid grid grid-cols-[minmax(0,1.8fr)_minmax(260px,1fr)] gap-[24px]">
         <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] detail-main">
           <Eyebrow>{p.category}</Eyebrow>
           <h2>Project objective</h2>

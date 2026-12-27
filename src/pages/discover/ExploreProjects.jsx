@@ -120,7 +120,7 @@ export default function ExploreProjects({ data, open }) {
         </select>
       </div>
       {result.length ? (
-        <div className="explore-grid">
+        <div className="explore-grid grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[16px] items-stretch">
           {result.map((p) => (
             <ProjectCard key={p.id} project={p} />
           ))}

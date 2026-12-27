@@ -14,7 +14,7 @@ export default function ConnectionRequests({ data, update, notify }) {
         <Empty title="No connection requests" />
       )}
       {(data.connections || []).map((c) => (
-        <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] application-card" key={c.id}>
+        <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] application-card flex items-center gap-[20px] !transition-[border-color] !duration-[180ms] !ease-[ease]" key={c.id}>
           <div>
             <h2>{c.skill}</h2>
             <p>

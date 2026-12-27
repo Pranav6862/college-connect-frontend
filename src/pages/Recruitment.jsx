@@ -155,7 +155,7 @@ export default function Recruitment({
         (data.sentInvitations || []).map((i) => {
           const person = people.find((p) => p.id === i.personId);
           return (
-            <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] application-card" key={i.id}>
+            <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] application-card flex items-center gap-[20px] !transition-[border-color] !duration-[180ms] !ease-[ease]" key={i.id}>
               <Avatar name={person?.initials || "?"} color={person?.color} />
               <div>
                 <h2>{person?.name || "Student"}</h2>

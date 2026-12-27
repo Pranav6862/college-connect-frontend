@@ -673,7 +673,8 @@ main {
   font-size: var(--fs-12);
   gap: 10px;
 }
-.explore-grid,
+/* Phase 3K: .explore-grid migrated to utilities at its sites; this shared
+   base rule narrowed to .project-grid only (Dashboard migrates later). */
 .project-grid {
   gap: 16px;
   align-items: stretch;
@@ -917,13 +918,8 @@ main {
   background: #e4ecd8;
   color: #4f6b3d;
 }
-.profile-header {
-  padding: 28px 30px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  margin-bottom: 24px;
-}
+/* .profile-header copy migrated with the styles.css base (Phase 3K);
+   padding/margin replicated as utilities after the panel utilities. */
 .profile-header > .avatar {
   width: 72px;
   height: 72px;

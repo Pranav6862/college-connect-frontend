@@ -49,7 +49,7 @@ export default function LandingPage() {
           All projects <ArrowRight size={16} />
         </Link>
       </div>
-      <div className="explore-grid">
+      <div className="explore-grid grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[16px] items-stretch">
         {projects.slice(0, 3).map((p) => (
           <ProjectCard key={p.id} project={p} />
         ))}

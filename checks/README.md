@@ -162,3 +162,12 @@ fix before committing.
   profile-review-form are dialog/edit-gated in prototype data (verified
   mechanically + dist check); section-navigation and search-triggered
   table-empty probe-identical. Screenshots vs 3I set: 44/48 exact 0%.
+- **3K layouts batch:** `application-card`, `explore-grid` (workspace base
+  rule narrowed to `.project-grid`), `detail-grid`, `profile-header`,
+  `faculty-gap-link` bases to utilities; all media/descendant/contextual
+  copies retained (they still win at their breakpoints). Lessons: same-
+  property utility conflicts (panel `mb-[28px]` vs profile-header
+  `mb-[24px]`) are decided by stylesheet order, not class order — remove
+  the superseded token at the site. faculty-gap-link transitionDuration
+  list folds 0.18s,0.18s -> 0.18s (benign serialization). Probe12
+  identical (modulo that fold); screenshots vs 3J set: 44/48 exact 0%.

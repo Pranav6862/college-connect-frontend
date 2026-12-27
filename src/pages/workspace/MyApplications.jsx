@@ -36,7 +36,7 @@ export default function MyApplications({ data, update, notify, pending = false }
         <TabsContent value={active}>
       {tab === "Applications"
         ? applications.map((a) => (
-            <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] application-card" key={a.id}>
+            <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] application-card flex items-center gap-[20px] !transition-[border-color] !duration-[180ms] !ease-[ease]" key={a.id}>
               <div>
                 <h2>
                   <Link to={`/projects/${a.projectId}`}>{a.title}</Link>
@@ -68,7 +68,7 @@ export default function MyApplications({ data, update, notify, pending = false }
             </div>
           ))
         : data.invitations.map((a) => (
-            <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] application-card" key={a.id}>
+            <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] application-card flex items-center gap-[20px] !transition-[border-color] !duration-[180ms] !ease-[ease]" key={a.id}>
               <div>
                 <h2>{a.title}</h2>
                 <p>

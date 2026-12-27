@@ -31,7 +31,7 @@ export default function MyProfile({ data, update, notify }) {
           {editing ? "Cancel" : "Edit profile"}
         </Button>
       </Heading>
-      <div className="profile-header panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
+      <div className="profile-header panel rounded-[12px] border border-line bg-white p-[32px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] flex items-center flex-wrap gap-[20px] px-[30px] py-[28px] mb-[24px]">
         <Avatar
           name={p.name
             .split(" ")
@@ -117,7 +117,7 @@ export default function MyProfile({ data, update, notify }) {
           </Button>
         </form>
       ) : (
-        <div className="detail-grid">
+        <div className="detail-grid grid grid-cols-[minmax(0,1.8fr)_minmax(260px,1fr)] gap-[24px]">
           <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             {p.bio && (
               <>

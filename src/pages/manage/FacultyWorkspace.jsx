@@ -35,7 +35,7 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
           Post a Project Requirement
         </Button>
       </Heading>
-      <Link className="faculty-gap-link" to="/faculty/skill-gaps">
+      <Link className="faculty-gap-link flex items-center justify-between gap-[16px] bg-surface-soft border border-line rounded-[12px] px-[20px] py-[16px] mb-[24px] !transition-[border-color,box-shadow] !duration-[180ms] !ease-[ease]" to="/faculty/skill-gaps">
         <div>
           <strong>Skill Gaps</strong>
           <span>Compare project demand with students listing each skill.</span>
@@ -86,7 +86,7 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
           </div>
         )
       ) : (
-        <div className="explore-grid">
+        <div className="explore-grid grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[16px] items-stretch">
           {(data.remote
             ? data.requirements
             : [projects[0], ...data.requirements]
