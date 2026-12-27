@@ -29,17 +29,58 @@ const icons = {
   chart: ChartNoAxesCombined,
   book: BookOpen,
 };
+/**
+ * Avatar tones. The data colour names (sage/lavender/peach/blue) used to be
+ * standalone CSS classes with `!important` colours in styles.css — those
+ * rules stay for now because ProjectCard icons use the same classes. The
+ * `!` here preserves the exact same cascade: a toned avatar inside
+ * .person-card / .profile-header / the sidebar still wins over those
+ * contextual backgrounds, as verified by computed-style probes.
+ */
+const AVATAR_TONES = {
+  sage: "!bg-[#e8eee0] !text-[#5c6f3d]",
+  lavender: "!bg-[#ece8f7] !text-[#6f5f89]",
+  peach: "!bg-[#f7eae0] !text-[#876142]",
+  blue: "!bg-[#e6edf2] !text-[#54697d]",
+};
+
+/**
+ * Avatar. The `avatar` class is kept as a marker: contextual sizing rules
+ * in the legacy sheets (.card-bottom, .person-mini, .person-card,
+ * .profile-header, .stack, .sidebar-profile) and `:not(.avatar)` byline
+ * exclusions still target it. Those migrate with their parent components
+ * in Phase 3; the base .avatar/.avatar.small rules are deleted (utilities
+ * below replicate their exact values).
+ */
 export const Avatar = ({ name = "", color = "", small = false }) => (
-  <span className={`avatar ${color} ${small ? "small" : ""}`}>{name}</span>
+  <span
+    className={cn(
+      "avatar inline-flex h-[39px] w-[39px] shrink-0 items-center justify-center rounded-[50%] border border-line bg-[#ecefe7] text-[14px] font-semibold text-[#616e5b]",
+      small && "h-[27px] w-[27px] text-[11px]",
+      AVATAR_TONES[color],
+    )}
+  >
+    {name}
+  </span>
 );
 // Empty entries are dropped so a blank skill never renders as an empty pill.
+// The `tags` class stays as a marker for the one contextual rule that still
+// targets it (.profile-header + .detail-grid .tags span shadow in
+// premium-depth.css) and for the responsive span-size tweaks kept in the
+// legacy sheets until Phase 3. Utilities replicate the final merged values
+// from styles.css + workspace.css (workspace wins where they conflict).
 export const Tags = ({ items = [] }) => {
   const clean = items.filter((x) => String(x ?? "").trim());
   if (!clean.length) return null;
   return (
-    <div className="tags">
+    <div className="tags mt-[4px] flex flex-wrap gap-[6px]">
       {clean.map((x) => (
-        <span key={x}>{x}</span>
+        <span
+          key={x}
+          className="max-w-full rounded-[6px] bg-[#f0f4e9] px-[9px] py-[5px] text-[13px] text-[#526943] [overflow-wrap:anywhere]"
+        >
+          {x}
+        </span>
       ))}
     </div>
   );

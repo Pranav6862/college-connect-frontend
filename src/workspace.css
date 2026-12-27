@@ -670,20 +670,8 @@ main {
   margin: 12px 0 18px;
   flex: 1;
 }
-.tags {
-  gap: 6px;
-}
-.tags > span {
-  border: 0;
-  padding: 5px 9px;
-  background: #f0f4e9;
-  color: #526943;
-  border-radius: 6px;
-  font-size: var(--fs-11);
-  max-width: 100%;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
+/* Phase 2: workspace .tags overrides migrated with the styles.css base to
+   Tailwind utilities in components/UI.jsx (Tags) — values replicated there. */
 .card-bottom {
   margin: 23px 0 16px;
   gap: 10px;
@@ -1452,9 +1440,6 @@ td select {
   }
   .summary {
     font-size: var(--fs-14);
-  }
-  .tags > span {
-    font-size: var(--fs-11);
   }
   .card-bottom {
     font-size: var(--fs-11);

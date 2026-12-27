@@ -250,25 +250,12 @@
 .sidebar-profile > svg {
   color: #939b8b;
 }
-.avatar {
-  width: 39px;
-  height: 39px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #ecefe7;
-  border: 1px solid var(--border);
-  color: #616e5b;
-  border-radius: 50%;
-  font-size: var(--fs-12);
-  font-weight: 600;
-  flex-shrink: 0;
-}
-.avatar.small {
-  width: 27px;
-  height: 27px;
-  font-size: var(--fs-9);
-}
+/* Phase 2: .avatar base + .avatar.small migrated to Tailwind utilities in
+   components/UI.jsx (Avatar). The `avatar` class remains as a marker for
+   the contextual sizing rules below (.card-bottom, .person-mini,
+   .person-card, .profile-header, .stack) and :not(.avatar) exclusions.
+   .sage/.lavender/.peach/.blue below are retained: ProjectCard icons still
+   use them (migrates in Phase 3). */
 .sage {
   background: #e8eee0 !important;
   color: #5c6f3d !important;
@@ -540,20 +527,9 @@ main {
   min-height: 48px;
   color: var(--muted);
 }
-.tags {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 4px;
-}
-.tags > span {
-  font-size: var(--fs-10);
-  color: var(--muted);
-  background: var(--surface-soft);
-  border-radius: 6px;
-  padding: 4px 8px;
-  white-space: nowrap;
-}
+/* Phase 2: .tags base layout + span styles migrated to components/UI.jsx
+   (Tags). The `tags` class remains as a marker for premium-depth.css detail
+   shadows and the responsive span tweaks further down this file. */
 .card-bottom {
   display: flex;
   justify-content: space-between;
@@ -1567,10 +1543,7 @@ td select {
   .card-bottom {
     font-size: var(--fs-8);
   }
-  .tags > span {
-    font-size: var(--fs-8);
-    padding: 4px 5px;
-  }
+  /* Phase 2: dead .tags > span responsive copy deleted — workspace.css base (later sheet, equal specificity) always overrode it; verified by computed-style probe before/after. */
   .section-heading h2 {
     font-size: var(--fs-14);
   }
@@ -1992,10 +1965,7 @@ td select {
 .card-foot {
   font-size: var(--fs-11);
 }
-.tags > span {
-  font-size: var(--fs-10);
-  color: #606e52;
-}
+
 .status {
   color: #5c7545;
   font-size: var(--fs-10);
@@ -2092,9 +2062,6 @@ td select {
     font-size: var(--fs-15);
   }
   .card-bottom {
-    font-size: var(--fs-10);
-  }
-  .tags > span {
     font-size: var(--fs-10);
   }
   .project-grid,
