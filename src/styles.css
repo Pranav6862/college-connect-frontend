@@ -2202,16 +2202,11 @@ td select {
 .posts-aside .secondary {
   margin-top: 19px;
 }
-.evidence-notice {
-  font-size: var(--fs-11) !important;
-  color: #64745a !important;
-  line-height: 1.6;
-  margin: 0 0 20px;
-}
-.posts-aside .evidence-notice {
-  margin: 13px 0 0;
-  font-size: var(--fs-10) !important;
-}
+/* .evidence-notice fully migrated to utilities (Phase 3G), class retired.
+   !important utilities replicate the original !important declarations
+   (they beat the unlayered .panel p / p rules); the .posts-aside variant
+   (12px, margin-top 13px) is expressed as utilities at its single site in
+   StudentPosts.jsx, since layered !important beats unlayered !important. */
 .post-profile-notice {
   display: flex;
   align-items: center;

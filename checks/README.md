@@ -136,3 +136,11 @@ fix before committing.
   the `.text-link:hover` underline rule is therefore retained in styles.css.
   Probe7 (8 jobs incl. hover): identical. Screenshots vs 3E set: 44/48
   exact 0%, rest known artwork/jitter family.
+- **3G evidence-notice:** fully migrated (class retired) at 19 sites; both
+  rules deleted. `!` utilities replicate the original `!important`s vs the
+  unlayered `.panel p`/`p` rules. Lesson: layered `!important` BEATS
+  unlayered `!important` (important layer order reverses), so the
+  `.posts-aside` override could not survive as CSS — its values (12px,
+  margin-top 13px) are utilities at its single site (StudentPosts), the
+  person-card precedent from 3B. Probe8 (aside/recruitment/profile items)
+  identical; screenshots vs 3F set: 44/48 exact 0%, rest known jitter.

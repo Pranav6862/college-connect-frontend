@@ -60,12 +60,12 @@ export default function StudentSkillGaps({ data, open }) {
             ))}
           </select>
         </label>
-        <p className="evidence-notice">
+        <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
           Self-declared skills and activity evidence are shown separately. An
           unlisted skill does not mean you cannot do it.
         </p>
         {gaps.projectWide && (
-          <p className="evidence-notice">
+          <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
             This requirement has no role-specific skill list yet. Showing
             project-wide skills.
           </p>

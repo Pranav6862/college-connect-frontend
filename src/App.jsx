@@ -376,7 +376,7 @@ export default function App() {
               pending={pendingInvitations}
             />
             {saving && (
-              <p role="status" className="evidence-notice">
+              <p role="status" className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
                 Saving to PostgreSQL…
               </p>
             )}

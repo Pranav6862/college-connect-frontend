@@ -55,7 +55,7 @@ export default function TeamCompletion({
         }}
       >
         <h3>{team.title}</h3>
-        <p className="evidence-notice">
+        <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
           Record actual participation. These are declared records, not
           independently verified expertise.
         </p>

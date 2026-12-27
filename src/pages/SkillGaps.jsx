@@ -294,7 +294,7 @@ export default function SkillGaps({ data, open }) {
             ))}
           </div>
           <h3>Student representation (aggregate)</h3>
-          <p className="evidence-notice">
+          <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
             {selected.suppressed
               ? "Representation is suppressed to protect small groups and complementary counts."
               : selected.supply === 0
@@ -305,7 +305,7 @@ export default function SkillGaps({ data, open }) {
             Individual profiles are not exposed by this report.
           </p>
           {data.remote && (
-            <p className="evidence-notice">
+            <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
               Applicants without a self-declaration for the selected role:{" "}
               {selected.unmet === null ? "Suppressed" : selected.unmet}. Missing
               declarations are not proof of missing ability. Applicant counts
@@ -333,9 +333,9 @@ export default function SkillGaps({ data, open }) {
               .split(",")
               .some((s) => normalizeSkill(s) === selected.key),
           ) && (
-            <p className="evidence-notice">No workshop lists this skill yet.</p>
+            <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">No workshop lists this skill yet.</p>
           )}
-          <p className="evidence-notice">
+          <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
             This is an aggregate planning report, not an individual skill
             assessment or vacancy count.
           </p>

@@ -30,7 +30,7 @@ export default function Account({ data, ...props }) {
             <p>{data.user.role} · Connected to PostgreSQL</p>
           </div>
           {data.sessionTransport === "preview" && (
-            <p className="evidence-notice">
+            <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
               Preview session · this browser tab · expires after 8 hours
             </p>
           )}

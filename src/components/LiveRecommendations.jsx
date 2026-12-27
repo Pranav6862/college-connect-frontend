@@ -30,7 +30,7 @@ export function MatchExplanation({ match }) {
         {match.reasons.join(" · ") ||
           "Limited profile evidence. Review this opportunity rather than treating it as a strong match."}
       </p>
-      <ul className="evidence-notice">
+      <ul className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
         {match.limitations.map((s, i) => (
           <li key={i}>{s}</li>
         ))}
@@ -107,7 +107,7 @@ export default function LiveRecommendations({ data, project, open }) {
               : "Find matches"}
         </Button>
       </div>
-      <p className="evidence-notice">
+      <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
         Uses saved campus activity, reviewed interests and self-declared
         information. No verified expertise is inferred.
       </p>

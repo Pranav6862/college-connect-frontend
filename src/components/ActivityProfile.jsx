@@ -26,7 +26,7 @@ export default function ActivityProfile({ posts, own = false }) {
           </Link>
         )}
       </div>
-      <p className="evidence-notice">
+      <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
         Built from published posts. Mentioned skills are not verified expertise.
       </p>
       {skills.length > 0 && (

@@ -30,7 +30,7 @@ function DemoRecommendedMembers({ project, data, open }) {
         </h2>
         <StatusPill>Curated preview</StatusPill>
       </div>
-      <p className="evidence-notice">
+      <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
         {kind === "category"
           ? "Category-based example shortlist—not matched to your custom requirements. Review skills and open roles before inviting."
           : "Mock suggestions with visible evidence—not live AI matching. Availability is self-reported."}

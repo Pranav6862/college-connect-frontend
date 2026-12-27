@@ -35,7 +35,7 @@ export default function TopicSuggestions({ source }) {
       </button>
       {topics.length > 0 && (
         <>
-          <p className="evidence-notice">
+          <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
             Select relevant topics. These are keyword candidates, not verified
             skills.
           </p>

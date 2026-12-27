@@ -199,7 +199,7 @@ export default function Recruitment({
       )}
         </TabsContent>
       </Tabs>
-      <p className="evidence-notice">
+      <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
         Prototype: invitations are saved in this browser, not delivered to other
         students.
       </p>
