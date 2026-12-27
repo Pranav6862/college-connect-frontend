@@ -178,7 +178,7 @@ export function ProjectCard({ project: p }) {
           <Icon size={24} />
         </span>
         <span className="text-[#586d49] text-[12px] font-medium leading-[1.4] flex-1 min-w-0">{p.category}</span>
-        <span className="status" data-status={p.status}>
+        <span className="status flex items-center gap-[5px] text-[12px] text-[#5c7545] font-medium whitespace-nowrap" data-status={p.status}>
           <i />
           {p.status}
         </span>

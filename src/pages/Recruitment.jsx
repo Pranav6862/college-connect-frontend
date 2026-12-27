@@ -82,14 +82,14 @@ export default function Recruitment({
               </div>
               <p>{p.summary}</p>
               <Tags items={p.skills} />
-              <div className="recruitment-roles">
+              <div className="recruitment-roles mt-[20px] flex flex-wrap gap-[10px] text-[14px] text-[#5d6b54]">
                 <strong>Open roles</strong>
                 {p.roles.join(" · ")}
                 <span>
                   {p.members}/{p.size} members · {p.availability}
                 </span>
               </div>
-              <div className="recruitment-actions">
+              <div className="recruitment-actions flex flex-wrap items-center gap-[12px] mt-[20px] pt-[20px] border-t border-line">
                 <Button asChild><Link to={`/projects/${p.id}?context=recruitment#recommended-members`} state={{ from: location.pathname + location.search }}>
                   <Users size={16} />
                   View Recommended Members

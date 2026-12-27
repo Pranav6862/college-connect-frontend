@@ -193,3 +193,13 @@ fix before committing.
   `exchange-card` confirmed pure markers now (descendant rules only —
   no-op, same category as activity-profile). Probe15 identical;
   screenshots vs 3M set: 45/48 exact 0%, rest known jitter.
+- **3O batch:** `status` (both rules merged; contextual project-cover /
+  data-status / media rules retained), `recruitment-roles`,
+  `recruitment-actions` bases to utilities. `recruitment-card` and
+  `detail-main` are pure markers (descendants only — no-op). Deleted the
+  always-dead <=700px `.status{font-size:fs-8}` (later top-level override
+  always won; probe/screenshot-caught when base deletion un-deadened it).
+  Probe16 identical. Screenshots vs 3N set: 44/48 exact 0%; desktop-
+  welcome 2.38% proven canvas-paint-timing jitter (same-code captures
+  differ by the same 2.3833%; phase3n-vs-reshoot 0.0%) — welcome shots
+  are flaky in both directions, treat as known-jitter family.

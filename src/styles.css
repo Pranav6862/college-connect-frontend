@@ -456,15 +456,7 @@ main {
   border-radius: 8px;
   flex-shrink: 0;
 }
-.status {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: var(--fs-9);
-  color: #83946d;
-  font-weight: 500;
-  white-space: nowrap;
-}
+/* status base migrated to utilities (Phase 3O); marker + contextual/media rules retained. */
 .status i {
   width: 5px;
   height: 5px;
@@ -1548,9 +1540,8 @@ td select {
     font-size: var(--fs-10);
     min-height: 72px;
   }
-  .status {
-    font-size: var(--fs-8);
-  }
+  /* .status <=700px font-size deleted (Phase 3O): was always dead — the
+     later top-level .status override (now utilities) always won. */
   .card-top .project-icon {
     width: 35px;
     height: 35px;
@@ -1789,10 +1780,7 @@ td select {
   font-size: var(--fs-11);
 }
 
-.status {
-  color: #5c7545;
-  font-size: var(--fs-10);
-}
+/* status override migrated to utilities (Phase 3O); marker + contextual/media rules retained. */
 .main-nav a {
   font-size: var(--fs-13);
 }
@@ -2178,29 +2166,14 @@ td select {
 .recruitment-card h2 {
   margin: 0 !important;
 }
-.recruitment-roles {
-  margin-top: 20px;
-  font-size: var(--fs-12);
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  color: #5d6b54;
-}
+/* recruitment-roles base migrated to utilities (Phase 3O); marker + contextual/media rules retained. */
 .recruitment-roles > strong {
   color: var(--ink);
 }
 .recruitment-roles > span {
   margin-left: auto;
 }
-.recruitment-actions {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  flex-wrap: wrap;
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-}
+/* recruitment-actions base migrated to utilities (Phase 3O); marker + contextual/media rules retained. */
 .recruitment-actions > .text-link {
   margin-left: auto;
 }
