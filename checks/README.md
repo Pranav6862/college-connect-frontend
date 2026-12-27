@@ -63,3 +63,16 @@ fix before committing.
   `@theme inline` shadow/radius tokens, destructive red aligned to `#a83d36`,
   and 84 arbitrary-hex utilities tokenized (`bg-success-soft`, `text-sage`,
   `bg-badge-soft`, `text-destructive`, …) — values unchanged by construction.
+
+## Phase 1 record
+
+- **1A (pixel-identical):** shared patterns extracted to `StatusPill`,
+  `CountBadge`, `Eyebrow`, `ErrorText`, `FormHint` in `src/components/UI.jsx`
+  (47 former copy-pasted sites). Diff vs baseline: 0.0000% on 43/46 pages;
+  `desktop-home` 0.017% proven harness jitter (same code re-shot twice
+  differs by the same amount — subpixel 1px divider); account diffs are
+  animated-artwork frames.
+- **1B (labelled micro-redesign):** `success-soft` (#eaf2df) and
+  `badge-soft` (#e7eedb) unified onto `var(--green-light)` (#eaf1e8) with
+  `brand-soft`. Vs the 1A set: 25 pill/badge pages shift by ≤0.35% of
+  pixels, transitions exclusively the intended pale-green change.

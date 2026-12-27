@@ -45,11 +45,16 @@
      and a future palette change touches one place. Phase 0 token cleanup:
      replacing the arbitrary values with these utilities must not change a
      single rendered pixel (verified against the visual baseline). */
-  --color-success-soft: #eaf2df;
+  /* Phase 1B (labelled micro-redesign): success-soft (#eaf2df), badge-soft
+     (#e7eedb) and brand-soft (var(--green-light), #eaf1e8) were three
+     near-identical pale greens. They now all resolve to the one project
+     pale green, --green-light. The shift is imperceptible (largest channel
+     delta 13/255) and is isolated in its own commit/diff. */
+  --color-success-soft: var(--green-light);
   --color-success-deep: #54713e;
   --color-warn-soft: #f4ecd8;
   --color-warn-deep: #80652f;
-  --color-badge-soft: #e7eedb;
+  --color-badge-soft: var(--green-light);
   --color-badge-ink: #476437;
   --color-sage: #68745e;
   --color-faint: #909986;
