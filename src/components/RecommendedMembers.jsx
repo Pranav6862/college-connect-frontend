@@ -22,7 +22,7 @@ function DemoRecommendedMembers({ project, data, open }) {
   const { kind, members: suggestions } = getMemberSuggestions(project);
   const owned = data.requirements.some((p) => p.id === project.id);
   return (
-    <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] recommended-members" id="recommended-members">
+    <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] recommended-members [scroll-margin-top:24px]" id="recommended-members">
       <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
         <h2>
           <Users size={19} />
@@ -57,14 +57,14 @@ function DemoRecommendedMembers({ project, data, open }) {
               i.status === "Sent",
           );
           return (
-            <article className="member-recommendation" key={person.id}>
-              <div className="recommended-person">
+            <article className="member-recommendation border border-line rounded-[8px] p-[20px] mt-[16px] bg-[#fbfcf8]" key={person.id}>
+              <div className="recommended-person flex items-center gap-[12px]">
                 <Avatar name={person.initials} color={person.color} />
                 <div>
                   <Link
                     to={`/people/${person.id}`}
                     state={source}
-                    className="recommended-name"
+                    className="recommended-name flex items-center gap-[8px] text-[17px] font-semibold"
                   >
                     {person.name}
                     <ArrowUpRight size={14} />
@@ -72,7 +72,7 @@ function DemoRecommendedMembers({ project, data, open }) {
                   <p>{person.course}</p>
                 </div>
               </div>
-              <div className="suggested-role">
+              <div className="suggested-role flex gap-[10px] m-[20px_0_13px] items-center text-[14px]">
                 <span>
                   {kind === "category"
                     ? "Preferred role"
@@ -81,7 +81,7 @@ function DemoRecommendedMembers({ project, data, open }) {
                 <strong>{s.role}</strong>
               </div>
               <Tags items={person.skills} />
-              <div className="recommend-reasons">
+              <div className="recommend-reasons m-[19px_0]">
                 <h3>Why this student</h3>
                 {s.reasons.map((r) => (
                   <p key={r}>
@@ -92,7 +92,7 @@ function DemoRecommendedMembers({ project, data, open }) {
               </div>
               {evidence && (
                 <Link
-                  className="evidence-link"
+                  className="evidence-link flex items-center gap-[11px] p-[12px] bg-[#f5f7f0] border border-line rounded-[4px] text-[#60784c]"
                   to={`/student-posts#post-${evidence.id}`}
                 >
                   <FileIcon />
@@ -103,7 +103,7 @@ function DemoRecommendedMembers({ project, data, open }) {
                   <ArrowUpRight size={15} />
                 </Link>
               )}
-              <div className="recommend-footer">
+              <div className="recommend-footer flex items-center gap-[16px] mt-[17px] flex-wrap">
                 <span>
                   <Clock size={14} />
                   {person.availability}

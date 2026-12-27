@@ -452,13 +452,6 @@ main {
 .recommended-members > .section-heading {
   align-items: flex-start;
 }
-.member-recommendation {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 20px;
-  margin-top: 16px;
-  background: #fbfcf8;
-}
 .member-recommendation h3 {
   font-size: var(--fs-16);
 }
@@ -666,18 +659,9 @@ main {
   font-size: var(--fs-12);
   color: #677d5b;
 }
-.people-row {
-  border-radius: 12px;
-  background: #fff;
-  border-color: var(--border);
-}
-.person-mini {
-  display: grid;
-  grid-template-columns: 37px minmax(0, 1fr);
-  gap: 0 11px;
-  padding: 20px 15px;
-  text-align: left;
-}
+/* Phase 3R3: people/recommendation bases migrated to utilities (merged
+   winners probed at 8 widths); markers retained for descendants, states
+   and media rules, which still win at their widths. */
 .person-mini > .avatar {
   width: 37px;
   height: 37px;
@@ -693,11 +677,6 @@ main {
 .person-mini > span:not(.avatar) {
   font-size: var(--fs-12);
   color: #617956;
-}
-.mini-skill {
-  font-size: var(--fs-12);
-  margin-top: 5px;
-  color: #6a795a;
 }
 .person-mini > span.person-link {
   margin-top: 9px;

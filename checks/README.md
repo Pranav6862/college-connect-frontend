@@ -240,3 +240,12 @@ fix before committing.
   min-1450/≤1150 media, ≤700 attention paddings, workspace ≤700 padding).
   Dead .main-column/.workspace-icon/.attention-type/.tiny-icon rules
   deleted (classes unused in JSX). 0 probe diffs; vs 3R: 44/48 exact 0%.
+  (First pass missed recommend-note's live -6px margin-top from the styles
+  base; restored with mt-[-6px], rect-verified.)
+- **3R3 People/recommendations:** people-row/person-mini/mini-skill (Dashboard)
+  and recommended-members(scroll-margin)/member-recommendation/
+  recommended-person/recommended-name/suggested-role/recommend-reasons/
+  evidence-link/recommend-footer to utilities; split bases merged via
+  8-width probes on / and /projects/1, dead styles copies deleted
+  (mini-skill base/refinement/media, member-recommendation ≤700 padding,
+  person-mini ≤700 gap row axis). 0 probe diffs; vs 3R2: 45/48 exact 0%.

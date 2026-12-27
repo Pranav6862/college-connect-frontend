@@ -163,13 +163,13 @@ export default function Dashboard({ data, open }) {
                 Find teammates <ArrowRight size={15} />
               </Link>
             </div>
-            <div className="people-row">
+            <div className="people-row grid grid-cols-[repeat(3,minmax(0,1fr))] border border-line rounded-[12px] bg-white overflow-hidden">
               {people.slice(0, 3).map((p) => (
-                <Link to={`/people/${p.id}`} className="person-mini" key={p.id}>
+                <Link to={`/people/${p.id}`} className="person-mini grid grid-cols-[37px_minmax(0,1fr)] items-center gap-[0_11px] p-[20px_15px] text-left border-r border-line flex-col" key={p.id}>
                   <Avatar name={p.initials} color={p.color} />
                   <strong>{p.name}</strong>
                   <span>{p.role}</span>
-                  <div className="mini-skill">
+                  <div className="mini-skill text-[14px] mt-[5px] text-[#6a795a]">
                     {p.skills.slice(0, 2).join(" · ")}
                   </div>
                   <span className="person-link">
