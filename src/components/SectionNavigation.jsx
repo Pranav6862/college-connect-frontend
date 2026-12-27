@@ -14,7 +14,7 @@ export default function SectionNavigation({ section, pathname, pending }) {
       : pathname;
   return (
     <nav
-      className="section-navigation"
+      className="section-navigation inline-flex items-center max-w-full bg-[#e9eee2] border border-line rounded-[8px] gap-[3px] p-[4px] m-[0_0_27px] overflow-x-auto [scrollbar-width:thin]"
       aria-label={`${section.label} sections`}
     >
       {section.items.map(([url, label]) => (

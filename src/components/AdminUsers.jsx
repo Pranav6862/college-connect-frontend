@@ -107,7 +107,7 @@ export default function AdminUsers({ data, update, notify }) {
             {!filtered.length && (
               <tr>
                 <td colSpan={3}>
-                  <div className="table-empty">
+                  <div className="table-empty text-center px-[10px] py-[30px]">
                     <strong>No matching users</strong>
                     <p>Try a different name or email.</p>
                     <button className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" onClick={() => setQuery("")}>

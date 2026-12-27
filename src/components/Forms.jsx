@@ -493,7 +493,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                 onChange: (e) => setRoleNames(splitSkills(e.target.value)),
               })}
               {roleNames.map((name, index) => (
-                <fieldset className="member-contribution" key={index}>
+                <fieldset className="member-contribution border border-line rounded-[8px] p-[17px] m-[18px_0]" key={index}>
                   <legend>{name}</legend>
                   <label>
                     Required skills for {name}

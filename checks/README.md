@@ -155,3 +155,10 @@ fix before committing.
   always won — probe-confirmed); its `min-width:40px` retained and still
   wins over utilities at mobile. Button-ghost sites verified via probe10
   (5 jobs incl. hover): identical. Screenshots vs 3H set: 44/48 exact 0%.
+- **3J singletons batch:** `section-navigation` (merged box to utilities;
+  media copies + `>a` descendants retained, mobile values unchanged),
+  `member-contribution`, `table-empty`, `profile-review-form` bases to
+  utilities; markers retained for descendants. member-contribution /
+  profile-review-form are dialog/edit-gated in prototype data (verified
+  mechanically + dist check); section-navigation and search-triggered
+  table-empty probe-identical. Screenshots vs 3I set: 44/48 exact 0%.

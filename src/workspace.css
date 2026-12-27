@@ -297,17 +297,7 @@ main {
   line-height: 1.6;
   max-width: 600px;
 }
-.section-navigation {
-  display: inline-flex;
-  max-width: 100%;
-  background: #e9eee2;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  gap: 3px;
-  padding: 4px;
-  margin: 0 0 27px;
-  overflow-x: auto;
-}
+/* .section-navigation copy migrated with the styles.css base (Phase 3J). */
 .section-navigation > a {
   padding: 9px 15px;
   min-height: 37px;
@@ -991,10 +981,7 @@ td a:hover {
 td select {
   font-size: var(--fs-12);
 }
-.table-empty {
-  text-align: center;
-  padding: 30px 10px;
-}
+/* .table-empty migrated to utilities (Phase 3J); p descendant retained. */
 .table-empty p {
   margin: 6px 0 14px;
   font-size: var(--fs-12);
