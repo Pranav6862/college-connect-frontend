@@ -303,12 +303,6 @@ main {
 .page-heading h1 {
   font-size: 26px;
 }
-.page-description {
-  font-size: var(--fs-13);
-  margin: 8px 0 0;
-  line-height: 1.6;
-  max-width: 600px;
-}
 .section-navigation {
   display: inline-flex;
   max-width: 100%;
@@ -385,9 +379,6 @@ main {
   line-height: 1.25;
   letter-spacing: -0.02em;
   color: #1f3629;
-}
-.greeting-dot {
-  color: #6f8b4a;
 }
 .dashboard-subtitle {
   color: #4f6245;
@@ -523,11 +514,6 @@ main {
   background: #fff;
   border-radius: 12px;
   border-left: 3px solid #759b58;
-}
-.workspace-icon {
-  background: #e8efdc;
-  color: #57753c;
-  border-radius: 8px;
 }
 .workspace strong {
   font-size: var(--fs-14);
@@ -786,14 +772,6 @@ main {
 .attention-item {
   padding: 20px;
 }
-.attention-type {
-  font-size: var(--fs-10);
-  color: #836f3f;
-}
-.tiny-icon {
-  background: #eee6ce;
-  color: #836f3f;
-}
 .attention-item > strong {
   font-size: var(--fs-15);
   line-height: 1.5;
@@ -810,10 +788,6 @@ main {
   color: #746139;
   padding: 10px 12px;
   min-height: 38px;
-}
-.notification-count {
-  color: #7c6632;
-  background: #eee5cc;
 }
 .application-note {
   padding: 20px 20px;
@@ -1009,10 +983,6 @@ main {
 .portfolio-preview > span {
   font-size: 27px;
 }
-.table-wrap {
-  padding: 0;
-  overflow-x: auto;
-}
 th {
   color: #546848;
   background: #f1f5ea;
@@ -1126,10 +1096,6 @@ td select {
   padding-bottom: 18px;
   border-bottom: 1px solid var(--border);
   margin-bottom: 24px;
-}
-.modal-actions {
-  padding-top: 19px;
-  gap: 10px;
 }
 .modal input,
 .modal select,
