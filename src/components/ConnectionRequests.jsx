@@ -30,7 +30,7 @@ export default function ConnectionRequests({ data, update, notify }) {
           <StatusPill>{c.status}</StatusPill>
           {c.status === "Pending" &&
             (c.direction === "incoming" ? (
-              <div className="button-row">
+              <div className="button-row flex items-center gap-[8px]">
                 <Button
                    variant="secondary"
                   onClick={() => change(c.id, "Declined")}

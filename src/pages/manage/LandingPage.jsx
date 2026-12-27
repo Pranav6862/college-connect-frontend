@@ -32,7 +32,7 @@ export default function LandingPage() {
             with the right people.
           </h1>
           <p>Find academic projects, build a team, and share what you make.</p>
-          <div className="button-row">
+          <div className="button-row flex items-center gap-[8px]">
             <Button asChild><Link to="/profile">
               Get started <ArrowRight size={16} />
             </Link></Button>

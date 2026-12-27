@@ -66,7 +66,7 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
                 {decisions[p.id] ? (
                   <StatusPill>{decisions[p.id]}</StatusPill>
                 ) : (
-                  <div className="button-row">
+                  <div className="button-row flex items-center gap-[8px]">
                     <Button
                        variant="secondary"
                       onClick={() => decision(p.id, "Declined")}

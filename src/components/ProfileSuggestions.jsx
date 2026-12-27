@@ -101,7 +101,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
               </form>
             )}
           </div>
-          <div className="button-row">
+          <div className="button-row flex items-center gap-[8px]">
             <button  className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" onClick={() => save(s, "Dismissed")}>
               Dismiss
             </button>

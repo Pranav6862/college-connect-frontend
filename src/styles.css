@@ -991,11 +991,8 @@ main {
   align-items: center;
   gap: 6px;
 }
-.button-row {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
+/* .button-row migrated to utilities (Phase 3H); marker retained for
+   the .person-card child flex rule below. */
 .person-card .button-row > * {
   flex: 1;
 }

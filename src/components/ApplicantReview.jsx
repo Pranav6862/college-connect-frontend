@@ -30,7 +30,7 @@ export default function ApplicantReview({
           {a.status !== "Under review" ? (
             <StatusPill>{a.status}</StatusPill>
           ) : (
-            <div className="button-row">
+            <div className="button-row flex items-center gap-[8px]">
               {["Declined", "Accepted"].map((status) => (
                 <button
                   key={status}

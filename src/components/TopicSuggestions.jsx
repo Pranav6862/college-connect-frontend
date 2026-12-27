@@ -39,7 +39,7 @@ export default function TopicSuggestions({ source }) {
             Select relevant topics. These are keyword candidates, not verified
             skills.
           </p>
-          <div className="button-row">
+          <div className="button-row flex items-center gap-[8px]">
             {topics.map((topic) => (
               <Button
                 type="button"

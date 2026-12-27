@@ -144,3 +144,6 @@ fix before committing.
   margin-top 13px) are utilities at its single site (StudentPosts), the
   person-card precedent from 3B. Probe8 (aside/recruitment/profile items)
   identical; screenshots vs 3F set: 44/48 exact 0%, rest known jitter.
+- **3H button-row:** base box to utilities at 9 sites, marker retained for
+  `.person-card .button-row > *{flex:1}`. Probe9 identical; screenshots vs
+  3G set: 45/48 exact 0% (rest known jitter family).
