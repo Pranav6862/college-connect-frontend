@@ -58,48 +58,11 @@ button:focus-visible {
 /* .text-link copy migrated with the styles.css base (Phase 3F); utilities
    at the sites replicate it (14px / var(--green)). */
 /* Distinct, quiet forest-green navigation. */
-.workspace-v2 .sidebar {
-  width: var(--sidebar-width);
-  background: var(--forest);
-  border: 0;
-  color: #f0f5e9;
-  padding: 30px 18px 0;
-}
-.workspace-v2 .brand {
-  gap: 10px;
-  padding: 0 4px;
-  color: #f7faee;
-  font-size: var(--fs-19);
-  letter-spacing: -0.7px;
-}
-.workspace-v2 .brand-light {
-  font-weight: 400;
-}
-.workspace-v2 .brand-mark {
-  background: #d8e8c8;
-  color: #254c35;
-  width: 36px;
-  height: 38px;
-  border-radius: 12px;
-}
-.workspace-v2 .brand small {
-  color: #b4c9a8;
-  font-size: var(--fs-8);
-  letter-spacing: 1.45px;
-  margin-top: 7px;
-}
-.workspace-v2 .campus-switch {
-  background: #244b3b;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  padding: 12px 11px;
-  margin: 30px 0 0;
-}
-.workspace-v2 .campus-icon {
-  background: #345d45;
-  border: none;
-  color: #d3e5bd;
-}
+/* Phase 3W1: sidebar bases migrated to utilities in WorkspaceSidebar.jsx
+   (merged winners across both sheets probed at 7 widths); markers retained
+   for descendants, states (:hover/.active/.avatar), focus rings and the
+   drawer/width media copies. Dead .brand-light/.brand-mark/.campus-icon/
+   .nav-count rules deleted (classes unused). */
 .workspace-v2 .campus-switch strong {
   font-size: var(--fs-12);
   color: #f0f5e9;
@@ -107,24 +70,6 @@ button:focus-visible {
 .workspace-v2 .campus-switch div span {
   color: #bfd0b5;
   font-size: var(--fs-10);
-}
-.workspace-v2 .nav-label {
-  color: #aec6a4;
-  font-size: var(--fs-9);
-  letter-spacing: 1.8px;
-  margin: 27px 13px 12px;
-}
-.workspace-v2 .main-nav {
-  gap: 6px;
-}
-.workspace-v2 .main-nav a {
-  color: #c6d5bd;
-  padding: 12px 14px;
-  min-height: 46px;
-  font-size: var(--fs-13);
-  border-radius: 8px;
-  gap: 12px;
-  border: 1px solid transparent;
 }
 .workspace-v2 .main-nav a.active {
   color: #244731;
@@ -136,42 +81,11 @@ button:focus-visible {
   color: #f9fbed;
   background: #2c5340;
 }
-.workspace-v2 .nav-count {
-  color: #304c2c;
-  background: #cfdcba;
-  border-radius: 4px;
-}
-.workspace-v2 .sidebar-create {
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #e3edd6;
-  margin: 20px 7px 0;
-  padding: 20px 7px 10px;
-  font-size: var(--fs-12);
-}
 .workspace-v2 .sidebar-create:hover {
   color: #fff;
 }
-.workspace-v2 .sidebar-bottom {
-  padding-top: 30px;
-}
-.workspace-v2 .prototype-label {
-  color: #b2c9a8;
-  font-size: var(--fs-8);
-  letter-spacing: 1.1px;
-}
 .workspace-v2 .prototype-label > span {
   background: #b1ca88;
-}
-.workspace-v2 .role-switch {
-  color: #bdceb1;
-  font-size: var(--fs-10);
-}
-.workspace-v2 .role-switch select {
-  background: #294e3b;
-  color: #eef4e5;
-  border-color: rgba(255, 255, 255, 0.16);
-  min-height: 32px;
-  font-size: var(--fs-11);
 }
 .workspace-v2 .role-switch select:disabled {
   opacity: 1;
@@ -180,12 +94,6 @@ button:focus-visible {
   color: #dae9c7;
   font-size: var(--fs-11);
   margin: 0 8px 18px;
-}
-.workspace-v2 .sidebar-profile {
-  background: #143728;
-  border-color: #365741;
-  padding: 20px 18px;
-  margin: 0 -18px;
 }
 .workspace-v2 .sidebar-profile strong {
   color: #f1f5e9;
@@ -215,9 +123,6 @@ button:focus-visible {
    disappear above the drawer breakpoint. .icon-button sets display:inline-flex
    and workspace.css loads after styles.css, so without this the button stays in
    the flow above the logo on tablet and desktop widths. */
-.workspace-v2 .sidebar .sidebar-close {
-  display: none;
-}
 @media (max-width: 700px) {
   /* Transparent, not the shared white icon-button fill: a white block on the
      dark sidebar hides the cross, which is drawn in a near-white colour. */

@@ -80,44 +80,7 @@
 .text-link:hover {
   text-decoration: underline;
 }
-.sidebar {
-  width: 248px;
-  position: fixed;
-  inset: 0 auto 0 0;
-  background: var(--surface);
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  padding: 32px 20px 0;
-  z-index: 30;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--fs-18);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-.brand small {
-  display: block;
-  font-size: 7.5px;
-  letter-spacing: 1.65px;
-  color: #969c95;
-  font-weight: 500;
-  margin-top: 5px;
-}
-.campus-switch {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  padding: 12px 9px;
-  background: #f8f9f5;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  margin-top: 32px;
-}
+/* Phase 3W1: styles.css sidebar bases deleted with their workspace copies; utilities carry the merged winners (probed at 7 widths). */
 .campus-switch div {
   flex: 1;
 }
@@ -132,29 +95,6 @@
   display: block;
   margin-top: 4px;
 }
-.nav-label {
-  font-size: var(--fs-9);
-  font-weight: 600;
-  letter-spacing: 1.2px;
-  color: #92988f;
-  margin: 28px 12px 12px;
-}
-.main-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.main-nav a {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #778073;
-  font-size: var(--fs-12);
-  padding: 11px 14px;
-  border-radius: 8px;
-  min-height: 44px;
-  transition: background var(--t-fast), color var(--t-fast);
-}
 .main-nav a:hover {
   background: #f5f7f1;
   color: var(--green);
@@ -167,58 +107,11 @@
 .main-nav a.active svg {
   stroke-width: 2;
 }
-.sidebar-create {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 20px 7px 0;
-  padding: 11px 7px;
-  border-top: 1px solid var(--border);
-  padding-top: 22px;
-  font-weight: 500;
-  font-size: var(--fs-12);
-}
-.sidebar-bottom {
-  margin-top: auto;
-  padding-top: 38px;
-}
-.prototype-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--fs-8);
-  letter-spacing: 1.4px;
-  color: #87927f;
-  margin: 0 9px 12px;
-}
 .prototype-label > span {
   height: 5px;
   width: 5px;
   border-radius: 50%;
   background: #8daa76;
-}
-.role-switch {
-  font-size: var(--fs-10);
-  color: #8a9185;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0 8px 18px;
-}
-.role-switch select {
-  padding: 5px;
-  background: #fafbf8;
-  font-size: var(--fs-10);
-  width: 116px;
-  border-color: var(--border);
-}
-.sidebar-profile {
-  border-top: 1px solid var(--border);
-  margin: 0 -20px;
-  padding: 20px 18px;
-  display: flex;
-  gap: 10px;
-  align-items: center;
 }
 .sidebar-profile > div {
   flex: 1;
@@ -291,10 +184,7 @@
   align-items: center;
   gap: 20px;
 }
-.semester {
-  font-size: var(--fs-10);
-  color: #91978c;
-}
+/* Phase 3W1: dead .semester rule deleted (unused). */
 .topbar-divider {
   height: 19px;
   width: 1px;
@@ -982,34 +872,15 @@ td select {
   }
 }
 @media (max-width: 1150px) {
-  .sidebar {
-    width: 210px;
-    padding-left: 12px;
-    padding-right: 12px;
-  }
   .app-body {
     margin-left: 210px;
     width: calc(100% - 210px);
   }
-  .brand {
-    font-size: var(--fs-16);
-  }
-  .sidebar-profile {
-    margin: 0 -12px;
-    padding: 16px 12px;
-  }
   .sidebar-profile div span {
     font-size: var(--fs-7);
   }
-  .campus-switch {
-    padding: 10px 7px;
-  }
   .campus-switch strong {
     font-size: var(--fs-10);
-  }
-  .main-nav a {
-    font-size: var(--fs-11);
-    padding: 11px;
   }
   /* Phase 3R2: dead copy deleted — workspace base (later sheet) always
      overrode it; deleting that base would have un-deadened this rule. */
@@ -1402,9 +1273,6 @@ td select {
 /* Legibility and accessible control refinements. */
 
 /* status override migrated to utilities (Phase 3O); marker + contextual/media rules retained. */
-.main-nav a {
-  font-size: var(--fs-13);
-}
 .section-heading > a {
   font-size: var(--fs-11);
   color: #536e40;
@@ -1466,12 +1334,6 @@ td select {
 .workspace div > span {
   font-size: var(--fs-10);
   color: #728064;
-}
-.sidebar {
-  overflow-y: auto;
-}
-.sidebar-bottom {
-  padding-top: 25px;
 }
 .dashboard-search:focus-within,
 .search-field:focus-within {
@@ -1867,24 +1729,6 @@ td select {
 .empty-activity p {
   font-size: var(--fs-12);
 }
-.main-nav {
-  gap: 3px;
-}
-.main-nav a {
-  padding-top: 10px;
-  padding-bottom: 10px;
-  min-height: 39px;
-}
-.sidebar-create {
-  margin-top: 13px;
-  padding-top: 16px;
-}
-.nav-label {
-  margin-top: 20px;
-}
-.sidebar-bottom {
-  padding-top: 22px;
-}
 @media (max-width: 1050px) {
   .posts-layout {
     grid-template-columns: 1fr;
@@ -2014,9 +1858,6 @@ td select {
   }
   .recruitment-intro {
     line-height: 1.6;
-  }
-  .main-nav a {
-    min-height: 42px;
   }
 }
 
@@ -2303,8 +2144,7 @@ td select {
 .section-navigation > a:hover {
   color: var(--green);
 }
-.mobile-bottom-nav,
-.sidebar-close {
+.mobile-bottom-nav {
   display: none;
 }
 .home-workspace .workspace:hover {
@@ -2388,9 +2228,6 @@ td select {
   }
   .sidebar .brand {
     margin-right: 0;
-  }
-  .campus-switch {
-    margin-top: 20px;
   }
   .mobile-bottom-nav {
     position: fixed;

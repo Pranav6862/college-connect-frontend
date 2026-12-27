@@ -274,3 +274,15 @@ fix before committing.
   bases deleted; ≤700 media and premium-depth rules retained via markers
   and still win). Footer uses `!pb-[20px]` vs the .page-footer shorthand
   (shell batch migrates .page-footer proper). 0 probe diffs vs 3U set.
+- **3W1 Sidebar:** sidebar/brand(+small)/campus-switch/nav-label/main-nav(+link/
+  active)/sidebar-create/bottom/prototype-label/role-switch(+select)/sidebar-profile/
+  sidebar-close to utilities in WorkspaceSidebar.jsx; sidebar base rules deleted
+  from both sheets (transcribed merged winners: ws width token
+  var(--sidebar-width) with the ≤1150px styles padding was dead, 224px from the
+  ≤1250px token — probed at 7 widths; select globals beat plain utilities, so
+  the select got `!` forms). Markers retained for .is-open drawer state,
+  :hover/.active/.avatar descendants, focus ring, and the ≤700px transform media.
+  Dead copies deleted incl. ≤1150/≤700 sizes styles.css carried but workspace
+  always overrode (brand/campus/link/profile), and unused classes
+  brand-light/campus-icon/nav-count/semester. Probe26 (sidebar parts ×7 widths)
+  0 diffs; shots vs 3V 44/48 exact, jitter family only.
