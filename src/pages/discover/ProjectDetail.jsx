@@ -58,7 +58,7 @@ export default function ProjectDetail({ data, open }) {
       </Heading>
       <div className="detail-grid">
         <section className="panel detail-main">
-          <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">{p.category}</span>
+          <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2">{p.category}</span>
           <h2>Project objective</h2>
           <p>{p.summary}</p>
           {!data.remote && <h2>What we'll build</h2>}

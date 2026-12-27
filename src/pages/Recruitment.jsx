@@ -46,7 +46,7 @@ export default function Recruitment({
               className={t.value === active ? "active" : ""}
             >
               {t.label}
-              <span className="inline-flex items-center justify-center rounded-[4px] bg-[#e7eedb] px-[6px] py-[2px] text-[10px] font-medium text-[#476437]">
+              <span className="inline-flex items-center justify-center rounded-[4px] bg-badge-soft px-[6px] py-[2px] text-[10px] font-medium text-badge-ink">
                 {t.value === "requirements"
                   ? data.requirements.length
                   : (data.sentInvitations || []).length}
@@ -69,7 +69,7 @@ export default function Recruitment({
             <article className="panel recruitment-card" key={p.id}>
               <div className="section-heading">
                 <div>
-                  <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">{p.category}</span>
+                  <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2">{p.category}</span>
                   <h2>
                     <Link
                       to={`/projects/${p.id}?context=recruitment`}
@@ -79,7 +79,7 @@ export default function Recruitment({
                     </Link>
                   </h2>
                 </div>
-                <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{p.status}</span>
+                <span className="inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]">{p.status}</span>
               </div>
               <p>{p.summary}</p>
               <Tags items={p.skills} />
@@ -165,7 +165,7 @@ export default function Recruitment({
                 </p>
                 <p>{i.message}</p>
               </div>
-              <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">
+              <span className="inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]">
                 {i.status === "Sent"
                   ? data.remote
                     ? "Pending"

@@ -108,7 +108,7 @@ export default function MyProfile({ data, update, notify }) {
             profile and hides you from Find Teammates.
           </label>
           {error && (
-            <p className="!text-[#a83d36] !text-sm" role="alert">
+            <p className="!text-destructive !text-sm" role="alert">
               {error}
             </p>
           )}
@@ -184,7 +184,7 @@ export default function MyProfile({ data, update, notify }) {
               <h2>Recent work & activity</h2>
               {data.posts.slice(0, 3).map((post) => (
                 <Link className="activity-link" to="/posts" key={post.id}>
-                  <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">{post.category}</span>
+                  <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2">{post.category}</span>
                   <h3>{post.title}</h3>
                   <span className="text-muted-foreground text-sm">{post.date}</span>
                 </Link>

@@ -44,7 +44,7 @@ export default function ActivityProfile({ posts, own = false }) {
             >
               <span className="w-[7px] h-[7px] flex-shrink-0 bg-[#8aa574] rounded-full mt-[5px]" />
               <div>
-                <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">
+                <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2">
                   {post.category} · {post.date}
                 </span>
                 <h3>{post.title}</h3>

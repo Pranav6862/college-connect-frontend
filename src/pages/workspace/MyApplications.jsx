@@ -28,7 +28,7 @@ export default function MyApplications({ data, update, notify, pending = false }
               className={x.value === active ? "active" : ""}
             >
               {x.label}{" "}
-              <span className="inline-flex items-center justify-center rounded-[4px] bg-[#e7eedb] px-[6px] py-[2px] text-[10px] font-medium text-[#476437]">
+              <span className="inline-flex items-center justify-center rounded-[4px] bg-badge-soft px-[6px] py-[2px] text-[10px] font-medium text-badge-ink">
                 {(x.value === "applications" ? applications : data.invitations).length}
               </span>
             </TabsTrigger>
@@ -47,7 +47,7 @@ export default function MyApplications({ data, update, notify, pending = false }
                 </p>
               </div>
               <span
-                className={`inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px] ${a.status === "Under review" ? "bg-[#f4ecd8] text-[#80652f]" : ""}`}
+                className={`inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px] ${a.status === "Under review" ? "bg-warn-soft text-warn-deep" : ""}`}
               >
                 {a.status}
               </span>
@@ -78,7 +78,7 @@ export default function MyApplications({ data, update, notify, pending = false }
                   {a.from} · {a.role}
                 </p>
               </div>
-              <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{a.status}</span>
+              <span className="inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]">{a.status}</span>
               {a.status === "Pending" && (
                 <div className="button-row">
                   <Button

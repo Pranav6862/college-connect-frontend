@@ -39,7 +39,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
     <section className="panel" id="profile-updates">
       <div className="section-heading">
         <h2>
-          Review profile updates <span className="inline-flex items-center justify-center rounded-[4px] bg-[#e7eedb] px-[6px] py-[2px] text-[10px] font-medium text-[#476437]">{pending.length}</span>
+          Review profile updates <span className="inline-flex items-center justify-center rounded-[4px] bg-badge-soft px-[6px] py-[2px] text-[10px] font-medium text-badge-ink">{pending.length}</span>
         </h2>
       </div>
       <p className="evidence-notice">

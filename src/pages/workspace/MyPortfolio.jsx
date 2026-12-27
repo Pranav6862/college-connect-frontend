@@ -26,7 +26,7 @@ export default function MyPortfolio({ data }) {
               <span>&lt;/&gt;</span>
               <strong>{p.title}</strong>
             </div>
-            <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">
+            <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2">
               {p.category} · {p.status}
             </span>
             <h2>{p.title}</h2>
@@ -59,7 +59,7 @@ export default function MyPortfolio({ data }) {
           <article className="panel" key={t.id}>
             <div className="section-heading">
               <h2>{t.title}</h2>
-              <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">Completed</span>
+              <span className="inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]">Completed</span>
             </div>
             <p>
               <strong>Your role:</strong> {t.role}

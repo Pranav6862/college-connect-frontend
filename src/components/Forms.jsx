@@ -327,7 +327,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
         <>
           <p>Delete “{item.title}”? This cannot be undone.</p>
           {error && (
-            <p role="alert" className="!text-[#a83d36] !text-sm">
+            <p role="alert" className="!text-destructive !text-sm">
               {error}
             </p>
           )}
@@ -453,7 +453,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   accept="image/png,image/jpeg,image/webp,video/mp4,.pdf,.txt"
                 />
               </label>
-              <p className="!text-xs text-[#909986] leading-6 my-3">
+              <p className="!text-xs text-faint leading-6 my-3">
                 {data.remote
                   ? "PDF, PNG, JPEG, WebP, MP4 or UTF-8 text. Up to 10 MB per file; access follows post visibility."
                   : "Prototype: only file names are saved, not file contents."}
@@ -569,7 +569,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                 Why are you interested?
                 <Textarea name="note" required maxLength={1000} />
               </label>
-              <p className="!text-xs text-[#909986] leading-6 my-3">
+              <p className="!text-xs text-faint leading-6 my-3">
                 Your profile is included. No resume required.
               </p>
             </>
@@ -608,7 +608,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                 Message
                 <Textarea name="message" required />
               </label>
-              <p className="!text-xs text-[#909986] leading-6 my-3">
+              <p className="!text-xs text-faint leading-6 my-3">
                 {data.remote
                   ? "The recipient can accept or decline in their account."
                   : "Prototype: invitations stay in this browser; no messages are delivered."}
@@ -640,7 +640,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   placeholder="What would you like to work on together?"
                 />
               </label>
-              <p className="!text-xs text-[#909986] leading-6 my-3">
+              <p className="!text-xs text-faint leading-6 my-3">
                 {data.remote
                   ? "Sent to the exchange owner’s account."
                   : "Prototype: this request stays in your browser."}
@@ -663,7 +663,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
             </>
           )}
           {error && (
-            <p className="!text-[#a83d36] !text-sm" role="alert">
+            <p className="!text-destructive !text-sm" role="alert">
               {error}
             </p>
           )}

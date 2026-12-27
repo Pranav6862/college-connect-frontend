@@ -25,7 +25,7 @@ export default function SectionNavigation({ section, pathname, pending }) {
         >
           {label}
           {url === "/applications" && pending > 0 && (
-            <span className="inline-flex items-center justify-center rounded-[4px] bg-[#e7eedb] px-[6px] py-[2px] text-[10px] font-medium text-[#476437]">{pending}</span>
+            <span className="inline-flex items-center justify-center rounded-[4px] bg-badge-soft px-[6px] py-[2px] text-[10px] font-medium text-badge-ink">{pending}</span>
           )}
         </Link>
       ))}

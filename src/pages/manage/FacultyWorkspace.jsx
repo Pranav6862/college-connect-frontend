@@ -64,7 +64,7 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
                   </p>
                 </div>
                 {decisions[p.id] ? (
-                  <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{decisions[p.id]}</span>
+                  <span className="inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]">{decisions[p.id]}</span>
                 ) : (
                   <div className="button-row">
                     <Button

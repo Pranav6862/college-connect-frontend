@@ -52,7 +52,7 @@ export default function EvidenceFiles({ files = [], own = false }) {
           </div>
         ))}
       {error && (
-        <p className="!text-[#a83d36] !text-sm" role="alert">
+        <p className="!text-destructive !text-sm" role="alert">
           {error}
         </p>
       )}

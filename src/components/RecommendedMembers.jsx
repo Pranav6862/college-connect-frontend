@@ -28,7 +28,7 @@ function DemoRecommendedMembers({ project, data, open }) {
           <Users size={19} />
           Recommended Members
         </h2>
-        <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">Curated preview</span>
+        <span className="inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]">Curated preview</span>
       </div>
       <p className="evidence-notice">
         {kind === "category"

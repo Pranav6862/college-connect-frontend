@@ -228,7 +228,7 @@ export default function SkillGaps({ data, open }) {
                     </strong>
                   </td>
                   <td>
-                    <span className={`inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px] ${r.gap ? "bg-[#f4ecd8] text-[#80652f]" : ""}`}>
+                    <span className={`inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px] ${r.gap ? "bg-warn-soft text-warn-deep" : ""}`}>
                       {r.status}
                     </span>
                   </td>
@@ -270,7 +270,7 @@ export default function SkillGaps({ data, open }) {
               <strong>{selected.suppressed ? "—" : selected.supply}</strong>
               <span>Students listing skill</span>
             </div>
-            <span className={`inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px] ${selected.gap ? "bg-[#f4ecd8] text-[#80652f]" : ""}`}>
+            <span className={`inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px] ${selected.gap ? "bg-warn-soft text-warn-deep" : ""}`}>
               {selected.status}
             </span>
           </div>

@@ -107,7 +107,7 @@ export default function Dashboard({ data, open }) {
               <div className="section-heading">
                 <h2>
                   Projects for you{" "}
-                  <span className="inline-flex items-center justify-center rounded-[4px] bg-[#e7eedb] px-[6px] py-[2px] text-[10px] font-medium text-[#476437]">{projects.length}</span>
+                  <span className="inline-flex items-center justify-center rounded-[4px] bg-badge-soft px-[6px] py-[2px] text-[10px] font-medium text-badge-ink">{projects.length}</span>
                 </h2>
                 <Link to="/projects">
                   Explore all <ArrowRight size={15} />
@@ -264,7 +264,7 @@ export default function Dashboard({ data, open }) {
               </span>
             </div>
             <div className="workshop-info">
-              <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">WORKSHOP</span>
+              <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2">WORKSHOP</span>
               <h3>
                 {data.workshops[0]?.title ||
                   (data.remote

@@ -38,10 +38,10 @@ export default function MyTeams({ data, open }) {
         <section className="panel team-card" key={t.id}>
           <div className="section-heading">
             <div>
-              <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">{t.category}</span>
+              <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2">{t.category}</span>
               <h2>{t.title}</h2>
             </div>
-            <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{t.status}</span>
+            <span className="inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]">{t.status}</span>
           </div>
           <div className="team-details">
             <div>

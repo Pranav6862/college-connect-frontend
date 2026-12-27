@@ -91,7 +91,7 @@ export default function StudentSkillGaps({ data, open }) {
               </p>
             </div>
             <span
-              className={`inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px] ${row.status === "Not yet evidenced" ? "bg-[#f4ecd8] text-[#80652f]" : ""}`}
+              className={`inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px] ${row.status === "Not yet evidenced" ? "bg-warn-soft text-warn-deep" : ""}`}
             >
               {row.status}
             </span>
