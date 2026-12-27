@@ -203,3 +203,11 @@ fix before committing.
   welcome 2.38% proven canvas-paint-timing jitter (same-code captures
   differ by the same 2.3833%; phase3n-vs-reshoot 0.0%) — welcome shots
   are flaky in both directions, treat as known-jitter family.
+- **3P ProjectCard:** card/cover/icon/title/summary/bottom/foot boxes to
+  utilities in UI.jsx (tones keep winning via their !important; hovers and
+  all media/contextual rules retained — premium hover media included).
+  Deleting the bases un-deadened a third styles.css "refinements" block
+  and several media copies that workspace always overrode — 19 dead rules
+  deleted (verified by a 9-width computed-style probe against a worktree
+  at the pre-3P commit: 0 diffs). Summary <p> color uses `!` vs the global
+  unlayered `p{color}` rule. Screenshots vs 3O set: 44/48 exact 0%.

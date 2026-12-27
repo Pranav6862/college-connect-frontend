@@ -565,34 +565,13 @@ main {
   padding-top: 13px;
 }
 /* Discovery cards have a recognizable category header and clear footer action. */
-.project-card {
-  display: flex;
-  flex-direction: column;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 0 21px;
-  overflow: hidden;
-  box-shadow: var(--shadow-xs);
-  transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
-}
+/* project-card copy migrated with the styles.css base to utilities (Phase 3P). */
 .project-card:hover {
   transform: none;
   border-color: var(--border-strong);
   box-shadow: var(--shadow-md);
 }
-.project-cover {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 60px;
-  padding: 14px 20px;
-  margin: 0 -21px 18px;
-  background: #f8faf6;
-  border-bottom: 1px solid var(--border);
-}
+/* project-cover base migrated with the styles.css base to utilities (Phase 3P). */
 .project-cover[data-theme="shield"],
 .project-cover[data-theme="brain"],
 .project-cover[data-theme="bus"],
@@ -625,35 +604,15 @@ main {
   color: #7b6532;
   background: #faf5e7;
 }
-.card-title {
-  font-size: var(--fs-19);
-  font-weight: 600;
-  color: #2a422f;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-  margin: 0;
-}
+/* card-title copy migrated with the styles.css base to utilities (Phase 3P). */
 .card-title svg {
   margin-top: 4px;
   color: #74896b;
 }
-.summary {
-  font-size: var(--fs-14);
-  color: #5b6b53;
-  line-height: 1.65;
-  min-height: 0;
-  margin: 12px 0 18px;
-  flex: 1;
-}
+/* summary copy migrated with the styles.css base to utilities (Phase 3P). */
 /* Phase 2: workspace .tags overrides migrated with the styles.css base to
    Tailwind utilities in components/UI.jsx (Tags) — values replicated there. */
-.card-bottom {
-  margin: 23px 0 16px;
-  gap: 10px;
-  font-size: var(--fs-11);
-  color: #647959;
-  align-items: center;
-}
+/* card-bottom copy migrated with the styles.css base to utilities (Phase 3P). */
 .card-bottom > span {
   min-width: 0;
 }
@@ -665,14 +624,7 @@ main {
   height: 25px;
   font-size: var(--fs-9);
 }
-.card-foot {
-  margin-top: auto;
-  padding: 15px 0;
-  border-color: var(--border);
-  color: #587345;
-  font-size: var(--fs-12);
-  gap: 10px;
-}
+/* card-foot copy migrated with the styles.css base to utilities (Phase 3P). */
 /* Phase 3K: .explore-grid migrated to utilities at its sites; this shared
    base rule narrowed to .project-grid only (Dashboard migrates later). */
 .project-grid {

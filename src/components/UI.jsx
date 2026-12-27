@@ -172,9 +172,9 @@ export function ProjectCard({ project: p }) {
       : 0;
   let Icon = icons[p.icon] || BookOpen;
   return (
-    <article className="project-card">
-      <div className="project-cover" data-theme={p.icon || "book"}>
-        <span className={`project-icon ${p.color}`}>
+    <article className="project-card flex flex-col min-w-0 bg-white border border-line rounded-[12px] px-[21px] py-0 overflow-hidden shadow-xs !transition-[border-color,box-shadow] !duration-[150ms] !ease-[ease]">
+      <div className="project-cover flex items-center gap-[10px] min-h-[60px] px-[20px] py-[14px] m-[0_-21px_18px] bg-[#f8faf6] border-b border-line" data-theme={p.icon || "book"}>
+        <span className={`project-icon ${p.color} inline-flex h-[35px] w-[35px] flex-none basis-[35px] items-center justify-center rounded-[8px]`}>
           <Icon size={24} />
         </span>
         <span className="text-[#586d49] text-[12px] font-medium leading-[1.4] flex-1 min-w-0">{p.category}</span>
@@ -183,13 +183,13 @@ export function ProjectCard({ project: p }) {
           {p.status}
         </span>
       </div>
-      <Link className="card-title" to={`/projects/${p.id}`} state={source}>
+      <Link className="card-title flex items-start justify-between gap-[5px] font-semibold text-[22px] text-[#2a422f] leading-[1.4] tracking-[-0.01em] m-0" to={`/projects/${p.id}`} state={source}>
         {p.title}
         <ArrowUpRight size={17} />
       </Link>
-      <p className="summary">{p.summary}</p>
+      <p className="summary flex-1 m-[12px_0_18px] min-h-0 text-[16px] leading-[1.65] !text-[#5b6b53]">{p.summary}</p>
       <Tags items={p.skills} />
-      <div className="card-bottom">
+      <div className="card-bottom flex items-center justify-between gap-[10px] m-[23px_0_16px] text-[13px] text-[#647959]">
         <span>
           <Avatar name={p.initials} small />
           {p.owner}
@@ -199,7 +199,7 @@ export function ProjectCard({ project: p }) {
           {p.members}/{p.size}
         </span>
       </div>
-      <Link className="card-foot" to={`/projects/${p.id}`} state={source}>
+      <Link className="card-foot mt-auto flex items-center justify-between gap-[10px] border-t border-line px-0 py-[15px] text-[14px] text-[#587345] !transition-[color] !duration-[120ms] !ease-[ease]" to={`/projects/${p.id}`} state={source}>
         <span>
           {openRoles} open {openRoles === 1 ? "role" : "roles"}
         </span>

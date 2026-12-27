@@ -426,17 +426,8 @@ main {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
-.project-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 16px 18px 0;
-  overflow: hidden;
-  min-width: 0;
-  transition:
-    border-color 0.2s,
-    transform 0.2s;
-}
+/* project-card base migrated to utilities in UI.jsx ProjectCard (Phase 3P);
+   marker + descendants/contextual/media rules retained. */
 .project-card:hover {
   border-color: var(--border-strong);
   transform: translateY(-2px);
@@ -447,15 +438,8 @@ main {
   align-items: center;
   margin-bottom: 19px;
 }
-.project-icon {
-  width: 42px;
-  height: 42px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  flex-shrink: 0;
-}
+/* project-icon base migrated to utilities in UI.jsx ProjectCard (Phase 3P);
+   marker + descendants/contextual/media rules retained. */
 /* status base migrated to utilities (Phase 3O); marker + contextual/media rules retained. */
 .status i {
   width: 5px;
@@ -464,39 +448,19 @@ main {
   border-radius: 50%;
   display: inline-block;
 }
-.card-title {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 5px;
-  font-weight: 600;
-  font-size: var(--fs-15);
-  letter-spacing: -0.01em;
-  line-height: 1.5;
-}
+/* card-title base migrated to utilities in UI.jsx ProjectCard (Phase 3P);
+   marker + descendants/contextual/media rules retained. */
 .card-title svg {
   margin-top: 2px;
   color: #8b967d;
 }
-.summary {
-  font-size: var(--fs-11);
-  line-height: 1.6;
-  margin: 10px 0 16px;
-  min-height: 48px;
-  color: var(--muted);
-}
+/* summary base migrated to utilities in UI.jsx ProjectCard (Phase 3P);
+   marker + descendants/contextual/media rules retained. */
 /* Phase 2: .tags base layout + span styles migrated to components/UI.jsx
    (Tags). The `tags` class remains as a marker for premium-depth.css detail
    shadows and the responsive span tweaks further down this file. */
-.card-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 18px 0 14px;
-  color: var(--muted);
-  font-size: var(--fs-10);
-  gap: 5px;
-}
+/* card-bottom base migrated to utilities in UI.jsx ProjectCard (Phase 3P);
+   marker + descendants/contextual/media rules retained. */
 .card-bottom > span {
   display: flex;
   gap: 6px;
@@ -507,16 +471,8 @@ main {
   height: 24px;
   font-size: var(--fs-9);
 }
-.card-foot {
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 0;
-  font-size: var(--fs-11);
-  color: var(--muted);
-  transition: color var(--t-fast);
-}
+/* card-foot base migrated to utilities in UI.jsx ProjectCard (Phase 3P);
+   marker + descendants/contextual/media rules retained. */
 .wide-project {
   display: flex;
   align-items: center;
@@ -1264,15 +1220,15 @@ td select {
     grid-template-columns: minmax(0, 1fr) 315px;
     gap: 30px;
   }
-  .project-card {
-    padding: 20px 22px 0;
-  }
-  .summary {
-    font-size: var(--fs-12);
-  }
-  .card-title {
-    font-size: var(--fs-17);
-  }
+  /* Phase 3P: dead declarations deleted — workspace.css bases (later
+     sheet) always overrode these; utilities in UI.jsx now replicate the
+     workspace winners. Verified by multi-width computed-style probe. */
+  /* Phase 3P: dead declarations deleted — workspace.css bases (later
+     sheet) always overrode these; utilities in UI.jsx now replicate the
+     workspace winners. Verified by multi-width computed-style probe. */
+  /* Phase 3P: dead declarations deleted — workspace.css bases (later
+     sheet) always overrode these; utilities in UI.jsx now replicate the
+     workspace winners. Verified by multi-width computed-style probe. */
   .dashboard-heading h1 {
     font-size: 32px;
   }
@@ -1353,18 +1309,18 @@ td select {
   .topbar {
     padding: 0 25px;
   }
-  .project-card {
-    padding: 15px 14px 0;
-  }
-  .card-title {
-    font-size: var(--fs-13);
-  }
-  .summary {
-    font-size: var(--fs-10);
-  }
-  .card-bottom {
-    font-size: var(--fs-8);
-  }
+  /* Phase 3P: dead declarations deleted — workspace.css bases (later
+     sheet) always overrode these; utilities in UI.jsx now replicate the
+     workspace winners. Verified by multi-width computed-style probe. */
+  /* Phase 3P: dead declarations deleted — workspace.css bases (later
+     sheet) always overrode these; utilities in UI.jsx now replicate the
+     workspace winners. Verified by multi-width computed-style probe. */
+  /* Phase 3P: dead declarations deleted — workspace.css bases (later
+     sheet) always overrode these; utilities in UI.jsx now replicate the
+     workspace winners. Verified by multi-width computed-style probe. */
+  /* Phase 3P: dead declarations deleted — workspace.css bases (later
+     sheet) always overrode these; utilities in UI.jsx now replicate the
+     workspace winners. Verified by multi-width computed-style probe. */
   /* Phase 2: dead .tags > span responsive copy deleted — workspace.css base (later sheet, equal specificity) always overrode it; verified by computed-style probe before/after. */
   .section-heading h2 {
     font-size: var(--fs-14);
@@ -1521,39 +1477,36 @@ td select {
   .project-grid {
     gap: 12px;
   }
-  .project-card {
-    padding: 16px 14px 0;
-  }
+  /* Phase 3P: dead declarations deleted — workspace.css bases (later
+     sheet) always overrode these; utilities in UI.jsx now replicate the
+     workspace winners. Verified by multi-width computed-style probe. */
   .section-heading h2 {
     font-size: var(--fs-15);
   }
   .section-heading > a {
     font-size: var(--fs-9);
   }
-  .card-title {
-    font-size: var(--fs-14);
-  }
+  /* Phase 3P: dead declarations deleted — workspace.css bases (later
+     sheet) always overrode these; utilities in UI.jsx now replicate the
+     workspace winners. Verified by multi-width computed-style probe. */
   .card-top {
     margin-bottom: 16px;
   }
-  .summary {
-    font-size: var(--fs-10);
-    min-height: 72px;
-  }
+  /* Phase 3P: dead declarations deleted — workspace.css bases (later
+     sheet) always overrode these; utilities in UI.jsx now replicate the
+     workspace winners. Verified by multi-width computed-style probe. */
   /* .status <=700px font-size deleted (Phase 3O): was always dead — the
      later top-level .status override (now utilities) always won. */
   .card-top .project-icon {
     width: 35px;
     height: 35px;
   }
-  .card-bottom {
-    font-size: var(--fs-8);
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .card-foot {
-    font-size: var(--fs-9);
-  }
+  /* Phase 3P: dead declarations deleted — workspace.css bases (later
+     sheet) always overrode these; utilities in UI.jsx now replicate the
+     workspace winners. Verified by multi-width computed-style probe. */
+  /* Phase 3P: dead declarations deleted — workspace.css bases (later
+     sheet) always overrode these; utilities in UI.jsx now replicate the
+     workspace winners. Verified by multi-width computed-style probe. */
   .wide-project div > span {
     font-size: var(--fs-9);
   }
@@ -1765,20 +1718,6 @@ td select {
 }
 
 /* Legibility and accessible control refinements. */
-.summary {
-  color: #68715f;
-  font-size: var(--fs-12);
-  min-height: 66px;
-}
-.card-title {
-  font-size: var(--fs-16);
-}
-.card-bottom {
-  font-size: var(--fs-10);
-}
-.card-foot {
-  font-size: var(--fs-11);
-}
 
 /* status override migrated to utilities (Phase 3O); marker + contextual/media rules retained. */
 .main-nav a {
@@ -1865,16 +1804,15 @@ td select {
   outline-offset: 2px;
 }
 @media (max-width: 700px) {
-  .summary {
-    font-size: var(--fs-12);
-    min-height: 100px;
-  }
-  .card-title {
-    font-size: var(--fs-15);
-  }
-  .card-bottom {
-    font-size: var(--fs-10);
-  }
+  /* Phase 3P: dead declarations deleted — workspace.css bases (later
+     sheet) always overrode these; utilities in UI.jsx now replicate the
+     workspace winners. Verified by multi-width computed-style probe. */
+  /* Phase 3P: dead declarations deleted — workspace.css bases (later
+     sheet) always overrode these; utilities in UI.jsx now replicate the
+     workspace winners. Verified by multi-width computed-style probe. */
+  /* Phase 3P: dead declarations deleted — workspace.css bases (later
+     sheet) always overrode these; utilities in UI.jsx now replicate the
+     workspace winners. Verified by multi-width computed-style probe. */
   .project-grid,
   .explore-grid {
     grid-template-columns: 1fr;
