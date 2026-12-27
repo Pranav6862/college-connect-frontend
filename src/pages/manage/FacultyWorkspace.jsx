@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Plus, ArrowRight } from "lucide-react";
 import { allProjects, allPeople } from "../../services/workspaceCatalog";
 import ApplicantReview from "../../components/ApplicantReview";
-import { Heading, ProjectCard } from "../../components/UI";
+import { Heading, ProjectCard, StatusPill } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 
 export default function FacultyWorkspace({ data, open, update, notify, view, pending = false }) {
@@ -64,7 +64,7 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
                   </p>
                 </div>
                 {decisions[p.id] ? (
-                  <span className="inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]">{decisions[p.id]}</span>
+                  <StatusPill>{decisions[p.id]}</StatusPill>
                 ) : (
                   <div className="button-row">
                     <Button

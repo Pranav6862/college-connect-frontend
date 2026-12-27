@@ -4,7 +4,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import AccountArtwork from "../components/experience/AccountArtwork";
 import AccountForm, { AccountError } from "../components/account/AccountForm";
 import useAccountAccess from "../hooks/useAccountAccess";
-import { Heading } from "../components/UI";
+import { Heading, Eyebrow } from "../components/UI";
 import { Button } from "../components/ui/button";
 
 export default function Account({ data, ...props }) {
@@ -21,7 +21,7 @@ export default function Account({ data, ...props }) {
           <span className="account-connected-icon">
             <CheckCircle2 size={30} />
           </span>
-          <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2">YOU’RE ALL SET</span>
+          <Eyebrow>YOU’RE ALL SET</Eyebrow>
           <h2>You’re signed in.</h2>
           <p>Your campus workspace is ready, {data.user.name.split(" ")[0]}.</p>
           <div className="account-identity">

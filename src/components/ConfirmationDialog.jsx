@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Modal } from "./UI";
+import { Modal, ErrorText } from "./UI";
 import { Button } from "./ui/button";
 
 export default function ConfirmationDialog({
@@ -35,9 +35,9 @@ export default function ConfirmationDialog({
     >
       {children}
       {error && (
-        <p className="!text-destructive !text-sm" role="alert">
+        <ErrorText>
           {error}
-        </p>
+        </ErrorText>
       )}
       <div className="flex gap-[10px] justify-end pt-[18px] mt-2 border-t border-line">
         <Button  variant="secondary" disabled={busy} onClick={onClose}>

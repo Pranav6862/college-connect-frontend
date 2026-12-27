@@ -5,7 +5,7 @@ import { Users, Clock, ArrowUpRight, Check, FileText } from "lucide-react";
 import { people } from "../data/mock";
 import { getMemberSuggestions } from "../services/memberMatching";
 import { communityPosts } from "../data/community";
-import { Avatar, Tags } from "./UI";
+import { Avatar, Tags, StatusPill } from "./UI";
 import { Button } from "./ui/button";
 export default function RecommendedMembers(props) {
   return props.data.remote ? (
@@ -28,7 +28,7 @@ function DemoRecommendedMembers({ project, data, open }) {
           <Users size={19} />
           Recommended Members
         </h2>
-        <span className="inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]">Curated preview</span>
+        <StatusPill>Curated preview</StatusPill>
       </div>
       <p className="evidence-notice">
         {kind === "category"

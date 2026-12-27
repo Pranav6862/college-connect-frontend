@@ -8,6 +8,7 @@ import {
   Tags,
   Avatar,
 } from "../../components/UI";
+import { StatusPill, Eyebrow } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 
 export default function MyPortfolio({ data }) {
@@ -26,9 +27,9 @@ export default function MyPortfolio({ data }) {
               <span>&lt;/&gt;</span>
               <strong>{p.title}</strong>
             </div>
-            <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2">
+            <Eyebrow>
               {p.category} · {p.status}
-            </span>
+            </Eyebrow>
             <h2>{p.title}</h2>
             <p>{p.description}</p>
             <Tags items={p.skills.split(",").map((s) => s.trim())} />
@@ -59,7 +60,7 @@ export default function MyPortfolio({ data }) {
           <article className="panel" key={t.id}>
             <div className="section-heading">
               <h2>{t.title}</h2>
-              <span className="inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]">Completed</span>
+              <StatusPill>Completed</StatusPill>
             </div>
             <p>
               <strong>Your role:</strong> {t.role}

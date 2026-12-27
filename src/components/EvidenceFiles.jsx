@@ -1,6 +1,7 @@
 import { apiUrl, isNative } from "../mobile/config.js";
 import React, { useState } from "react";
 import { remove, previewSession, downloadEvidence } from "../services/api";
+import { ErrorText } from "./UI";
 export default function EvidenceFiles({ files = [], own = false }) {
   const [deleted, setDeleted] = useState([]),
     [error, setError] = useState(""),
@@ -52,9 +53,9 @@ export default function EvidenceFiles({ files = [], own = false }) {
           </div>
         ))}
       {error && (
-        <p className="!text-destructive !text-sm" role="alert">
+        <ErrorText>
           {error}
-        </p>
+        </ErrorText>
       )}
     </>
   );

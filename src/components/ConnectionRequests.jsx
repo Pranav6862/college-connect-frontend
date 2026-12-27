@@ -1,5 +1,5 @@
 import React from "react";
-import { Empty } from "./UI";
+import { Empty, StatusPill } from "./UI";
 import { Button } from "./ui/button";
 export default function ConnectionRequests({ data, update, notify }) {
   function change(id, status) {
@@ -27,7 +27,7 @@ export default function ConnectionRequests({ data, update, notify }) {
               </p>
             )}
           </div>
-          <span className="inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]">{c.status}</span>
+          <StatusPill>{c.status}</StatusPill>
           {c.status === "Pending" &&
             (c.direction === "incoming" ? (
               <div className="button-row">

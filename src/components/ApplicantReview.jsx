@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { StatusPill } from "./UI";
 export default function ApplicantReview({
   data,
   update,
@@ -27,7 +28,7 @@ export default function ApplicantReview({
             <p>{a.note}</p>
           </div>
           {a.status !== "Under review" ? (
-            <span className="inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]">{a.status}</span>
+            <StatusPill>{a.status}</StatusPill>
           ) : (
             <div className="button-row">
               {["Declined", "Accepted"].map((status) => (

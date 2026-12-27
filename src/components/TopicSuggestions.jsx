@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { post } from "../services/api";
 import { Button } from "./ui/button";
+import { ErrorText } from "./UI";
 export default function TopicSuggestions({ source }) {
   const [topics, setTopics] = useState([]),
     [busy, setBusy] = useState(false),
@@ -68,9 +69,9 @@ export default function TopicSuggestions({ source }) {
         </>
       )}
       {error && (
-        <p className="!text-destructive !text-sm" role="alert">
+        <ErrorText>
           {error}
-        </p>
+        </ErrorText>
       )}
     </>
   );

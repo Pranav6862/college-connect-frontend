@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Modal } from "./UI";
+import { Modal, ErrorText } from "./UI";
 import { teamParticipants } from "../services/teamParticipation";
 import { Button } from "./ui/button";
 import { Input } from "@/components/ui/input";
@@ -103,9 +103,9 @@ export default function TeamCompletion({
           />
         </label>
         {error && (
-          <p className="!text-destructive !text-sm" role="alert">
+          <ErrorText>
             {error}
-          </p>
+          </ErrorText>
         )}
         <div className="flex gap-[10px] justify-end pt-[18px] mt-2 border-t border-line">
           <Button  variant="secondary" type="button" onClick={onClose}>

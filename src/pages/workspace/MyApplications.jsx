@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import useQueryState from "../../hooks/useQueryState";
-import { Heading, Empty } from "../../components/UI";
+import { Heading, Empty, StatusPill, CountBadge } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../components/ui/tabs";
 
@@ -28,9 +28,9 @@ export default function MyApplications({ data, update, notify, pending = false }
               className={x.value === active ? "active" : ""}
             >
               {x.label}{" "}
-              <span className="inline-flex items-center justify-center rounded-[4px] bg-badge-soft px-[6px] py-[2px] text-[10px] font-medium text-badge-ink">
+              <CountBadge>
                 {(x.value === "applications" ? applications : data.invitations).length}
-              </span>
+              </CountBadge>
             </TabsTrigger>
           ))}
         </TabsList>
@@ -46,11 +46,9 @@ export default function MyApplications({ data, update, notify, pending = false }
                   {a.role} · Applied {a.date}
                 </p>
               </div>
-              <span
-                className={`inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px] ${a.status === "Under review" ? "bg-warn-soft text-warn-deep" : ""}`}
-              >
+              <StatusPill tone={a.status === "Under review" ? "warn" : "success"}>
                 {a.status}
-              </span>
+              </StatusPill>
               {a.status === "Under review" && (
                 <Button
                    variant="secondary"
@@ -78,7 +76,7 @@ export default function MyApplications({ data, update, notify, pending = false }
                   {a.from} · {a.role}
                 </p>
               </div>
-              <span className="inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]">{a.status}</span>
+              <StatusPill>{a.status}</StatusPill>
               {a.status === "Pending" && (
                 <div className="button-row">
                   <Button

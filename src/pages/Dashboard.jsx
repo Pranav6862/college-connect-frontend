@@ -13,7 +13,7 @@ import {
   CircleCheck as CheckCircleIcon,
 } from "lucide-react";
 import { allProjects, allPeople, campusActivity } from "../services/workspaceCatalog";
-import { Avatar, ProjectCard } from "../components/UI";
+import { Avatar, ProjectCard, CountBadge, Eyebrow } from "../components/UI";
 import { Button } from "../components/ui/button";
 export default function Dashboard({ data, open }) {
   const projects = allProjects(data),
@@ -107,7 +107,7 @@ export default function Dashboard({ data, open }) {
               <div className="section-heading">
                 <h2>
                   Projects for you{" "}
-                  <span className="inline-flex items-center justify-center rounded-[4px] bg-badge-soft px-[6px] py-[2px] text-[10px] font-medium text-badge-ink">{projects.length}</span>
+                  <CountBadge>{projects.length}</CountBadge>
                 </h2>
                 <Link to="/projects">
                   Explore all <ArrowRight size={15} />
@@ -264,7 +264,7 @@ export default function Dashboard({ data, open }) {
               </span>
             </div>
             <div className="workshop-info">
-              <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2">WORKSHOP</span>
+              <Eyebrow>WORKSHOP</Eyebrow>
               <h3>
                 {data.workshops[0]?.title ||
                   (data.remote

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Heading, Modal, Empty } from "../components/UI";
+import { Heading, Modal, Empty, StatusPill, Eyebrow } from "../components/UI";
 import { Plus, Pencil } from "lucide-react";
 import { Button } from "../components/ui/button";
 export default function Workshops({ data, update, open, role, notify }) {
@@ -69,10 +69,10 @@ export default function Workshops({ data, update, open, role, notify }) {
           <section className="panel" key={w.id}>
             <div className="section-heading">
               <div>
-                <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2">{w.date}</span>
+                <Eyebrow>{w.date}</Eyebrow>
                 <h2>{w.title}</h2>
               </div>
-              <span className="inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]">{status}</span>
+              <StatusPill>{status}</StatusPill>
             </div>
             <p>
               {w.host} · {w.skills}

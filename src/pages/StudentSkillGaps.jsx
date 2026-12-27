@@ -3,7 +3,7 @@ import { get } from "../services/api";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, CalendarDays, Users, ArrowUpRight } from "lucide-react";
 import { allProjects } from "../services/workspaceCatalog";
-import { Heading, Empty } from "../components/UI";
+import { Heading, Empty, StatusPill } from "../components/UI";
 import useQueryState from "../hooks/useQueryState";
 import { studentGaps, mentionsSkill } from "../services/studentGapAnalysis";
 import { Button } from "../components/ui/button";
@@ -90,11 +90,9 @@ export default function StudentSkillGaps({ data, open }) {
                 )}
               </p>
             </div>
-            <span
-              className={`inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px] ${row.status === "Not yet evidenced" ? "bg-warn-soft text-warn-deep" : ""}`}
-            >
+            <StatusPill tone={row.status === "Not yet evidenced" ? "warn" : "success"}>
               {row.status}
-            </span>
+            </StatusPill>
           </div>
         ))}
       </div>

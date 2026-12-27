@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, GraduationCap } from "lucide-react";
 import { projects } from "../../data/mock";
 import CollaborationVisual from "../../components/experience/CollaborationVisual";
-import { ProjectCard } from "../../components/UI";
+import { ProjectCard, Eyebrow } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 
 export default function LandingPage() {
@@ -25,7 +25,7 @@ export default function LandingPage() {
       </nav>
       <section className="landing-hero premium-landing-hero">
         <div className="landing-hero-copy">
-          <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2">YOUR CAMPUS. YOUR COLLABORATORS.</span>
+          <Eyebrow>YOUR CAMPUS. YOUR COLLABORATORS.</Eyebrow>
           <h1>
             Good projects start
             <br />
@@ -80,7 +80,7 @@ export default function LandingPage() {
         ))}
       </div>
       <section className="panel">
-        <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2">STUDENT SHOWCASE</span>
+        <Eyebrow>STUDENT SHOWCASE</Eyebrow>
         <h2>A more accessible campus map</h2>
         <p>A keyboard-friendly campus map built with React and CSS.</p>
         <Link className="text-link" to="/portfolio">

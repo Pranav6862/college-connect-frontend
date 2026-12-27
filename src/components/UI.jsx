@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "./ui/button";
+import { cn } from "../lib/utils";
 const icons = {
   leaf: Leaf,
   brain: Brain,
@@ -43,12 +44,83 @@ export const Tags = ({ items = [] }) => {
     </div>
   );
 };
+/**
+ * Shared Tailwind patterns (Phase 1 of the migration).
+ *
+ * These class strings were copy-pasted identically across up to 17 files.
+ * Each lives in exactly one component now, so changing the pattern — or
+ * finishing its migration — touches one place. `cn()` (clsx + tailwind-merge)
+ * resolves conflicting utilities deterministically: later class wins.
+ */
+
+/** Status pill — green by default, amber (`tone="warn"`) for gaps/under-review. */
+export const StatusPill = ({ tone = "success", className, children }) => (
+  <span
+    className={cn(
+      "inline-flex items-center whitespace-nowrap px-[9px] py-[6px] rounded-[4px] text-[11px]",
+      tone === "warn"
+        ? "bg-warn-soft text-warn-deep"
+        : "bg-success-soft text-success-deep",
+      className,
+    )}
+  >
+    {children}
+  </span>
+);
+
+/** Small count badge shown on tabs/nav (pending items, lengths). */
+export const CountBadge = ({ className, children }) => (
+  <span
+    className={cn(
+      "inline-flex items-center justify-center rounded-[4px] bg-badge-soft px-[6px] py-[2px] text-[10px] font-medium text-badge-ink",
+      className,
+    )}
+  >
+    {children}
+  </span>
+);
+
+/** Uppercase sage section label above a heading/card title. */
+export const Eyebrow = ({ className, children }) => (
+  <span
+    className={cn(
+      "block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2",
+      className,
+    )}
+  >
+    {children}
+  </span>
+);
+
+/**
+ * Form/dialog error message (`role="alert"`).
+ *
+ * The `!` on these utilities is deliberate for now: legacy sheets contain
+ * unlayered rules such as `.panel p` (styles.css/workspace.css) which beat
+ * layered Tailwind utilities regardless of specificity. The `!` comes off
+ * site-by-site in Phase 2/3 when those parent rules migrate — centralised
+ * here, it is a one-line change per component context, verified by diff.
+ */
+export const ErrorText = ({ className, children }) => (
+  <p role="alert" className={cn("!text-destructive !text-sm", className)}>
+    {children}
+  </p>
+);
+
+/** Small muted guidance under a form field. (`!` — see ErrorText above.) */
+export const FormHint = ({ className, children }) => (
+  <p className={cn("!text-xs text-faint leading-6 my-3", className)}>{children}</p>
+);
+
 // Whether a person wants to be put forward for new projects. One component so
 // the wording and the amber "not available" styling stay the same everywhere.
+// Built on StatusPill: previously both bg classes were emitted when closed
+// and the winner depended on stylesheet order; cn() now picks the tone
+// explicitly (same rendered colours, verified against the visual baseline).
 export const AvailabilityBadge = ({ open = true }) => (
-  <span className={`inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]${open ? "" : " bg-warn-soft text-warn-deep"}`}>
+  <StatusPill tone={open ? "success" : "warn"}>
     {open ? "Available for projects" : "Not available"}
-  </span>
+  </StatusPill>
 );
 export function ProjectCard({ project: p }) {
   const location = useLocation();

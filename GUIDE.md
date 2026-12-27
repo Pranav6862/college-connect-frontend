@@ -29,7 +29,7 @@ The app runs in **local prototype** mode using sample data in `src/data/mock.js`
   - `layout/` — `WorkspaceSidebar.jsx`, `WorkspaceTopbar.jsx`, `MobileBottomNav.jsx`, `AppDialogs.jsx`, `Toast.jsx`
   - `experience/` — Intentional 3D / depth visuals (`CollaborationVisual.jsx`, `DepthMark.jsx`, Three.js scene files)
   - `ui/` — Base shadcn/ui primitives (`button.jsx`, `dialog.jsx`, `input.jsx`, `tabs.jsx`, `textarea.jsx`)
-  - `UI.jsx` — Shared cards/badges (`ProjectCard`, `Avatar`, `Tags`, `AvailabilityBadge`, `Modal`)
+  - `UI.jsx` — Shared cards/badges (`ProjectCard`, `Avatar`, `Tags`, `AvailabilityBadge`, `Modal`, plus Phase 1 shared Tailwind patterns: `StatusPill`, `CountBadge`, `Eyebrow`, `ErrorText`, `FormHint`)
   - `Forms.jsx` — Create/edit modal forms
 - `src/data/` — Navigation config (`navigation.js`) and sample data (`mock.js`, `community.js`).
 - `src/services/` — Local state store (`localWorkspaceStore.js`), matching/search helpers, and API client (`api.js`).

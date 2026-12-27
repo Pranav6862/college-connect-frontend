@@ -4,7 +4,7 @@ import ConfirmationDialog from "../components/ConfirmationDialog";
 import { remove } from "../services/api";
 import { Link, useLocation } from "react-router-dom";
 import { Plus, Users, ArrowRight } from "lucide-react";
-import { Heading, Tags, Empty, Avatar } from "../components/UI";
+import { Heading, Tags, Empty, Avatar, StatusPill, CountBadge, Eyebrow } from "../components/UI";
 import useQueryState from "../hooks/useQueryState";
 import { allPeople } from "../services/workspaceCatalog";
 import { Button } from "../components/ui/button";
@@ -46,11 +46,11 @@ export default function Recruitment({
               className={t.value === active ? "active" : ""}
             >
               {t.label}
-              <span className="inline-flex items-center justify-center rounded-[4px] bg-badge-soft px-[6px] py-[2px] text-[10px] font-medium text-badge-ink">
+              <CountBadge>
                 {t.value === "requirements"
                   ? data.requirements.length
                   : (data.sentInvitations || []).length}
-              </span>
+              </CountBadge>
             </TabsTrigger>
           ))}
         </TabsList>
@@ -69,7 +69,7 @@ export default function Recruitment({
             <article className="panel recruitment-card" key={p.id}>
               <div className="section-heading">
                 <div>
-                  <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2">{p.category}</span>
+                  <Eyebrow>{p.category}</Eyebrow>
                   <h2>
                     <Link
                       to={`/projects/${p.id}?context=recruitment`}
@@ -79,7 +79,7 @@ export default function Recruitment({
                     </Link>
                   </h2>
                 </div>
-                <span className="inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]">{p.status}</span>
+                <StatusPill>{p.status}</StatusPill>
               </div>
               <p>{p.summary}</p>
               <Tags items={p.skills} />
@@ -165,13 +165,13 @@ export default function Recruitment({
                 </p>
                 <p>{i.message}</p>
               </div>
-              <span className="inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]">
+              <StatusPill>
                 {i.status === "Sent"
                   ? data.remote
                     ? "Pending"
                     : "Saved locally"
                   : i.status}
-              </span>
+              </StatusPill>
               {i.status === "Sent" && (
                 <Button
                    variant="secondary"

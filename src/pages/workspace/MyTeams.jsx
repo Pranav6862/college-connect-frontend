@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import useQueryState from "../../hooks/useQueryState";
 import { teamParticipants } from "../../services/teamParticipation";
-import { Heading, Empty, Avatar } from "../../components/UI";
+import { Heading, Empty, Avatar, StatusPill, Eyebrow } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../components/ui/tabs";
 
@@ -38,10 +38,10 @@ export default function MyTeams({ data, open }) {
         <section className="panel team-card" key={t.id}>
           <div className="section-heading">
             <div>
-              <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2">{t.category}</span>
+              <Eyebrow>{t.category}</Eyebrow>
               <h2>{t.title}</h2>
             </div>
-            <span className="inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]">{t.status}</span>
+            <StatusPill>{t.status}</StatusPill>
           </div>
           <div className="team-details">
             <div>

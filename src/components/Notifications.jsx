@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Bell, CheckCheck } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "./ui/button";
+import { CountBadge } from "./UI";
 
 export default function Notifications({ items, update, saving, dismissKey }) {
   const [open, setOpen] = useState(false);
@@ -68,7 +69,7 @@ export default function Notifications({ items, update, saving, dismissKey }) {
           <div className="section-heading">
             <h3>
               Notifications{" "}
-              {unread > 0 && <span className="inline-flex items-center justify-center rounded-[4px] bg-badge-soft px-[6px] py-[2px] text-[10px] font-medium text-badge-ink">{unread}</span>}
+              {unread > 0 && <CountBadge>{unread}</CountBadge>}
             </h3>
             <button
                className="text-link"

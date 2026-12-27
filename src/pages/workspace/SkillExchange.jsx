@@ -2,7 +2,7 @@ import React from "react";
 import { Plus, Clock } from "lucide-react";
 import useQueryState from "../../hooks/useQueryState";
 import ConnectionRequests from "../../components/ConnectionRequests";
-import { Heading, Empty, Avatar } from "../../components/UI";
+import { Heading, Empty, Avatar, StatusPill, CountBadge } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../components/ui/tabs";
@@ -37,7 +37,7 @@ export default function SkillExchange({ data, open, update, notify }) {
             className={tab === "requests" ? "active" : ""}
           >
             Connection requests{" "}
-            <span className="inline-flex items-center justify-center rounded-[4px] bg-badge-soft px-[6px] py-[2px] text-[10px] font-medium text-badge-ink">{(data.connections || []).length}</span>
+            <CountBadge>{(data.connections || []).length}</CountBadge>
           </TabsTrigger>
         </TabsList>
         <TabsContent value={tab}>
@@ -65,11 +65,9 @@ export default function SkillExchange({ data, open, update, notify }) {
           <div className="people-grid grid grid-cols-2 gap-5">
             {list.map((x) => (
               <article className="panel exchange-card" key={x.id}>
-                <span
-                  className={`inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px] ${x.type === "Requesting" ? "bg-warn-soft text-warn-deep" : ""}`}
-                >
+                <StatusPill tone={x.type === "Requesting" ? "warn" : "success"}>
                   {x.type} help
-                </span>
+                </StatusPill>
                 <h2>{x.skill}</h2>
                 <p>{x.description}</p>
                 <div className="member-list">

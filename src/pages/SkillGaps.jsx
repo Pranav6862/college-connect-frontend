@@ -9,7 +9,7 @@ import {
   Info,
   Download,
 } from "lucide-react";
-import { Heading, Empty, Modal } from "../components/UI";
+import { Heading, Empty, Modal, StatusPill } from "../components/UI";
 import { buildSkillGaps, normalizeSkill } from "../services/skillGapReport";
 import { Button } from "../components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -228,9 +228,9 @@ export default function SkillGaps({ data, open }) {
                     </strong>
                   </td>
                   <td>
-                    <span className={`inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px] ${r.gap ? "bg-warn-soft text-warn-deep" : ""}`}>
+                    <StatusPill tone={r.gap ? "warn" : "success"}>
                       {r.status}
-                    </span>
+                    </StatusPill>
                   </td>
                   <td>
                     <Button  variant="secondary" onClick={() => plan(r)}>
@@ -270,9 +270,9 @@ export default function SkillGaps({ data, open }) {
               <strong>{selected.suppressed ? "—" : selected.supply}</strong>
               <span>Students listing skill</span>
             </div>
-            <span className={`inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px] ${selected.gap ? "bg-warn-soft text-warn-deep" : ""}`}>
+            <StatusPill tone={selected.gap ? "warn" : "success"}>
               {selected.status}
-            </span>
+            </StatusPill>
           </div>
           <h3>Projects requesting {selected.name}</h3>
           <div className="gap-source-list">

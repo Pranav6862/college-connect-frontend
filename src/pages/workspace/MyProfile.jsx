@@ -6,7 +6,7 @@ import { ownParticipation } from "../../services/teamParticipation";
 import ProfileSuggestions from "../../components/ProfileSuggestions";
 import { LinkEditor, LinkList } from "../../components/ProfileLinks";
 import ActivityProfile from "../../components/ActivityProfile";
-import { Heading, Tags, Avatar, AvailabilityBadge } from "../../components/UI";
+import { Heading, Tags, Avatar, AvailabilityBadge, Eyebrow, ErrorText } from "../../components/UI";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -108,9 +108,9 @@ export default function MyProfile({ data, update, notify }) {
             profile and hides you from Find Teammates.
           </label>
           {error && (
-            <p className="!text-destructive !text-sm" role="alert">
+            <ErrorText>
               {error}
-            </p>
+            </ErrorText>
           )}
           <Button disabled={saving}>
             {saving ? "Saving…" : "Save profile"}
@@ -184,7 +184,7 @@ export default function MyProfile({ data, update, notify }) {
               <h2>Recent work & activity</h2>
               {data.posts.slice(0, 3).map((post) => (
                 <Link className="activity-link" to="/posts" key={post.id}>
-                  <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2">{post.category}</span>
+                  <Eyebrow>{post.category}</Eyebrow>
                   <h3>{post.title}</h3>
                   <span className="text-muted-foreground text-sm">{post.date}</span>
                 </Link>

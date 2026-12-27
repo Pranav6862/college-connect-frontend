@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { FileText, ArrowUpRight } from "lucide-react";
-import { Tags } from "./UI";
+import { Tags, Eyebrow } from "./UI";
 export default function ActivityProfile({ posts, own = false }) {
   const skills = [
     ...new Set(
@@ -44,9 +44,9 @@ export default function ActivityProfile({ posts, own = false }) {
             >
               <span className="w-[7px] h-[7px] flex-shrink-0 bg-[#8aa574] rounded-full mt-[5px]" />
               <div>
-                <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2">
+                <Eyebrow>
                   {post.category} · {post.date}
-                </span>
+                </Eyebrow>
                 <h3>{post.title}</h3>
                 <span className="text-[13px] text-[#68795b]">{post.skills}</span>
               </div>

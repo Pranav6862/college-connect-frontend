@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { get } from "../services/api";
 import { Compass } from "lucide-react";
 import { ScoreCoverage } from "./ScoreCoverage";
-import { Tags } from "./UI";
+import { Tags, ErrorText } from "./UI";
 import { Button } from "./ui/button";
 const labels = {
   semantic: "Semantic relevance",
@@ -125,9 +125,9 @@ export default function LiveRecommendations({ data, project, open }) {
         </div>
       )}
       {error && (
-        <p className="!text-destructive !text-sm" role="alert">
+        <ErrorText>
           {error}
-        </p>
+        </ErrorText>
       )}
       {matches?.length === 0 && (
         <p>

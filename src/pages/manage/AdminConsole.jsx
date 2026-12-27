@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { allProjects } from "../../services/workspaceCatalog";
 import AdminUsers from "../../components/AdminUsers";
-import { Heading } from "../../components/UI";
+import { Heading, StatusPill } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 
 export default function AdminConsole({ data, update, notify, view }) {
@@ -61,7 +61,7 @@ export default function AdminConsole({ data, update, notify, view }) {
                     </details>
                   )}
                 </div>
-                <span className="inline-flex items-center whitespace-nowrap bg-success-soft text-success-deep px-[9px] py-[6px] rounded-[4px] text-[11px]">Report: {r.status}</span>
+                <StatusPill>Report: {r.status}</StatusPill>
                 {data.remote && r.moderation_hidden !== null && (
                   <Button
                      variant="secondary"
