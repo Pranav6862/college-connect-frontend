@@ -8,30 +8,30 @@ import { Button } from "../../components/ui/button";
 
 export default function LandingPage() {
   return (
-    <div className="landing">
-      <nav>
+    <div className="landing max-w-[1240px] m-auto p-[30px_42px]">
+      <nav className="flex items-center justify-between">
         <Link to="/" className="brand">
           <span className="inline-flex items-center justify-center bg-brand rounded-lg w-[34px] h-9 text-white">
             <GraduationCap />
           </span>
           college<span>connect</span>
         </Link>
-        <div>
+        <div className="flex gap-[25px] items-center text-[14px]">
           <Link to="/projects">Explore Projects</Link>
           <Button asChild><Link to="/">
             Enter workspace <ArrowRight size={16} />
           </Link></Button>
         </div>
       </nav>
-      <section className="landing-hero premium-landing-hero">
+      <section className="landing-hero premium-landing-hero p-[90px_0_65px]">
         <div className="landing-hero-copy">
           <Eyebrow>YOUR CAMPUS. YOUR COLLABORATORS.</Eyebrow>
-          <h1>
+          <h1 className="text-[52px] m-[20px_0_22px] tracking-[-2px] leading-[1.15]">
             Good projects start
             <br />
             with the right people.
           </h1>
-          <p>Find academic projects, build a team, and share what you make.</p>
+          <p className="text-[18px] mb-[30px]">Find academic projects, build a team, and share what you make.</p>
           <div className="button-row flex items-center gap-[8px]">
             <Button asChild><Link to="/profile">
               Get started <ArrowRight size={16} />
@@ -54,7 +54,7 @@ export default function LandingPage() {
           <ProjectCard key={p.id} project={p} />
         ))}
       </div>
-      <div className="landing-steps">
+      <div className="landing-steps grid grid-cols-[repeat(3,1fr)] gap-[40px] p-[60px_0_35px]">
         {[
           [
             "01",
@@ -73,9 +73,9 @@ export default function LandingPage() {
           ],
         ].map(([n, t, d]) => (
           <div key={n}>
-            <span>{n}</span>
+            <span className="block text-[14px] text-[#98aa87] mb-[15px]">{n}</span>
             <h2>{t}</h2>
-            <p>{d}</p>
+            <p className="text-[14px]">{d}</p>
           </div>
         ))}
       </div>
@@ -87,7 +87,7 @@ export default function LandingPage() {
           Explore student work <ArrowRight size={16} />
         </Link>
       </section>
-      <footer className="page-footer">
+      <footer className="page-footer !pb-[20px]">
         College Connect <span>Frontend prototype · No sign-up required</span>
       </footer>
     </div>

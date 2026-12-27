@@ -925,53 +925,9 @@ td select {
 .mobile-menu {
   display: none;
 }
-.landing {
-  max-width: 1240px;
-  margin: auto;
-  padding: 30px 42px;
-}
-.landing nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.landing nav > div {
-  display: flex;
-  gap: 25px;
-  align-items: center;
-  font-size: var(--fs-12);
-}
-.landing-hero {
-  padding: 90px 0 65px;
-}
-.landing-hero h1 {
-  font-size: 52px;
-  margin: 20px 0 22px;
-  letter-spacing: -2px;
-  line-height: 1.15;
-}
-.landing-hero p {
-  font-size: var(--fs-16);
-  margin-bottom: 30px;
-}
-.landing-steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-  padding: 60px 0 35px;
-}
-.landing-steps > div > span {
-  font-size: var(--fs-12);
-  color: #98aa87;
-  display: block;
-  margin-bottom: 15px;
-}
-.landing-steps p {
-  font-size: var(--fs-12);
-}
-.landing footer {
-  padding-bottom: 20px;
-}
+/* Phase 3V: landing bases migrated to utilities in LandingPage.jsx; the
+   .landing marker and <=700 media copies retained (premium-depth rules
+   still win where they compete). */
 @media (min-width: 1450px) {
   main {
     padding: 40px 48px 20px;

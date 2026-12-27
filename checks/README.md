@@ -269,3 +269,8 @@ fix before committing.
   and contextual .state rules deleted (classes never emitted; the
   .profile-header > button grouping narrowed, not deleted).
   Screenshots vs 3T set: jitter family only.
+- **3V Landing:** landing/nav/nav-links/hero/h1/hero-p/steps/step-span/
+  step-p/footer-padding to utilities in LandingPage.jsx (styles-only
+  bases deleted; ≤700 media and premium-depth rules retained via markers
+  and still win). Footer uses `!pb-[20px]` vs the .page-footer shorthand
+  (shell batch migrates .page-footer proper). 0 probe diffs vs 3U set.
