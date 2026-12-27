@@ -58,7 +58,7 @@ export default function MyPortfolio({ data }) {
         .filter((t) => t.status === "Completed")
         .map((t) => (
           <article className="panel" key={t.id}>
-            <div className="section-heading">
+            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>{t.title}</h2>
               <StatusPill>Completed</StatusPill>
             </div>

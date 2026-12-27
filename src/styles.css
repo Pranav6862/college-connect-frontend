@@ -414,13 +414,7 @@ main {
   grid-template-columns: minmax(0, 1fr) 283px;
   gap: 24px;
 }
-.section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 20px;
-}
+/* Phase 3A: .section-heading base flex box migrated to Tailwind utilities at every usage site (marker class retained for h2/link descendant rules below and in workspace.css). */
 .section-heading h2 {
   display: flex;
   align-items: center;

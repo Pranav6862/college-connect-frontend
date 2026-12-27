@@ -67,7 +67,7 @@ export default function Recruitment({
         data.requirements.length ? (
           data.requirements.map((p) => (
             <article className="panel recruitment-card" key={p.id}>
-              <div className="section-heading">
+              <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
                 <div>
                   <Eyebrow>{p.category}</Eyebrow>
                   <h2>

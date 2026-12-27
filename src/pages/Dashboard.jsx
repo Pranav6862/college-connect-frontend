@@ -54,7 +54,7 @@ export default function Dashboard({ data, open }) {
       <div className="dashboard-columns">
         <div className="min-w-0">
           <section className="team-section home-workspace">
-            <div className="section-heading">
+            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>Your workspace</h2>
               <Link to="/teams">
                 My teams <ArrowRight size={15} />
@@ -104,7 +104,7 @@ export default function Dashboard({ data, open }) {
             <LiveRecommendations data={data} open={open} />
           ) : (
             <section>
-              <div className="section-heading">
+              <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
                 <h2>
                   Projects for you{" "}
                   <CountBadge>{projects.length}</CountBadge>
@@ -126,7 +126,7 @@ export default function Dashboard({ data, open }) {
           )}
           {communityPosts.length > 0 && (
           <section className="mt-6">
-            <div className="section-heading">
+            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>Student Posts</h2>
               <Link to="/student-posts">
                 View posts <ArrowRight size={15} />
@@ -157,7 +157,7 @@ export default function Dashboard({ data, open }) {
           )}
           {people.length > 0 && (
           <section className="mt-6">
-            <div className="section-heading">
+            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>Meet your next teammate</h2>
               <Link to="/teammates">
                 Find teammates <ArrowRight size={15} />
@@ -183,7 +183,7 @@ export default function Dashboard({ data, open }) {
         </div>
         <aside className="right-column">
           <section className="attention-panel">
-            <div className="section-heading">
+            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>Needs your attention</h2>
               <span className="bg-[#f2eee0] text-[#b3995e] px-[5px] py-[2px] text-[11px] rounded-[4px]">
                 {data.invitations.filter((x) => x.status === "Pending").length +
@@ -247,7 +247,7 @@ export default function Dashboard({ data, open }) {
             )}
           </section>
           <section className="workshop-panel">
-            <div className="section-heading">
+            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>On campus</h2>
               <CalendarDays size={17} />
             </div>

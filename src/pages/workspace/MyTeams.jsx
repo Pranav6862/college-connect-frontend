@@ -36,7 +36,7 @@ export default function MyTeams({ data, open }) {
         <TabsContent value={active}>
       {teams.map((t) => (
         <section className="panel team-card" key={t.id}>
-          <div className="section-heading">
+          <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
             <div>
               <Eyebrow>{t.category}</Eyebrow>
               <h2>{t.title}</h2>

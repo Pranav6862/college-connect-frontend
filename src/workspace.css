@@ -498,10 +498,7 @@ main {
 .main-column > section + section {
   margin-top: 32px;
 }
-.section-heading {
-  gap: 12px;
-  margin-bottom: 16px;
-}
+/* Phase 3A: workspace .section-heading override (margin-bottom 16px) migrated with the styles.css base to utilities — see usage sites. h2/link rules below retained. */
 .section-heading h2 {
   font-size: var(--fs-17);
 }

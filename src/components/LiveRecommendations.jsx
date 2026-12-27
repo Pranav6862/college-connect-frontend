@@ -97,7 +97,7 @@ export default function LiveRecommendations({ data, project, open }) {
   if (project && !owned) return null;
   return (
     <section className="panel recommended-members" id="recommended-members">
-      <div className="section-heading">
+      <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
         <h2>{project ? "Recommended Members" : "Projects for you"}</h2>
         <Button  variant="secondary" disabled={busy} onClick={load}>
           {busy
@@ -149,7 +149,7 @@ export default function LiveRecommendations({ data, project, open }) {
             className="member-recommendation"
             key={`${match.student_id || match.project_id}:${match.role}`}
           >
-            <div className="section-heading">
+            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <div>
                 <h3>
                   {person ? (

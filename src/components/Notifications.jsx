@@ -66,7 +66,7 @@ export default function Notifications({ items, update, saving, dismissKey }) {
           className="notification-popover"
           aria-label="Notifications"
         >
-          <div className="section-heading">
+          <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
             <h3>
               Notifications{" "}
               {unread > 0 && <CountBadge>{unread}</CountBadge>}

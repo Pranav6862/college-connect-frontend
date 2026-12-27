@@ -67,7 +67,7 @@ export default function Workshops({ data, update, open, role, notify }) {
         );
         return (
           <section className="panel" key={w.id}>
-            <div className="section-heading">
+            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <div>
                 <Eyebrow>{w.date}</Eyebrow>
                 <h2>{w.title}</h2>

@@ -38,7 +38,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
   }
   return (
     <section className="panel" id="profile-updates">
-      <div className="section-heading">
+      <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
         <h2>
           Review profile updates <CountBadge>{pending.length}</CountBadge>
         </h2>
