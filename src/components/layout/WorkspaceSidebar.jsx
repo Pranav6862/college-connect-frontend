@@ -53,7 +53,7 @@ export default function WorkspaceSidebar({
       role={drawerOpen ? "dialog" : undefined}
       aria-modal={drawerOpen ? true : undefined}
       aria-label="Workspace navigation"
-      className={`sidebar ${drawerOpen ? "is-open" : ""} fixed top-0 bottom-0 left-0 w-[var(--sidebar-width)] bg-[#193e30] border-0 text-[#f0f5e9] p-[30px_18px_0] flex flex-col z-[30] overflow-y-auto`}
+      className={`sidebar ${drawerOpen ? "is-open" : ""} fixed top-0 bottom-0 left-0 w-[var(--sidebar-width)] bg-[#193e30] border-0 text-[#f0f5e9] p-[30px_18px_0] flex flex-col z-[30] overflow-y-auto [@media(max-width:700px)]:w-[285px] [@media(max-width:700px)]:max-w-[calc(100vw-40px)] [@media(max-width:700px)]:pt-[29px]`}
     >
       <Button
          variant="ghost" className="icon-button sidebar-close hidden items-center justify-center w-[34px] h-[34px] min-w-[34px] min-h-[38px] rounded-[8px] border border-[#d8d4c6] bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease]"

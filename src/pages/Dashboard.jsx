@@ -286,7 +286,7 @@ export default function Dashboard({ data, open }) {
           </section>
         </aside>
       </div>
-      <footer className="page-footer">
+      <footer className="page-footer flex justify-between border-t border-line mt-[27px] p-[16px_0_0] text-[#617554] text-[12px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[11px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col">
         <span>
           {data.remote
             ? "Connected account · Changes saved to PostgreSQL"

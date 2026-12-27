@@ -142,52 +142,10 @@ button:focus-visible {
 .workspace-v2 .sidebar select:focus-visible {
   outline-color: #e0edc6;
 }
-.workspace-v2 .app-body {
-  margin-left: var(--sidebar-width);
-  width: calc(100% - var(--sidebar-width));
-}
-.topbar {
-  height: 72px;
-  background: #fff;
-  padding: 0 36px;
-  border-color: var(--border);
-}
-.breadcrumb {
-  font-size: var(--fs-12);
-  color: #65755f;
-  gap: 12px;
-  min-width: 0;
-}
-.breadcrumb strong {
-  font-weight: 500;
-  color: #344c35;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.topbar-right {
-  gap: 16px;
-}
-.workspace-context {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 7px 12px;
-  color: #506649;
-  font-size: var(--fs-11);
-  white-space: nowrap;
-}
-.connection-dot {
-  width: 5px;
-  height: 5px;
-  background: #839465;
-  border-radius: 50%;
-}
-.connection-dot.connected {
-  background: var(--green);
-}
+/* Phase 3W2: shell bases migrated to utilities (layout components +
+   App.jsx); markers retained for the sidebar-collapsed state rule and
+   the <=700px drawer media. Dead .page-description rules deleted
+   (class unused). */
 main {
   max-width: 1480px;
   padding: 32px 40px 48px;
@@ -195,12 +153,6 @@ main {
 /* Phase 2B: workspace .page-heading box migrated with the styles.css base to Tailwind utilities in components/UI.jsx (Heading). The ≤700px spacing copy further down and the h1 sizing rules are retained. */
 .page-heading h1 {
   font-size: 26px;
-}
-.page-description {
-  font-size: var(--fs-13);
-  margin: 8px 0 0;
-  line-height: 1.6;
-  max-width: 600px;
 }
 /* .section-navigation copy migrated with the styles.css base (Phase 3J). */
 .section-navigation > a {
@@ -689,11 +641,6 @@ td select {
 .toast-error {
   background: #803b2e;
 }
-.page-footer {
-  margin-top: 27px;
-  color: #617554;
-  font-size: var(--fs-10);
-}
 @media (min-width: 701px) {
   .workspace-v2.sidebar-collapsed > .app-body {
     margin-left: 0;
@@ -709,9 +656,6 @@ td select {
   }
   main {
     padding: 28px 25px 22px;
-  }
-  .topbar {
-    padding: 0 25px;
   }
   .dashboard-hero {
     padding: 24px;
@@ -821,34 +765,11 @@ td select {
     padding: 9px 12px;
     font-size: var(--fs-11);
   }
-  .workspace-context {
-    display: none;
-  }
   .detail-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 700px) {
-  .workspace-v2 .app-body {
-    margin-left: 0;
-    width: 100%;
-  }
-  .workspace-v2 .sidebar {
-    width: 285px;
-    max-width: calc(100vw - 40px);
-    padding-top: 29px;
-  }
-  .topbar {
-    height: 60px;
-    padding: 0 17px;
-  }
-  .topbar-right {
-    gap: 8px;
-  }
-  .breadcrumb {
-    font-size: var(--fs-11);
-    gap: 8px;
-  }
   main {
     padding: 20px 17px 22px;
   }
@@ -861,9 +782,6 @@ td select {
     padding-bottom: 20px;
     gap: 16px;
     margin-bottom: 23px;
-  }
-  .page-description {
-    font-size: var(--fs-12);
   }
   .section-navigation {
     gap: 2px;
@@ -1099,22 +1017,6 @@ td select {
   .row-actions .icon-button {
     min-height: 44px;
     min-width: 44px;
-  }
-  .mobile-bottom-nav {
-    border-top: 1px solid var(--border);
-    background: #fffffc;
-  }
-  .mobile-bottom-nav > a {
-    min-height: 52px;
-    color: #607854;
-  }
-  .mobile-bottom-nav > a.active {
-    background: #e8f0db;
-    color: #305d35;
-  }
-  .page-footer {
-    font-size: var(--fs-9);
-    line-height: 1.6;
   }
 }
 @media (prefers-reduced-motion: reduce) {

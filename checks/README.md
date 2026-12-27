@@ -286,3 +286,21 @@ fix before committing.
   always overrode (brand/campus/link/profile), and unused classes
   brand-light/campus-icon/nav-count/semester. Probe26 (sidebar parts ×7 widths)
   0 diffs; shots vs 3V 44/48 exact, jitter family only.
+- **3W2 shell rest:** topbar(+breadcrumb/strong/span, topbar-right,
+  workspace-context, connection-dot, divider), app-body, page-footer (dashboard
+  + landing), mobile-bottom-nav(+links/span/dot), skip-link, sidebar-overlay
+  to utilities; bases deleted from both sheets. Responsive transcriptions use
+  literal `[@media(max-width:700px)]`-style variants because Tailwind v4
+  `max-[700px]:` is strict `<700px` (`not all and (min-width:700px)`) while the
+  hand CSS breakpoints are inclusive — probed at exactly 700/390 to confirm.
+  Markers retained: app-body (sidebar-collapsed state rule), page-footer
+  (>span:first-child ≤700 rule), mobile-bottom-nav/sidebar-overlay (≥701px
+  hide group + reduced-motion). Dead: unused .page-description family, styles
+  ≤700/min-1450/≤1150 shell copies the workspace sheet always overrode — incl.
+  the min-width:1450 `.sidebar{width:250px}` copy 3W1 un-deadened (sidebar at
+  ≥1450px is back to the pre-3W1 248px token; also completed the sidebar's
+  ≤700px 285px/max-width/padding-top media transcription 3W1 left in CSS).
+  Element rules (main/h1/p/inputs) intentionally untouched for Phase 4.
+  Probe28 (9 widths incl. 1500px, drawer-open overlay) 0 diffs except the
+  sidebar@1500 restoration; probe26 sidebar parts still 0 vs pre-3W1; shots
+  vs 3W1 43/48 exact, jitter family only.
