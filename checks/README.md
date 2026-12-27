@@ -171,3 +171,10 @@ fix before committing.
   the superseded token at the site. faculty-gap-link transitionDuration
   list folds 0.18s,0.18s -> 0.18s (benign serialization). Probe12
   identical (modulo that fold); screenshots vs 3J set: 44/48 exact 0%.
+- **3L batch:** `member-list`, `activity-link` (hover retained as CSS),
+  `form-grid`, `empty-activity` bases to utilities at 11 sites; media/
+  descendant/contextual rules retained. `people-grid` already utility-based
+  (only retained <=950px media override — no-op). `checkbox-label`
+  deferred to Forms/MyProfile page batches (entangled with unlayered
+  `.profile-form label` base). Probe13 identical; screenshots vs 3K set:
+  44/48 exact 0%, rest known jitter.

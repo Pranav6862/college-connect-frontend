@@ -88,7 +88,7 @@ export default function ProjectDetail({ data, open }) {
           ))}
           <RepositoryCard projectId={p.id} url={p.url} remote={data.remote} />
           <h2>{data.remote ? "Project owner" : "Current members"}</h2>
-          <div className="member-list">
+          <div className="member-list flex items-center flex-wrap gap-[10px] text-[15px]">
             <Avatar name={p.initials} />
             <div>
               <strong>{p.owner}</strong>

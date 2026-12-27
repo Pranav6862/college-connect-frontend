@@ -36,7 +36,7 @@ function DemoRecommendedMembers({ project, data, open }) {
           : "Mock suggestions with visible evidence—not live AI matching. Availability is self-reported."}
       </p>
       {!suggestions.length ? (
-        <div className="empty-activity">
+        <div className="empty-activity px-0 pt-[16px] pb-[3px]">
           <h3>No recommendations for this new requirement yet</h3>
           <p>
             Your roles and skills are saved. Browse students and invite them

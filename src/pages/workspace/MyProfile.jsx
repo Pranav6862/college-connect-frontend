@@ -70,7 +70,7 @@ export default function MyProfile({ data, update, notify }) {
             }
           }}
         >
-          <div className="form-grid">
+          <div className="form-grid grid grid-cols-2 gap-[16px]">
             {[
               ["name", "Full name"],
               ["course", "Course"],
@@ -183,7 +183,7 @@ export default function MyProfile({ data, update, notify }) {
             <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
               <h2>Recent work & activity</h2>
               {data.posts.slice(0, 3).map((post) => (
-                <Link className="activity-link" to="/posts" key={post.id}>
+                <Link className="activity-link block border-t border-line px-0 py-[18px] !transition-[background] !duration-[120ms] !ease-[ease]" to="/posts" key={post.id}>
                   <Eyebrow>{post.category}</Eyebrow>
                   <h3>{post.title}</h3>
                   <span className="text-muted-foreground text-sm">{post.date}</span>
@@ -220,7 +220,7 @@ export default function MyProfile({ data, update, notify }) {
               .map((t) => {
                 const member = ownParticipation(t, data.profile);
                 return (
-                  <div className="activity-link" key={t.id}>
+                  <div className="activity-link block border-t border-line px-0 py-[18px] !transition-[background] !duration-[120ms] !ease-[ease]" key={t.id}>
                     <h3>{t.title}</h3>
                     <p>
                       {member?.role || t.role} ·{" "}

@@ -55,7 +55,7 @@ export default function ActivityProfile({ posts, own = false }) {
           ))}
         </div>
       ) : (
-        <div className="empty-activity">
+        <div className="empty-activity px-0 pt-[16px] pb-[3px]">
           <p>No activity published yet. Learning updates count, too.</p>
           {own && (
             <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/posts">

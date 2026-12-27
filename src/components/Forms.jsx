@@ -427,7 +427,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
               {field("url", "GitHub repository or live demo URL", {
                 type: "url",
               })}
-              <div className="form-grid">
+              <div className="form-grid grid grid-cols-2 gap-[16px]">
                 {field("date", "Date", { type: "date", required: true })}
                 {["Project showcase", "Personal experiment"].includes(
                   category,
@@ -532,7 +532,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   </label>
                 </fieldset>
               ))}
-              <div className="form-grid">
+              <div className="form-grid grid grid-cols-2 gap-[16px]">
                 {field("size", "Total team size", {
                   type: "number",
                   min: 2,

@@ -929,13 +929,7 @@ main {
   margin: 6px 0 0;
   color: var(--muted);
 }
-.member-list {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-size: var(--fs-13);
-}
+/* member-list base migrated to utilities (Phase 3L); marker + descendants/media retained. */
 .member-list p {
   margin: 5px 0;
 }
@@ -1000,11 +994,7 @@ main {
 .profile-form {
   max-width: 850px;
 }
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
+/* form-grid base migrated to utilities (Phase 3L); marker + descendants/media retained. */
 .profile-form label,
 .modal label {
   display: flex;
@@ -1043,12 +1033,7 @@ main {
 .profile-form > .primary {
   margin-top: 10px;
 }
-.activity-link {
-  display: block;
-  border-top: 1px solid var(--border);
-  padding: 18px 0;
-  transition: background var(--t-fast);
-}
+/* activity-link base migrated to utilities (Phase 3L); marker + descendants/media retained. */
 .activity-link:hover {
   background: var(--surface-soft);
 }
@@ -2381,9 +2366,7 @@ td select {
 .profile-timeline > a > svg {
   color: #8ba079;
 }
-.empty-activity {
-  padding: 16px 0 3px;
-}
+/* empty-activity base migrated to utilities (Phase 3L); marker + descendants/media retained. */
 .empty-activity p {
   font-size: var(--fs-12);
 }

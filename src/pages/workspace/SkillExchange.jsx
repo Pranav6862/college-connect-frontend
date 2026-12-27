@@ -68,7 +68,7 @@ export default function SkillExchange({ data, open, update, notify }) {
                 </StatusPill>
                 <h2>{x.skill}</h2>
                 <p>{x.description}</p>
-                <div className="member-list">
+                <div className="member-list flex items-center flex-wrap gap-[10px] text-[15px]">
                   <Avatar name={x.initials} small />
                   <strong>{x.name}</strong>
                 </div>

@@ -69,7 +69,7 @@ export default function MyPortfolio({ data }) {
               {ownParticipation(t, data.profile)?.contribution ||
                 t.contribution}
             </p>
-            <div className="member-list">
+            <div className="member-list flex items-center flex-wrap gap-[10px] text-[15px]">
               {t.members.map((m) => (
                 <span key={m}>
                   <Avatar

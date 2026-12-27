@@ -48,7 +48,7 @@ export default function MyTeams({ data, open }) {
               {teamParticipants(t, data.profile).map((member, index) => (
                 <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={index}>
                   <div>
-                    <span className="member-list">
+                    <span className="member-list flex items-center flex-wrap gap-[10px] text-[15px]">
                       <Avatar
                         name={member.name
                           .split(" ")

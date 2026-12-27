@@ -163,7 +163,7 @@ export default function StudentSkillGaps({ data, open }) {
                 develop.some((row) => mentionsSkill(w.skills, row.skill)),
             )
             .map((w) => (
-              <Link className="activity-link" to="/workshops" key={w.id}>
+              <Link className="activity-link block border-t border-line px-0 py-[18px] !transition-[background] !duration-[120ms] !ease-[ease]" to="/workshops" key={w.id}>
                 <h3>{w.title}</h3>
                 <span className="text-muted-foreground text-sm">
                   {w.date} · {w.skills}
