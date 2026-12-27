@@ -1462,45 +1462,20 @@ td select {
    Added for the GitHub integration and AI score disclosure. Same palette as the
    rest of the workspace: cream surfaces, sage accents, no new colours.
    --------------------------------------------------------------------------- */
-.repository-card h2 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.repository-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  list-style: none;
-  padding: 0;
-  margin: 0 0 10px;
-  font-size: 0.9rem;
-}
+/* Phase 3Q: .repository-card h2 / .repository-facts / .suggested-skills /
+   .tag / .score-coverage bases migrated to utilities in RepositoryCard.jsx
+   and ScoreCoverage.jsx; descendant (li/h3), hover/state (:hover, .tag-on,
+   .score-coverage-* tones) rules retained. Elements are API-gated in the
+   prototype, so verified mechanically (value-for-value + no competing
+   element rules) rather than by probe. */
 .repository-facts li {
   display: flex;
   align-items: center;
   gap: 5px;
 }
-.suggested-skills {
-  border-top: 1px solid var(--line, #e2dfd4);
-  padding-top: 10px;
-  margin-top: 10px;
-}
 .suggested-skills h3 {
   font-size: 0.95rem;
   margin: 0 0 2px;
-}
-.tag {
-  border: 1px solid var(--line, #d8d4c6);
-  background: #fff;
-  border-radius: 999px;
-  padding: 4px 12px;
-  font: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
 }
 .tag:hover:not(:disabled) {
   border-color: var(--sage, #5c6f3d);
@@ -1509,15 +1484,6 @@ td select {
   background: #eef1e6;
   border-color: var(--sage, #5c6f3d);
   cursor: default;
-}
-.score-coverage {
-  display: inline-block;
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--line, #d8d4c6);
-  margin-top: 4px;
 }
 /* A thin or partial score is flagged, never hidden: the number is still shown. */
 .score-coverage-thin {
@@ -1533,22 +1499,18 @@ td select {
   background: #eef1e6;
   color: #4b5a31;
 }
-.muted.small,
-.small {
-  font-size: 0.82rem;
-}
+/* Phase 3Q: .muted.small/.small rule deleted — every usage sat inside
+   .panel, where the unlayered `.panel p` font-size (0,1,1) always beat
+   `.small` (0,1,0); the sites now carry text-[13.12px] utilities. */
 
 /* ---------------------------------------------------------------------------
    Profile links
    Optional website/GitHub/LinkedIn rows on the profile form and the read-only
    list on any profile view. Same palette as the rest of the workspace.
    --------------------------------------------------------------------------- */
-.profile-links-editor {
-  border: 1px solid var(--line, #e2dfd4);
-  border-radius: 8px;
-  padding: 14px 16px 16px;
-  margin: 4px 0 16px;
-}
+/* Phase 3Q: .profile-links-editor / .link-row / .profile-link-list bases
+   migrated to utilities in ProfileLinks.jsx; markers retained for the
+   legend / >p / input descendants and the <=640px .link-row media. */
 .profile-links-editor legend {
   padding: 0 6px;
   font-weight: 600;
@@ -1557,27 +1519,12 @@ td select {
 .profile-links-editor > p {
   margin: 0 0 10px;
 }
-.link-row {
-  display: grid;
-  grid-template-columns: minmax(120px, 1fr) minmax(180px, 2fr) auto;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 8px;
-}
 .link-row input {
   width: 100%;
   min-width: 0;
 }
 .icon-button:hover {
   border-color: var(--sage, #5c6f3d);
-}
-.profile-link-list {
-  list-style: none;
-  padding: 0;
-  margin: 6px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 .profile-link-list a {
   display: inline-flex;

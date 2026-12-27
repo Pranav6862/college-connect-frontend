@@ -211,3 +211,12 @@ fix before committing.
   deleted (verified by a 9-width computed-style probe against a worktree
   at the pre-3P commit: 0 diffs). Summary <p> color uses `!` vs the global
   unlayered `p{color}` rule. Screenshots vs 3O set: 44/48 exact 0%.
+- **3Q RepositoryCard/ProfileLinks:** repository-facts, suggested-skills,
+  tag (font longhands as separate inherit utilities — the `[font:inherit]`
+  shorthand emits after the font-size utility in TW v4 and would reset it),
+  score-coverage, profile-links-editor, link-row, profile-link-list and
+  the repo h2 to utilities; `.small` rule deleted (dead inside .panel —
+  `.panel p` always won). Repository innards are API/data-gated in the
+  prototype, so those were verified mechanically + in dist CSS; the link
+  editor was probed live at 1440/390 via the Edit-profile toggle (0 diffs).
+  Screenshots vs 3P set: 44/48 exact 0%.
