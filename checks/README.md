@@ -304,3 +304,24 @@ fix before committing.
   Probe28 (9 widths incl. 1500px, drawer-open overlay) 0 diffs except the
   sidebar@1500 restoration; probe26 sidebar parts still 0 vs pre-3W1; shots
   vs 3W1 43/48 exact, jitter family only.
+- **Phase 4 Preflight ON:** `tailwindcss/preflight.css` imported into the
+  base layer before base.css, with the rendered output kept pixel-identical.
+  Two mechanisms mattered. (1) base.css lost its inner `@layer base` wrapper:
+  imported with `layer(base)` from tailwind.css, the wrapper nested its rules
+  into a sublayer sorting BEFORE Preflight's direct base rules, so the reset
+  won ties it should lose (inputs lost padding/background/border, h2 lost its
+  size). Unwrapped, the project defaults are direct base rules imported after
+  Preflight and win again. (2) Elements that had relied on UA defaults lost
+  them to the reset; the relied-upon ones are restored in base.css exactly as
+  the UA computed them: `body{line-height:normal}` (stops Preflight's html
+  1.5 inheriting everywhere), `p{margin-bottom:1em}`, h3 margin/weight,
+  `small{font-size:smaller}`, svg inline/baseline (inline icons in headings
+  had dropped to their own line), and `button[data-slot="button"]`'s UA
+  2px outset border (shadcn buttons are borderless by design but kept the UA
+  edge in the baseline; Preflight removed 4px/button — anchors rendered via
+  asChild excluded, they never had it). Detached-element probe (probe29)
+  confirms only unused elements differ now (h4–h6, sub/sup, pre, blockquote,
+  figure, hr have no usages; ul/ol/img/fieldset/button-padding sites are all
+  classed and screenshot-exact). Probe28 shell parts still 0 diffs (except
+  the 3W2 sidebar@1500 restoration); shots vs 3W2 43/48 exact, jitter family
+  only. Baseline saved as /tmp/phase4-shots.

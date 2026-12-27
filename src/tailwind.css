@@ -3,11 +3,13 @@
  *
  * Two deliberate choices:
  *
- * 1. Preflight (Tailwind's CSS reset) is NOT imported yet. The existing
- *    stylesheets were written without it, so switching it on would silently
- *    change list bullets, heading sizes, button chrome and image display on
- *    pages that were never checked against a reset. It gets enabled only when
- *    an actual component is migrated and verified.
+ * 1. Preflight (Tailwind's CSS reset) IS imported (Phase 4), in the base
+ *    layer BEFORE ./base.css, so the project's own element defaults still
+ *    win ties within the layer. The hand-written sheets are unlayered and
+ *    beat Preflight wherever they declare a property, so enabling it only
+ *    changed elements no sheet had styled — those are now covered by
+ *    utilities at the usage sites or by ./base.css defaults (see checks
+ *    README). Verified pixel-identical against the visual baseline.
  *
  * 2. The project palette is re-exposed as Tailwind theme values, so utilities
  *    such as bg-surface, text-ink and border-line use exactly the same
@@ -17,6 +19,7 @@
  * renders differently.
  */
 @import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
 @import "./base.css" layer(base);
 @import "tailwindcss/utilities.css" layer(utilities);
 
