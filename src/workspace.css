@@ -316,30 +316,10 @@ main {
   background: #f4f7ee;
 }
 /* A new dashboard composition, not just new card borders. */
-.dashboard-hero {
-  padding: 28px 32px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: var(--shadow-xs);
-  margin-bottom: 20px;
-}
-.hero-eyebrow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-.workspace-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--fs-9);
-  color: #486143;
-  font-weight: 600;
-  letter-spacing: 1.2px;
-}
+/* Phase 3R: dashboard hero cluster bases migrated to utilities in
+   DashboardHero.jsx; markers retained for descendants (:focus-within,
+   inputs, >a states) and the <=1150/<=700 media copies, which still win
+   over the layered utilities at their widths. */
 .workspace-label > span {
   width: 6px;
   height: 6px;
@@ -353,11 +333,6 @@ main {
   font-weight: 400;
   margin: 0;
 }
-.dashboard-heading {
-  margin: 0 0 24px;
-  gap: 20px;
-  align-items: center;
-}
 .dashboard-heading h1 {
   font-size: clamp(24px, 2.2vw, 30px);
   line-height: 1.25;
@@ -367,33 +342,11 @@ main {
 .greeting-dot {
   color: #6f8b4a;
 }
-.dashboard-subtitle {
-  color: #4f6245;
-  font-size: var(--fs-14);
-  margin: 10px 0 0;
-  line-height: 1.6;
-}
-.home-create-actions {
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
 .home-create-actions > .secondary {
   background: #f8faf3;
   border-color: var(--border);
   max-width: none;
   white-space: nowrap;
-}
-.dashboard-search {
-  background: #fff;
-  height: 51px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 6px 8px 6px 16px;
-  color: #718463;
-  gap: 12px;
-  box-shadow: var(--shadow-xs);
-  margin: 0;
 }
 .dashboard-search:focus-within {
   border-color: #477149;
@@ -405,27 +358,8 @@ main {
   min-height: 36px;
   outline: none;
 }
-.search-submit {
-  width: 36px;
-  min-width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  background: #244f35;
-  color: #fff;
-  border-radius: 8px;
-}
 .search-submit:hover {
   background: #173e29;
-}
-.workspace-shortcuts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: var(--shadow-xs);
-  margin-bottom: 32px;
 }
 .workspace-shortcuts > a {
   display: flex;
@@ -444,16 +378,6 @@ main {
 }
 .workspace-shortcuts > a:hover {
   background: #f0f5e9;
-}
-.shortcut-icon {
-  width: 39px;
-  height: 39px;
-  flex: 0 0 39px;
-  display: grid;
-  place-items: center;
-  background: #eef3e5;
-  color: #58743e;
-  border-radius: 8px;
 }
 .workspace-shortcuts > a > span:nth-child(2) {
   min-width: 0;

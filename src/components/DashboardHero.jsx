@@ -39,10 +39,10 @@ export default function DashboardHero({ name, open }) {
   const navigate = useNavigate();
   return (
     <>
-      <section className="dashboard-hero" aria-label="Workspace overview">
+      <section className="dashboard-hero p-[28px_32px] bg-white border border-line rounded-[16px] shadow-xs mb-[20px]" aria-label="Workspace overview">
         <DepthMark className="dashboard-depth-mark" />
-        <div className="hero-eyebrow">
-          <span className="workspace-label">
+        <div className="hero-eyebrow flex justify-between items-center gap-[12px] mb-[24px]">
+          <span className="workspace-label inline-flex items-center gap-[8px] text-[11px] text-[#486143] font-semibold tracking-[1.2px]">
             <span /> YOUR CAMPUS WORKSPACE
           </span>
           <span className="date-label">
@@ -53,17 +53,17 @@ export default function DashboardHero({ name, open }) {
             }).format(new Date())}
           </span>
         </div>
-        <div className="dashboard-heading">
+        <div className="dashboard-heading flex items-center justify-between gap-[20px] m-[0_0_24px]">
           <div>
             <h1>
               Welcome back, {name.split(" ")[0]}
               <span className="text-brand">.</span>
             </h1>
-            <p className="dashboard-subtitle">
+            <p className="dashboard-subtitle !text-[#4f6245] text-[16px] mt-[10px] leading-[1.6]">
               Good ideas start with the right people.
             </p>
           </div>
-          <div className="heading-actions home-create-actions flex items-center gap-[10px]">
+          <div className="heading-actions home-create-actions flex flex-wrap justify-end items-center gap-[8px]">
             <Button  variant="secondary" onClick={() => open("requirement")}>
               <Users size={16} />
               Post a Project Requirement
@@ -75,7 +75,7 @@ export default function DashboardHero({ name, open }) {
           </div>
         </div>
         <form
-          className="dashboard-search"
+          className="dashboard-search flex items-center gap-[12px] h-[51px] p-[6px_8px_6px_16px] m-0 bg-white border border-line rounded-[8px] text-[#718463] shadow-xs"
           onSubmit={(event) => {
             event.preventDefault();
             const search = new FormData(event.currentTarget)
@@ -96,17 +96,17 @@ export default function DashboardHero({ name, open }) {
           />
           <button
             type="submit"
-             className="search-submit"
+             className="search-submit w-[36px] min-w-[36px] h-[36px] grid place-items-center bg-[#244f35] text-white rounded-[8px]"
             aria-label="Find projects"
           >
             <ArrowRight size={19} />
           </button>
         </form>
       </section>
-      <nav className="workspace-shortcuts" aria-label="Workspace shortcuts">
+      <nav className="workspace-shortcuts grid grid-cols-[repeat(3,minmax(0,1fr))] border border-line rounded-[12px] bg-white shadow-xs mb-[32px]" aria-label="Workspace shortcuts">
         {shortcuts.map(({ to, icon: Icon, title, subtitle }) => (
           <Link to={to} key={to}>
-            <span className="shortcut-icon">
+            <span className="shortcut-icon flex-[0_0_39px] h-[39px] w-[39px] grid place-items-center bg-[#eef3e5] text-[#58743e] rounded-[8px]">
               <Icon size={21} />
             </span>
             <span>

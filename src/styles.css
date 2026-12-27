@@ -335,12 +335,9 @@ main {
   max-width: 1560px;
   margin: auto;
 }
-.dashboard-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 28px;
-}
+/* Phase 3R: styles.css .dashboard-heading base deleted with the workspace
+   copy; utilities in DashboardHero.jsx replicate the merged values
+   (display/align/justify survived from here, margin/gap from workspace). */
 .date-label {
   font-size: var(--fs-9);
   color: #90978a;
@@ -351,19 +348,8 @@ main {
 .dashboard-heading h1 {
   font-size: 28px;
 }
-.dashboard-search {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: white;
-  padding: 6px 14px;
-  margin-bottom: 31px;
-  height: 49px;
-  color: #8c9681;
-  box-shadow: var(--shadow-sm);
-}
+/* Phase 3R: styles.css .dashboard-search base deleted with the workspace
+   copy; display/align-items folded into the DashboardHero utilities. */
 .dashboard-search input {
   border: 0;
   flex: 1;
@@ -2714,12 +2700,8 @@ td select {
 .home-attention-links {
   display: none;
 }
-.home-create-actions {
-  gap: 10px;
-}
-.dashboard-heading {
-  gap: 16px;
-}
+/* Phase 3R: dead .home-create-actions gap refinement deleted (workspace 8px always won). */
+/* Phase 3R: dead .dashboard-heading gap refinement deleted (workspace 20px always won). */
 .skip-link {
   position: fixed;
   top: -80px;
@@ -2737,9 +2719,9 @@ td select {
   margin-right: 8px;
 }
 @media (max-width: 950px) {
-  .dashboard-heading {
-    align-items: flex-start;
-  }
+  /* Phase 3R: dead ≤950 .dashboard-heading align-items deleted — workspace
+     base (later sheet) always overrode it; deleting that base would have
+     un-deadened this copy over the new utilities. */
   .home-create-actions {
     flex-wrap: wrap;
     justify-content: flex-end;

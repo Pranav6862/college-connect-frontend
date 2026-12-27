@@ -220,3 +220,11 @@ fix before committing.
   prototype, so those were verified mechanically + in dist CSS; the link
   editor was probed live at 1440/390 via the Edit-profile toggle (0 diffs).
   Screenshots vs 3P set: 44/48 exact 0%.
+- **3R Dashboard hero:** dashboard-hero/hero-eyebrow/workspace-label/
+  dashboard-heading/dashboard-subtitle/home-create-actions/
+  dashboard-search/search-submit/workspace-shortcuts/shortcut-icon to
+  utilities in DashboardHero.jsx; styles.css bases deleted (display/align
+  folded in), two dead gap refinements and one ≤950 align-items copy
+  deleted (would have un-deadened). All media/descendant/hover rules
+  retained via markers. Verified by 7-width probe (0 real diffs; only
+  shadow-xs serialization). Screenshots vs 3Q set: 44/48 exact 0%.
