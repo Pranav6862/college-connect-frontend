@@ -227,7 +227,7 @@ export function Modal({ title, onClose, children }) {
           <DialogClose asChild>
             <Button
               variant="ghost"
-              className="icon-button"
+              className="icon-button inline-flex items-center justify-center w-[34px] h-[34px] min-w-[34px] min-h-[38px] rounded-[8px] border border-[#d8d4c6] bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease]"
               aria-label="Close dialog"
             >
               <X size={20} />

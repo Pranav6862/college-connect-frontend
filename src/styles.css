@@ -67,15 +67,8 @@
   background: var(--bg);
   font-synthesis: none;
 }
-.icon-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 34px;
-  min-height: 34px;
-  border-radius: 4px;
-  transition: background var(--t-fast);
-}
+/* .icon-button base migrated to utilities (Phase 3I); hovers, the
+   <=700px min-width copy and contextual rules retained below/in workspace. */
 .icon-button:hover {
   background: #edf1e9;
 }
@@ -2016,7 +2009,8 @@ td select {
   }
   .icon-button {
     min-width: 40px;
-    min-height: 40px;
+    /* min-height:40px deleted (Phase 3I): always dead — workspace.css loaded
+       later with min-height:38px at equal specificity (probe-confirmed). */
   }
   .sidebar-create {
     min-height: 44px;

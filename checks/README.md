@@ -147,3 +147,11 @@ fix before committing.
 - **3H button-row:** base box to utilities at 9 sites, marker retained for
   `.person-card .button-row > *{flex:1}`. Probe9 identical; screenshots vs
   3G set: 45/48 exact 0% (rest known jitter family).
+- **3I icon-button:** merged box (styles + two workspace copies) to
+  utilities at 7 sites, marker retained. Hovers retained as CSS (TW
+  hover: is (hover:hover)-gated, see 3F); transition utilities carry `!`
+  vs the global workspace transition rule. Deleted the always-dead
+  `min-height:40px` in the styles ≤700px copy (workspace's later 38px
+  always won — probe-confirmed); its `min-width:40px` retained and still
+  wins over utilities at mobile. Button-ghost sites verified via probe10
+  (5 jobs incl. hover): identical. Screenshots vs 3H set: 44/48 exact 0%.

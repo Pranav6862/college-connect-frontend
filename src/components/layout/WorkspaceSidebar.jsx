@@ -56,7 +56,7 @@ export default function WorkspaceSidebar({
       className={`sidebar ${drawerOpen ? "is-open" : ""}`}
     >
       <Button
-         variant="ghost" className="icon-button sidebar-close"
+         variant="ghost" className="icon-button sidebar-close inline-flex items-center justify-center w-[34px] h-[34px] min-w-[34px] min-h-[38px] rounded-[8px] border border-[#d8d4c6] bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease]"
         aria-label="Close navigation"
         onClick={onClose}
       >

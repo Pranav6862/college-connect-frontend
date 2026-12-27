@@ -60,14 +60,14 @@ export default function MyPosts({ data, open, update, notify }) {
               <time>{p.date}</time>
               <div className="ml-auto flex">
                 <Button
-                   variant="ghost" className="icon-button"
+                   variant="ghost" className="icon-button inline-flex items-center justify-center w-[34px] h-[34px] min-w-[34px] min-h-[38px] rounded-[8px] border border-[#d8d4c6] bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease]"
                   aria-label={`Edit ${p.title}`}
                   onClick={() => open("post", p)}
                 >
                   <Pencil size={17} />
                 </Button>
                 <Button
-                   variant="ghost" className="icon-button"
+                   variant="ghost" className="icon-button inline-flex items-center justify-center w-[34px] h-[34px] min-w-[34px] min-h-[38px] rounded-[8px] border border-[#d8d4c6] bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease]"
                   aria-label={`Delete ${p.title}`}
                   onClick={() => open("delete", p)}
                 >

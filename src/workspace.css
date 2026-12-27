@@ -53,12 +53,8 @@ button:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
-.icon-button {
-  width: 38px;
-  min-height: 38px;
-  border-radius: 8px;
-  transition: background var(--t-fast);
-}
+/* .icon-button copy migrated with the styles.css base (Phase 3I);
+   utilities at the sites replicate the merged values (38px min-height). */
 /* .text-link copy migrated with the styles.css base (Phase 3F); utilities
    at the sites replicate it (14px / var(--green)). */
 /* Distinct, quiet forest-green navigation. */
@@ -1648,17 +1644,6 @@ td select {
 .link-row input {
   width: 100%;
   min-width: 0;
-}
-.icon-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--line, #d8d4c6);
-  border-radius: 8px;
-  background: #fff;
-  cursor: pointer;
 }
 .icon-button:hover {
   border-color: var(--sage, #5c6f3d);
