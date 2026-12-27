@@ -93,7 +93,7 @@ export default function Dashboard({ data, open }) {
                   <strong>No current team</strong>
                   <p>Find a project or recruit your teammates.</p>
                 </div>
-                <Link className="text-link" to="/projects">
+                <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/projects">
                   Explore Projects <ArrowRight size={15} />
                 </Link>
               </div>
@@ -277,7 +277,7 @@ export default function Dashboard({ data, open }) {
                   : "3:00 PM · Innovation Lab"}
               </p>
             </div>
-            <Link to="/workshops" className="text-link">
+            <Link to="/workshops" className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]">
               {data.remote && !data.workshops[0]
                 ? "Browse workshops"
                 : "View workshop"}{" "}

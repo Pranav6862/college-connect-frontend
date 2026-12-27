@@ -137,7 +137,7 @@ export default function WorkspaceSidebar({
             <option value="admin">Administrator</option>
           </select>
         </label>
-        <Link to="/account" className="text-link">
+        <Link to="/account" className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]">
           {signInLabel}
         </Link>
         <Link className="sidebar-profile" to="/profile" onClick={onNavigate}>

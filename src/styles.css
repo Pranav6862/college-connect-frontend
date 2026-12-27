@@ -79,16 +79,11 @@
 .icon-button:hover {
   background: #edf1e9;
 }
-.text-link {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  color: var(--green);
-  font-size: var(--fs-12);
-  font-weight: 600;
-  padding: 0;
-  transition: color var(--t-fast);
-}
+/* .text-link base migrated to utilities at usage sites (Phase 3F);
+   marker retained for the contextual overrides in both sheets. The hover
+   underline stays CSS: Tailwind v4's hover: variant is gated behind
+   @media (hover: hover), which would change behaviour on touch devices
+   (and is unverifiable in headless Chrome, where it never matches). */
 .text-link:hover {
   text-decoration: underline;
 }

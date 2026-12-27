@@ -41,7 +41,7 @@ export function MatchExplanation({ match }) {
           {match.sourcePostIds.map((id) => (
             <Link
               key={id}
-              className="text-link"
+              className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
               to={`/student-posts#post-${id}`}
             >
               Post #{id}{" "}

@@ -119,7 +119,7 @@ export default function StudentPosts({ data, open }) {
                 {data.remote && <EvidenceFiles files={p.files} />}
                 <div className="border-t border-line pt-[17px] mt-5 flex justify-between">
                   <Link
-                    className="text-link"
+                    className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                     to={p.isOwn ? "/profile" : `/people/${p.authorId}`}
                     state={{ from: location.pathname + location.search }}
                   >
@@ -127,7 +127,7 @@ export default function StudentPosts({ data, open }) {
                   </Link>
                   {data.remote && !p.isOwn && (
                     <button
-                       className="text-link"
+                       className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                       onClick={() =>
                         open("report", {
                           entity_type: "post",
@@ -140,7 +140,7 @@ export default function StudentPosts({ data, open }) {
                     </button>
                   )}
                   {p.isOwn && (
-                    <Link className="text-link" to="/posts">
+                    <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/posts">
                       Edit post
                     </Link>
                   )}
@@ -150,7 +150,7 @@ export default function StudentPosts({ data, open }) {
             {!filtered.length && (
               <Empty title="No matching posts">
                 <button
-                   className="text-link"
+                   className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                   onClick={() => {
                     setParams({});
                   }}

@@ -58,7 +58,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
           <div>
             <strong>{s.skill}</strong>
             <p>
-              <Link className="text-link" to={`/posts#post-${s.post.id}`}>
+              <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to={`/posts#post-${s.post.id}`}>
                 {s.post.title}
               </Link>
             </p>
@@ -102,7 +102,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
             )}
           </div>
           <div className="button-row">
-            <button  className="text-link" onClick={() => save(s, "Dismissed")}>
+            <button  className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" onClick={() => save(s, "Dismissed")}>
               Dismiss
             </button>
             <Button
@@ -133,7 +133,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
                 </p>
               </div>
               <button
-                 className="text-link"
+                 className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                 onClick={() => save(s, "Dismissed")}
               >
                 Remove update

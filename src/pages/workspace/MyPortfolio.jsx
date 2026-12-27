@@ -38,7 +38,7 @@ export default function MyPortfolio({ data }) {
                 href={p.url}
                 target="_blank"
                 rel="noreferrer"
-                className="text-link"
+                className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
               >
                 Repository / demo <ExternalLink size={15} />
               </a>

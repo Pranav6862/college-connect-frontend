@@ -81,7 +81,7 @@ export default function StudentSkillGaps({ data, open }) {
                     {" "}
                     ·{" "}
                     <Link
-                      className="text-link"
+                      className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                       to={`/posts#post-${row.evidence[0].id}`}
                     >
                       View activity evidence
@@ -140,7 +140,7 @@ export default function StudentSkillGaps({ data, open }) {
                 ) : (
                   <p>
                     No matching help offers.{" "}
-                    <Link className="text-link" to="/skills">
+                    <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/skills">
                       Request help <ArrowUpRight size={13} />
                     </Link>
                   </p>
@@ -148,7 +148,7 @@ export default function StudentSkillGaps({ data, open }) {
               </div>
             );
           })}
-          <Link className="text-link" to="/skills">
+          <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/skills">
             Explore Skill Exchange <ArrowUpRight size={15} />
           </Link>
         </section>
@@ -175,7 +175,7 @@ export default function StudentSkillGaps({ data, open }) {
               (data.remote ? gaps.workshops.some((workshop) => workshop.id === w.id) : w.status !== "Cancelled") &&
               develop.some((row) => mentionsSkill(w.skills, row.skill)),
           ) && <p>No matching workshops currently listed.</p>}
-          <Link className="text-link" to="/workshops">
+          <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/workshops">
             All workshops <ArrowUpRight size={15} />
           </Link>
         </section>

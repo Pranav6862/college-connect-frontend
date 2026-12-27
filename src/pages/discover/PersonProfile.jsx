@@ -67,7 +67,7 @@ export default function PersonProfile({ data, open }) {
         <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
           <h2>Project interests</h2>
           <p>Open to complementary teammates and practical campus projects.</p>
-          <Link to="/projects" className="text-link">
+          <Link to="/projects" className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]">
             Explore shared opportunities <ArrowUpRight size={15} />
           </Link>
         </section>

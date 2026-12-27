@@ -90,7 +90,7 @@ export default function ExploreProjects({ data, open }) {
             )}
           </select>
           <button
-             className="text-link"
+             className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
             onClick={() => {
               setParams({});
             }}

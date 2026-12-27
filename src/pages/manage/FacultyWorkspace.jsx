@@ -94,7 +94,7 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
             <div key={p.id}>
               <ProjectCard project={p} />
               <div className="flex items-center justify-between gap-3 mt-[14px]">
-                <Link className="text-link" to="/faculty/applicants">
+                <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/faculty/applicants">
                   Review applicants <ArrowRight size={15} />
                 </Link>
                 {p.status !== "Completed" && (
@@ -107,7 +107,7 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
                 )}
                 {data.requirements.some((x) => x.id === p.id) && (
                   <button
-                     className="text-link"
+                     className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                     onClick={() => {
                       update(
                         "requirements",

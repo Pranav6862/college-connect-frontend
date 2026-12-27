@@ -72,7 +72,7 @@ export default function Notifications({ items, update, saving, dismissKey }) {
               {unread > 0 && <CountBadge>{unread}</CountBadge>}
             </h3>
             <button
-               className="text-link"
+               className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
               disabled={!unread || saving}
               onClick={() => {
                 const result = update("notifications", (current) =>

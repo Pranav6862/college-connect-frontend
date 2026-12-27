@@ -59,10 +59,8 @@ button:focus-visible {
   border-radius: 8px;
   transition: background var(--t-fast);
 }
-.text-link {
-  font-size: var(--fs-12);
-  color: var(--green);
-}
+/* .text-link copy migrated with the styles.css base (Phase 3F); utilities
+   at the sites replicate it (14px / var(--green)). */
 /* Distinct, quiet forest-green navigation. */
 .workspace-v2 .sidebar {
   width: var(--sidebar-width);

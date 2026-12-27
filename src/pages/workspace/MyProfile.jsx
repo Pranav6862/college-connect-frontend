@@ -154,7 +154,7 @@ export default function MyProfile({ data, update, notify }) {
                 href={p.portfolio}
                 target="_blank"
                 rel="noreferrer"
-                className="text-link"
+                className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
               >
                 Portfolio <ExternalLink size={15} />
               </a>
@@ -226,7 +226,7 @@ export default function MyProfile({ data, update, notify }) {
                       {member?.role || t.role} ·{" "}
                       {member?.contribution || "Contribution not recorded"}
                     </p>
-                    <Link className="text-link" to="/teams?tab=completed">
+                    <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/teams?tab=completed">
                       View participation record
                     </Link>
                   </div>

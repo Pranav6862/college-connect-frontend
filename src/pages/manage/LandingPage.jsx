@@ -83,7 +83,7 @@ export default function LandingPage() {
         <Eyebrow>STUDENT SHOWCASE</Eyebrow>
         <h2>A more accessible campus map</h2>
         <p>A keyboard-friendly campus map built with React and CSS.</p>
-        <Link className="text-link" to="/portfolio">
+        <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/portfolio">
           Explore student work <ArrowRight size={16} />
         </Link>
       </section>

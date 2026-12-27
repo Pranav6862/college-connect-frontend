@@ -246,7 +246,7 @@ export default function SkillGaps({ data, open }) {
       ) : (
         <Empty title="No matching skill gaps">
           <button
-             className="text-link"
+             className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
             onClick={() => {
               setQ("");
               setFilter("All requested skills");

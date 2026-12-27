@@ -96,7 +96,7 @@ export default function Workshops({ data, update, open, role, notify }) {
                   {status === "Scheduled" && (
                     <>
                       <button
-                        className="text-link"
+                        className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                         onClick={() => setCancel(w)}
                       >
                         Cancel workshop

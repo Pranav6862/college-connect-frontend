@@ -99,7 +99,7 @@ export default function MyTeams({ data, open }) {
       ))}
       {!teams.length && (
         <Empty title="No teams here yet">
-          <Link to="/projects" className="text-link">
+          <Link to="/projects" className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]">
             Explore Projects
           </Link>
         </Empty>

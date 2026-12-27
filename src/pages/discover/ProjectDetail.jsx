@@ -169,7 +169,7 @@ export default function ProjectDetail({ data, open }) {
       </div>
       {data.remote && (
         <button
-           className="text-link"
+           className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
           onClick={() =>
             open("report", { entity_type: "project", id: p.id, title: p.title })
           }

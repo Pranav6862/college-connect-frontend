@@ -10,7 +10,7 @@ export default function TopicSuggestions({ source }) {
     <>
       <button
         type="button"
-         className="text-link"
+         className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
         disabled={busy}
         onClick={async (e) => {
           const form = e.currentTarget.form;

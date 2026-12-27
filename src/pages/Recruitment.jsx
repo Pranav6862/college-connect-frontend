@@ -106,12 +106,12 @@ export default function Recruitment({
                   </Button>
                 )}
                 {p.status !== "Completed" && (
-                  <button  className="text-link" onClick={() => setRemoving(p)}>
+                  <button  className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" onClick={() => setRemoving(p)}>
                     Remove project
                   </button>
                 )}
                 <button
-                   className="text-link"
+                   className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                   disabled={p.status === "Completed"}
                   onClick={() => {
                     update(
@@ -192,7 +192,7 @@ export default function Recruitment({
         })
       ) : (
         <Empty title="No sent invitations">
-          <Link className="text-link" to="/teammates">
+          <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/teammates">
             Find Teammates <ArrowRight size={15} />
           </Link>
         </Empty>

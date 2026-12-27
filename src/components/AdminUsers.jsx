@@ -110,7 +110,7 @@ export default function AdminUsers({ data, update, notify }) {
                   <div className="table-empty">
                     <strong>No matching users</strong>
                     <p>Try a different name or email.</p>
-                    <button className="text-link" onClick={() => setQuery("")}>
+                    <button className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" onClick={() => setQuery("")}>
                       Clear search
                     </button>
                   </div>

@@ -125,3 +125,14 @@ fix before committing.
   unlayered rules — probe-confirmed at mobile). Probe6 (9 jobs) identical.
   Screenshots vs 3D set: 45/48 exact 0%; `mobile-welcome` 0.58% proven
   same-code jitter (re-shots of identical code differ 2.89% there).
+- **3F text-link:** base box to utilities at 40 sites, both sheets' bases
+  deleted, marker retained for 8 contextual overrides (all unlayered, still
+  winning). Two cascade lessons: (1) workspace.css has a GLOBAL unlayered
+  `button,a,input,textarea,select{transition: background-color/border-color/
+  box-shadow .15s}` — layered transition utilities lose to it, so the
+  transition utilities carry `!` (ErrorText precedent). (2) Tailwind v4's
+  `hover:` variant is `@media (hover:hover)`-gated; headless Chrome reports
+  hover:none so it is unverifiable here and would change touch behaviour —
+  the `.text-link:hover` underline rule is therefore retained in styles.css.
+  Probe7 (8 jobs incl. hover): identical. Screenshots vs 3E set: 44/48
+  exact 0%, rest known artwork/jitter family.
