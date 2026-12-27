@@ -45,7 +45,7 @@ export default function DashboardHero({ name, open }) {
           <span className="workspace-label">
             <span /> YOUR CAMPUS WORKSPACE
           </span>
-          <span className="date-label">
+          <span className="text-[11px] text-[#90978a] font-medium tracking-[1.2px] block mb-[11px]">
             {new Intl.DateTimeFormat("en", {
               weekday: "long",
               month: "short",
@@ -63,7 +63,7 @@ export default function DashboardHero({ name, open }) {
               Good ideas start with the right people.
             </p>
           </div>
-          <div className="heading-actions home-create-actions">
+          <div className="inline-flex items-center gap-[10px] home-create-actions">
             <Button  variant="secondary" onClick={() => open("requirement")}>
               <Users size={16} />
               Post a Project Requirement

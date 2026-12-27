@@ -316,15 +316,8 @@
   align-items: center;
   gap: 20px;
 }
-.semester {
-  font-size: var(--fs-10);
-  color: #91978c;
-}
-.topbar-divider {
-  height: 19px;
-  width: 1px;
-  background: var(--border);
-}
+
+
 .notification-button {
   position: relative;
   color: #747d6d;
@@ -382,13 +375,7 @@ main {
   justify-content: space-between;
   margin-bottom: 28px;
 }
-.date-label {
-  font-size: var(--fs-9);
-  color: #90978a;
-  font-weight: 500;
-  letter-spacing: 1.2px;
-  margin: 0 0 11px;
-}
+
 .dashboard-heading h1 {
   font-size: 28px;
 }
@@ -849,9 +836,7 @@ main {
   margin-top: 2px;
   letter-spacing: 1px;
 }
-.workshop-info {
-  padding-top: 1px;
-}
+
 .workshop-info .eyebrow {
   font-size: var(--fs-7);
   letter-spacing: 0.8px;
@@ -913,11 +898,7 @@ main {
   align-items: center;
   margin-bottom: 32px;
 }
-.heading-actions {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
+
 .filter-panel {
   background: white;
   padding: 16px;
