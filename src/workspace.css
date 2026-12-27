@@ -369,12 +369,8 @@ main {
   font-size: var(--fs-9);
 }
 /* card-foot copy migrated with the styles.css base to utilities (Phase 3P). */
-/* Phase 3K: .explore-grid migrated to utilities at its sites; this shared
-   base rule narrowed to .project-grid only (Dashboard migrates later). */
-.project-grid {
-  gap: 16px;
-  align-items: stretch;
-}
+/* Phase 3W2-followup: .project-grid base migrated to utilities in
+   Dashboard.jsx with .explore-grid (3K); marker dropped (no descendants). */
 /* Phase 3C: workspace .filter-panel box migrated with the styles.css base to utilities at usage sites. */
 .search-field input {
   font-size: var(--fs-13);
@@ -894,7 +890,6 @@ td select {
   .workspace p {
     font-size: var(--fs-11);
   }
-  .project-grid,
   .explore-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 17px;

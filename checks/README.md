@@ -325,3 +325,16 @@ fix before committing.
   classed and screenshot-exact). Probe28 shell parts still 0 diffs (except
   the 3W2 sidebar@1500 restoration); shots vs 3W2 43/48 exact, jitter family
   only. Baseline saved as /tmp/phase4-shots.
+- **Post-Phase-4 fixes (merge-readiness, no conflict with main):** (1) Removed
+  stray `sr-only` from the skill-gaps table `<section>` in SkillGaps.jsx (same
+  fix as main's f552ff9; the class was meant only for the "Actions" header
+  span). The faculty skill-gaps table now renders — faculty-skill-gaps shots
+  intentionally differ (taller pages); new baseline /tmp/phase4fix-shots.
+  (2) `.project-grid` (last score-20 candidate from the parallel main audit)
+  migrated to utilities in Dashboard.jsx; merged winners probed (probe31,
+  4 widths, 0 diffs): base 2-col/gap-16px/stretch + workspace ≤700px
+  1-col/gap-17px transcribed as an inclusive media variant; dead styles.css
+  ≤700px gap-12px copy and both duplicate grouped ≤390/≤700 copies deleted
+  (explore-grid twin keeps its workspace ≤700px rule). Shots vs Phase 4:
+  exact everywhere except the intentional faculty-skill-gaps change and the
+  jitter family.

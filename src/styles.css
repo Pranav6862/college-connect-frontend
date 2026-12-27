@@ -245,11 +245,9 @@ main {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
+/* Phase 3W2-followup: .project-grid migrated to utilities in Dashboard.jsx
+   (merged winners probed; ws <=700px 1-col/gap-17px copy transcribed).
+   The styles.css <=700px gap-12px copy was dead under the later ws sheet. */
 /* project-card base migrated to utilities in UI.jsx ProjectCard (Phase 3P);
    marker + descendants/contextual/media rules retained. */
 .project-card:hover {
@@ -967,9 +965,6 @@ td select {
   .dashboard-search input {
     font-size: var(--fs-10);
   }
-  .project-grid {
-    gap: 12px;
-  }
   /* Phase 3P: dead declarations deleted — workspace.css bases (later
      sheet) always overrode these; utilities in UI.jsx now replicate the
      workspace winners. Verified by multi-width computed-style probe. */
@@ -1141,10 +1136,6 @@ td select {
   .dashboard-heading h1 {
     font-size: var(--fs-21);
   }
-  .project-grid,
-  .explore-grid {
-    grid-template-columns: 1fr;
-  }
   .summary {
     min-height: 0;
   }
@@ -1258,10 +1249,6 @@ td select {
   /* Phase 3P: dead declarations deleted — workspace.css bases (later
      sheet) always overrode these; utilities in UI.jsx now replicate the
      workspace winners. Verified by multi-width computed-style probe. */
-  .project-grid,
-  .explore-grid {
-    grid-template-columns: 1fr;
-  }
   .summary {
     min-height: 0;
   }

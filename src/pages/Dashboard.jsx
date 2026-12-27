@@ -117,7 +117,7 @@ export default function Dashboard({ data, open }) {
                 <Sparkles size={15} /> Curated project preview{" "}
                 <Link to="/profile">Edit profile</Link>
               </div>
-              <div className="project-grid">
+              <div className="grid grid-cols-2 gap-[16px] items-stretch [@media(max-width:700px)]:grid-cols-[minmax(0,1fr)] [@media(max-width:700px)]:gap-[17px]">
                 {projects.slice(0, 2).map((p) => (
                   <ProjectCard key={p.id} project={p} />
                 ))}
