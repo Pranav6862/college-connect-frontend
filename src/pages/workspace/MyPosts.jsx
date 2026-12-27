@@ -36,8 +36,9 @@ export default function MyPosts({ data, open, update, notify }) {
           Recruit teammates instead <ArrowUpRight size={14} />
         </Link>
       </div>
-      <div className="tabs">
+      <div className="flex gap-[24px] border-b border-line mb-[24px] pb-0">
         <select
+          className="mb-[15px]"
           aria-label="Post category"
           value={cat}
           onChange={(e) => setCat(e.target.value)}

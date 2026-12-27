@@ -19,7 +19,7 @@ export default function MyTeams({ data, open }) {
     <>
       <Heading title="My Teams" />
       <Tabs value={active} onValueChange={setTabKey}>
-        <TabsList className="tabs">
+        <TabsList>
           {[
             { value: "current", label: "Current teams" },
             { value: "completed", label: "Completed Projects" },
@@ -27,7 +27,6 @@ export default function MyTeams({ data, open }) {
             <TabsTrigger
               key={t.value}
               value={t.value}
-              className={t.value === active ? "active" : ""}
             >
               {t.label}
             </TabsTrigger>

@@ -25,16 +25,14 @@ export default function SkillExchange({ data, open, update, notify }) {
         </Button>
       </Heading>
       <Tabs value={tab} onValueChange={setTab}>
-        <TabsList className="tabs">
+        <TabsList>
           <TabsTrigger
             value="discover"
-            className={tab === "discover" ? "active" : ""}
           >
             Discover exchanges
           </TabsTrigger>
           <TabsTrigger
             value="requests"
-            className={tab === "requests" ? "active" : ""}
           >
             Connection requests{" "}
             <CountBadge>{(data.connections || []).length}</CountBadge>

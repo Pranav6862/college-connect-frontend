@@ -111,3 +111,11 @@ fix before committing.
   all computed values identical. Screenshots vs 3B set: 45/48 exact 0%;
   remaining 3 are the known artwork/jitter family (desktop-account
   2.33%, desktop-home 0.10%, mobile-account 0.01%).
+- **3D tabs:** `.tabs` list/trigger boxes baked as defaults into the shared
+  `ui/tabs.jsx` components; per-page conditional `active` classes removed —
+  active styling now comes from Radix `data-state="active"` variants.
+  MyPosts' plain `.tabs` div + select got utilities directly. The whole
+  `.tabs` CSS block (styles.css only) deleted. Probe5 (8 jobs): container,
+  active/inactive triggers, select all identical. Caught en route:
+  `--fs-13` is 15px, not 13px. Screenshots vs 3C set: 45/48 exact 0%
+  (rest = known artwork/jitter family).

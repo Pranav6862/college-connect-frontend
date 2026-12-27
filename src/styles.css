@@ -1096,30 +1096,8 @@ main {
 .activity-link h3 {
   margin: 0 0 5px;
 }
-.tabs {
-  display: flex;
-  gap: 24px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 24px;
-  padding-bottom: 0;
-}
-.tabs > button {
-  padding: 4px 2px 14px;
-  color: var(--muted);
-  font-size: var(--fs-13);
-  border-bottom: 2px solid transparent;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.tabs > button.active {
-  border-color: var(--green);
-  color: var(--green);
-  font-weight: 600;
-}
-.tabs > select {
-  margin-bottom: 15px;
-}
+/* .tabs migrated to ui/tabs.jsx defaults (Phase 3D); the MyPosts select
+   keeps its 15px bottom margin via a utility there. */
 .post h2 {
   margin-top: 17px !important;
   font-size: var(--fs-21);

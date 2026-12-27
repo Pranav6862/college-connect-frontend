@@ -35,7 +35,7 @@ export default function Recruitment({
         </Button>
       </Heading>
       <Tabs value={active} onValueChange={setTabKey}>
-        <TabsList className="tabs">
+        <TabsList>
           {[
             { value: "requirements", label: "My Requirements" },
             { value: "sent", label: "Sent Invitations" },
@@ -43,7 +43,6 @@ export default function Recruitment({
             <TabsTrigger
               key={t.value}
               value={t.value}
-              className={t.value === active ? "active" : ""}
             >
               {t.label}
               <CountBadge>

@@ -17,7 +17,7 @@ export default function MyApplications({ data, update, notify, pending = false }
     <>
       <Heading title="Applications & Invitations" />
       <Tabs value={active} onValueChange={setTabKey}>
-        <TabsList className="tabs">
+        <TabsList>
           {[
             { value: "applications", label: "Applications" },
             { value: "invitations", label: "Invitations" },
@@ -25,7 +25,6 @@ export default function MyApplications({ data, update, notify, pending = false }
             <TabsTrigger
               key={x.value}
               value={x.value}
-              className={x.value === active ? "active" : ""}
             >
               {x.label}{" "}
               <CountBadge>
