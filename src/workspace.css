@@ -398,14 +398,10 @@ main {
 .workspace-shortcuts > a > svg {
   color: #79906b;
 }
-.dashboard-columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 285px;
-  gap: 28px;
-}
-.main-column > section + section {
-  margin-top: 32px;
-}
+/* Phase 3R2: dashboard sections under the hero migrated to utilities in
+   pages/Dashboard.jsx (merged winners probed at 8 widths); markers retained
+   for descendant/media rules, which still win at their widths. */
+/* Phase 3R2: dead .main-column rule deleted — no element carries the class (sections use mt-6 utilities). */
 /* Phase 3A: workspace .section-heading override (margin-bottom 16px) migrated with the styles.css base to utilities — see usage sites. h2/link rules below retained. */
 .section-heading h2 {
   font-size: var(--fs-17);
@@ -414,20 +410,7 @@ main {
   color: #3d643b;
   font-size: var(--fs-11);
 }
-.home-workspace {
-  margin-bottom: 24px;
-}
-.workspace {
-  padding: 20px;
-  background: #fff;
-  border-radius: 12px;
-  border-left: 3px solid #759b58;
-}
-.workspace-icon {
-  background: #e8efdc;
-  color: #57753c;
-  border-radius: 8px;
-}
+/* Phase 3R2: dead .workspace-icon rule deleted — class unused in JSX. */
 .workspace strong {
   font-size: var(--fs-14);
 }
@@ -439,11 +422,6 @@ main {
 .workspace div > span {
   color: #5d7053;
   font-size: var(--fs-10);
-}
-.recommend-note {
-  color: #5c764b;
-  font-size: var(--fs-11);
-  margin-bottom: 16px;
 }
 .recommendations-placeholder {
   display: flex;
@@ -592,10 +570,6 @@ main {
   border-radius: 12px;
   margin-bottom: 28px;
 }
-.attention-panel {
-  border-color: var(--border);
-  background: #fff;
-}
 .attention-panel > .section-heading {
   padding: 20px;
   border-color: var(--border);
@@ -603,17 +577,7 @@ main {
 .attention-panel h2 {
   font-size: var(--fs-14);
 }
-.attention-item {
-  padding: 20px;
-}
-.attention-type {
-  font-size: var(--fs-10);
-  color: #836f3f;
-}
-.tiny-icon {
-  background: #eee6ce;
-  color: #836f3f;
-}
+/* Phase 3R2: dead .attention-type/.tiny-icon rules deleted — classes unused in JSX (utilities at the sites). */
 .attention-item > strong {
   font-size: var(--fs-15);
   line-height: 1.5;
@@ -635,11 +599,6 @@ main {
   color: #7c6632;
   background: #eee5cc;
 }
-.application-note {
-  padding: 20px 20px;
-  color: #8c825f;
-  border-color: var(--border);
-}
 .application-note strong {
   color: #6c654d;
   font-size: var(--fs-12);
@@ -647,13 +606,6 @@ main {
 .application-note div span {
   color: #79715b;
   font-size: var(--fs-10);
-}
-.attention-clear {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  padding: 20px;
-  color: #64764c;
 }
 .attention-clear strong {
   font-size: var(--fs-12);
@@ -665,26 +617,11 @@ main {
 .attention-clear > svg {
   width: 19px;
 }
-.workshop-panel {
-  background: #fff;
-  padding: 20px;
-  /* Same rhythm as the post and teammate lists directly above it: identity on
-     the left, the action on the right. It used to put the action on its own
-     line under a full-width divider — the only list on the page that did. */
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  column-gap: 12px;
-  align-items: start;
-}
 .workshop-panel > .section-heading {
   grid-column: 1 / -1;
 }
 .workshop-panel h2 {
   font-size: var(--fs-14);
-}
-.workshop-info {
-  grid-row: 2;
-  grid-column: 2;
 }
 .workshop-info h3 {
   font-size: var(--fs-14);
@@ -701,16 +638,6 @@ main {
   font-size: var(--fs-12);
   margin-bottom: 0;
 }
-.workshop-date {
-  grid-row: 2;
-  grid-column: 1;
-  float: none;
-  margin: 0;
-  align-self: start;
-  background: #eef3e4;
-  border: 0;
-  color: #5d7342;
-}
 .workshop-date span {
   font-size: var(--fs-10);
 }
@@ -723,12 +650,6 @@ main {
   padding-top: 0;
   font-size: var(--fs-12);
   white-space: nowrap;
-}
-.dashboard-post-list {
-  background: #fff;
-  border-radius: 12px;
-  border-color: var(--border);
-  padding: 0 18px;
 }
 .dashboard-post-list > a {
   padding: 16px 0;
@@ -1216,7 +1137,6 @@ td select {
     font-size: var(--fs-11);
   }
   .workspace {
-    padding: 16px;
     gap: 12px;
   }
   .workspace strong {

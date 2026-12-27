@@ -231,3 +231,12 @@ fix before committing.
   (First pass missed the subtitle <p> margin-bottom — the deleted base's
   `margin: 10px 0 0` had zeroed the UA 1em; restored with mb-0, verified by
   element-rect comparison against a pre-3R worktree.)
+- **3R2 Dashboard sections:** dashboard-columns/home-workspace/workspace/
+  stack/recommend-note/dashboard-post-list/attention-panel/attention-item/
+  application-note/attention-clear(workshop mechanical)/workshop-panel/
+  workshop-date/workshop-info/home-attention-links to utilities in
+  pages/Dashboard.jsx. Split bases merged via 8-width probe; several dead
+  styles copies deleted (recommend-note base/media, dashboard-columns
+  min-1450/≤1150 media, ≤700 attention paddings, workspace ≤700 padding).
+  Dead .main-column/.workspace-icon/.attention-type/.tiny-icon rules
+  deleted (classes unused in JSX). 0 probe diffs; vs 3R: 44/48 exact 0%.

@@ -32,7 +32,7 @@ export default function Dashboard({ data, open }) {
     <>
       <DashboardHero name={data.profile.name} open={open} />
       {(pendingInvites > 0 || pendingApplications > 0) && (
-        <div className="home-attention-links">
+        <div className="home-attention-links hidden">
           {pendingInvites > 0 && (
             <Link to="/applications?tab=invitations">
               <span className="bg-[#f2eee0] text-[#b3995e] px-[5px] py-[2px] text-[11px] rounded-[4px]">{pendingInvites}</span>{" "}
@@ -51,9 +51,9 @@ export default function Dashboard({ data, open }) {
           )}
         </div>
       )}
-      <div className="dashboard-columns">
+      <div className="dashboard-columns grid grid-cols-[minmax(0,1fr)_285px] gap-[28px]">
         <div className="min-w-0">
-          <section className="team-section home-workspace">
+          <section className="team-section home-workspace mb-[24px]">
             <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>Your workspace</h2>
               <Link to="/teams">
@@ -61,7 +61,7 @@ export default function Dashboard({ data, open }) {
               </Link>
             </div>
             {currentTeam ? (
-              <div className="workspace">
+              <div className="workspace flex items-center gap-[12px] p-[20px] bg-[#eef3ea] border border-line rounded-[12px] transition-[border-color,box-shadow] duration-[180ms] ease-[ease]">
                 <div className="bg-[#edf0e7] text-[#899872] rounded-lg flex p-[10px]">
                   <BookIcon />
                 </div>
@@ -70,7 +70,7 @@ export default function Dashboard({ data, open }) {
                   <p>{currentTeam.activity}</p>
                   <span>{currentTeam.date}</span>
                 </div>
-                <div className="stack">
+                <div className="stack flex ml-auto pl-[6px]">
                   {currentTeam.members.slice(0, 3).map((name) => (
                     <Avatar
                       key={name}
@@ -87,7 +87,7 @@ export default function Dashboard({ data, open }) {
                 </Link>
               </div>
             ) : (
-              <div className="workspace">
+              <div className="workspace flex items-center gap-[12px] p-[20px] bg-[#eef3ea] border border-line rounded-[12px] transition-[border-color,box-shadow] duration-[180ms] ease-[ease]">
                 <Users size={20} />
                 <div>
                   <strong>No current team</strong>
@@ -113,7 +113,7 @@ export default function Dashboard({ data, open }) {
                   Explore all <ArrowRight size={15} />
                 </Link>
               </div>
-              <div className="recommend-note">
+              <div className="recommend-note flex items-center gap-[8px] text-[#5c764b] text-[13px] mb-[16px]">
                 <Sparkles size={15} /> Curated project preview{" "}
                 <Link to="/profile">Edit profile</Link>
               </div>
@@ -132,7 +132,7 @@ export default function Dashboard({ data, open }) {
                 View posts <ArrowRight size={15} />
               </Link>
             </div>
-            <div className="dashboard-post-list">
+            <div className="dashboard-post-list bg-white border border-line rounded-[12px] px-[18px] py-0">
               {communityPosts.slice(0, 2).map((post) => {
                 const author = people.find((x) => x.id === post.authorId) || {
                   name: post.authorName || "Campus member",
@@ -182,7 +182,7 @@ export default function Dashboard({ data, open }) {
           )}
         </div>
         <aside className="right-column">
-          <section className="attention-panel">
+          <section className="attention-panel border border-line bg-white rounded-[12px] overflow-hidden mb-[28px]">
             <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>Needs your attention</h2>
               <span className="bg-[#f2eee0] text-[#b3995e] px-[5px] py-[2px] text-[11px] rounded-[4px]">
@@ -195,7 +195,7 @@ export default function Dashboard({ data, open }) {
               .filter((x) => x.status === "Pending")
               .slice(0, 1)
               .map((x) => (
-                <div className="attention-item" key={x.id}>
+                <div className="attention-item p-[20px]" key={x.id}>
                   <div className="flex items-center gap-2 text-[10px] tracking-[0.6px] text-[#8a7845] mb-[13px]">
                     <span className="inline-flex bg-[#f7f4e9] p-[5px] rounded-[4px]">
                       <Users size={15} />
@@ -212,7 +212,7 @@ export default function Dashboard({ data, open }) {
                 </div>
               ))}
             {pendingApplications > 0 ? (
-              <Link to="/applications" className="application-note">
+              <Link to="/applications" className="application-note flex items-center gap-[8px] p-[20px] border-t border-line text-[#8c825f]">
                 <Clock size={18} />
                 <div>
                   <strong>
@@ -229,7 +229,7 @@ export default function Dashboard({ data, open }) {
                 <ChevronRight size={16} />
               </Link>
             ) : (
-              <div className="attention-clear">
+              <div className="attention-clear flex gap-[10px] items-start p-[20px] text-[#64764c]">
                 <CheckCircleIcon />
                 <div>
                   <strong>
@@ -246,12 +246,12 @@ export default function Dashboard({ data, open }) {
               </div>
             )}
           </section>
-          <section className="workshop-panel">
+          <section className="workshop-panel grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-[12px] items-start bg-white p-[20px] rounded-[12px]">
             <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>On campus</h2>
               <CalendarDays size={17} />
             </div>
-            <div className="workshop-date">
+            <div className="workshop-date flex flex-col text-center bg-[#eef3e4] border-0 rounded-[4px] p-[8px_10px] m-0 text-[#5d7342] [grid-row:2] [grid-column:1] self-start">
               <strong>
                 {data.remote
                   ? data.workshops[0]?.date?.slice(8, 10) || "—"
@@ -263,7 +263,7 @@ export default function Dashboard({ data, open }) {
                   : "NOV"}
               </span>
             </div>
-            <div className="workshop-info">
+            <div className="workshop-info [grid-row:2] [grid-column:2] pt-[1px]">
               <Eyebrow>WORKSHOP</Eyebrow>
               <h3>
                 {data.workshops[0]?.title ||

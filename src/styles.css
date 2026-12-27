@@ -367,11 +367,7 @@ main {
   color: #a4ab9c;
   font-size: var(--fs-13);
 }
-.dashboard-columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 283px;
-  gap: 24px;
-}
+/* Phase 3R2: styles.css .dashboard-columns base deleted with its workspace copy; utilities carry the merged (workspace) winners. */
 /* Phase 3A: .section-heading base flex box migrated to Tailwind utilities at every usage site (marker class retained for h2/link descendant rules below and in workspace.css). */
 .section-heading h2 {
   display: flex;
@@ -389,14 +385,7 @@ main {
   color: #728063;
   white-space: nowrap;
 }
-.recommend-note {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--fs-10);
-  color: #6d765f;
-  margin: -6px 0 18px;
-}
+/* Phase 3R2: styles.css .recommend-note base deleted; display/align/gap folded into the Dashboard utilities, the rest was overridden by the workspace copy. */
 .recommend-note > svg {
   color: #8b9878;
 }
@@ -539,15 +528,7 @@ main {
   gap: 6px;
   margin-top: 16px;
 }
-.workspace {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
+/* Phase 3R2: styles.css .workspace base deleted; display/align/gap folded into the Dashboard utilities, the rest was overridden by .home-workspace .workspace. */
 .workspace strong {
   font-size: var(--fs-11);
 }
@@ -559,11 +540,6 @@ main {
   font-size: var(--fs-9);
   color: #a3aa99;
 }
-.stack {
-  display: flex;
-  margin-left: auto;
-  padding-left: 6px;
-}
 .stack .avatar {
   margin-left: -6px;
   border: 2px solid white;
@@ -574,12 +550,6 @@ main {
 .right-column section {
   margin-bottom: 24px;
 }
-.attention-panel {
-  border: 1px solid var(--border);
-  background: #fff;
-  border-radius: 8px;
-  overflow: hidden;
-}
 .attention-panel > .section-heading {
   padding: 16px;
   margin: 0;
@@ -587,9 +557,6 @@ main {
 }
 .attention-panel h2 {
   font-size: var(--fs-12);
-}
-.attention-item {
-  padding: 16px;
 }
 .attention-item > strong {
   display: block;
@@ -608,14 +575,6 @@ main {
   min-height: 34px;
   padding: 8px;
   justify-content: space-between;
-}
-.application-note {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 16px;
-  border-top: 1px solid var(--border);
-  color: #a5af96;
 }
 .application-note div {
   flex: 1;
@@ -690,12 +649,6 @@ main {
   gap: 3px;
   align-items: center;
 }
-.workshop-panel {
-  background: var(--surface-soft);
-  border-radius: 12px;
-  padding: 18px;
-  display: flow-root;
-}
 .workshop-panel .section-heading {
   color: #a1ad90;
 }
@@ -703,18 +656,6 @@ main {
   font-size: var(--fs-13);
   color: var(--muted);
   font-weight: 600;
-}
-.workshop-date {
-  float: left;
-  display: flex;
-  flex-direction: column;
-  text-align: center;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: #f8faf3;
-  padding: 8px 10px;
-  margin: 0 11px 14px 0;
-  color: #899a6f;
 }
 .workshop-date strong {
   font-size: var(--fs-20);
@@ -724,9 +665,6 @@ main {
   font-size: var(--fs-8);
   margin-top: 2px;
   letter-spacing: 1px;
-}
-.workshop-info {
-  padding-top: 1px;
 }
 .workshop-info .eyebrow {
   font-size: var(--fs-7);
@@ -1202,10 +1140,8 @@ td select {
   .topbar {
     padding: 0 48px;
   }
-  .dashboard-columns {
-    grid-template-columns: minmax(0, 1fr) 315px;
-    gap: 30px;
-  }
+  /* Phase 3R2: dead copy deleted — workspace base (later sheet) always
+     overrode it; deleting that base would have un-deadened this rule. */
   /* Phase 3P: dead declarations deleted — workspace.css bases (later
      sheet) always overrode these; utilities in UI.jsx now replicate the
      workspace winners. Verified by multi-width computed-style probe. */
@@ -1285,10 +1221,8 @@ td select {
     font-size: var(--fs-11);
     padding: 11px;
   }
-  .dashboard-columns {
-    grid-template-columns: minmax(0, 1fr) 246px;
-    gap: 20px;
-  }
+  /* Phase 3R2: dead copy deleted — workspace base (later sheet) always
+     overrode it; deleting that base would have un-deadened this rule. */
   main {
     padding: 28px 25px 15px;
   }
@@ -1340,9 +1274,8 @@ td select {
   .wide-project div > span {
     font-size: var(--fs-8);
   }
-  .recommend-note {
-    font-size: var(--fs-9);
-  }
+  /* Phase 3R2: dead copy deleted — workspace base (later sheet) always
+     overrode it; deleting that base would have un-deadened this rule. */
   .page-heading h1 {
     font-size: 25px;
   }
@@ -1523,15 +1456,11 @@ td select {
   .attention-panel > .section-heading {
     padding: 15px 13px;
   }
-  .attention-item,
-  .application-note {
-    padding: 14px 13px;
-  }
+  /* Phase 3R2: dead <=700 padding deleted — workspace bases (20px) always overrode it. */
   .attention-item strong {
     font-size: var(--fs-11);
   }
-  .profile-panel,
-  .workshop-panel {
+  .profile-panel {
     padding: 16px 13px;
   }
   .profile-panel .section-heading {
@@ -1900,12 +1829,7 @@ td select {
   display: block;
   margin-top: 5px;
 }
-.dashboard-post-list {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0 17px;
-}
+/* Phase 3R2: styles.css dashboard-section bases deleted with their workspace copies; utilities in pages/Dashboard.jsx carry the merged winners (probed at 8 widths). */
 .dashboard-post-list > a {
   display: flex;
   gap: 12px;
@@ -2683,22 +2607,9 @@ td select {
 .sidebar-close {
   display: none;
 }
-.home-workspace {
-  margin: 0 0 24px;
-}
-.home-workspace .workspace {
-  background: var(--surface-soft);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
-  transition: border-color var(--t-normal), box-shadow var(--t-normal);
-}
 .home-workspace .workspace:hover {
   border-color: var(--border-strong);
   box-shadow: var(--shadow-sm);
-}
-.home-attention-links {
-  display: none;
 }
 /* Phase 3R: dead .home-create-actions gap refinement deleted (workspace 8px always won). */
 /* Phase 3R: dead .dashboard-heading gap refinement deleted (workspace 20px always won). */
