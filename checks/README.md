@@ -262,3 +262,10 @@ fix before committing.
   (only shadow-lg serialization diffs). Dead .modal-actions and
   .table-wrap rules deleted (unused). Markers retained for .modal
   descendants and <=700 media. Screenshots vs 3S set: jitter family only.
+- **3U checkbox-label + dead rules:** checkbox-label migrated at MyProfile
+  (profile-form context) and Forms dialog (modal context) with `!`
+  utilities where the retained grouped label rules compete; probed live at
+  both sites (0 diffs). Dead .greeting-dot/.eyebrow/.workshop-info .eyebrow
+  and contextual .state rules deleted (classes never emitted; the
+  .profile-header > button grouping narrowed, not deleted).
+  Screenshots vs 3T set: jitter family only.

@@ -339,9 +339,7 @@ main {
   letter-spacing: -0.02em;
   color: #1f3629;
 }
-.greeting-dot {
-  color: #6f8b4a;
-}
+/* Phase 3U: dead .greeting-dot/.eyebrow rules deleted (classes unused; Eyebrow component uses utilities). */
 .home-create-actions > .secondary {
   background: #f8faf3;
   border-color: var(--border);
@@ -549,10 +547,6 @@ main {
   font-size: var(--fs-14);
   line-height: 1.6;
 }
-.eyebrow {
-  color: #647b52;
-  font-size: var(--fs-10);
-}
 .right-column section {
   border-radius: 12px;
   margin-bottom: 28px;
@@ -613,10 +607,6 @@ main {
 }
 /* These labels were set at 7-9px against 12-14px on every neighbouring list,
    which is what made the panel read as cheap. */
-.workshop-info .eyebrow {
-  font-size: var(--fs-10);
-  margin-bottom: 6px;
-}
 .workshop-info p {
   font-size: var(--fs-12);
   margin-bottom: 0;

@@ -412,8 +412,9 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   <option value="want-to-learn">Want to learn</option>
                 </select>
               </label>
-              <label className="checkbox-label">
+              <label className="checkbox-label !flex-row items-start !font-normal leading-[1.6]">
                 <input
+                  className="!w-[16px] h-[16px] flex-shrink-0 mt-[2px] [accent-color:var(--green)]"
                   name="recommendationUse"
                   type="checkbox"
                   defaultChecked={item?.recommendationUse !== false}

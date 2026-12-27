@@ -97,8 +97,9 @@ export default function MyProfile({ data, update, notify }) {
             <Textarea name="bio" defaultValue={p.bio} />
           </label>
           <LinkEditor value={links} onChange={setLinks} />
-          <label className="checkbox-label">
+          <label className="checkbox-label !flex-row items-start !gap-[10px] !font-normal leading-[1.6] max-w-[60ch]">
             <input
+              className="!w-[16px] h-[16px] flex-shrink-0 mt-[2px] [accent-color:var(--green)]"
               type="checkbox"
               name="open_to_projects"
               checked={openToProjects}
