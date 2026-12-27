@@ -23,7 +23,7 @@ export default function MyPortfolio({ data }) {
       <div className="portfolio-grid">
         {data.posts.filter(isFeatured).map((p) => (
           <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] portfolio-card" key={p.id}>
-            <div className="portfolio-preview">
+            <div className="portfolio-preview flex h-[120px] flex-col items-center justify-center gap-[16px] bg-[#e8eedd] m-[-24px_-24px_20px] rounded-[8px_8px_0_0] text-[#6c8651]">
               <span>&lt;/&gt;</span>
               <strong>{p.title}</strong>
             </div>

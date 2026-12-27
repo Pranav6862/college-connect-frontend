@@ -310,16 +310,7 @@
   right: 7px;
   border: 1px solid #fff;
 }
-/* notification-popover base migrated to utilities (Phase 3M); marker + descendants/media retained. */.notification-entry {
-  display: block;
-  width: 100%;
-  padding: 12px 0;
-  text-align: left;
-  border-top: 1px solid var(--border);
-  font-size: var(--fs-12);
-  line-height: 1.6;
-}
-.notification-entry i {
+/* notification-popover base migrated to utilities (Phase 3M); marker + descendants/media retained. */.notification-entry i {
   display: inline-block;
   background: var(--green);
   height: 5px;
@@ -571,64 +562,7 @@ main {
   margin-top: 5px;
   color: #9da68f;
 }
-.profile-panel {
-  border-radius: 8px;
-  padding: 20px 17px;
-  background: #edf1e7;
-  border: 1px solid var(--border);
-}
-.profile-panel .section-heading {
-  margin-bottom: 9px;
-}
-.profile-panel h2 {
-  font-size: var(--fs-12);
-  max-width: 155px;
-  line-height: 1.6;
-}
-.profile-graphic {
-  color: #99aa7f;
-  background: #e2ead6;
-  border-radius: 50%;
-  padding: 8px;
-  display: inline-flex;
-}
-.profile-panel p {
-  font-size: var(--fs-10);
-  line-height: 1.6;
-  color: #8a957b;
-  margin-bottom: 14px;
-}
-.profile-panel .text-link {
-  font-size: var(--fs-10);
-  font-weight: 500;
-  color: #69834e;
-}
-.profile-progress {
-  height: 4px;
-  border-radius: 8px;
-  background: #dfe6d4;
-  margin-top: 20px;
-}
-.profile-progress span {
-  width: 67%;
-  height: 100%;
-  display: block;
-  background: #9eaf85;
-  border-radius: 8px;
-}
-.profile-checks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-  font-size: var(--fs-8);
-  color: #8c9a7a;
-}
-.profile-checks > span {
-  display: flex;
-  gap: 3px;
-  align-items: center;
-}
+/* Phase 3S: dead .profile-panel family rule deleted — no element uses these classes anywhere in the JSX. */
 .workshop-panel .section-heading {
   color: #a1ad90;
 }
@@ -941,18 +875,7 @@ main {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
-.portfolio-preview {
-  height: 160px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: #edf1e6;
-  margin: -24px -24px 20px;
-  border-radius: 8px 8px 0 0;
-  color: #788e63;
-  gap: 16px;
-}
+/* Phase 3S: styles.css .portfolio-preview/notification-entry bases deleted with their workspace copies; utilities carry the merged winners. */
 .portfolio-preview > span {
   font-family: monospace;
   font-size: 36px;
@@ -1143,18 +1066,13 @@ td select {
   .attention-panel h2 {
     font-size: var(--fs-14);
   }
-  .attention-item p,
-  .profile-panel p {
+  .attention-item p {
     font-size: var(--fs-12);
-  }
-  .profile-panel h2 {
-    font-size: var(--fs-14);
   }
   .workshop-info h3 {
     font-size: var(--fs-13);
   }
-  .workshop-panel,
-  .profile-panel {
+  .workshop-panel {
     padding: 20px;
   }
   .main-nav a {
@@ -1438,25 +1356,6 @@ td select {
   .attention-item strong {
     font-size: var(--fs-11);
   }
-  .profile-panel {
-    padding: 16px 13px;
-  }
-  .profile-panel .section-heading {
-    gap: 3px;
-  }
-  .profile-graphic {
-    padding: 5px;
-  }
-  .profile-panel h2 {
-    font-size: var(--fs-11);
-  }
-  .profile-panel p {
-    font-size: var(--fs-10);
-  }
-  .profile-checks {
-    font-size: var(--fs-7);
-    gap: 6px;
-  }
   .page-footer {
     font-size: var(--fs-8);
     gap: 16px;
@@ -1642,7 +1541,6 @@ td select {
 .attention-panel h2 {
   font-size: var(--fs-14);
 }
-.profile-panel .text-link,
 .workshop-panel > .text-link {
   font-size: var(--fs-12);
   color: #536e40;
@@ -1684,9 +1582,6 @@ td select {
 }
 .sidebar-bottom {
   padding-top: 25px;
-}
-.notification-entry {
-  min-height: 44px;
 }
 .dashboard-search:focus-within,
 .search-field:focus-within {
@@ -1747,9 +1642,6 @@ td select {
     grid-template-columns: 1fr;
   }
   .right-column .section-heading h2 {
-    font-size: var(--fs-14);
-  }
-  .profile-panel h2 {
     font-size: var(--fs-14);
   }
   .dashboard-heading .primary,

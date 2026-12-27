@@ -249,3 +249,10 @@ fix before committing.
   8-width probes on / and /projects/1, dead styles copies deleted
   (mini-skill base/refinement/media, member-recommendation ≤700 padding,
   person-mini ≤700 gap row axis). 0 probe diffs; vs 3R2: 45/48 exact 0%.
+- **3S Leftovers:** portfolio-preview, notification-entry and
+  recommendations-placeholder (mechanical, API-gated) bases to utilities;
+  dead .notification-count rule and the entire unused .profile-panel/
+  .profile-graphic/.profile-progress/.profile-checks family deleted from
+  styles.css (grouped selectors narrowed to their live partners).
+  LiveRecommendations placeholder verified mechanically. 0 probe diffs;
+  screenshots vs 3R3 set: 44+/48 exact (jitter family only).

@@ -423,13 +423,7 @@ main {
   color: #5d7053;
   font-size: var(--fs-10);
 }
-.recommendations-placeholder {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  padding: 24px 0 8px;
-  border-top: 1px solid var(--border);
-}
+/* Phase 3S: recommendations-placeholder/portfolio-preview/notification-entry bases migrated to utilities (markers retained for descendants/states/media); dead .notification-count rule deleted (unused). */
 .recommendations-placeholder > span {
   display: grid;
   place-items: center;
@@ -588,10 +582,6 @@ main {
   padding: 10px 12px;
   min-height: 38px;
 }
-.notification-count {
-  color: #7c6632;
-  background: #eee5cc;
-}
 .application-note strong {
   color: #6c654d;
   font-size: var(--fs-12);
@@ -716,11 +706,6 @@ main {
   background: #f4f8eb;
   color: #56723e;
 }
-.portfolio-preview {
-  height: 120px;
-  background: #e8eedd;
-  color: #6c8651;
-}
 .portfolio-preview > span {
   font-size: 27px;
 }
@@ -783,13 +768,6 @@ td select {
 }
 .notification-popover .text-link {
   font-size: var(--fs-11);
-}
-.notification-entry {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 16px 18px;
-  font-size: var(--fs-12);
 }
 .notification-entry i {
   flex: 0 0 5px;

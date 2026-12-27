@@ -88,7 +88,7 @@ export default function Notifications({ items, update, saving, dismissKey }) {
             <div className="max-h-[min(420px,60vh)] overflow-y-auto">
               {items.map((item) => (
                 <button
-                  className={`notification-entry ${item.read ? "read" : ""}`}
+                  className={`notification-entry ${item.read ? "read" : ""} flex items-baseline gap-[8px] w-full p-[16px_18px] text-left border-t border-line text-[14px] leading-[1.6] min-h-[44px]`}
                   key={item.id}
                   disabled={saving}
                   onClick={() => read(item)}

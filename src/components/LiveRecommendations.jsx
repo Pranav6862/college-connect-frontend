@@ -112,7 +112,7 @@ export default function LiveRecommendations({ data, project, open }) {
         information. No verified expertise is inferred.
       </p>
       {!project && !matches && !busy && !error && (
-        <div className="recommendations-placeholder">
+        <div className="recommendations-placeholder flex gap-[16px] items-center p-[24px_0_8px] border-t border-line">
           <span>
             <Compass size={25} />
           </span>
