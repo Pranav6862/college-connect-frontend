@@ -99,3 +99,15 @@ fix before committing.
   `.recommended-members` media padding deleted, person-card padding
   replicated as 24px/20px utilities after removing the workspace
   declaration. Final: teammates + project-detail exact 0% at both widths.
+- **3C filter family:** `.filter-panel` / `.search-field` / `.filter-row` /
+  `.results-line` base boxes to utilities at 17 sites in 6 files; markers
+  retained for descendant rules (`.filter-panel > .filter-row` margin-top,
+  `.search-field input`, `.gap-filters`, `.student-post-filters`). Deleted
+  both sheets' bases, the dead styles ≤700px `.filter-panel{padding:12px}`
+  copy (workspace 15px always won), the dead `.student-post-filters`
+  padding:12px declaration (workspace `.filter-panel` 20px/15px always
+  won), and workspace ≤700px copies (replicated by utilities). Probe4
+  (12 jobs, incl. gap/student-posts/skill-exchange/admin variants):
+  all computed values identical. Screenshots vs 3B set: 45/48 exact 0%;
+  remaining 3 are the known artwork/jitter family (desktop-account
+  2.33%, desktop-home 0.10%, mobile-account 0.01%).

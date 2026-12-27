@@ -142,8 +142,8 @@ export default function SkillGaps({ data, open }) {
           </span>
         </div>
       </div>
-      <div className="filter-panel gap-filters">
-        <div className="search-field">
+      <div className="filter-panel rounded-[12px] border border-line bg-white p-[20px] mb-[20px] max-[700px]:p-[15px] gap-filters">
+        <div className="search-field flex items-center gap-[10px] rounded-[4px] border border-line pl-[13px] text-[#8b9681]">
           <Search size={18} />
           <Input
             aria-label="Search skill gaps"
@@ -175,7 +175,7 @@ export default function SkillGaps({ data, open }) {
           ))}
         </select>
       </div>
-      <div className="results-line">{result.length} requested skills</div>
+      <div className="results-line flex items-center justify-between mt-[20px] mb-[18px] text-[14px] text-[#5d7053] max-[700px]:gap-[10px]">{result.length} requested skills</div>
       {result.length ? (
         <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] gap-table sr-only">
           <table>

@@ -39,8 +39,8 @@ export default function ExploreProjects({ data, open }) {
           Post a Project Requirement
         </Button>
       </Heading>
-      <div className="filter-panel">
-        <div className="search-field">
+      <div className="filter-panel rounded-[12px] border border-line bg-white p-[20px] mb-[20px] max-[700px]:p-[15px]">
+        <div className="search-field flex items-center gap-[10px] rounded-[4px] border border-line pl-[13px] text-[#8b9681]">
           <Search size={18} />
           <Input
             aria-label="Search projects"
@@ -49,7 +49,7 @@ export default function ExploreProjects({ data, open }) {
             placeholder="Search by title, topic, or skill"
           />
         </div>
-        <div className="filter-row">
+        <div className="filter-row flex flex-wrap items-center gap-[10px] max-[700px]:gap-[8px]">
           <select
             aria-label="Category"
             value={category}
@@ -99,7 +99,7 @@ export default function ExploreProjects({ data, open }) {
           </button>
         </div>
       </div>
-      <div className="results-line">
+      <div className="results-line flex items-center justify-between mt-[20px] mb-[18px] text-[14px] text-[#5d7053] max-[700px]:gap-[10px]">
         <span role="status" aria-live="polite">
           <strong>{result.length}</strong>{" "}
           {result.length === 1 ? "project" : "projects"}

@@ -877,34 +877,15 @@ main {
   font-size: var(--fs-9);
 }
 /* Phase 2B: .page-heading/.heading-actions base layout migrated to Tailwind utilities in components/UI.jsx (Heading). Marker classes retained on the element for the responsive h1/.primary/contextual rules kept below and in workspace.css. */
-.filter-panel {
-  background: white;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  margin-bottom: 20px;
-}
-.search-field {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding-left: 13px;
-  color: #8b9681;
-}
+/* Phase 3C: .filter-panel base box migrated to Tailwind utilities at usage sites (workspace values win: radius 12px/padding 20px; 15px at <=700px). Marker retained for .filter-panel > .filter-row spacing. */
+/* Phase 3C: .search-field base migrated to Tailwind utilities at usage sites. Marker retained for .search-field input sizing in workspace.css. */
 .search-field input {
   border: 0;
   flex: 1;
   outline: none;
   background: transparent;
 }
-.filter-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
+/* Phase 3C: .filter-row base migrated to Tailwind utilities at usage sites (gap 8px at <=700px). Marker retained for input/select descendant rules. */
 .filter-panel > .filter-row {
   margin-top: 13px;
 }
@@ -916,14 +897,7 @@ main {
 .filter-row .text-link {
   padding: 10px;
 }
-.results-line {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-  font-size: var(--fs-12);
-  color: var(--muted);
-}
+/* Phase 3C: .results-line base migrated to Tailwind utilities at usage sites (workspace margins/colour win; gap 10px at <=700px). Marker retained for strong/select descendants. */
 .results-line select {
   background: transparent;
   font-size: var(--fs-11);
@@ -1774,9 +1748,7 @@ td select {
   .page-heading h1 {
     font-size: 26px;
   }
-  .filter-panel {
-    padding: 12px;
-  }
+  /* Phase 3C: dead .filter-panel padding copy deleted (workspace <=700px copy always won; utility now replicates 15px). */
   .filter-row input,
   .filter-row select {
     min-width: 125px;
@@ -2195,7 +2167,7 @@ td select {
 .student-post-filters {
   display: flex;
   gap: 10px;
-  padding: 12px;
+  /* Phase 3C: padding removed here — workspace .filter-panel padding (20px, 15px at <=700px) always won over this 12px; now replicated by filter-panel utilities at the usage site. */
   align-items: center;
 }
 .student-post-filters .search-field {

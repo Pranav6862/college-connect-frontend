@@ -694,19 +694,10 @@ main {
   gap: 16px;
   align-items: stretch;
 }
-.filter-panel {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: none;
-}
+/* Phase 3C: workspace .filter-panel box migrated with the styles.css base to utilities at usage sites. */
 .search-field input {
   font-size: var(--fs-13);
   min-width: 0;
-}
-.filter-row {
-  gap: 10px;
 }
 .filter-row input,
 .filter-row select {
@@ -714,11 +705,7 @@ main {
   min-height: 41px;
   background: #f9fbf5;
 }
-.results-line {
-  margin: 20px 0 18px;
-  font-size: var(--fs-12);
-  color: #5d7053;
-}
+/* Phase 3C: workspace .results-line values migrated with the styles.css base to utilities at usage sites. */
 .results-line strong {
   color: #344e33;
 }
@@ -1426,21 +1413,11 @@ td select {
   .card-foot {
     font-size: var(--fs-12);
   }
-  .filter-panel {
-    padding: 15px;
-  }
-  .filter-row {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
   .filter-row > input,
   .filter-row > select {
     flex: 1 1 130px;
     min-width: 0;
     width: 100%;
-  }
-  .results-line {
-    gap: 10px;
   }
   .panel.table-wrap {
     padding: 0;
