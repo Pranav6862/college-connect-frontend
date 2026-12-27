@@ -76,3 +76,26 @@ fix before committing.
   `badge-soft` (#e7eedb) unified onto `var(--green-light)` (#eaf1e8) with
   `brand-soft`. Vs the 1A set: 25 pill/badge pages shift by ≤0.35% of
   pixels, transitions exclusively the intended pale-green change.
+
+## Phase 2 record
+
+- **2A Avatar + Tags:** tones mapped in-component; base rules deleted,
+  markers retained for contextual rules. Caught+fixed en route: three dead
+  responsive `.tags > span` copies springing to life after base deletion
+  (deleted after probe proof). Computed-style probes identical (20 jobs).
+- **2B Empty + Heading:** base boxes migrated, markers retained; one dead
+  `.page-heading` align copy deleted. Caught by screenshot: direct
+  `heading-actions` usage in DashboardHero lost `display:flex` (−8px mobile
+  row gap) — fixed with utilities there. Probes identical (except invisible
+  borderTopColor on a 0-width border); screenshots clean.
+
+## Phase 3 record (in progress)
+
+- **3A section-heading:** base box to utilities at 17 sites; probes +
+  screenshots exact (43/46, rest jitter/artwork).
+- **3B panel:** box to utilities at 45 sites; base + both ≤700px media
+  copies deleted (utility replicates 20px). Caught by screenshots:
+  `.person-card` margin/padding cascade — margin rule deleted, dead
+  `.recommended-members` media padding deleted, person-card padding
+  replicated as 24px/20px utilities after removing the workspace
+  declaration. Final: teammates + project-detail exact 0% at both widths.

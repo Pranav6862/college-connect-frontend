@@ -64,7 +64,7 @@ export default function SkillExchange({ data, open, update, notify }) {
           </div>
           <div className="people-grid grid grid-cols-2 gap-5">
             {list.map((x) => (
-              <article className="panel exchange-card" key={x.id}>
+              <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] exchange-card" key={x.id}>
                 <StatusPill tone={x.type === "Requesting" ? "warn" : "success"}>
                   {x.type} help
                 </StatusPill>

@@ -24,7 +24,7 @@ export default function PersonProfile({ data, open }) {
             ? "Back to project"
             : "Find Teammates"}
       </Link>
-      <div className="profile-header panel">
+      <div className="profile-header panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
         <Avatar name={p.initials} color={p.color} />
         <div>
           <h1>{p.name}</h1>
@@ -36,7 +36,7 @@ export default function PersonProfile({ data, open }) {
         </Button>
       </div>
       <div className="detail-grid">
-        <section className="panel">
+        <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
           {p.role && <h2>{p.role}</h2>}
           <Tags items={p.skills} />
           {p.interests && (
@@ -64,7 +64,7 @@ export default function PersonProfile({ data, open }) {
             </>
           )}
         </section>
-        <section className="panel">
+        <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
           <h2>Project interests</h2>
           <p>Open to complementary teammates and practical campus projects.</p>
           <Link to="/projects" className="text-link">

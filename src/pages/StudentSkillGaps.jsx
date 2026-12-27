@@ -26,8 +26,8 @@ export default function StudentSkillGaps({ data, open }) {
     return () => { active = false; };
   }, [data.remote, p, selected, data.profile, data.posts, data.profileReviews, retry]);
   if (!p) return <Empty title="Project not found" />;
-  if (data.remote && gapError) return <div className="panel" role="alert"><p>{gapError}</p><Button  variant="secondary" onClick={() => setRetry((n) => n + 1)}>Retry skill gaps</Button></div>;
-  if (data.remote && (!remoteGaps || remoteGaps.role !== selected || remoteGaps.projectId !== p.id)) return <div className="panel" role="status">Loading skill gaps…</div>;
+  if (data.remote && gapError) return <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]" role="alert"><p>{gapError}</p><Button  variant="secondary" onClick={() => setRetry((n) => n + 1)}>Retry skill gaps</Button></div>;
+  if (data.remote && (!remoteGaps || remoteGaps.role !== selected || remoteGaps.projectId !== p.id)) return <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]" role="status">Loading skill gaps…</div>;
   const gaps = data.remote ? {
     ...remoteGaps,
     skills: remoteGaps.skills.map((row) => ({
@@ -47,7 +47,7 @@ export default function StudentSkillGaps({ data, open }) {
           Review profile updates
         </Link></Button>
       </Heading>
-      <div className="panel">
+      <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
         <label className="flex flex-col gap-[9px] text-sm max-w-[400px] mb-5">
           Project role
           <select
@@ -97,7 +97,7 @@ export default function StudentSkillGaps({ data, open }) {
         ))}
       </div>
       <div className="detail-grid">
-        <section className="panel">
+        <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
           <h2>
             <Users size={18} /> Skill Exchange partners
           </h2>
@@ -152,7 +152,7 @@ export default function StudentSkillGaps({ data, open }) {
             Explore Skill Exchange <ArrowUpRight size={15} />
           </Link>
         </section>
-        <section className="panel">
+        <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
           <h2>
             <CalendarDays size={18} /> Relevant workshops
           </h2>

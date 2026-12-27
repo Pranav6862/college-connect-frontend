@@ -728,14 +728,7 @@ main {
   font-size: var(--fs-12);
   padding-right: 25px;
 }
-.panel {
-  background: #fff;
-  border-color: var(--border);
-  border-radius: 12px;
-  padding: 32px;
-  margin-bottom: 28px;
-  box-shadow: var(--shadow-xs);
-}
+/* Phase 3B: workspace .panel box migrated with the styles.css base to utilities at usage sites. .panel h2 and ≤700px/table-wrap rules below retained (the ≤700px padding is now replicated by a max-[700px] utility; the media copy is deleted). */
 .panel h2 {
   font-size: var(--fs-19);
 }
@@ -942,9 +935,9 @@ main {
   font-size: var(--fs-12);
   color: #466e3b;
 }
+/* Phase 3B: .person-card padding migrated to utilities at the usage site (24px desktop — this rule's former value — and 20px at ≤700px, which the deleted workspace .panel media copy used to supply). Border-top retained here. */
 .person-card {
   border-top: 4px solid #a4bc8c;
-  padding: 24px;
 }
 .person-card > .avatar {
   width: 56px;
@@ -1448,9 +1441,6 @@ td select {
   }
   .results-line {
     gap: 10px;
-  }
-  .panel {
-    padding: 20px;
   }
   .panel.table-wrap {
     padding: 0;

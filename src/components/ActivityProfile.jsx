@@ -14,7 +14,7 @@ export default function ActivityProfile({ posts, own = false }) {
     ),
   ];
   return (
-    <section className="panel activity-profile">
+    <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] activity-profile">
       <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
         <h2>
           <FileText size={17} />

@@ -58,7 +58,7 @@ export default function ProjectDetail({ data, open }) {
         </span>
       </Heading>
       <div className="detail-grid">
-        <section className="panel detail-main">
+        <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] detail-main">
           <Eyebrow>{p.category}</Eyebrow>
           <h2>Project objective</h2>
           <p>{p.summary}</p>
@@ -103,7 +103,7 @@ export default function ProjectDetail({ data, open }) {
           </div>
         </section>
         <aside>
-          <section className="panel">
+          <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             <h2>
               {data.requirements.some((x) => x.id === p.id)
                 ? "Your recruitment"

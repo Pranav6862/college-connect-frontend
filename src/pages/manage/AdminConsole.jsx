@@ -20,7 +20,7 @@ export default function AdminConsole({ data, update, notify, view }) {
       />
       {view === "reports" ? (
         <>
-          <div className="panel">
+          <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             <h2>Reports</h2>
             {data.reports.map((r) => (
               <div className="list-row" key={r.id} style={{ flexWrap: "wrap" }}>
@@ -103,7 +103,7 @@ export default function AdminConsole({ data, update, notify, view }) {
               </div>
             ))}
           </div>
-          <div className="panel">
+          <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             <h2>Recent platform activity</h2>
             {data.notifications.map((n) => (
               <p key={n.id}>{n.text}</p>
@@ -111,7 +111,7 @@ export default function AdminConsole({ data, update, notify, view }) {
           </div>
         </>
       ) : view === "projects" ? (
-        <div className="panel overflow-auto">
+        <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] overflow-auto">
           <table>
             <thead>
               <tr>

@@ -17,7 +17,7 @@ export default function Account({ data, ...props }) {
         description="Your campus. Your people. Your next idea."
       />
       {data.remote ? (
-        <section className="panel account-connected">
+        <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] account-connected">
           <span className="account-connected-icon">
             <CheckCircle2 size={30} />
           </span>

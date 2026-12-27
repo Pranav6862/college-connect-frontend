@@ -294,7 +294,7 @@ export default function App() {
   // 1. Session restore in progress.
   if (restoring)
     return (
-      <main className="panel" role="status">
+      <main className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]" role="status">
         Loading your connected workspace…
       </main>
     );

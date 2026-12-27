@@ -31,7 +31,7 @@ export default function MyProfile({ data, update, notify }) {
           {editing ? "Cancel" : "Edit profile"}
         </Button>
       </Heading>
-      <div className="profile-header panel">
+      <div className="profile-header panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
         <Avatar
           name={p.name
             .split(" ")
@@ -49,7 +49,7 @@ export default function MyProfile({ data, update, notify }) {
       </div>
       {editing ? (
         <form
-          className="panel profile-form"
+          className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] profile-form"
           onSubmit={async (e) => {
             e.preventDefault();
             setSaving(true);
@@ -118,7 +118,7 @@ export default function MyProfile({ data, update, notify }) {
         </form>
       ) : (
         <div className="detail-grid">
-          <section className="panel">
+          <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             {p.bio && (
               <>
                 <h2>About</h2>
@@ -180,7 +180,7 @@ export default function MyProfile({ data, update, notify }) {
                 )}
           </section>
           <section>
-            <div className="panel">
+            <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
               <h2>Recent work & activity</h2>
               {data.posts.slice(0, 3).map((post) => (
                 <Link className="activity-link" to="/posts" key={post.id}>
@@ -207,7 +207,7 @@ export default function MyProfile({ data, update, notify }) {
         <>
           <ProfileSuggestions data={data} update={update} notify={notify} />
           <ActivityProfile posts={data.posts} own />
-          <section className="panel">
+          <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             <h2>Recorded project participation</h2>
             {!data.teams.some((t) => t.status === "Completed") && (
               <p className="text-muted-foreground text-sm">

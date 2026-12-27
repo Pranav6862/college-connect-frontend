@@ -13,7 +13,7 @@ export default function ApplicantReview({
       data.requirements.some((p) => p.id === a.projectId),
   );
   return (
-    <section className="panel">
+    <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
       <h2>Applications to your projects</h2>
       {incoming.length === 0 && <p>No applications yet.</p>}
       {incoming.map((a) => (

@@ -66,7 +66,7 @@ export default function Recruitment({
       {tab === "My Requirements" ? (
         data.requirements.length ? (
           data.requirements.map((p) => (
-            <article className="panel recruitment-card" key={p.id}>
+            <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] recruitment-card" key={p.id}>
               <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
                 <div>
                   <Eyebrow>{p.category}</Eyebrow>
@@ -156,7 +156,7 @@ export default function Recruitment({
         (data.sentInvitations || []).map((i) => {
           const person = people.find((p) => p.id === i.personId);
           return (
-            <article className="panel application-card" key={i.id}>
+            <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] application-card" key={i.id}>
               <Avatar name={person?.initials || "?"} color={person?.color} />
               <div>
                 <h2>{person?.name || "Student"}</h2>

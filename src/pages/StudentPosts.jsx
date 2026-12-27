@@ -81,7 +81,7 @@ export default function StudentPosts({ data, open }) {
           <div className="max-w-[850px]">
             {filtered.map((p) => (
               <article
-                className="panel post campus-post"
+                className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] post campus-post"
                 id={`post-${p.id}`}
                 key={p.id}
               >
@@ -162,7 +162,7 @@ export default function StudentPosts({ data, open }) {
           </div>
         </div>
         <aside className="posts-aside">
-          <section className="panel">
+          <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             <span className="inline-flex p-[10px] text-brand bg-brand-soft rounded-lg">
               <FileText size={21} />
             </span>
@@ -197,7 +197,7 @@ export default function StudentPosts({ data, open }) {
               Post topics stay separate from your self-declared skills.
             </p>
           </section>
-          <section className="panel">
+          <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             <span className="inline-flex p-[10px] text-brand bg-brand-soft rounded-lg">
               <Users size={21} />
             </span>

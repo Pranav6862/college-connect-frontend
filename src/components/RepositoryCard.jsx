@@ -52,7 +52,7 @@ export default function RepositoryCard({ projectId, url, remote }) {
   const loading = remote && !repo;
 
   return (
-    <section className="panel repository-card" id="repository">
+    <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] repository-card" id="repository">
       <h2>
         <Github size={18} /> Repository
       </h2>

@@ -22,7 +22,7 @@ export default function MyPortfolio({ data }) {
       <h2 className="my-[30px] mb-[18px]">Selected work</h2>
       <div className="portfolio-grid">
         {data.posts.filter(isFeatured).map((p) => (
-          <article className="panel portfolio-card" key={p.id}>
+          <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] portfolio-card" key={p.id}>
             <div className="portfolio-preview">
               <span>&lt;/&gt;</span>
               <strong>{p.title}</strong>
@@ -57,7 +57,7 @@ export default function MyPortfolio({ data }) {
       {data.teams
         .filter((t) => t.status === "Completed")
         .map((t) => (
-          <article className="panel" key={t.id}>
+          <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]" key={t.id}>
             <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>{t.title}</h2>
               <StatusPill>Completed</StatusPill>

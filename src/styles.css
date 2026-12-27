@@ -933,14 +933,7 @@ main {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
-.panel {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 24px;
-  margin-bottom: 24px;
-  transition: border-color var(--t-normal), box-shadow var(--t-normal);
-}
+/* Phase 3B: .panel base box migrated to Tailwind utilities at every usage site (final merged values: workspace radius/padding/margin/shadow + styles transition). Marker class retained for .panel p/h2/table-wrap and other descendant rules. */
 .panel p {
   font-size: var(--fs-13);
 }
@@ -1004,9 +997,7 @@ main {
   align-items: center;
   gap: 8px;
 }
-.person-card {
-  margin: 0;
-}
+/* Phase 3B: .person-card margin:0 deleted — it only existed to cancel .panel margins; with .panel migrated to utilities the card's margin-bottom must stay 28px (utility) while other margins remain 0 by default. Probe/screenshot-verified. */
 .person-card > .avatar {
   width: 52px;
   height: 52px;
@@ -1789,9 +1780,6 @@ td select {
   .filter-row input,
   .filter-row select {
     min-width: 125px;
-  }
-  .panel {
-    padding: 20px;
   }
   .profile-header {
     gap: 12px;
@@ -2609,9 +2597,7 @@ td select {
   .member-recommendation {
     padding: 16px;
   }
-  .recommended-members {
-    padding: 16px;
-  }
+  /* Phase 3B: dead .recommended-members padding copy deleted (workspace .panel padding always won; would have sprung to life after panel migration). */
   .recommended-members .section-heading {
     align-items: flex-start;
   }

@@ -79,7 +79,7 @@ export default function LandingPage() {
           </div>
         ))}
       </div>
-      <section className="panel">
+      <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
         <Eyebrow>STUDENT SHOWCASE</Eyebrow>
         <h2>A more accessible campus map</h2>
         <p>A keyboard-friendly campus map built with React and CSS.</p>

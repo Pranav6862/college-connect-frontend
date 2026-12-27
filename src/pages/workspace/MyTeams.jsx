@@ -35,7 +35,7 @@ export default function MyTeams({ data, open }) {
         </TabsList>
         <TabsContent value={active}>
       {teams.map((t) => (
-        <section className="panel team-card" key={t.id}>
+        <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] team-card" key={t.id}>
           <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
             <div>
               <Eyebrow>{t.category}</Eyebrow>

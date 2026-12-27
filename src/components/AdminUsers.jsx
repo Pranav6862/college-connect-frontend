@@ -60,7 +60,7 @@ export default function AdminUsers({ data, update, notify }) {
         {filtered.length} {filtered.length === 1 ? "user" : "users"}
       </div>
       <div
-        className="panel overflow-auto"
+        className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] overflow-auto"
         role="region"
         aria-label="User accounts"
         tabIndex={0}

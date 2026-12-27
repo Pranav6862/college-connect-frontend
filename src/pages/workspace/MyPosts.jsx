@@ -52,7 +52,7 @@ export default function MyPosts({ data, open, update, notify }) {
       </div>
       <div className="max-w-[850px]">
         {posts.map((p) => (
-          <article className="panel post" id={`post-${p.id}`} key={p.id}>
+          <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] post" id={`post-${p.id}`} key={p.id}>
             <div className="post-meta">
               <span>{p.category}</span>
               {p.visibility === "private" && <span>Only me</span>}

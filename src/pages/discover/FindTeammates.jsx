@@ -78,7 +78,7 @@ export default function Teammates({ data, open }) {
       <div className="results-line">{result.length} students</div>
       <div className="people-grid grid grid-cols-2 gap-5">
         {result.map((p) => (
-          <article className="panel person-card" key={p.id}>
+          <article className="panel rounded-[12px] border border-line bg-white mb-[28px] p-[24px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] person-card" key={p.id}>
             <Avatar name={p.initials} color={p.color} />
             <h2>
               <Link

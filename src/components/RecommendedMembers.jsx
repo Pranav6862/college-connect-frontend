@@ -22,7 +22,7 @@ function DemoRecommendedMembers({ project, data, open }) {
   const { kind, members: suggestions } = getMemberSuggestions(project);
   const owned = data.requirements.some((p) => p.id === project.id);
   return (
-    <section className="panel recommended-members" id="recommended-members">
+    <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] recommended-members" id="recommended-members">
       <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
         <h2>
           <Users size={19} />
