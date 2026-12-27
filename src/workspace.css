@@ -709,10 +709,6 @@ main {
 .portfolio-preview > span {
   font-size: 27px;
 }
-.table-wrap {
-  padding: 0;
-  overflow-x: auto;
-}
 th {
   color: #546848;
   background: #f1f5ea;
@@ -789,28 +785,11 @@ td select {
   font-size: var(--fs-12);
   margin: 0;
 }
-.modal {
-  border-radius: 16px;
-  padding: 27px;
-  border-color: var(--border);
-}
-.modal-heading {
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 24px;
-}
-.modal-actions {
-  padding-top: 19px;
-  gap: 10px;
-}
+/* Phase 3T: modal/toast bases migrated to utilities in ui/dialog.jsx, UI.jsx and Toast.jsx (merged winners probed via a live dialog); markers retained for descendants and <=700 media. Dead .modal-actions/.table-wrap rules deleted (unused). */
 .modal input,
 .modal select,
 .modal textarea {
   font-size: var(--fs-13);
-}
-.toast {
-  max-width: calc(100vw - 32px);
-  border-radius: 8px;
 }
 .toast-error {
   background: #803b2e;
@@ -1137,12 +1116,7 @@ td select {
     min-width: 0;
     width: 100%;
   }
-  .panel.table-wrap {
-    padding: 0;
-  }
-  .table-wrap table {
-    min-width: 530px;
-  }
+  /* Phase 3T: dead .table-wrap media copies deleted — class unused in JSX. */
   .people-row {
     grid-template-columns: minmax(0, 1fr);
   }

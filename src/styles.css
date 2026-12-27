@@ -932,54 +932,10 @@ td select {
   font-size: var(--fs-11);
   padding: 7px;
 }
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: #17291d55;
-  backdrop-filter: blur(3px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  z-index: 100;
-}
-.modal {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  width: 560px;
-  max-height: 90vh;
-  overflow: auto;
-  padding: 24px;
-  box-shadow: var(--shadow-lg);
-}
-.modal-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 24px;
-}
+/* Phase 3T: modal-backdrop/modal/modal-heading/toast bases migrated to utilities; markers retained for descendants and <=700 media copies. */
 .modal-heading h2 {
   margin: 0;
   font-size: var(--fs-20);
-}
-.toast {
-  position: fixed;
-  bottom: 25px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 150;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  background: #2e4e39;
-  color: white;
-  padding: 15px 18px;
-  border-radius: 8px;
-  box-shadow: var(--shadow-md);
-  font-size: var(--fs-12);
-  max-width: 90vw;
 }
 .toast button {
   color: #fff;

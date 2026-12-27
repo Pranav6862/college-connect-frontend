@@ -222,7 +222,7 @@ export function Modal({ title, onClose, children }) {
       }}
     >
       <DialogContent>
-        <div className="modal-heading">
+        <div className="modal-heading flex items-center justify-between gap-[16px] mb-[24px] pb-[18px] border-b border-line">
           <DialogTitle>{title}</DialogTitle>
           <DialogClose asChild>
             <Button

@@ -256,3 +256,9 @@ fix before committing.
   styles.css (grouped selectors narrowed to their live partners).
   LiveRecommendations placeholder verified mechanically. 0 probe diffs;
   screenshots vs 3R3 set: 44+/48 exact (jitter family only).
+- **3T Modals/toast/tables:** modal-backdrop/modal/modal-heading/toast
+  bases to utilities (dialog.jsx, UI.jsx, Toast.jsx; toast mechanical —
+  state-gated), merged winners probed via a live dialog at 1440/390
+  (only shadow-lg serialization diffs). Dead .modal-actions and
+  .table-wrap rules deleted (unused). Markers retained for .modal
+  descendants and <=700 media. Screenshots vs 3S set: jitter family only.
