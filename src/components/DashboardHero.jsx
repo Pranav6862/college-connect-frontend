@@ -59,7 +59,7 @@ export default function DashboardHero({ name, open }) {
               Welcome back, {name.split(" ")[0]}
               <span className="text-brand">.</span>
             </h1>
-            <p className="dashboard-subtitle !text-[#4f6245] text-[16px] mt-[10px] leading-[1.6]">
+            <p className="dashboard-subtitle !text-[#4f6245] text-[16px] mt-[10px] mb-0 leading-[1.6]">
               Good ideas start with the right people.
             </p>
           </div>

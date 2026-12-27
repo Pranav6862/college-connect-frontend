@@ -228,3 +228,6 @@ fix before committing.
   deleted (would have un-deadened). All media/descendant/hover rules
   retained via markers. Verified by 7-width probe (0 real diffs; only
   shadow-xs serialization). Screenshots vs 3Q set: 44/48 exact 0%.
+  (First pass missed the subtitle <p> margin-bottom — the deleted base's
+  `margin: 10px 0 0` had zeroed the UA 1em; restored with mb-0, verified by
+  element-rect comparison against a pre-3R worktree.)
