@@ -352,3 +352,24 @@ fix before committing.
   `git apply MAIN-HOTFIX.patch`. This branch does not contain the regressions
   (its conversions retained/probed the media behavior), so merging needs no
   equivalent change here.
+- **Account sheet (account.css 649 → 222 lines):** layout/form/connected
+  states migrated to utilities (Account.jsx, AccountForm.jsx, artwork root in
+  AccountArtwork.jsx). Kept in CSS deliberately: the 3D artwork sculpture
+  geometry/keyframes + auth spinner (spinner class is referenced from
+  AccountForm). Dead `.account-story-footer` rule deleted (no JSX uses it;
+  probe-confirmed absent).
+  Cascade trap found by probe34: workspace.css is UNLAYERED with global
+  `p{color:#617064}`, `h2{letter-spacing:-0.01em}`, `.panel p/h2`, and an
+  `input:focus-visible` outline rule — these beat layered utilities, whereas
+  the old account.css won by (later source order at equal/higher
+  specificity). Affected utilities carry `!` (text colors on copy/intro/
+  hint/field-errors/private-note, h2 letter-spacing, connected-branch
+  `.panel`-descendant values, input/auth-error focus outlines). TW scale
+  utilities use the CSS `scale` property (rects identical at 900/390).
+  Probe33 (before) vs probes34–36 (after): all computed values identical at
+  1440/900/700/390 incl. offline status, field errors, and focus ring;
+  before/after screenshots of the form state diff at jitter level
+  (0.03–0.19 mean abs). The signed-in branch cannot be probed without the
+  API (fresh context renders the form); its utilities transcribe the CSS
+  values verbatim and carry `!` where the `.panel` descendants are exposed.
+  (Also noted: premium-depth.css `.account-depth-mark` is dead — no JSX.)
