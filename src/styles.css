@@ -882,18 +882,7 @@ main {
   color: #a4ad99;
   font-size: var(--fs-9);
 }
-.page-heading {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  align-items: center;
-  margin-bottom: 32px;
-}
-.heading-actions {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
+/* Phase 2B: .page-heading/.heading-actions base layout migrated to Tailwind utilities in components/UI.jsx (Heading). Marker classes retained on the element for the responsive h1/.primary/contextual rules kept below and in workspace.css. */
 .filter-panel {
   background: white;
   padding: 16px;
@@ -1286,14 +1275,7 @@ main {
   gap: 8px;
   font-size: var(--fs-10);
 }
-.empty {
-  padding: 65px 20px;
-  text-align: center;
-  color: var(--muted);
-  background: #fff;
-  border: 1px dashed var(--border);
-  border-radius: 8px;
-}
+/* Phase 2B: .empty base box migrated to Tailwind utilities in components/UI.jsx (Empty). Marker class retained for descendant rules (.empty > svg, h3, p, .primary) kept here until Phase 3. */
 .empty > svg {
   color: #9aaa89;
   margin-bottom: 15px;
@@ -1618,9 +1600,7 @@ td select {
   .application-card {
     flex-wrap: wrap;
   }
-  .page-heading {
-    align-items: flex-start;
-  }
+  /* Phase 2B: dead .page-heading align-items copy deleted (workspace.css base always won; probe-verified at 1440px and 390px). */
   .page-heading .primary {
     font-size: var(--fs-10);
     padding: 10px;

@@ -63,7 +63,7 @@ export default function DashboardHero({ name, open }) {
               Good ideas start with the right people.
             </p>
           </div>
-          <div className="heading-actions home-create-actions">
+          <div className="heading-actions home-create-actions flex items-center gap-[10px]">
             <Button  variant="secondary" onClick={() => open("requirement")}>
               <Users size={16} />
               Post a Project Requirement

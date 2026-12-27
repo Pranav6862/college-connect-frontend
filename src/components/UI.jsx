@@ -245,24 +245,42 @@ export function Modal({ title, onClose, children }) {
  * `level` lets a full-page message keep the document outline intact (every page
  * needs one h1) while in-page placeholders stay a lower-level heading.
  */
+/**
+ * Empty. Utilities replicate the final merged .empty box from styles.css +
+ * workspace.css (workspace wins: bg/border/radius/padding/margin).
+ * The `empty` class stays as a marker for the descendant rules still in the
+ * legacy sheets (.empty > svg tint, .empty h3/p spacing, .empty .primary /
+ * .secondary button margins) — they migrate with their contexts in Phase 3.
+ * Base .empty rules in both sheets are deleted.
+ */
 export function Empty({ title, children, level = 3 }) {
   const Heading = `h${level}`;
   return (
-    <div className="empty">
+    <div className="empty my-[24px] rounded-[12px] border border-dashed border-[#c4d5b2] bg-[#edf2e5] px-5 py-[50px] text-center text-[var(--muted)]">
       <BookOpen size={28} />
       <Heading>{title}</Heading>
       {children}
     </div>
   );
 }
+/**
+ * Heading. Utilities replicate the final merged .page-heading box
+ * (styles.css layout + workspace.css border/padding/margin). Both marker
+ * classes stay: `page-heading` still drives the responsive h1 sizing and
+ * .primary tweaks, `heading-actions` the responsive wrap and >.primary
+ * rule — all kept in the legacy sheets until Phase 3. Base rules deleted;
+ * one dead styles.css copy (.page-heading align-items at ≤950px, always
+ * overridden by the later workspace sheet) deleted with them, verified by
+ * computed-style probes at desktop and mobile widths.
+ */
 export function Heading({ title, description, children }) {
   return (
-    <div className="page-heading">
+    <div className="page-heading mb-[28px] flex items-center justify-between gap-[20px] border-b border-line pb-[24px]">
       <div>
         <h1>{title}</h1>
         {description && <p className="text-[15px] text-muted-foreground mt-[6px] leading-6">{description}</p>}
       </div>
-      <div className="heading-actions">{children}</div>
+      <div className="heading-actions flex items-center gap-[10px]">{children}</div>
     </div>
   );
 }

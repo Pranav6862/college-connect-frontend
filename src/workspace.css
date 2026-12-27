@@ -293,13 +293,7 @@ main {
   max-width: 1480px;
   padding: 32px 40px 48px;
 }
-.page-heading {
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 24px;
-  margin-bottom: 28px;
-  align-items: center;
-  gap: 20px;
-}
+/* Phase 2B: workspace .page-heading box migrated with the styles.css base to Tailwind utilities in components/UI.jsx (Heading). The ≤700px spacing copy further down and the h1 sizing rules are retained. */
 .page-heading h1 {
   font-size: 26px;
 }
@@ -1034,13 +1028,7 @@ td select {
   margin: 6px 0 14px;
   font-size: var(--fs-12);
 }
-.empty {
-  background: #edf2e5;
-  border: 1px dashed #c4d5b2;
-  border-radius: 12px;
-  padding: 50px 20px;
-  margin: 24px 0;
-}
+/* Phase 2B: workspace .empty box migrated with the styles.css base to Tailwind utilities in components/UI.jsx (Empty). Descendant rules below retained. */
 .empty h3 {
   margin: 14px 0 8px;
   color: #405d34;
