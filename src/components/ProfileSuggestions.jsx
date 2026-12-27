@@ -63,7 +63,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
             </p>
             {editing === s.id && (
               <form
-                className="profile-review-form"
+                className="profile-review-form flex gap-3 flex-wrap my-[15px] items-end"
                 onSubmit={(e) => {
                   e.preventDefault();
                   const f = new FormData(e.currentTarget);

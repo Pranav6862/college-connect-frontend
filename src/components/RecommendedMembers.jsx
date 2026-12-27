@@ -36,7 +36,7 @@ function DemoRecommendedMembers({ project, data, open }) {
           : "Mock suggestions with visible evidence—not live AI matching. Availability is self-reported."}
       </p>
       {!suggestions.length ? (
-        <div className="empty-activity">
+        <div className="empty-activity pt-4 pb-[3px]">
           <h3>No recommendations for this new requirement yet</h3>
           <p>
             Your roles and skills are saved. Browse students and invite them
@@ -81,7 +81,7 @@ function DemoRecommendedMembers({ project, data, open }) {
                 <strong>{s.role}</strong>
               </div>
               <Tags items={person.skills} />
-              <div className="recommend-reasons">
+              <div className="recommend-reasons my-[19px]">
                 <h3>Why this student</h3>
                 {s.reasons.map((r) => (
                   <p key={r}>
@@ -103,7 +103,7 @@ function DemoRecommendedMembers({ project, data, open }) {
                   <ArrowUpRight size={15} />
                 </Link>
               )}
-              <div className="recommend-footer">
+              <div className="recommend-footer flex items-center gap-4 mt-[17px] flex-wrap">
                 <span>
                   <Clock size={14} />
                   {person.availability}

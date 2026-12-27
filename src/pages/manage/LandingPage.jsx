@@ -23,7 +23,7 @@ export default function LandingPage() {
           </Link></Button>
         </div>
       </nav>
-      <section className="landing-hero premium-landing-hero">
+      <section className="landing-hero premium-landing-hero pt-[90px] pb-[65px]">
         <div className="landing-hero-copy">
           <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">YOUR CAMPUS. YOUR COLLABORATORS.</span>
           <h1>

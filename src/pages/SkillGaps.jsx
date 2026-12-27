@@ -177,7 +177,7 @@ export default function SkillGaps({ data, open }) {
       </div>
       <div className="results-line">{result.length} requested skills</div>
       {result.length ? (
-        <section className="panel gap-table">
+        <section className="panel gap-table p-[10px] px-[18px] w-full overflow-x-auto">
           <table>
             <thead>
               <tr>
@@ -275,7 +275,7 @@ export default function SkillGaps({ data, open }) {
             </span>
           </div>
           <h3>Projects requesting {selected.name}</h3>
-          <div className="gap-source-list">
+          <div className="gap-source-list mb-[25px]">
             {selected.projects.map((p) => (
               <Link
                 to={`/projects/${p.id}`}

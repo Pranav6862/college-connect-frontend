@@ -120,7 +120,7 @@ export default function StudentSkillGaps({ data, open }) {
                 ),
             );
             return (
-              <div key={row.skill} className="learning-path">
+              <div key={row.skill} className="learning-path my-[22px]">
                 <h3>{row.skill}</h3>
                 {offers.length ? (
                   offers.map((offer) => (

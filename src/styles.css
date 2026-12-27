@@ -1379,9 +1379,6 @@ td select {
   align-items: center;
   font-size: var(--fs-12);
 }
-.landing-hero {
-  padding: 90px 0 65px;
-}
 .landing-hero h1 {
   font-size: 52px;
   margin: 20px 0 22px;
@@ -1845,10 +1842,7 @@ td select {
   .landing nav .primary {
     font-size: var(--fs-10);
   }
-  .landing-hero {
-    padding: 65px 0 45px;
-  }
-  .landing-hero h1 {
+    .landing-hero h1 {
     font-size: 38px;
   }
   .landing-hero p {
@@ -2374,9 +2368,6 @@ td select {
   font-weight: 500;
   color: #456a36;
 }
-.recommend-reasons {
-  margin: 19px 0;
-}
 .recommend-reasons h3 {
   font-size: var(--fs-12);
   margin-bottom: 10px;
@@ -2416,13 +2407,6 @@ td select {
   font-size: var(--fs-12);
   font-weight: 500;
 }
-.recommend-footer {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 17px;
-  flex-wrap: wrap;
-}
 .recommend-footer > span {
   display: flex;
   align-items: center;
@@ -2438,9 +2422,6 @@ td select {
 }
 .activity-profile h3 {
   font-size: var(--fs-12);
-}
-.profile-timeline {
-  margin-top: 20px;
 }
 .profile-timeline > a {
   display: flex;
@@ -2458,9 +2439,6 @@ td select {
 }
 .profile-timeline > a > svg {
   color: #8ba079;
-}
-.empty-activity {
-  padding: 16px 0 3px;
 }
 .empty-activity p {
   font-size: var(--fs-12);
@@ -2590,10 +2568,7 @@ td select {
     flex-direction: column;
     gap: 6px;
   }
-  .recommend-footer {
-    gap: 12px 10px;
-  }
-  .recommend-footer > span {
+    .recommend-footer > span {
     flex-basis: 100%;
   }
   .recommend-footer > .secondary {
@@ -2731,9 +2706,6 @@ td select {
 .gap-detail-summary div > span {
   font-size: var(--fs-10);
   color: #6b795f;
-}
-.gap-source-list {
-  margin-bottom: 25px;
 }
 .gap-source-list > a {
   display: flex;
@@ -3180,7 +3152,7 @@ td select {
 }
 
 /* New workflows reuse the existing design tokens and components. */
-.profile-review-form{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0;align-items:flex-end}.profile-review-form label{display:flex;flex-direction:column;gap:7px;font-size:var(--fs-11)}.profile-review-form .primary{align-self:flex-end}.modal .checkbox-label{display:flex;flex-direction:row;align-items:flex-start;font-weight:400;line-height:1.6}.modal .checkbox-label input{width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-color:var(--green)}
+.profile-review-form label{display:flex;flex-direction:column;gap:7px;font-size:var(--fs-11)}.profile-review-form .primary{align-self:flex-end}.modal .checkbox-label{display:flex;flex-direction:row;align-items:flex-start;font-weight:400;line-height:1.6}.modal .checkbox-label input{width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-color:var(--green)}
 @media(max-width:700px){#profile-updates .list-row{align-items:flex-start;flex-wrap:wrap}.profile-review-form{flex-direction:column;align-items:stretch}.profile-review-form .primary{align-self:stretch}}
-.learning-path{margin:22px 0}.learning-path>p{font-size:var(--fs-12)}.panel h2>svg{vertical-align:middle;margin-right:6px}
-.member-contribution{border:1px solid var(--border);border-radius: 8px;padding:17px;margin:18px 0}.member-contribution legend{font-size:var(--fs-13);font-weight:600;padding:0 6px}.team-details>div>.secondary+.secondary{margin-top:10px}
+.learning-path>p{font-size:var(--fs-12)}.panel h2>svg{vertical-align:middle;margin-right:6px}
+.member-contribution legend{font-size:var(--fs-13);font-weight:600;padding:0 6px}.team-details>div>.secondary+.secondary{margin-top:10px}
