@@ -177,7 +177,7 @@ export default function SkillGaps({ data, open }) {
       </div>
       <div className="results-line">{result.length} requested skills</div>
       {result.length ? (
-        <section className="panel gap-table sr-only">
+        <section className="panel gap-table">
           <table>
             <thead>
               <tr>
