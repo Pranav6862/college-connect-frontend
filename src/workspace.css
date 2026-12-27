@@ -994,14 +994,7 @@ td select {
 .empty .secondary {
   margin-top: 10px;
 }
-.notification-popover {
-  width: 380px;
-  max-width: calc(100vw - 24px);
-  border-radius: 12px;
-  padding: 0;
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-}
+/* notification-popover copy migrated with the styles.css base to utilities (Phase 3M). */
 .notification-popover .section-heading {
   padding: 16px;
   margin: 0;
@@ -1032,12 +1025,7 @@ td select {
 .notification-entry.read {
   color: #64775a;
 }
-.notification-empty {
-  padding: 28px 20px;
-  text-align: center;
-  border-top: 1px solid var(--border);
-  color: #5f7b49;
-}
+/* notification-empty base migrated with the styles.css base to utilities (Phase 3M). */
 .notification-empty strong {
   display: block;
   margin: 12px 0 6px;

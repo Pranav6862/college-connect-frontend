@@ -300,11 +300,7 @@
   width: 1px;
   background: var(--border);
 }
-.notification-button {
-  position: relative;
-  color: #747d6d;
-}
-.notification-button > i {
+/* notification-button base migrated to utilities (Phase 3M); marker + descendants/media retained. */.notification-button > i {
   position: absolute;
   height: 5px;
   width: 5px;
@@ -314,19 +310,7 @@
   right: 7px;
   border: 1px solid #fff;
 }
-.notification-popover {
-  position: absolute;
-  top: 45px;
-  right: -35px;
-  width: 345px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: var(--shadow-md);
-  z-index: 40;
-  padding: 16px;
-}
-.notification-entry {
+/* notification-popover base migrated to utilities (Phase 3M); marker + descendants/media retained. */.notification-entry {
   display: block;
   width: 100%;
   padding: 12px 0;
@@ -2346,10 +2330,7 @@ td select {
 .activity-profile h3 {
   font-size: var(--fs-12);
 }
-.profile-timeline {
-  margin-top: 20px;
-}
-.profile-timeline > a {
+/* profile-timeline base migrated to utilities (Phase 3M); marker + descendants/media retained. */.profile-timeline > a {
   display: flex;
   gap: 16px;
   padding: 16px 0;
@@ -3010,7 +2991,9 @@ td select {
     top: 58px;
     width: calc(100vw - 24px);
     max-height: 65vh;
-    overflow: auto;
+    /* overflow:auto deleted (Phase 3M): always dead — the workspace base
+       overflow:hidden (later sheet, equal specificity) always won. The
+       migrated overflow-hidden utility now owns it at every width. */
   }
   .mobile-menu[aria-expanded="true"] {
     background: var(--green-light);
@@ -3102,5 +3085,5 @@ td select {
 /* New workflows reuse the existing design tokens and components. */
 /* .profile-review-form migrated to utilities (Phase 3J); descendants + media retained. */.profile-review-form label{display:flex;flex-direction:column;gap:7px;font-size:var(--fs-11)}.profile-review-form .primary{align-self:flex-end}.modal .checkbox-label{display:flex;flex-direction:row;align-items:flex-start;font-weight:400;line-height:1.6}.modal .checkbox-label input{width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-color:var(--green)}
 @media(max-width:700px){#profile-updates .list-row{align-items:flex-start;flex-wrap:wrap}.profile-review-form{flex-direction:column;align-items:stretch}.profile-review-form .primary{align-self:stretch}}
-.learning-path{margin:22px 0}.learning-path>p{font-size:var(--fs-12)}.panel h2>svg{vertical-align:middle;margin-right:6px}
+/* learning-path chunk migrated to utilities (Phase 3M); marker + descendants/media retained. */.learning-path>p{font-size:var(--fs-12)}.panel h2>svg{vertical-align:middle;margin-right:6px}
 /* .member-contribution migrated to utilities (Phase 3J); legend rule retained. */.member-contribution legend{font-size:var(--fs-13);font-weight:600;padding:0 6px}.team-details>div>.secondary+.secondary{margin-top:10px}

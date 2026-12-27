@@ -178,3 +178,13 @@ fix before committing.
   deferred to Forms/MyProfile page batches (entangled with unlayered
   `.profile-form label` base). Probe13 identical; screenshots vs 3K set:
   44/48 exact 0%, rest known jitter.
+- **3M batch:** `profile-timeline` (margin only), `notification-button`
+  (position/color appended; marker for dot descendant), `notification-
+  popover` (merged box; all media copies + descendants retained),
+  `notification-empty`, `learning-path` bases to utilities. `activity-
+  profile` has no base rule (pure scope marker — no-op). Deleted the
+  always-dead `overflow:auto` in the styles <=700px popover media
+  (workspace base overflow:hidden always won; probe-caught when the base
+  deletion un-deadened it). Probe14 (incl. click-opened popover at both
+  widths) identical modulo benign TW shadow serialization; screenshots
+  vs 3L set: 44/48 exact 0%, rest known jitter.

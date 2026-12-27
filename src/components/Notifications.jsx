@@ -51,7 +51,7 @@ export default function Notifications({ items, update, saving, dismissKey }) {
     <div className="relative" ref={container}>
       <Button
         ref={trigger}
-         variant="ghost" className="icon-button notification-button inline-flex items-center justify-center w-[34px] h-[34px] min-w-[34px] min-h-[38px] rounded-[8px] border border-[#d8d4c6] bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease]"
+         variant="ghost" className="icon-button notification-button inline-flex items-center justify-center w-[34px] h-[34px] min-w-[34px] min-h-[38px] rounded-[8px] border border-[#d8d4c6] bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease] relative text-[#747d6d]"
         aria-label="Notifications"
         aria-expanded={open}
         aria-controls="workspace-notifications"
@@ -63,7 +63,7 @@ export default function Notifications({ items, update, saving, dismissKey }) {
       {open && (
         <section
           id="workspace-notifications"
-          className="notification-popover"
+          className="notification-popover absolute top-[45px] right-[-35px] w-[380px] max-w-[calc(100vw-24px)] bg-white border border-line rounded-[12px] shadow-md z-40 p-0 overflow-hidden"
           aria-label="Notifications"
         >
           <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
@@ -99,7 +99,7 @@ export default function Notifications({ items, update, saving, dismissKey }) {
               ))}
             </div>
           ) : (
-            <div className="notification-empty">
+            <div className="notification-empty px-[20px] py-[28px] text-center border-t border-line text-[#5f7b49]">
               <Bell size={24} />
               <strong>You’re all caught up</strong>
               <p>Project and team updates will appear here.</p>

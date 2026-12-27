@@ -36,7 +36,7 @@ export default function ActivityProfile({ posts, own = false }) {
         </>
       )}
       {posts.length ? (
-        <div className="profile-timeline">
+        <div className="profile-timeline mt-[20px]">
           {posts.map((post) => (
             <Link
               to={`${own ? "/posts" : "/student-posts"}#post-${post.id}`}
