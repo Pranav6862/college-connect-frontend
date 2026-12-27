@@ -103,7 +103,7 @@ export default function SkillGaps({ data, open }) {
           Workshops
         </Link></Button>
       </Heading>
-      <div className="skill-gap-overview">
+      <div className="skill-gap-overview grid grid-cols-3 gap-4 mb-5">
         <div>
           <FolderKanban size={21} />
           <strong>
@@ -142,7 +142,7 @@ export default function SkillGaps({ data, open }) {
           </span>
         </div>
       </div>
-      <div className="filter-panel gap-filters">
+      <div className="filter-panel gap-filters flex gap-3 items-center">
         <div className="search-field">
           <Search size={18} />
           <Input

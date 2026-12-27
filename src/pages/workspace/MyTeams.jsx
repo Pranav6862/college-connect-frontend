@@ -43,7 +43,7 @@ export default function MyTeams({ data, open }) {
             </div>
             <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{t.status}</span>
           </div>
-          <div className="team-details">
+          <div className="team-details grid grid-cols-[1.5fr_1fr] gap-10 pt-5">
             <div>
               <h3>Members & roles</h3>
               {teamParticipants(t, data.profile).map((member, index) => (

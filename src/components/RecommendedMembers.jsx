@@ -58,7 +58,7 @@ function DemoRecommendedMembers({ project, data, open }) {
           );
           return (
             <article className="member-recommendation" key={person.id}>
-              <div className="recommended-person">
+              <div className="recommended-person flex items-center gap-3">
                 <Avatar name={person.initials} color={person.color} />
                 <div>
                   <Link

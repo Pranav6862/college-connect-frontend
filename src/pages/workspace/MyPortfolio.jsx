@@ -19,7 +19,7 @@ export default function MyPortfolio({ data }) {
         </Link></Button>
       </Heading>
       <h2 className="my-[30px] mb-[18px]">Selected work</h2>
-      <div className="portfolio-grid">
+      <div className="portfolio-grid grid grid-cols-2 gap-[22px]">
         {data.posts.filter(isFeatured).map((p) => (
           <article className="panel portfolio-card" key={p.id}>
             <div className="portfolio-preview">

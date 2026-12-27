@@ -70,7 +70,7 @@ export default function Dashboard({ data, open }) {
                   <p>{currentTeam.activity}</p>
                   <span>{currentTeam.date}</span>
                 </div>
-                <div className="stack">
+                <div className="stack flex ml-auto pl-[6px]">
                   {currentTeam.members.slice(0, 3).map((name) => (
                     <Avatar
                       key={name}

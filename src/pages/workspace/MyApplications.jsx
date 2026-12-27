@@ -80,7 +80,7 @@ export default function MyApplications({ data, update, notify, pending = false }
               </div>
               <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{a.status}</span>
               {a.status === "Pending" && (
-                <div className="button-row">
+                <div className="button-row flex gap-2 items-center">
                   <Button
                      variant="secondary"
                     disabled={pending}

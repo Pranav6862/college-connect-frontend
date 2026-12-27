@@ -99,7 +99,7 @@ export default function Teammates({ data, open }) {
               </span>
               <span>{p.experience}</span>
             </div>
-            <div className="button-row">
+            <div className="button-row flex gap-2 items-center">
               <Button asChild variant="secondary"><Link to={`/people/${p.id}`} state={{ from: location.pathname + location.search }}>
                 View profile
               </Link></Button>

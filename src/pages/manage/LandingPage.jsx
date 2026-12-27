@@ -54,7 +54,7 @@ export default function LandingPage() {
           <ProjectCard key={p.id} project={p} />
         ))}
       </div>
-      <div className="landing-steps">
+      <div className="landing-steps grid grid-cols-3 gap-10 pt-[60px] pb-[35px]">
         {[
           [
             "01",
