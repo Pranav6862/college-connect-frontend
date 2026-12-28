@@ -145,55 +145,81 @@ export default function MyProfile({ data, update, notify }) {
           </div>
 
           {/* ── Two-column layout ──
-              Left: identity details. Right: activity and participation. */}
+              Left: identity details. Right: activity and participation.
+              Role and availability already live in the hero above — the body
+              carries the narrative content that gives the profile depth. */}
           <div className="detail-grid grid grid-cols-[minmax(0,1.8fr)_minmax(280px,1fr)] gap-[28px]">
             <section className="profile-animate profile-animate-2 panel rounded-[16px] border border-line bg-white p-[28px] mb-[28px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
+              {/* About — a lead paragraph, not a form field. Set at a
+                  comfortable reading size with extra line-height. */}
               {p.bio && (
                 <>
                   <h2>About</h2>
-                  <p>{p.bio}</p>
+                  <p className="!text-[16px] !leading-[1.7] !text-[var(--ink)]">{p.bio}</p>
                 </>
               )}
+
+              {/* Skills — a horizontal row of larger, more present pills.
+                  Not generic tags; each one carries the identity of the
+                  skill with a green accent. */}
               {p.skills.trim() && (
                 <>
-                  <h2>Self-declared skills</h2>
-                  <Tags items={p.skills.split(",").map((x) => x.trim())} />
+                  <h2>Skills</h2>
+                  <div className="profile-skills mt-[8px] flex flex-wrap gap-[8px]">
+                    {p.skills.split(",").map((x) => x.trim()).filter(Boolean).map((skill) => (
+                      <span
+                        key={skill}
+                        className="profile-skill inline-flex items-center gap-[6px] rounded-[10px] bg-[var(--green-light)] px-[14px] py-[7px] text-[14px] font-medium text-[var(--green-dark)] border border-[var(--border)] !transition-[transform,box-shadow] !duration-[150ms] !ease-[ease] hover:-translate-y-[1px] hover:shadow-xs"
+                      >
+                        <span className="h-[5px] w-[5px] rounded-[50%] bg-[var(--green)]" />
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </>
               )}
+
+              {/* Interests — a quiet, tinted panel. Distinct from skills so
+                  the eye can tell the two apart at a glance. */}
               {p.interests && (
                 <>
                   <h2>Interests</h2>
-                  <p>{p.interests}</p>
+                  <div className="profile-interests mt-[8px] flex flex-wrap gap-[8px]">
+                    {p.interests.split(",").map((x) => x.trim()).filter(Boolean).map((interest) => (
+                      <span
+                        key={interest}
+                        className="inline-flex items-center rounded-[10px] bg-[var(--surface-soft)] px-[14px] py-[7px] text-[14px] font-medium text-[var(--muted)] border border-[var(--border)]"
+                      >
+                        {interest}
+                      </span>
+                    ))}
+                  </div>
                 </>
               )}
-              {p.role && (
-                <>
-                  <h2>Preferred role</h2>
-                  <p>{p.role}</p>
-                </>
+
+              {/* Portfolio + Links — grouped at the bottom as outbound
+                  actions, distinct from the identity content above. */}
+              {(p.portfolio || (p.links?.length > 0)) && (
+                <div className="profile-outbound mt-[24px] pt-[20px] border-t border-[var(--border)]">
+                  {p.portfolio && (
+                    <a
+                      href={p.portfolio}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
+                    >
+                      Portfolio <ExternalLink size={15} />
+                    </a>
+                  )}
+                  {p.links?.length > 0 && (
+                    <>
+                      <h2 className="mt-[16px]">Links</h2>
+                      <LinkList links={p.links} />
+                    </>
+                  )}
+                </div>
               )}
-              {p.availability && (
-                <>
-                  <h2>Availability</h2>
-                  <p>{p.availability}</p>
-                </>
-              )}
-              {p.portfolio && (
-                <a
-                  href={p.portfolio}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
-                >
-                  Portfolio <ExternalLink size={15} />
-                </a>
-              )}
-              {p.links?.length > 0 && (
-                <>
-                  <h2>Links</h2>
-                  <LinkList links={p.links} />
-                </>
-              )}
+
               {/* An empty panel is worse than a prompt: say what is missing. */}
               {!hasContent && (
                 <p className="text-muted-foreground text-sm">
