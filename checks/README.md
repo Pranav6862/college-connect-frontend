@@ -571,3 +571,30 @@ fix before committing.
   entirely per latest instruction (invite hint now remote-only like the
   other forms; no "browser/delivered/prototype" UI text remains).
   Verified by probe57 DOM text checks + grep; build+lint pass.
+- **Tailwind conversion of remaining styles.css legacy classes (no visual
+  change):** Converted the last component classes in styles.css/workspace.css
+  to utilities and deleted the dead ones, verified by probe58 computed-style
+  snapshots (17/17 PASS at 1440/700/390 + focus ring + hover + screenshots).
+  Dead families deleted (zero JSX usage, 111 rules): topbar/breadcrumb,
+  campus-switch, prototype-label, wide-project, person-mini/people-row,
+  requirement-prompt, dashboard-actions-strip, dashboard-post-list,
+  post-composer, home-attention-links. Converted to utilities carrying the
+  values the old CSS actually rendered (unlayered CSS had been silently
+  beating the utilities already present at the sites): filter-panel
+  (radius 16px, margin-bottom 24px, padding 20px at all widths — the
+  12px/20px/15px utilities were shadowed), filter-row margin-top 16px,
+  search-field wrapper+inputs (radius 8px, padding-left 14px, focus ring;
+  per-site borderless transparent flex-1 15px inputs; student/gap container
+  input rules folded in), page-footer (margin-top 32px, padding-top 20px,
+  #6c7868, first-span max-width 50% at <=700px), notifications (bell/entry
+  dots, <=700px fixed popover top 57px/right 12px/max-height 75vh, heading
+  padding 16px, h3 flex row, mark-all 13px, entry hover #f1f6e9 via
+  [&:hover] to keep legacy unguarded :hover, read colour #64775a).
+  Deliberately kept as CSS: :root design tokens/type ramp, descendant
+  typography rules (.panel p/h2, .section-heading > a/h2, .filter-row
+  input/select, .results-line select, .student-post-filters/.gap-filters
+  select, .notification-empty) — converting means touching shared
+  components or duplicating magic numbers for no gain. Boundary note: new
+  responsive utilities use inclusive [@media(max-width:Npx)] to match the
+  old media queries at the exact breakpoint (Tailwind max-[Npx] is
+  exclusive in v4). styles.css 2407->1909 lines, workspace.css 1136->932.

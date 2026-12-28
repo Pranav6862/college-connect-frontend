@@ -58,25 +58,6 @@ button:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
-/* .icon-button copy migrated with the styles.css base (Phase 3I);
-   utilities at the sites replicate the merged values (38px min-height). */
-/* .text-link copy migrated with the styles.css base (Phase 3F); utilities
-   at the sites replicate it (14px / var(--green)). */
-/* Distinct, quiet forest-green navigation. */
-/* Phase 3W1: sidebar bases migrated to utilities in WorkspaceSidebar.jsx
-   (merged winners across both sheets probed at 7 widths); markers retained
-   for descendants, states (:hover/.active/.avatar), focus rings and the
-   drawer/width media copies. Dead .brand-light/.brand-mark/.campus-icon/
-   .nav-count rules deleted (classes unused). */
-.workspace-v2 .campus-switch strong {
-  font-size: var(--fs-11);
-  color: #e8efe2;
-  font-family: var(--font-display);
-}
-.workspace-v2 .campus-switch div span {
-  color: #8fa889;
-  font-size: var(--fs-9);
-}
 .workspace-v2 .main-nav a.active {
   color: #14261d;
   background: #ffffff;
@@ -387,10 +368,6 @@ main {
 /* Phase 3W2-followup: .project-grid base migrated to utilities in
    Dashboard.jsx with .explore-grid (3K); marker dropped (no descendants). */
 /* Phase 3C: workspace .filter-panel box migrated with the styles.css base to utilities at usage sites. */
-.search-field input {
-  font-size: var(--fs-13);
-  min-width: 0;
-}
 .filter-row input,
 .filter-row select {
   font-size: var(--fs-12);
@@ -493,45 +470,6 @@ main {
   font-size: var(--fs-12);
   white-space: nowrap;
 }
-.dashboard-post-list > a {
-  padding: 16px 0;
-}
-/* Matched to the teammate and workshop rows beside it: 14px titles, 12px
-   meta. These sat at 13/10px and read smaller than its neighbours. */
-.dashboard-post-list > a strong {
-  font-size: var(--fs-14);
-}
-/* :not(.avatar) is there for specificity only — styles.css sets this byline
-   with a two-class selector, which outranks a plain span selector. */
-.dashboard-post-list > a div > span:not(.avatar),
-.dashboard-post-list > a div > small {
-  font-size: var(--fs-12);
-  color: #5e6e56;
-}
-/* Phase 3R3: people/recommendation bases migrated to utilities (merged
-   winners probed at 8 widths); markers retained for descendants, states
-   and media rules, which still win at their widths. */
-.person-mini > .avatar {
-  width: 37px;
-  height: 37px;
-  margin: 0;
-  grid-row: span 4;
-}
-.person-mini > strong {
-  font-size: var(--fs-14);
-}
-/* span:not(.avatar) also matches .person-link (it is a span) and outranks a
-   plain .person-link rule, so the link is named explicitly to keep its own
-   size and grid place. */
-.person-mini > span:not(.avatar) {
-  font-size: var(--fs-12);
-  color: #617956;
-}
-.person-mini > span.person-link {
-  margin-top: 9px;
-  font-size: var(--fs-12);
-  color: #1f5c42;
-}
 /* Phase 3B: .person-card padding migrated to utilities at the usage site (24px desktop — this rule's former value — and 20px at ≤700px, which the deleted workspace .panel media copy used to supply). Border-top retained here. */
 .person-card {
   border-top: 4px solid #8fa889;
@@ -610,30 +548,6 @@ td select {
 .empty .secondary {
   margin-top: 10px;
 }
-/* notification-popover copy migrated with the styles.css base to utilities (Phase 3M). */
-.notification-popover .section-heading {
-  padding: 16px;
-  margin: 0;
-}
-.notification-popover h3 {
-  margin: 0;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-.notification-popover .text-link {
-  font-size: var(--fs-11);
-}
-.notification-entry i {
-  flex: 0 0 5px;
-  margin: 0;
-}
-.notification-entry:hover {
-  background: #f1f6e9;
-}
-.notification-entry.read {
-  color: #64775a;
-}
 /* notification-empty base migrated with the styles.css base to utilities (Phase 3M). */
 .notification-empty strong {
   display: block;
@@ -707,52 +621,6 @@ td select {
   .project-cover .status {
     margin-left: auto;
   }
-  .people-row {
-    grid-template-columns: 1fr;
-  }
-  /* Stacked rows run full width, so five items stacked on a narrow left strip
-     left most of the row empty and read as crowded. Use the width instead:
-     identity on the left, the action on the right, type at a readable size. */
-  .person-mini {
-    grid-template-columns: 37px minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: 12px;
-    padding: 16px 20px;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .person-mini > .avatar {
-    grid-column: 1;
-    grid-row: 1 / span 3;
-    align-self: start;
-  }
-  .person-mini > strong {
-    grid-column: 2;
-    grid-row: 1;
-    font-size: var(--fs-14);
-  }
-  .person-mini > span:not(.avatar) {
-    grid-column: 2;
-    grid-row: 2;
-    font-size: var(--fs-12);
-  }
-  .person-mini > .mini-skill {
-    grid-column: 2;
-    grid-row: 3;
-    margin-top: 2px;
-    font-size: var(--fs-12);
-  }
-  .person-mini > span.person-link {
-    grid-column: 3;
-    grid-row: 1 / span 3;
-    align-self: center;
-    margin-top: 0;
-    font-size: var(--fs-12);
-    white-space: nowrap;
-  }
-  .person-mini:last-child {
-    border-bottom: 0;
-  }
 }
 @media (max-width: 1020px) {
   .dashboard-columns {
@@ -768,23 +636,6 @@ td select {
   }
   .right-column .attention-panel {
     display: none;
-  }
-  .home-attention-links {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin: -8px 0 25px;
-  }
-  .home-attention-links > a {
-    display: inline-flex;
-    gap: 8px;
-    align-items: center;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--surface-soft);
-    color: #776332;
-    padding: 9px 12px;
-    font-size: var(--fs-11);
   }
   .detail-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -897,9 +748,6 @@ td select {
     margin-top: 3px;
     display: block;
   }
-  .home-attention-links {
-    margin-top: -7px;
-  }
   .section-heading h2 {
     font-size: var(--fs-16);
   }
@@ -949,52 +797,6 @@ td select {
     min-width: 0;
     width: 100%;
   }
-  /* Phase 3T: dead .table-wrap media copies deleted — class unused in JSX. */
-  .people-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  /* Same treatment as the wider breakpoint: full-width rows keep identity on
-     the left and the action on the right rather than stacking four lines. */
-  .person-mini {
-    grid-template-columns: 34px minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: 12px;
-    padding: 16px;
-    border: 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .person-mini > .avatar {
-    grid-column: 1;
-    grid-row: 1 / span 3;
-    align-self: start;
-  }
-  .person-mini > strong {
-    grid-column: 2;
-    grid-row: 1;
-    font-size: var(--fs-14);
-  }
-  .person-mini > span:not(.avatar) {
-    grid-column: 2;
-    grid-row: 2;
-    font-size: var(--fs-12);
-  }
-  .person-mini > .mini-skill {
-    grid-column: 2;
-    grid-row: 3;
-    margin-top: 2px;
-    font-size: var(--fs-12);
-  }
-  .person-mini:last-child {
-    border-bottom: 0;
-  }
-  .person-mini > span.person-link {
-    grid-column: 3;
-    grid-row: 1 / span 3;
-    align-self: center;
-    margin-top: 0;
-    font-size: var(--fs-12);
-    white-space: nowrap;
-  }
   .profile-header {
     padding: 24px;
   }
@@ -1017,11 +819,6 @@ td select {
   }
   .recommendations-placeholder h3 {
     font-size: var(--fs-14);
-  }
-  .notification-popover {
-    top: 57px;
-    right: 12px;
-    max-height: 75vh;
   }
   .modal {
     padding: 24px 19px;

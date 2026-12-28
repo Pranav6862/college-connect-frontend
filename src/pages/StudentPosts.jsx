@@ -56,11 +56,11 @@ export default function StudentPosts({ data, open }) {
       </Heading>
       <div className="posts-layout grid grid-cols-[minmax(0,1fr)_270px] gap-6 [@media(max-width:1050px)]:grid-cols-[minmax(0,1fr)]">
         <div>
-          <div className="filter-panel rounded-[12px] border border-line bg-white p-[20px] mb-[20px] max-[700px]:p-[15px] student-post-filters">
-            <div className="search-field flex items-center gap-[10px] rounded-[4px] border border-line pl-[13px] text-[#8b9681]">
+          <div className="rounded-[16px] border border-line bg-white p-[20px] mb-[24px] student-post-filters">
+            <div className="flex items-center gap-[10px] rounded-[8px] border border-line pl-[14px] text-[#6c7868] flex-1 min-w-0 [@media(max-width:700px)]:basis-full focus-within:outline-2 focus-within:outline-solid focus-within:outline-[var(--ring)] focus-within:outline-offset-2">
               <Search size={17} />
               <Input
-                aria-label="Search student posts"
+                aria-label="Search student posts" className="flex-1 border-0 bg-transparent text-[15px] w-full"
                 placeholder="Search posts, skills, or students"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}

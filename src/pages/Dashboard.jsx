@@ -229,8 +229,8 @@ export default function Dashboard({ data, open }) {
           </section>
         </aside>
       </div>
-      <footer className="page-footer flex justify-between border-t border-line mt-[36px] p-[16px_0_0] text-muted-foreground text-[13px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[13px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col">
-        <span>
+      <footer className="flex justify-between border-t border-line mt-[32px] p-[20px_0_0] text-[#6c7868] text-[13px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[13px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col">
+        <span className="[@media(max-width:700px)]:max-w-[50%]">
           {data.remote
             ? "Connected workspace"
             : "College Connect"}

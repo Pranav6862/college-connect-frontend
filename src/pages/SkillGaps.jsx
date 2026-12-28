@@ -142,11 +142,11 @@ export default function SkillGaps({ data, open }) {
           </span>
         </div>
       </div>
-      <div className="filter-panel rounded-[12px] border border-line bg-white p-[20px] mb-[20px] max-[700px]:p-[15px] gap-filters">
-        <div className="search-field flex items-center gap-[10px] rounded-[4px] border border-line pl-[13px] text-[#8b9681]">
+      <div className="rounded-[16px] border border-line bg-white p-[20px] mb-[24px] gap-filters">
+        <div className="flex items-center gap-[10px] rounded-[8px] border border-line pl-[14px] text-[#6c7868] flex-1 min-w-0 [@media(max-width:850px)]:basis-full focus-within:outline-2 focus-within:outline-solid focus-within:outline-[var(--ring)] focus-within:outline-offset-2">
           <Search size={18} />
           <Input
-            aria-label="Search skill gaps"
+            aria-label="Search skill gaps" className="flex-1 border-0 bg-transparent text-[15px] w-full"
             placeholder="Search a skill"
             value={q}
             onChange={(e) => setQ(e.target.value)}
