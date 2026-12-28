@@ -634,3 +634,20 @@ fix before committing.
   assertions: rename on profile/teams, selects + save/persist, filter
   labels + filtering, create/edit own listing, connect-request flow)
   + screenshots; lint+build pass.
+
+- Profile alignment + others-profile display (PR #16): "Review profile
+  updates" rows restructured so Dismiss/Review (Cancel while editing)
+  align with the skill title instead of floating beside the open form;
+  the review form is now a clean grid (skill/topic full width, "Add as"
+  select + Save button sharing one baseline, stacking full-width on
+  mobile). MyProfile bottom grid uses items-start so the Activity &
+  Learning panel no longer stretches with dead space beside a long
+  review panel. PersonProfile hero now matches the own-profile identity
+  hero: green-ring avatar, large name, course/role/availability as
+  separate stacked meta lines, availability badge + Invite action
+  aligned right; skills/interests/experience as labeled chip sections
+  and the Project interests panel no longer stretches empty. Timeline
+  meta loses the Eyebrow's leading dot (single dot marker). People seed
+  course strings normalized to "Year N" format. Verified by probes
+  70-73 (alignment metrics + save flow + invite dialog + screenshots
+  at 1440/390); lint+build pass.

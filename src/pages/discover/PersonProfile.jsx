@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useParams, useLocation } from "react-router-dom";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Briefcase, Clock } from "lucide-react";
 import ActivityProfile from "../../components/ActivityProfile";
 import { allPeople, campusActivity } from "../../services/workspaceCatalog";
 import { Avatar, Tags, Empty, AvailabilityBadge } from "../../components/UI";
@@ -24,37 +24,54 @@ export default function PersonProfile({ data, open }) {
             ? "Back to project"
             : "Find Teammates"}
       </Link>
-      <div className="profile-header panel rounded-[12px] border border-line bg-white p-[32px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] flex items-center flex-wrap gap-[20px] px-[30px] py-[28px] mb-[24px]">
+      <div className="profile-header profile-identity panel rounded-[12px] border border-line bg-white p-[32px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] flex items-center flex-wrap gap-[20px] px-[30px] py-[28px] mb-[24px]">
         <Avatar name={p.initials} color={p.color} />
-        <div>
+        <div className="min-w-0">
           <h1>{p.name}</h1>
-          {p.course && <p>{p.course}</p>}
+          {p.course && <p className="identity-meta">{p.course}</p>}
+          {p.role && (
+            <p className="identity-meta flex items-center gap-[6px] mt-[4px]">
+              <Briefcase size={14} />
+              {p.role}
+            </p>
+          )}
+          {p.availability && (
+            <p className="identity-meta flex items-center gap-[6px] mt-[2px]">
+              <Clock size={14} />
+              {p.availability}
+            </p>
+          )}
         </div>
-        <AvailabilityBadge open={p.open_to_projects !== false} />
-        <Button  onClick={() => open("invite", p)}>
-          Invite to team
-        </Button>
+        <div className="identity-actions flex items-center gap-[10px]">
+          <AvailabilityBadge open={p.open_to_projects !== false} />
+          <Button  onClick={() => open("invite", p)}>
+            Invite to team
+          </Button>
+        </div>
       </div>
-      <div className="detail-grid grid grid-cols-[minmax(0,1.8fr)_minmax(260px,1fr)] gap-[24px]">
+      <div className="detail-grid grid grid-cols-[minmax(0,1.8fr)_minmax(260px,1fr)] items-start gap-[24px]">
         <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
-          {p.role && <h2>{p.role}</h2>}
-          <Tags items={p.skills} />
+          {p.skills?.length > 0 && (
+            <>
+              <h2>Skills</h2>
+              <Tags items={p.skills} />
+            </>
+          )}
           {p.interests && (
             <>
               <h2>Interests</h2>
-              <p>{p.interests}</p>
+              <Tags
+                items={p.interests
+                  .split(",")
+                  .map((x) => x.trim())
+                  .filter(Boolean)}
+              />
             </>
           )}
           {p.experience && (
             <>
               <h2>Project experience</h2>
               <p>{p.experience}</p>
-            </>
-          )}
-          {p.availability && (
-            <>
-              <h2>Availability</h2>
-              <p>{p.availability}</p>
             </>
           )}
           {p.links?.length > 0 && (

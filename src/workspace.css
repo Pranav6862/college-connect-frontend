@@ -483,18 +483,7 @@ main {
 }
 /* .profile-header copy migrated with the styles.css base (Phase 3K);
    padding/margin replicated as utilities after the panel utilities. */
-.profile-header > .avatar {
-  width: 72px;
-  height: 72px;
-  font-size: 22px;
-  background: var(--green-light);
-  border: 2px solid #fff;
-  color: var(--green);
-}
-.profile-header h1 {
-  font-size: 24px;
-  color: var(--ink);
-}
+/* .profile-header avatar/h1 sizes came from .profile-identity in the person header now. */
 .profile-header p {
   font-size: var(--fs-13);
   color: #586e4d;
