@@ -117,13 +117,13 @@ export default function Dashboard({ data, open }) {
                     <Avatar name={p.initials} color={p.color} />
                     <div className="min-w-0">
                       <strong className="block text-[14px] font-semibold text-ink truncate">{p.name}</strong>
-                      <span className="block text-[12px] text-muted-foreground truncate">{p.role}</span>
+                      <span className="block text-[13px] text-muted-foreground truncate">{p.role}</span>
                     </div>
                   </div>
                   <div className="text-[13px] text-muted-foreground truncate">
                     {p.skills.slice(0, 2).join(" · ")}
                   </div>
-                  <span className="mt-auto inline-flex items-center gap-[5px] text-[13px] font-medium text-brand">
+                  <span className="mt-auto inline-flex items-center gap-[5px] text-[14px] font-medium text-brand">
                     View profile <ArrowUpRight size={14} />
                   </span>
                 </Link>
@@ -147,7 +147,7 @@ export default function Dashboard({ data, open }) {
               .slice(0, 1)
               .map((x) => (
                 <div className="attention-item p-[24px]" key={x.id}>
-                  <div className="flex items-center gap-2 text-[13px] font-medium text-warn-deep mb-[10px]">
+                  <div className="flex items-center gap-2 text-[14px] font-medium text-warn-deep mb-[10px]">
                     <span className="inline-flex bg-warn-soft p-[6px] rounded-[6px] text-warn-deep">
                       <Users size={15} />
                     </span>
@@ -200,14 +200,14 @@ export default function Dashboard({ data, open }) {
                   ? data.workshops[0]?.date?.slice(8, 10) || "—"
                   : "02"}
               </strong>
-              <span className="leading-none">
+              <span className="leading-none text-[13px]">
                 {data.remote
                   ? data.workshops[0]?.date?.slice(0, 7) || ""
                   : "NOV"}
               </span>
             </div>
             <div className="workshop-info [grid-row:2] [grid-column:2] min-w-0 pt-[1px]">
-              <span className="block text-[12px] font-medium text-muted-foreground mb-[4px]">Workshop</span>
+              <span className="block text-[13px] font-medium text-muted-foreground mb-[4px]">Workshop</span>
               <h3>
                 {data.workshops[0]?.title ||
                   (data.remote

@@ -525,3 +525,21 @@ fix before committing.
   landing-footer "Frontend prototype" were removed/reworded. Verified by
   probe50 DOM text checks on recruitment/invite/landing/detail +
   screenshot; build+lint pass.
+- **Dashboard text-size audit + targeted increases (standards-based):**
+  Measured computed sizes @1440/1000/390, then applied professional
+  floors: no reading/meta text below 12px; secondary text 13px; content
+  and links 14px; same-level headings share one size; responsive steps
+  decrease monotonically. Changes: section-heading links 13->14px
+  (governing workspace.css:271 + styles:1387 + mobile copy); rail panel
+  h2s 15->18px (>950px), 17px (<=950px), 16px (<=700px — also fixes a
+  pre-existing inversion); workspace card title 15->16px, date 12->13px;
+  attention label 13->14px, Review-invitation button 13->14px,
+  application-note subtext 12->13px, caught-up text 13->14px; teammate
+  role 12->13px, View profile 13->14px; workshop label/NOV 12->13px;
+  page footer 12->13px (styles .page-footer --fs-9->--fs-11; JSX utility
+  was losing to unlayered CSS); ProjectCard category/owner-line/
+  View-project 13->14px incl. the <=700px .card-bottom media copy.
+  Deliberately unchanged: tag chips, status pills, count badges, avatar
+  initials (12-13px label conventions), body/summary text (already
+  14-15px), h1/card titles. Verified by probe53/54 computed sizes at
+  1440/1000/390 + screenshots (dashboard d/m, explore); build+lint pass.

@@ -270,7 +270,7 @@ main {
 }
 .section-heading > a {
   color: #1f5c42;
-  font-size: var(--fs-11);
+  font-size: var(--fs-12);
 }
 .home-workspace {
   margin-bottom: 24px;
@@ -282,7 +282,7 @@ main {
   border-left: 3px solid #759b58;
 }
 .workspace strong {
-  font-size: var(--fs-14);
+  font-size: var(--fs-15);
 }
 .workspace p {
   font-size: var(--fs-12);
@@ -291,7 +291,7 @@ main {
 }
 .workspace div > span {
   color: #5d7053;
-  font-size: var(--fs-10);
+  font-size: var(--fs-11);
 }
 /* Phase 3S: recommendations-placeholder/portfolio-preview/notification-entry bases migrated to utilities (markers retained for descendants/states/media); dead .notification-count rule deleted (unused). */
 .recommendations-placeholder > span {
@@ -424,7 +424,7 @@ main {
   border-color: var(--border);
 }
 .attention-panel h2 {
-  font-size: var(--fs-14);
+  font-size: var(--fs-17);
 }
 .attention-item {
   padding: 20px;
@@ -439,7 +439,7 @@ main {
   line-height: 1.6;
 }
 .attention-item .secondary {
-  font-size: var(--fs-11);
+  font-size: var(--fs-12);
   background: #fffdf7;
   border-color: #ddd3b7;
   color: #6c7868;
@@ -457,14 +457,14 @@ main {
 }
 .application-note div span {
   color: #6c7868;
-  font-size: var(--fs-10);
+  font-size: var(--fs-11);
 }
 .attention-clear strong {
   font-size: var(--fs-12);
 }
 .attention-clear p {
   margin: 5px 0 0;
-  font-size: var(--fs-11);
+  font-size: var(--fs-12);
 }
 .attention-clear > svg {
   width: 19px;
@@ -473,7 +473,7 @@ main {
   grid-column: 1 / -1;
 }
 .workshop-panel h2 {
-  font-size: var(--fs-14);
+  font-size: var(--fs-17);
 }
 .workshop-info h3 {
   font-size: var(--fs-14);
@@ -904,16 +904,16 @@ td select {
     font-size: var(--fs-16);
   }
   .section-heading > a {
-    font-size: var(--fs-11);
+    font-size: var(--fs-12);
   }
   .workspace {
     gap: 12px;
   }
   .workspace strong {
-    font-size: var(--fs-13);
+    font-size: var(--fs-15);
   }
   .workspace p {
-    font-size: var(--fs-11);
+    font-size: var(--fs-12);
   }
   .explore-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -937,7 +937,7 @@ td select {
     font-size: var(--fs-14);
   }
   .card-bottom {
-    font-size: var(--fs-11);
+    font-size: var(--fs-12);
     flex-wrap: wrap;
   }
   .card-foot {
