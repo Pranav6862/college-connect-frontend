@@ -747,3 +747,15 @@ fix before committing.
   87-90 + 89 rerun: heading left edges equal, heading <=2 lines,
   Manage posts inside panel, zero horizontal overflow at
   1440/1280/1024/768/390/320; screenshots checked; lint+build pass.
+
+- ProjectCard corner arrow removed (PR #23): the ArrowUpRight at
+  the top-right of each card title duplicated the footer's
+  "View project" action to the same destination. Removed from the
+  shared ProjectCard component (Dashboard, ExploreProjects,
+  FacultyWorkspace, LandingPage all consistent); title remains a
+  link (now plain block, no justify-between spacer). Verified by
+  probe91 (no svg in any .card-title on dashboard/explore, title
+  click still navigates to /projects/:id, View project links
+  intact) + screenshot; lint+build pass. Note: .card-title svg
+  CSS in styles/workspace now inert — left in place per the
+  deferred-CSS policy (deleting CSS is the risky part).
