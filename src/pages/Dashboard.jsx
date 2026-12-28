@@ -15,6 +15,8 @@ import {
 import { allProjects, allPeople, campusActivity } from "../services/workspaceCatalog";
 import { Avatar, ProjectCard, CountBadge } from "../components/UI";
 import { Button } from "../components/ui/button";
+import FadeContent from "../components/FadeContent";
+import { Huddle, StackedBars } from "../components/bencho/BenchoComponents";
 export default function Dashboard({ data, open }) {
   const projects = allProjects(data),
     people = allPeople(data).filter(
@@ -53,8 +55,9 @@ export default function Dashboard({ data, open }) {
       )}
       <div className="dashboard-columns grid grid-cols-[minmax(0,1fr)_285px] gap-[28px]">
         <div className="min-w-0">
-          <section className="team-section home-workspace mb-[24px]">
-            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
+          <FadeContent effect="fade" trigger="view" duration={0.6} className="mb-[24px]">
+            <section className="team-section home-workspace">
+              <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>Your workspace</h2>
               <Link to="/teams">
                 My teams <ArrowRight size={15} />
@@ -98,7 +101,8 @@ export default function Dashboard({ data, open }) {
                 </Link>
               </div>
             )}
-          </section>
+            </section>
+          </FadeContent>
 
           {data.remote ? (
             <LiveRecommendations data={data} open={open} />
@@ -125,6 +129,7 @@ export default function Dashboard({ data, open }) {
             </section>
           )}
           {communityPosts.length > 0 && (
+          <FadeContent effect="fade" trigger="view" duration={0.6}>
           <section className="mt-6">
             <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>Student Posts</h2>
@@ -154,8 +159,10 @@ export default function Dashboard({ data, open }) {
               })}
             </div>
           </section>
+          </FadeContent>
           )}
           {people.length > 0 && (
+          <FadeContent effect="fade" trigger="view" duration={0.6}>
           <section className="mt-6">
             <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>Meet your next teammate</h2>
@@ -179,6 +186,7 @@ export default function Dashboard({ data, open }) {
               ))}
             </div>
           </section>
+          </FadeContent>
           )}
         </div>
         <aside className="right-column">
@@ -284,6 +292,32 @@ export default function Dashboard({ data, open }) {
               <ArrowUpRight size={16} />
             </Link>
           </section>
+          <FadeContent effect="fade" trigger="view" duration={0.6} className="mt-[20px]">
+            <Huddle
+              title="Team presence"
+              members={(currentTeam?.members || []).slice(0, 5).map((name) => ({
+                name,
+                initials: name.split(" ").map((n) => n[0]).join(""),
+                status: "Active",
+              }))}
+              max={4}
+            />
+          </FadeContent>
+          <FadeContent effect="fade" trigger="view" duration={0.6} delay={0.1} className="mt-[20px]">
+            <StackedBars
+              label="Campus activity"
+              data={[
+                { label: "Mon", value: 4 },
+                { label: "Tue", value: 7 },
+                { label: "Wed", value: 5 },
+                { label: "Thu", value: 9 },
+                { label: "Fri", value: 6 },
+                { label: "Sat", value: 3 },
+                { label: "Sun", value: 2 },
+              ]}
+              height={140}
+            />
+          </FadeContent>
         </aside>
       </div>
       <footer className="page-footer flex justify-between border-t border-line mt-[27px] p-[16px_0_0] text-[#6c7868] text-[13px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[13px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col">
