@@ -92,7 +92,7 @@ function DemoRecommendedMembers({ project, data, open }) {
               </div>
               {evidence && (
                 <Link
-                  className="evidence-link flex items-center gap-[11px] p-[12px] bg-[#f5f7f0] border border-line rounded-[4px] text-[#60784c]"
+                  className="evidence-link flex items-center gap-[11px] p-[12px] bg-[#f5f7f0] border border-line rounded-[6px] text-[#60784c]"
                   to={`/student-posts#post-${evidence.id}`}
                 >
                   <FileIcon />

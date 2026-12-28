@@ -52,7 +52,7 @@ export default function ProjectDetail({ data, open }) {
               : "Explore Projects"}
       </Link>
       <Heading title={p.title}>
-        <span className="status flex items-center gap-[5px] text-[13px] text-[#5c7545] font-medium whitespace-nowrap">
+        <span className="status flex items-center gap-[5px] text-[13px] text-[#3d6438] font-medium whitespace-nowrap">
           <i />
           {p.status}
         </span>

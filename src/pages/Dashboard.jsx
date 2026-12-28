@@ -7,19 +7,18 @@ import {
   ArrowUpRight,
   Clock,
   Users,
+  CalendarDays,
   ChevronRight,
-  Sparkles,
   CircleCheck as CheckCircleIcon,
 } from "lucide-react";
-import { allProjects, allPeople, campusActivity } from "../services/workspaceCatalog";
-import { Avatar, ProjectCard, CountBadge, Eyebrow } from "../components/UI";
+import { allProjects, allPeople } from "../services/workspaceCatalog";
+import { Avatar, ProjectCard, CountBadge } from "../components/UI";
 import { Button } from "../components/ui/button";
 export default function Dashboard({ data, open }) {
   const projects = allProjects(data),
     people = allPeople(data).filter(
       (p) => !data.remote || p.id !== data.user.id,
-    ),
-    communityPosts = campusActivity(data);
+    );
   const currentTeam = data.teams.find((t) => t.status !== "Completed");
   const pendingInvites = data.invitations.filter(
     (i) => i.status === "Pending",
@@ -30,37 +29,17 @@ export default function Dashboard({ data, open }) {
   return (
     <>
       <DashboardHero name={data.profile.name} open={open} />
-      {(pendingInvites > 0 || pendingApplications > 0) && (
-        <div className="home-attention-links hidden">
-          {pendingInvites > 0 && (
-            <Link to="/applications?tab=invitations">
-              <span className="bg-[#f2eee0] text-[#b3995e] px-[5px] py-[2px] text-[12px] rounded-[4px]">{pendingInvites}</span>{" "}
-              {pendingInvites === 1 ? "Team invitation" : "Team invitations"}
-              <ArrowRight size={14} />
-            </Link>
-          )}
-          {pendingApplications > 0 && (
-            <Link to="/applications">
-              <Clock size={15} />
-              {pendingApplications}{" "}
-              {pendingApplications === 1 ? "application" : "applications"} under
-              review
-              <ArrowRight size={14} />
-            </Link>
-          )}
-        </div>
-      )}
-      <div className="dashboard-columns grid grid-cols-[minmax(0,1fr)_285px] gap-[28px]">
-        <div className="min-w-0">
-          <section className="team-section home-workspace mb-[24px]">
-            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
+      <div className="dashboard-columns grid grid-cols-[minmax(0,1fr)_300px] gap-[32px] items-start">
+        <div className="min-w-0 space-y-[32px]">
+          <section className="team-section home-workspace">
+              <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>Your workspace</h2>
               <Link to="/teams">
                 My teams <ArrowRight size={15} />
               </Link>
             </div>
             {currentTeam ? (
-              <div className="workspace flex items-center gap-[12px] p-[20px] bg-[#eef3ea] border border-line rounded-[12px] transition-[border-color,box-shadow] duration-[180ms] ease-[ease]">
+              <div className="workspace flex items-center gap-[12px] p-[20px] bg-[var(--surface-soft)] border border-line rounded-[12px] transition-[border-color,box-shadow] duration-[180ms] ease-[ease]">
                 <div className="bg-[#edf0e7] text-[#899872] rounded-lg flex p-[10px]">
                   <BookIcon />
                 </div>
@@ -86,7 +65,7 @@ export default function Dashboard({ data, open }) {
                 </Link>
               </div>
             ) : (
-              <div className="workspace flex items-center gap-[12px] p-[20px] bg-[#eef3ea] border border-line rounded-[12px] transition-[border-color,box-shadow] duration-[180ms] ease-[ease]">
+              <div className="workspace flex items-center gap-[12px] p-[20px] bg-[var(--surface-soft)] border border-line rounded-[12px] transition-[border-color,box-shadow] duration-[180ms] ease-[ease]">
                 <Users size={20} />
                 <div>
                   <strong>No current team</strong>
@@ -97,7 +76,7 @@ export default function Dashboard({ data, open }) {
                 </Link>
               </div>
             )}
-          </section>
+            </section>
 
           {data.remote ? (
             <LiveRecommendations data={data} open={open} />
@@ -112,10 +91,6 @@ export default function Dashboard({ data, open }) {
                   Explore all <ArrowRight size={15} />
                 </Link>
               </div>
-              <div className="recommend-note flex items-center gap-[8px] text-[#5c764b] text-[14px] mt-[-6px] mb-[16px]">
-                <Sparkles size={15} /> Curated project preview{" "}
-                <Link to="/profile">Edit profile</Link>
-              </div>
               <div className="grid grid-cols-2 gap-[16px] items-stretch [@media(max-width:700px)]:grid-cols-[minmax(0,1fr)] [@media(max-width:700px)]:gap-[17px]">
                 {projects.slice(0, 2).map((p) => (
                   <ProjectCard key={p.id} project={p} />
@@ -123,55 +98,32 @@ export default function Dashboard({ data, open }) {
               </div>
             </section>
           )}
-          {communityPosts.length > 0 && (
-          <section className="mt-6">
-            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
-              <h2>Student Posts</h2>
-              <Link to="/student-posts">
-                View posts <ArrowRight size={15} />
-              </Link>
-            </div>
-            <div className="dashboard-post-list bg-white border border-line rounded-[12px] px-[18px] py-0">
-              {communityPosts.slice(0, 2).map((post) => {
-                const author = people.find((x) => x.id === post.authorId) || {
-                  name: post.authorName || "Campus member",
-                  initials: "CM",
-                };
-                return (
-                  <Link key={post.id} to={`/student-posts#post-${post.id}`}>
-                    <Avatar name={author.initials} color={author.color} />
-                    <div>
-                      <span>
-                        {author.name} · {post.category}
-                      </span>
-                      <strong>{post.title}</strong>
-                      <small>{post.skills}</small>
-                    </div>
-                    <ArrowUpRight size={16} />
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
-          )}
           {people.length > 0 && (
-          <section className="mt-6">
+          <section>
             <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>Meet your next teammate</h2>
               <Link to="/teammates">
                 Find teammates <ArrowRight size={15} />
               </Link>
             </div>
-            <div className="people-row grid grid-cols-[repeat(3,minmax(0,1fr))] border border-line rounded-[12px] bg-white overflow-hidden">
+            <div className="grid grid-cols-3 bg-white border border-line rounded-[12px] divide-x divide-line [@media(max-width:700px)]:grid-cols-1 [@media(max-width:700px)]:divide-x-0 [@media(max-width:700px)]:divide-y">
               {people.slice(0, 3).map((p) => (
-                <Link to={`/people/${p.id}`} className="person-mini grid grid-cols-[37px_minmax(0,1fr)] items-center gap-[0_11px] p-[20px_15px] text-left border-r border-line flex-col" key={p.id}>
-                  <Avatar name={p.initials} color={p.color} />
-                  <strong>{p.name}</strong>
-                  <span>{p.role}</span>
-                  <div className="mini-skill text-[14px] mt-[5px] text-[#6a795a]">
+                <Link
+                  to={`/people/${p.id}`}
+                  key={p.id}
+                  className="flex flex-col gap-[10px] p-[18px] hover:bg-surface-soft transition-colors first:rounded-l-[12px] last:rounded-r-[12px] [@media(max-width:700px)]:first:rounded-l-none [@media(max-width:700px)]:last:rounded-r-none"
+                >
+                  <div className="flex items-center gap-[10px] min-w-0">
+                    <Avatar name={p.initials} color={p.color} />
+                    <div className="min-w-0">
+                      <strong className="block text-[14px] font-semibold text-ink truncate">{p.name}</strong>
+                      <span className="block text-[12px] text-muted-foreground truncate">{p.role}</span>
+                    </div>
+                  </div>
+                  <div className="text-[13px] text-muted-foreground truncate">
                     {p.skills.slice(0, 2).join(" · ")}
                   </div>
-                  <span className="person-link">
+                  <span className="mt-auto inline-flex items-center gap-[5px] text-[13px] font-medium text-brand">
                     View profile <ArrowUpRight size={14} />
                   </span>
                 </Link>
@@ -180,26 +132,26 @@ export default function Dashboard({ data, open }) {
           </section>
           )}
         </div>
-        <aside className="right-column">
-          <section className="attention-panel border border-line bg-white rounded-[12px] overflow-hidden mb-[28px]">
+        <aside className="right-column space-y-[24px]">
+          <section className="attention-panel border border-line bg-white rounded-[12px] overflow-hidden">
             <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>Needs your attention</h2>
-              <span className="bg-[#f2eee0] text-[#b3995e] px-[5px] py-[2px] text-[12px] rounded-[4px]">
+              <CountBadge tone="warn">
                 {data.invitations.filter((x) => x.status === "Pending").length +
                   data.applications.filter((x) => x.status === "Under review")
                     .length}
-              </span>
+              </CountBadge>
             </div>
             {data.invitations
               .filter((x) => x.status === "Pending")
               .slice(0, 1)
               .map((x) => (
                 <div className="attention-item p-[20px]" key={x.id}>
-                  <div className="flex items-center gap-2 text-[12px] tracking-[0.6px] text-[#8a7845] mb-[13px]">
-                    <span className="inline-flex bg-[#f7f4e9] p-[5px] rounded-[4px]">
+                  <div className="flex items-center gap-2 text-[13px] font-medium text-warn-deep mb-[10px]">
+                    <span className="inline-flex bg-warn-soft p-[6px] rounded-[6px] text-warn-deep">
                       <Users size={15} />
                     </span>
-                    TEAM INVITATION
+                    Team invitation
                   </div>
                   <strong>{x.title}</strong>
                   <p>
@@ -211,7 +163,7 @@ export default function Dashboard({ data, open }) {
                 </div>
               ))}
             {pendingApplications > 0 ? (
-              <Link to="/applications" className="application-note flex items-center gap-[8px] p-[20px] border-t border-line text-[#8c825f]">
+              <Link to="/applications" className="application-note flex items-center gap-[8px] p-[20px] border-t border-line text-muted-foreground hover:bg-surface-soft transition-colors">
                 <Clock size={18} />
                 <div>
                   <strong>
@@ -227,48 +179,35 @@ export default function Dashboard({ data, open }) {
                 </div>
                 <ChevronRight size={16} />
               </Link>
-            ) : (
-              <div className="attention-clear flex gap-[10px] items-start p-[20px] text-[#64764c]">
-                <CheckCircleIcon />
+            ) : pendingInvites === 0 ? (
+              <div className="attention-clear flex gap-[10px] items-start p-[20px] text-muted-foreground">
+                <CheckCircleIcon className="text-brand shrink-0 mt-[2px]" size={18} />
                 <div>
-                  <strong>
-                    {pendingInvites
-                      ? "No applications in review"
-                      : "You’re all caught up"}
-                  </strong>
-                  <p>
-                    {pendingInvites
-                      ? "Review your invitation above."
-                      : "Explore a project when you’re ready."}
-                  </p>
+                  <strong className="text-ink">You’re all caught up</strong>
+                  <p>Explore a project when you’re ready.</p>
                 </div>
               </div>
-            )}
+            ) : null}
           </section>
-          <section className="workshop-panel grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-[12px] items-start bg-white p-[20px] rounded-[12px]">
-            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px] [grid-column:1/-1]">
+          <section className="workshop-panel grid grid-cols-[auto_minmax(0,1fr)] gap-x-[14px] items-start bg-white p-[20px] rounded-[12px] border border-line">
+            <div className="section-heading col-span-full flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>On campus</h2>
-              <Link to="/workshops" className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold shrink-0 !transition-[color] !duration-[120ms] !ease-[ease]">
-                {data.remote && !data.workshops[0]
-                  ? "Browse workshops"
-                  : "View workshop"}{" "}
-                <ArrowUpRight size={16} />
-              </Link>
+              <CalendarDays size={17} />
             </div>
-            <div className="workshop-date flex flex-col text-center bg-[#eef3e4] border-0 rounded-[4px] p-[8px_10px] m-0 text-[#5d7342] [grid-row:2] [grid-column:1] self-start">
-              <strong>
+            <div className="workshop-date flex flex-col items-center gap-[2px] text-center bg-brand-soft border-0 rounded-[8px] px-[10px] py-[8px] m-0 text-brand [grid-row:2] [grid-column:1] self-start">
+              <strong className="leading-none">
                 {data.remote
                   ? data.workshops[0]?.date?.slice(8, 10) || "—"
                   : "02"}
               </strong>
-              <span>
+              <span className="leading-none">
                 {data.remote
                   ? data.workshops[0]?.date?.slice(0, 7) || ""
                   : "NOV"}
               </span>
             </div>
-            <div className="workshop-info [grid-row:2] [grid-column:2/-1] pt-[1px]">
-              <Eyebrow>WORKSHOP</Eyebrow>
+            <div className="workshop-info [grid-row:2] [grid-column:2] min-w-0 pt-[1px]">
+              <span className="block text-[12px] font-medium text-muted-foreground mb-[4px]">Workshop</span>
               <h3>
                 {data.workshops[0]?.title ||
                   (data.remote
@@ -281,17 +220,23 @@ export default function Dashboard({ data, open }) {
                   : "3:00 PM · Innovation Lab"}
               </p>
             </div>
+            <Link to="/workshops" className="text-link col-span-full mt-[14px] pt-[12px] border-t border-line inline-flex items-center justify-between gap-[8px] text-brand text-[13px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]">
+              {data.remote && !data.workshops[0]
+                ? "Browse workshops"
+                : "View workshop"}{" "}
+              <ArrowUpRight size={16} />
+            </Link>
           </section>
         </aside>
       </div>
-      <footer className="page-footer flex justify-between border-t border-line mt-[27px] p-[16px_0_0] text-[#617554] text-[13px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[12px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col">
+      <footer className="page-footer flex justify-between border-t border-line mt-[27px] p-[16px_0_0] text-muted-foreground text-[13px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[13px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col">
         <span>
           {data.remote
-            ? "Connected account · Changes saved to PostgreSQL"
-            : "Local prototype · Changes saved in this browser"}
+            ? "Connected workspace"
+            : "College Connect"}
         </span>
         <span>
-          College Connect <span className="px-[5px]">·</span> Campus workspace
+          Campus Collaboration Platform
         </span>
       </footer>
     </>

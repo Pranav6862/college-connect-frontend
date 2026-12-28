@@ -21,16 +21,16 @@ export default function Account({ data, ...props }) {
           <span className="grid place-items-center mx-auto mt-0 mb-[20px] w-[64px] h-[64px] bg-[#eaf1e1] text-[#457043] rounded-[16px] shadow-[0_4px_0_#d9e5cc]">
             <CheckCircle2 size={30} />
           </span>
-          <Eyebrow className="text-[12px]! tracking-[1.5px]! text-[#6b8554]!">YOU’RE ALL SET</Eyebrow>
+          <Eyebrow className="text-[13px]! tracking-[1.5px]! text-[#6b8554]!">YOU’RE ALL SET</Eyebrow>
           <h2 className="text-[30px]! tracking-[-1px]! m-[12px_0]">You’re signed in.</h2>
           <p className="leading-[1.6]">Your campus workspace is ready, {data.user.name.split(" ")[0]}.</p>
           <div className="p-[20px] m-[24px_0] border border-[var(--border)] bg-[#f6f8f2] rounded-[8px] [overflow-wrap:anywhere]">
             <strong className="block mb-[5px]">{data.user.name}</strong>
             <span className="block mb-[5px] text-[#74826a]! text-[14px]!">{data.user.email}</span>
-            <p className="m-[10px_0_0] text-[14px]! text-[#5f7b4f]!">{data.user.role} · Connected to PostgreSQL</p>
+            <p className="m-[10px_0_0] text-[13px]! text-[#5f7b4f]!">{data.user.role} · Connected to PostgreSQL</p>
           </div>
           {data.sessionTransport === "preview" && (
-            <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
+            <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
               Preview session · this browser tab · expires after 8 hours
             </p>
           )}
@@ -60,7 +60,7 @@ export default function Account({ data, ...props }) {
       ) : (
         <section className="grid grid-cols-[minmax(0,0.96fr)_minmax(0,1fr)] bg-white border border-[var(--border)] rounded-[16px] overflow-hidden shadow-[var(--shadow-lg)] [@media(max-width:700px)]:grid-cols-[minmax(0,1fr)] [@media(max-width:700px)]:rounded-[12px]">
           <aside className="bg-[#eaf0df] pt-[30px] px-[32px] pb-[24px] relative flex flex-col overflow-hidden [@media(max-width:1100px)_and_(min-width:701px)]:px-[22px] [@media(max-width:700px)]:px-[24px] [@media(max-width:700px)]:py-[20px] [@media(max-width:700px)]:min-h-[170px]">
-            <div className="flex items-center gap-[8px] text-[12px] font-semibold tracking-[1.2px] text-[#5d754a] [@media(max-width:700px)]:hidden">
+            <div className="flex items-center gap-[8px] text-[13px] font-semibold tracking-[1.2px] text-[#5d754a] [@media(max-width:700px)]:hidden">
               <span className="w-[5px] h-[5px] rounded-full bg-[#6f9351]" /> MADE FOR CAMPUS CONNECTIONS
             </div>
             <AccountArtwork />

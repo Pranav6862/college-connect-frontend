@@ -7,17 +7,22 @@
 body {
   -webkit-font-smoothing: antialiased;
 }
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
 h1 {
   font-size: 34px;
   letter-spacing: -0.02em;
   font-weight: 600;
 }
 h2 {
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   font-weight: 600;
 }
 p {
-  color: #4c5c48;
+  color: #6c7868;
 }
 button,
 a,
@@ -64,49 +69,29 @@ button:focus-visible {
    drawer/width media copies. Dead .brand-light/.brand-mark/.campus-icon/
    .nav-count rules deleted (classes unused). */
 .workspace-v2 .campus-switch strong {
-  font-size: var(--fs-12);
-  color: #f0f5e9;
+  font-size: var(--fs-11);
+  color: #e8efe2;
+  font-family: var(--font-display);
 }
 .workspace-v2 .campus-switch div span {
-  color: #bfd0b5;
-  font-size: var(--fs-10);
+  color: #8fa889;
+  font-size: var(--fs-9);
 }
 .workspace-v2 .main-nav a.active {
-  color: #244731;
-  background: #e8efdc;
-  border-color: var(--border);
+  color: #14261d;
+  background: #ffffff;
+  border-color: transparent;
   font-weight: 600;
 }
 .workspace-v2 .main-nav a:hover:not(.active) {
-  color: #f9fbed;
-  background: #2c5340;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
 }
 .workspace-v2 .sidebar-create:hover {
   color: #fff;
 }
-.workspace-v2 .prototype-label > span {
-  background: #b1ca88;
-}
 .workspace-v2 .role-switch select:disabled {
   opacity: 1;
-}
-.workspace-v2 .sidebar-bottom > .text-link {
-  color: #dae9c7;
-  font-size: var(--fs-11);
-  margin: 0 8px 18px;
-}
-.workspace-v2 .sidebar-profile strong {
-  color: #f1f5e9;
-  font-size: var(--fs-12);
-}
-.workspace-v2 .sidebar-profile div span {
-  color: #b4c5a8;
-  font-size: var(--fs-9);
-  line-height: 1.5;
-  white-space: normal;
-}
-.workspace-v2 .sidebar-profile > svg {
-  color: #b8cda9;
 }
 .workspace-v2 .sidebar-profile .avatar {
   background: #dce8cc;
@@ -114,10 +99,10 @@ button:focus-visible {
   border: none;
 }
 .workspace-v2 .sidebar .icon-button {
-  color: #e8efdb;
+  color: #e8efe2;
 }
 .workspace-v2 .sidebar .icon-button:hover {
-  background: #355b43;
+  background: #1d4331;
 }
 /* The close button is the only icon-button inside the sidebar chrome that must
    disappear above the drawer breakpoint. .icon-button sets display:inline-flex
@@ -148,29 +133,40 @@ button:focus-visible {
    (class unused). */
 main {
   max-width: 1480px;
-  padding: 36px 44px 56px;
+  padding: 32px 40px 48px;
 }
 /* Phase 2B: workspace .page-heading box migrated with the styles.css base to Tailwind utilities in components/UI.jsx (Heading). The ≤700px spacing copy further down and the h1 sizing rules are retained. */
 .page-heading h1 {
-  font-size: 26px;
+  font-size: 30px;
 }
-/* .section-navigation copy migrated with the styles.css base (Phase 3J). */
+.section-navigation {
+  display: inline-flex;
+  max-width: 100%;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  gap: 4px;
+  padding: 5px;
+  margin: 0 0 28px;
+  overflow-x: auto;
+}
 .section-navigation > a {
-  padding: 9px 15px;
-  min-height: 37px;
+  padding: 10px 18px;
+  min-height: 40px;
   font-size: var(--fs-12);
-  color: #5b6f51;
+  color: var(--muted);
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 .section-navigation > a.active {
-  color: #244c32;
+  color: var(--green);
   background: #fff;
   box-shadow: var(--shadow-xs);
-  border: 0;
+  font-weight: 600;
 }
 .section-navigation > a:hover {
-  background: #f4f7ee;
+  background: var(--surface-soft);
+  color: var(--green);
 }
 /* A new dashboard composition, not just new card borders. */
 /* Phase 3R: dashboard hero cluster bases migrated to utilities in
@@ -178,34 +174,44 @@ main {
    inputs, >a states) and the <=1150/<=700 media copies, which still win
    over the layered utilities at their widths. */
 .workspace-label > span {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #60814b;
+  background: var(--green);
 }
 .hero-eyebrow .date-label {
   font-size: var(--fs-11);
   letter-spacing: 0;
-  color: #586d4f;
+  color: var(--muted);
   font-weight: 400;
   margin: 0;
 }
 .dashboard-heading h1 {
-  font-size: clamp(24px, 2.2vw, 30px);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  color: #1f3629;
+  font-size: clamp(28px, 2.5vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--ink);
 }
-/* Phase 3U: dead .greeting-dot/.eyebrow rules deleted (classes unused; Eyebrow component uses utilities). */
+.dashboard-subtitle {
+  color: var(--muted);
+  font-size: var(--fs-14);
+  margin: 10px 0 0;
+  line-height: 1.65;
+}
+.home-create-actions {
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
 .home-create-actions > .secondary {
-  background: #f8faf3;
+  background: var(--surface-soft);
   border-color: var(--border);
   max-width: none;
   white-space: nowrap;
 }
 .dashboard-search:focus-within {
-  border-color: #477149;
-  box-shadow: 0 0 0 3px #27654912;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px rgba(91, 154, 120, 0.15);
 }
 .dashboard-search input {
   font-size: var(--fs-13);
@@ -214,22 +220,22 @@ main {
   outline: none;
 }
 .search-submit:hover {
-  background: #173e29;
+  background: var(--green-dark);
 }
 .workspace-shortcuts > a {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
-  padding: 20px;
+  padding: 22px 22px;
   border-right: 1px solid var(--border);
 }
 .workspace-shortcuts > a:first-child {
-  border-radius: 12px 0 0 12px;
+  border-radius: var(--radius-xl) 0 0 var(--radius-xl);
 }
 .workspace-shortcuts > a:last-child {
   border-right: 0;
-  border-radius: 0 12px 12px 0;
+  border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
 }
 .workspace-shortcuts > a:hover {
   background: #f0f5e9;
@@ -240,18 +246,18 @@ main {
 }
 .workspace-shortcuts strong {
   display: block;
-  font-size: var(--fs-13);
+  font-size: var(--fs-14);
   font-weight: 600;
 }
 .workspace-shortcuts small {
   display: block;
-  color: #6a7a5f;
-  font-size: var(--fs-10);
+  color: var(--muted);
+  font-size: var(--fs-11);
   margin-top: 5px;
   line-height: 1.5;
 }
 .workspace-shortcuts > a > svg {
-  color: #79906b;
+  color: var(--green);
 }
 /* Phase 3R2: dashboard sections under the hero migrated to utilities in
    pages/Dashboard.jsx (merged winners probed at 8 widths); markers retained
@@ -262,10 +268,18 @@ main {
   font-size: var(--fs-17);
 }
 .section-heading > a {
-  color: #3d643b;
+  color: #1f5c42;
   font-size: var(--fs-11);
 }
-/* Phase 3R2: dead .workspace-icon rule deleted — class unused in JSX. */
+.home-workspace {
+  margin-bottom: 24px;
+}
+.workspace {
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  border-left: 3px solid #759b58;
+}
 .workspace strong {
   font-size: var(--fs-14);
 }
@@ -320,7 +334,7 @@ main {
 .project-cover[data-theme="brain"],
 .project-cover[data-theme="bus"],
 .project-cover[data-theme="leaf"] {
-  background: #f8faf6;
+  background: var(--surface-soft);
 }
 .project-cover .project-icon {
   width: 35px;
@@ -333,8 +347,8 @@ main {
 .project-cover .status {
   padding: 5px 8px;
   border: 1px solid var(--border);
-  color: #486938;
-  background: #fbfdf5;
+  color: #1f5c42;
+  background: var(--surface-soft);
   border-radius: 6px;
   font-size: var(--fs-11);
   gap: 4px;
@@ -342,7 +356,7 @@ main {
 }
 .status[data-status="Completed"] {
   background: #f0f2ec;
-  color: #5f6c57;
+  color: #5c6b5d;
 }
 .status[data-status="In progress"] {
   color: #7b6532;
@@ -411,30 +425,37 @@ main {
 .attention-panel h2 {
   font-size: var(--fs-14);
 }
-/* Phase 3R2: dead .attention-type/.tiny-icon rules deleted — classes unused in JSX (utilities at the sites). */
+.attention-item {
+  padding: 20px;
+}
 .attention-item > strong {
   font-size: var(--fs-15);
   line-height: 1.5;
 }
 .attention-item p {
   font-size: var(--fs-12);
-  color: #786f58;
+  color: #6c7868;
   line-height: 1.6;
 }
 .attention-item .secondary {
   font-size: var(--fs-11);
   background: #fffdf7;
   border-color: #ddd3b7;
-  color: #746139;
+  color: #6c7868;
   padding: 10px 12px;
   min-height: 38px;
+}
+.application-note {
+  padding: 20px 20px;
+  color: #8c825f;
+  border-color: var(--border);
 }
 .application-note strong {
   color: #6c654d;
   font-size: var(--fs-12);
 }
 .application-note div span {
-  color: #79715b;
+  color: #6c7868;
   font-size: var(--fs-10);
 }
 .attention-clear strong {
@@ -468,12 +489,6 @@ main {
   font-size: var(--fs-10);
 }
 .workshop-panel > .text-link {
-  grid-row: 2;
-  grid-column: 3;
-  align-self: center;
-  clear: none;
-  border-top: 0;
-  padding-top: 0;
   font-size: var(--fs-12);
   white-space: nowrap;
 }
@@ -490,7 +505,7 @@ main {
 .dashboard-post-list > a div > span:not(.avatar),
 .dashboard-post-list > a div > small {
   font-size: var(--fs-12);
-  color: #677d5b;
+  color: #5e6e56;
 }
 /* Phase 3R3: people/recommendation bases migrated to utilities (merged
    winners probed at 8 widths); markers retained for descendants, states
@@ -514,11 +529,11 @@ main {
 .person-mini > span.person-link {
   margin-top: 9px;
   font-size: var(--fs-12);
-  color: #466e3b;
+  color: #1f5c42;
 }
 /* Phase 3B: .person-card padding migrated to utilities at the usage site (24px desktop — this rule's former value — and 20px at ≤700px, which the deleted workspace .panel media copy used to supply). Border-top retained here. */
 .person-card {
-  border-top: 4px solid #a4bc8c;
+  border-top: 4px solid #8fa889;
 }
 .person-card > .avatar {
   width: 56px;
@@ -547,7 +562,7 @@ main {
 }
 .profile-header .state {
   background: #f4f8eb;
-  color: #56723e;
+  color: #5c6b5d;
 }
 .portfolio-preview > span {
   font-size: 27px;
@@ -568,7 +583,7 @@ tbody tr:hover {
   background: #f8fbf3;
 }
 td a {
-  color: #3e6138;
+  color: #1f5c42;
   font-weight: 500;
 }
 td a:hover {
@@ -628,7 +643,16 @@ td select {
   font-size: var(--fs-12);
   margin: 0;
 }
-/* Phase 3T: modal/toast bases migrated to utilities in ui/dialog.jsx, UI.jsx and Toast.jsx (merged winners probed via a live dialog); markers retained for descendants and <=700 media. Dead .modal-actions/.table-wrap rules deleted (unused). */
+.modal {
+  border-radius: 16px;
+  padding: 27px;
+  border-color: var(--border);
+}
+.modal-heading {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
 .modal input,
 .modal select,
 .modal textarea {
@@ -651,7 +675,7 @@ td select {
     font-size: var(--fs-17);
   }
   main {
-    padding: 28px 28px 24px;
+    padding: 28px 25px 22px;
   }
   .dashboard-hero {
     padding: 24px;
@@ -756,7 +780,7 @@ td select {
     align-items: center;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: #fbf8ef;
+    background: var(--surface-soft);
     color: #776332;
     padding: 9px 12px;
     font-size: var(--fs-11);
@@ -767,7 +791,7 @@ td select {
 }
 @media (max-width: 700px) {
   main {
-    padding: 22px 20px 26px;
+    padding: 20px 17px 22px;
   }
   h1,
   .page-heading h1 {
@@ -797,7 +821,7 @@ td select {
     margin-bottom: 23px;
   }
   .workspace-label {
-    font-size: var(--fs-8);
+    font-size: var(--fs-9);
     letter-spacing: 1.1px;
   }
   .hero-eyebrow .date-label {

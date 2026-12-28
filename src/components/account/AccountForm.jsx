@@ -5,7 +5,6 @@ import {
   EyeOff,
   LoaderCircle,
   LockKeyhole,
-  RefreshCw,
   ShieldCheck,
 } from "lucide-react";
 import { Button } from "../ui/button";
@@ -16,7 +15,7 @@ export function AccountError({ access }) {
     access.error && (
       <p
         ref={access.errorRef}
-        className="bg-[#fcf3ed] border border-[#ebd2c3] rounded-[8px] p-[12px] text-[14px] leading-[1.6] text-[#87452f]! m-[0_0_20px] [overflow-wrap:anywhere] focus:[outline:2px_solid_#c28c6b]! focus:outline-offset-[3px]!"
+        className="bg-[#fcf3ed] border border-[#ebd2c3] rounded-[8px] p-[12px] text-[13px] leading-[1.6] text-[#87452f]! m-[0_0_20px] [overflow-wrap:anywhere] focus:[outline:2px_solid_#c28c6b]! focus:outline-offset-[3px]!"
         role="alert"
         tabIndex={-1}
       >
@@ -29,10 +28,10 @@ function TextField({ name, title, access, ...input }) {
   const issue = access.issues[name];
   return (
     <div>
-      <label htmlFor={`account-${name}`} className="block text-[14px] font-semibold text-[#3a5033] mb-[18px]">
+      <label htmlFor={`account-${name}`} className="block text-[13px] font-semibold text-[#3a5033] mb-[18px]">
         {title}
         <Input
-          className="w-full h-[46px] bg-white border border-[#d9e3d4] rounded-[8px] text-[14px] px-[13px] py-[12px] text-[#25432e] mt-[8px] shadow-[0_1px_2px_#193e3003] placeholder:text-[#a1aa99] placeholder:font-normal focus:border-[#6e9356] focus:[outline:3px_solid_var(--ring)]! focus:outline-offset-[1px]! aria-invalid:border-[#b66d51] [@media(max-width:700px)]:text-[18px]"
+          className="w-full h-[46px] bg-white border border-[#d9e3d4] rounded-[8px] text-[14px] px-[13px] py-[12px] text-[#25432e] mt-[8px] shadow-[0_1px_2px_#15352503] placeholder:text-[#6c7868] placeholder:font-normal focus:border-[#6e9356] focus:[outline:3px_solid_var(--ring)]! focus:outline-offset-[1px]! aria-invalid:border-[#b66d51] [@media(max-width:700px)]:text-[18px]"
           id={`account-${name}`}
           name={name}
           required
@@ -64,7 +63,6 @@ export default function AccountForm({ access }) {
     formRef,
     change,
     submit,
-    retryConnection,
     retryWorkspace,
     switchMode,
   } = access;
@@ -76,7 +74,7 @@ export default function AccountForm({ access }) {
   }, [register]);
   return (
     <div data-server-health={health} className="self-center pt-[42px] px-[clamp(22px,3vw,46px)] pb-[32px] [@media(max-width:1100px)_and_(min-width:701px)]:px-[24px] [@media(max-width:700px)]:row-start-1 [@media(max-width:700px)]:px-[24px] [@media(max-width:700px)]:py-[29px]">
-      <div className="flex items-center gap-[8px] text-[#697860] text-[12px] font-medium tracking-[1.2px]">
+      <div className="flex items-center gap-[8px] text-[#697860] text-[13px] font-medium tracking-[1.2px]">
         <LockKeyhole size={14} /> YOUR COLLEGE CONNECT ACCOUNT
       </div>
       <h2 className="text-[29px] tracking-[-0.9px]! leading-[1.25] mt-[20px] mb-[9px] mx-0 text-[#213f2e] [@media(max-width:700px)]:text-[28px]">
@@ -93,25 +91,6 @@ export default function AccountForm({ access }) {
             ? "Create a student account and find your people."
             : "Sign in to pick up where your ideas left off."}
       </p>
-      {/* Health is surfaced only when it is a problem. A permanent
-          "server reachable" line is noise on a sign-in form, and showing a
-          healthy dot here could read as "connected" when the session itself
-          is what failed. The state stays on data-server-health for tests. */}
-      {health === "offline" && (
-        <div role="status" className="flex items-center flex-wrap gap-[6px] min-h-[26px] m-[10px_0_24px] text-[13px] text-[#9a562c]">
-          <span className="w-[5px] h-[5px] rounded-full bg-[#bc7448]" />
-          Campus server is unavailable
-          <button type="button" onClick={retryConnection} className="inline-flex items-center gap-[4px] border-0 bg-transparent text-[#476b38] text-[13px] p-[5px] underline">
-            <RefreshCw size={12} /> Retry connection
-          </button>
-        </div>
-      )}
-      {health === "offline" && (
-        <p className="bg-[#fcf3ed] border border-[#ebd2c3] rounded-[8px] p-[12px] text-[14px] leading-[1.6] text-[#87452f]! m-[0_0_20px] [overflow-wrap:anywhere]">
-          The app can’t reach its server. Retry the connection before
-          submitting. Your details stay on this page.
-        </p>
-      )}
       <AccountError access={access} />
       {authenticated ? (
         <Button
@@ -162,10 +141,10 @@ export default function AccountForm({ access }) {
               spellCheck={false}
               placeholder="you@college.edu"
             />
-            <label htmlFor="account-password" className="block text-[14px] font-semibold text-[#3a5033] mb-[8px]">Password</label>
+            <label htmlFor="account-password" className="block text-[13px] font-semibold text-[#3a5033] mb-[8px]">Password</label>
             <div className="relative">
               <Input
-                className="w-full h-[46px] bg-white border border-[#d9e3d4] rounded-[8px] text-[14px] px-[13px] py-[12px] text-[#25432e] mt-[8px] shadow-[0_1px_2px_#193e3003] placeholder:text-[#a1aa99] placeholder:font-normal focus:border-[#6e9356] focus:[outline:3px_solid_var(--ring)]! focus:outline-offset-[1px]! aria-invalid:border-[#b66d51] [@media(max-width:700px)]:text-[18px] mt-[0px] pr-[48px]"
+                className="w-full h-[46px] bg-white border border-[#d9e3d4] rounded-[8px] text-[14px] px-[13px] py-[12px] text-[#25432e] mt-[8px] shadow-[0_1px_2px_#15352503] placeholder:text-[#6c7868] placeholder:font-normal focus:border-[#6e9356] focus:[outline:3px_solid_var(--ring)]! focus:outline-offset-[1px]! aria-invalid:border-[#b66d51] [@media(max-width:700px)]:text-[18px] mt-[0px] pr-[48px]"
                 id="account-password"
                 name="password"
                 type={showPassword ? "text" : "password"}
@@ -247,13 +226,12 @@ export default function AccountForm({ access }) {
           </div>
         </form>
       )}
-      <p className="flex items-start gap-[8px] text-[12px] leading-[1.6] text-[#6f7667]! m-[24px_0_0] pt-[18px] border-t border-[var(--border)]">
-        <ShieldCheck size={15} className="shrink-0 mt-[2px] text-[#8ba078]" />
-        <span>
-          Your connected campus records stay separate from the local demo.{" "}
-          {register && "New accounts have the student role."}
-        </span>
-      </p>
+      {register && (
+        <p className="flex items-start gap-[8px] text-[13px] leading-[1.6] text-muted-foreground m-[24px_0_0] pt-[18px] border-t border-line">
+          <ShieldCheck size={15} className="shrink-0 mt-[2px] text-brand" />
+          <span>New accounts have the student role.</span>
+        </p>
+      )}
     </div>
   );
 }

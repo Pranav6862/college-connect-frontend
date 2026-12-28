@@ -16,9 +16,9 @@
   letter-spacing: -0.025em;
 }
 .premium-landing-hero .eyebrow {
-  color: #527044;
+  color: #4a6b3d;
   font-size: var(--fs-10);
-  letter-spacing: 1.8px;
+  font-weight: 500;
 }
 .premium-landing-hero p {
   max-width: 420px;
@@ -76,7 +76,7 @@
   text-align: center;
   font-size: var(--fs-10);
   letter-spacing: 1.15px;
-  color: #79816e;
+  color: #6c7868;
 }
 .collaboration-static {
   position: absolute;
@@ -178,7 +178,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   box-shadow:
-    4px 12px 16px #193e3019,
+    4px 12px 16px #15352519,
     inset -9px -10px 14px #1b392627,
     inset 5px 5px 10px #ffffff38;
   background: #426e4e;
@@ -209,7 +209,7 @@
   transform: rotate(-28deg) scaleX(0.8);
   box-shadow:
     3px 3px 0 #274b34,
-    5px 12px 15px #193e3012;
+    5px 12px 15px #15352512;
 }
 .static-cube {
   position: absolute;
@@ -222,7 +222,7 @@
   transform: rotate(-25deg) skew(8deg);
   box-shadow:
     5px 5px 0 #ccd7bb,
-    7px 15px 14px #193e3015;
+    7px 15px 14px #15352515;
 }
 
 /* A CSS-only relative of the landing sculpture; no canvas outside /welcome. */
@@ -246,7 +246,7 @@
   transform: rotate(-24deg) skew(12deg);
   box-shadow:
     0 4px 0 #91ad7e,
-    3px 10px 15px #193e3010;
+    3px 10px 15px #15352510;
 }
 .depth-mark > i:nth-child(2) {
   top: 10px;
@@ -287,18 +287,17 @@
   background: #497349;
   box-shadow:
     inset 2px 2px 3px #ffffff33,
-    0 6px 8px #193e3018;
+    0 6px 8px #15352518;
 }
 .workspace-v2 .dashboard-hero {
   position: relative;
 }
 .dashboard-depth-mark {
-  position: absolute;
-  right: 150px;
-  top: 9px;
-  transform: scale(0.8);
-  transform-origin: top right;
-  opacity: 0.8;
+  position: static;
+  transform: scale(0.75);
+  transform-origin: left center;
+  opacity: 0.75;
+  pointer-events: none;
 }
 .workspace-v2 .profile-header {
   box-shadow:
@@ -312,7 +311,7 @@
   box-shadow: 0 2px 0 #dce6d3;
 }
 .workspace-v2 .member-recommendation {
-  border-left: 3px solid #98b383;
+  border-left: 3px solid #5c6b5d;
   box-shadow: 3px 3px 0 #f0f4e9;
 }
 .compatibility-depth {
@@ -361,7 +360,7 @@
   .landing .project-card:hover {
     transform: perspective(1100px) translateY(-4px) rotateX(0.65deg);
     box-shadow:
-      0 9px 20px #193e3010,
+      0 9px 20px #15352510,
       0 3px 0 #dfe7d6;
     border-color: var(--border-strong);
   }

@@ -146,7 +146,7 @@ export default function LiveRecommendations({ data, project, open }) {
         if (!requirement) return null;
         return (
           <article
-            className="member-recommendation border border-line rounded-[8px] p-[20px] mt-[16px] bg-[#fbfcf8]"
+            className="member-recommendation border border-line rounded-[8px] p-[20px] mt-[16px] bg-[var(--surface-soft)]"
             key={`${match.student_id || match.project_id}:${match.role}`}
           >
             <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">

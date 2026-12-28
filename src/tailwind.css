@@ -54,13 +54,13 @@
      pale green, --green-light. The shift is imperceptible (largest channel
      delta 13/255) and is isolated in its own commit/diff. */
   --color-success-soft: var(--green-light);
-  --color-success-deep: #54713e;
-  --color-warn-soft: #f4ecd8;
-  --color-warn-deep: #80652f;
+  --color-success-deep: #144730;
+  --color-warn-soft: #fef3c7;
+  --color-warn-deep: #854d0e;
   --color-badge-soft: var(--green-light);
-  --color-badge-ink: #476437;
-  --color-sage: #55634c;
-  --color-faint: #6d7a68;
+  --color-badge-ink: #144730;
+  --color-sage: #4d5751;
+  --color-faint: #5c6660;
 
   /* Transitions — so duration-fast/normal utilities resolve */
   --transition-fast: var(--t-fast);

@@ -36,9 +36,9 @@ export default function WorkspaceTopbar({
   dismissKey,
 }) {
   return (
-    <header className="flex h-[72px] items-center justify-between bg-white px-[36px] border-b border-line [@media(min-width:701px)_and_(max-width:1250px)]:px-[25px] [@media(max-width:700px)]:h-[60px] [@media(max-width:700px)]:px-[17px]">
+    <header className="flex h-[72px] items-center justify-between gap-[14px] bg-white px-[36px] border-b border-line [@media(min-width:701px)_and_(max-width:1250px)]:px-[25px] [@media(max-width:700px)]:h-[60px] [@media(max-width:700px)]:px-[17px]">
       <button
-        className={`icon-button ${smallScreen ? "mobile-menu" : "desktop-menu"} inline-flex items-center justify-center w-[34px] h-[34px] min-w-[34px] min-h-[38px] rounded-[8px] border border-[#d8d4c6] bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease]`}
+        className={`icon-button ${smallScreen ? "mobile-menu" : "desktop-menu"} inline-flex shrink-0 items-center justify-center w-[36px] h-[36px] min-w-[36px] min-h-[36px] rounded-[8px] border border-line bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease]`}
         aria-label={
           smallScreen
             ? "Open navigation"
@@ -52,19 +52,19 @@ export default function WorkspaceTopbar({
       >
         <Menu size={22} />
       </button>
-      <div className="flex gap-[12px] text-[14px] text-[#65755f] min-w-0 mr-auto [@media(max-width:700px)]:gap-[8px] [@media(max-width:700px)]:text-[14px]">
+      <div className="flex gap-[12px] text-[14px] text-muted-foreground min-w-0 mr-auto [@media(max-width:700px)]:gap-[8px] [@media(max-width:700px)]:text-[13px]">
         {activeSection?.label !== activeTitle && (
           <>
             {activeSection?.label || "Workspace"}
-            <span className="text-[#c5c9c1]">/</span>
+            <span className="text-border-strong">/</span>
           </>
         )}
-        <strong className="font-medium text-[#344c35] whitespace-nowrap overflow-hidden text-ellipsis">{activeTitle}</strong>
+        <strong className="font-medium text-ink whitespace-nowrap overflow-hidden text-ellipsis">{activeTitle}</strong>
       </div>
       <div className="flex items-center gap-[16px] [@media(max-width:700px)]:gap-[8px]">
-        <Link className="inline-flex items-center gap-[8px] border border-line rounded-[8px] p-[7px_12px] text-[#506649] text-[14px] whitespace-nowrap [@media(max-width:1020px)]:hidden" to="/account">
+        <Link className="inline-flex items-center gap-[8px] border border-line rounded-[8px] p-[7px_12px] text-muted-foreground text-[13px] whitespace-nowrap [@media(max-width:1020px)]:hidden" to="/account">
           <span
-            className={`w-[5px] h-[5px] rounded-[50%] ${data.remote ? "bg-[var(--green)]" : "bg-[#839465]"}`}
+            className={`w-[6px] h-[6px] rounded-[50%] ${data.remote ? "bg-brand" : "bg-muted-foreground"}`}
           />
           {role === "admin"
             ? "Admin"
@@ -73,7 +73,7 @@ export default function WorkspaceTopbar({
               : "Student"}{" "}
           workspace
         </Link>
-        <span className="h-[19px] w-[1px] bg-[var(--border)] [@media(max-width:700px)]:hidden" />
+        <span className="h-[19px] w-px bg-line" />
         <Notifications
           items={data.notifications}
           update={update}

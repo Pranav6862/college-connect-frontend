@@ -56,7 +56,7 @@ export const Avatar = ({ name = "", color = "", small = false }) => (
   <span
     className={cn(
       "avatar inline-flex h-[39px] w-[39px] shrink-0 items-center justify-center rounded-[50%] border border-line bg-[#ecefe7] text-[14px] font-semibold text-[#616e5b]",
-      small && "h-[27px] w-[27px] text-[12px]",
+      small && "h-[27px] w-[27px] text-[13px]",
       AVATAR_TONES[color],
     )}
   >
@@ -73,11 +73,11 @@ export const Tags = ({ items = [] }) => {
   const clean = items.filter((x) => String(x ?? "").trim());
   if (!clean.length) return null;
   return (
-    <div className="tags mt-[4px] flex flex-wrap gap-[6px]">
+    <div className="tags mt-[6px] flex flex-wrap gap-[6px]">
       {clean.map((x) => (
         <span
           key={x}
-          className="max-w-full rounded-[6px] bg-[#f0f4e9] px-[9px] py-[5px] text-[14px] text-[#526943] [overflow-wrap:anywhere]"
+          className="max-w-full inline-flex items-center rounded-[8px] border border-[var(--border)] bg-[var(--surface-soft)] px-[10px] py-[5px] text-[13px] text-[#5a6b52] [overflow-wrap:anywhere] !transition-[border-color,background] !duration-[120ms] !ease-[ease] hover:border-[var(--border-strong)] hover:bg-[var(--green-light)]"
         >
           {x}
         </span>
@@ -98,7 +98,7 @@ export const Tags = ({ items = [] }) => {
 export const StatusPill = ({ tone = "success", className, children }) => (
   <span
     className={cn(
-      "inline-flex items-center whitespace-nowrap px-[9px] py-[6px] rounded-[4px] text-[12px]",
+      "inline-flex items-center whitespace-nowrap px-[10px] py-[3px] rounded-[6px] text-[13px] font-medium",
       tone === "warn"
         ? "bg-warn-soft text-warn-deep"
         : "bg-success-soft text-success-deep",
@@ -110,10 +110,13 @@ export const StatusPill = ({ tone = "success", className, children }) => (
 );
 
 /** Small count badge shown on tabs/nav (pending items, lengths). */
-export const CountBadge = ({ className, children }) => (
+export const CountBadge = ({ tone = "default", className, children }) => (
   <span
     className={cn(
-      "inline-flex items-center justify-center rounded-[4px] bg-badge-soft px-[6px] py-[2px] text-[12px] font-medium text-badge-ink",
+      "inline-flex items-center justify-center rounded-[6px] px-[7px] py-[2px] text-[13px] font-semibold",
+      tone === "warn"
+        ? "bg-warn-soft text-warn-deep"
+        : "bg-badge-soft text-badge-ink",
       className,
     )}
   >
@@ -121,14 +124,16 @@ export const CountBadge = ({ className, children }) => (
   </span>
 );
 
-/** Uppercase sage section label above a heading/card title. */
+/** Small sage label above a heading — sentence case, dot accent, not a
+    tracked ALL-CAPS eyebrow (a generic AI tell). */
 export const Eyebrow = ({ className, children }) => (
   <span
     className={cn(
-      "block text-[13px] uppercase font-semibold tracking-[0.5px] text-sage mb-2",
+      "inline-flex items-center gap-[6px] text-[12px] font-medium text-sage mb-2",
       className,
     )}
   >
+    <span className="h-[3px] w-[3px] rounded-[50%] bg-sage" />
     {children}
   </span>
 );
@@ -150,7 +155,7 @@ export const ErrorText = ({ className, children }) => (
 
 /** Small muted guidance under a form field. (`!` — see ErrorText above.) */
 export const FormHint = ({ className, children }) => (
-  <p className={cn("text-[13px]! text-faint leading-6 my-3", className)}>{children}</p>
+  <p className={cn("!text-xs text-faint leading-6 my-3", className)}>{children}</p>
 );
 
 // Whether a person wants to be put forward for new projects. One component so
@@ -172,24 +177,23 @@ export function ProjectCard({ project: p }) {
       : 0;
   let Icon = icons[p.icon] || BookOpen;
   return (
-    <article className="project-card flex flex-col min-w-0 bg-white border border-line rounded-[12px] px-[21px] py-0 overflow-hidden shadow-xs !transition-[border-color,box-shadow] !duration-[150ms] !ease-[ease]">
-      <div className="project-cover flex items-center gap-[10px] min-h-[60px] px-[20px] py-[14px] m-[0_-21px_18px] bg-[#f8faf6] border-b border-line" data-theme={p.icon || "book"}>
+    <article className="project-card flex flex-col min-w-0 bg-white border border-line rounded-[16px] px-[20px] py-0 overflow-hidden shadow-xs !transition-[border-color,box-shadow,transform] !duration-[180ms] !ease-[ease]">
+      <div className="project-cover flex items-center gap-[10px] min-h-[60px] px-[20px] py-[14px] m-[0_-21px_18px] bg-surface-soft border-b border-line" data-theme={p.icon || "book"}>
         <span className={`project-icon ${p.color} inline-flex h-[35px] w-[35px] flex-none basis-[35px] items-center justify-center rounded-[8px]`}>
           <Icon size={24} />
         </span>
-        <span className="text-[#586d49] text-[13px] font-medium leading-[1.4] flex-1 min-w-0">{p.category}</span>
-        <span className="status flex items-center gap-[5px] text-[13px] text-[#5c7545] font-medium whitespace-nowrap" data-status={p.status}>
-          <i />
+        <span className="text-muted-foreground text-[13px] font-medium leading-[1.4] flex-1 min-w-0">{p.category}</span>
+        <StatusPill tone={p.status === "Recruiting" ? "success" : "warn"}>
           {p.status}
-        </span>
+        </StatusPill>
       </div>
-      <Link className="card-title flex items-start justify-between gap-[5px] font-semibold text-[22px] text-[#2a422f] leading-[1.4] tracking-[-0.01em] m-0" to={`/projects/${p.id}`} state={source}>
+      <Link className="card-title flex items-start justify-between gap-[5px] font-semibold text-[18px] text-ink leading-[1.35] m-0" to={`/projects/${p.id}`} state={source}>
         {p.title}
         <ArrowUpRight size={17} />
       </Link>
-      <p className="summary flex-1 m-[12px_0_18px] min-h-0 text-[16px] leading-[1.65] !text-[#5b6b53]">{p.summary}</p>
-      <Tags items={p.skills} />
-      <div className="card-bottom flex items-center justify-between gap-[10px] m-[23px_0_16px] text-[14px] text-[#647959]">
+      <p className="summary flex-1 m-[12px_0_16px] min-h-0 text-[15px] leading-[1.6] !text-muted-foreground">{p.summary}</p>
+      <Tags items={(p.skills || []).slice(0, 3)} />
+      <div className="card-bottom flex items-center justify-between gap-[10px] m-[23px_0_16px] text-[13px] text-muted-foreground">
         <span>
           <Avatar name={p.initials} small />
           {p.owner}
@@ -199,11 +203,11 @@ export function ProjectCard({ project: p }) {
           {p.members}/{p.size}
         </span>
       </div>
-      <Link className="card-foot mt-auto flex items-center justify-between gap-[10px] border-t border-line px-0 py-[15px] text-[14px] text-[#587345] !transition-[color] !duration-[120ms] !ease-[ease]" to={`/projects/${p.id}`} state={source}>
+      <Link className="card-foot mt-auto flex items-center justify-between gap-[10px] border-t border-line px-0 py-[15px] text-[14px] text-muted-foreground !transition-[color] !duration-[120ms] !ease-[ease]" to={`/projects/${p.id}`} state={source}>
         <span>
           {openRoles} open {openRoles === 1 ? "role" : "roles"}
         </span>
-        <span className="inline-flex items-center gap-[6px] text-[14px] font-semibold text-[#345f35]">
+        <span className="inline-flex items-center gap-[6px] text-[13px] font-semibold text-brand">
           View project <ArrowRight size={15} />
         </span>
       </Link>
@@ -278,9 +282,9 @@ export function Heading({ title, description, children }) {
     <div className="page-heading mb-[28px] flex items-center justify-between gap-[20px] border-b border-line pb-[24px]">
       <div>
         <h1>{title}</h1>
-        {description && <p className="text-[15px] text-muted-foreground mt-[6px] leading-6">{description}</p>}
+        {description && <p className="text-[16px] text-muted-foreground mt-[8px] leading-7">{description}</p>}
       </div>
-      <div className="heading-actions flex items-center gap-[10px]">{children}</div>
+      <div className="inline-flex items-center gap-[10px]">{children}</div>
     </div>
   );
 }

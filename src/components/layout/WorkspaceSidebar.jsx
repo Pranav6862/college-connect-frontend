@@ -53,60 +53,44 @@ export default function WorkspaceSidebar({
       role={drawerOpen ? "dialog" : undefined}
       aria-modal={drawerOpen ? true : undefined}
       aria-label="Workspace navigation"
-      className={`sidebar ${drawerOpen ? "is-open" : ""} fixed top-0 bottom-0 left-0 w-[var(--sidebar-width)] bg-[#193e30] border-0 text-[#f0f5e9] p-[30px_18px_0] flex flex-col z-[30] overflow-y-auto [@media(max-width:700px)]:w-[285px] [@media(max-width:700px)]:max-w-[calc(100vw-40px)] [@media(max-width:700px)]:pt-[29px]`}
+      className={`sidebar ${drawerOpen ? "is-open" : ""} fixed top-0 bottom-0 left-0 w-[var(--sidebar-width)] bg-forest border-0 text-[#e4ebe6] p-[26px_18px_0] flex flex-col z-[30] overflow-y-auto [@media(max-width:700px)]:w-[285px] [@media(max-width:700px)]:max-w-[calc(100vw-40px)] [@media(max-width:700px)]:pt-[29px]`}
     >
       <Button
-         variant="ghost" className="icon-button sidebar-close hidden items-center justify-center w-[34px] h-[34px] min-w-[34px] min-h-[38px] rounded-[8px] border border-[#d8d4c6] bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease]"
+         variant="ghost" className="icon-button sidebar-close hidden items-center justify-center w-[34px] h-[34px] min-w-[34px] min-h-[38px] rounded-[8px] border border-line bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease]"
         aria-label="Close navigation"
         onClick={onClose}
       >
         <X size={20} />
       </Button>
-      <Link className="brand flex items-center gap-[10px] px-[4px] py-0 text-[22px] font-bold tracking-[-0.7px] text-[#f7faee] whitespace-nowrap" to="/">
-        <span className="inline-flex items-center justify-center bg-brand rounded-lg w-[34px] h-9 text-white">
-          <GraduationCap size={24} />
+      <Link className="brand flex items-center gap-[10px] px-[6px] py-0 text-[20px] font-semibold tracking-[-0.02em] text-white whitespace-nowrap" to="/">
+        <span className="inline-flex items-center justify-center bg-brand rounded-lg w-[34px] h-[34px] text-white">
+          <GraduationCap size={20} />
         </span>
         <span>
-          college<span className="font-normal">connect</span>
-          <small className="block !text-[12px] tracking-[1.45px] text-[#b4c9a8] font-medium mt-[7px]">CAMPUS COLLABORATION</small>
+          college<span className="font-normal text-[#b9c7be]">connect</span>
         </span>
       </Link>
-      <div className="campus-switch flex gap-[8px] items-center p-[12px_11px] bg-[#244b3b] border border-[rgba(255,255,255,0.08)] rounded-[8px] mt-[30px]">
-        <span className="flex bg-white border border-line rounded-[4px] p-[7px] text-[#667260]">
-          <GraduationCap size={17} />
-        </span>
-        <div>
-          <strong>Campus workspace</strong>
-          <span>
-            {role === "student"
-              ? "Discover. Build. Learn."
-              : role === "faculty"
-                ? "Academic management"
-                : "Platform management"}
-          </span>
-        </div>
-      </div>
-      <div className="nav-label text-[12px] font-semibold tracking-[1.8px] text-[#aec6a4] m-[27px_13px_12px]">WORKSPACE</div>
-      <nav className="main-nav flex flex-col gap-[6px]" aria-label="Main navigation">
+      <div className="nav-label text-[12px] font-medium text-[#9eb0a5] m-[28px_10px_10px]">Workspace</div>
+      <nav className="main-nav flex flex-col gap-[4px]" aria-label="Main navigation">
         {nav.map(({ id, path, icon: Icon, label }) => (
           <Link
             key={id}
             to={path}
             onClick={onNavigate}
-            className={`${activeSection?.id === id ? "active" : ""} flex items-center gap-[12px] text-[15px] text-[#c6d5bd] p-[12px_14px] rounded-[8px] min-h-[46px] border border-transparent !transition-[background,color] !duration-[120ms] !ease-[ease]`}
+            className={`${activeSection?.id === id ? "active" : ""} flex items-center gap-[12px] text-[15px] text-[#cfd9d2] p-[11px_14px] rounded-[8px] min-h-[44px] border border-transparent !transition-[background,color] !duration-[120ms] !ease-[ease]`}
             aria-current={activeSection?.id === id ? "page" : undefined}
           >
-            <Icon size={19} />
+            <Icon size={18} />
             <span>{label}</span>
             {id === "teams" && pending > 0 && (
-              <span className="ml-auto bg-[#e6ebe0] text-muted-foreground rounded-[6px] px-[7px] py-[2px] text-[14px] font-medium">{pending}</span>
+              <span className="ml-auto bg-white/15 text-white rounded-[6px] px-[7px] py-[2px] text-xs font-semibold">{pending}</span>
             )}
           </Link>
         ))}
       </nav>
       {role === "student" && (
         <button
-           className="sidebar-create flex items-center gap-[10px] m-[20px_7px_0] p-[20px_7px_10px] border-t border-[rgba(255,255,255,0.14)] font-medium text-[14px] text-[#e3edd6]"
+           className="sidebar-create flex items-center gap-[10px] m-[16px_4px_0] p-[14px_10px] border-t border-white/10 font-medium text-[14px] text-[#d9e3dc] hover:text-white rounded-[8px]"
           onClick={() => {
             onNavigate();
             onOpenModal("post");
@@ -116,16 +100,12 @@ export default function WorkspaceSidebar({
           Create Post
         </button>
       )}
-      <div className="sidebar-bottom mt-auto pt-[30px]">
-        <div className="prototype-label flex items-center gap-[8px] text-[12px] tracking-[1.1px] text-[#b2c9a8] m-[0_9px_12px]">
-          <span />
-          {data.remote ? "CONNECTED · POSTGRESQL" : "LOCAL PROTOTYPE"}
-        </div>
-        <label className="role-switch flex items-center gap-[6px] text-[13px] text-[#bdceb1] m-[0_8px_18px]">
-          {data.remote ? "Account role" : "Preview as"}
+      <div className="sidebar-bottom mt-auto pt-[20px]">
+        <label className="role-switch flex items-center justify-between gap-[8px] text-[12px] text-[#b3c2b8] m-[0_6px_14px]">
+          {data.remote ? "Account role" : "View as"}
           <select
-            className="!p-[5px] !bg-[#294e3b] !text-[#eef4e5] !border-[rgba(255,255,255,0.16)] !min-h-[32px] !text-[14px] w-[116px]"
-            aria-label="Preview role"
+            className="!px-[8px] !py-[5px] !bg-[#1e382b] !text-white !border-white/15 !min-h-[34px] !text-[13px] rounded-[6px] w-[124px]"
+            aria-label="View as role"
             disabled={!!data.remote}
             value={role}
             onChange={(e) => {
@@ -138,22 +118,22 @@ export default function WorkspaceSidebar({
             <option value="admin">Administrator</option>
           </select>
         </label>
-        <Link to="/account" className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]">
+        <Link to="/account" className="text-link inline-flex items-center gap-[8px] px-[6px] py-[4px] mb-[12px] text-[#cfd9d2] text-[13px] font-medium hover:text-white !transition-[color] !duration-[120ms] !ease-[ease]">
           {signInLabel}
         </Link>
-        <Link className="sidebar-profile flex items-center gap-[10px] bg-[#143728] border-t border-[#365741] m-[0_-18px] p-[20px_18px]" to="/profile" onClick={onNavigate}>
+        <Link className="sidebar-profile flex items-center gap-[10px] bg-black/20 border-t border-white/10 m-[0_-18px] p-[18px]" to="/profile" onClick={onNavigate}>
           <Avatar name={initials(data.profile.name)} color="sage" />
-          <div>
-            <strong>{data.profile.name}</strong>
+          <div className="min-w-0 flex-1">
+            <strong className="block text-[14px] font-semibold text-white truncate">{data.profile.name}</strong>
             {(data.profile.course || data.profile.year) && (
-              <span>
+              <span className="block text-[12px] text-[#b9c7be] leading-[1.4]">
                 {[data.profile.course, data.profile.year]
                   .filter(Boolean)
                   .join(" · ")}
               </span>
             )}
           </div>
-          <Settings size={16} />
+          <Settings size={16} className="text-[#b9c7be]" />
         </Link>
       </div>
     </aside>
