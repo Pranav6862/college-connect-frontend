@@ -110,10 +110,13 @@ export const StatusPill = ({ tone = "success", className, children }) => (
 );
 
 /** Small count badge shown on tabs/nav (pending items, lengths). */
-export const CountBadge = ({ className, children }) => (
+export const CountBadge = ({ tone = "default", className, children }) => (
   <span
     className={cn(
-      "inline-flex items-center justify-center rounded-[6px] bg-badge-soft px-[7px] py-[2px] text-[13px] font-semibold text-badge-ink",
+      "inline-flex items-center justify-center rounded-[6px] px-[7px] py-[2px] text-[13px] font-semibold",
+      tone === "warn"
+        ? "bg-warn-soft text-warn-deep"
+        : "bg-badge-soft text-badge-ink",
       className,
     )}
   >
@@ -175,23 +178,22 @@ export function ProjectCard({ project: p }) {
   let Icon = icons[p.icon] || BookOpen;
   return (
     <article className="project-card flex flex-col min-w-0 bg-white border border-line rounded-[16px] px-[20px] py-0 overflow-hidden shadow-xs !transition-[border-color,box-shadow,transform] !duration-[180ms] !ease-[ease]">
-      <div className="project-cover flex items-center gap-[10px] min-h-[60px] px-[20px] py-[14px] m-[0_-21px_18px] bg-[var(--surface-soft)] border-b border-line" data-theme={p.icon || "book"}>
+      <div className="project-cover flex items-center gap-[10px] min-h-[60px] px-[20px] py-[14px] m-[0_-21px_18px] bg-surface-soft border-b border-line" data-theme={p.icon || "book"}>
         <span className={`project-icon ${p.color} inline-flex h-[35px] w-[35px] flex-none basis-[35px] items-center justify-center rounded-[8px]`}>
           <Icon size={24} />
         </span>
-        <span className="text-[#4a6b3d] text-[13px] font-medium leading-[1.4] flex-1 min-w-0">{p.category}</span>
-        <span className="status flex items-center gap-[5px] text-[13px] text-[#3d6438] font-medium whitespace-nowrap" data-status={p.status}>
-          <i />
+        <span className="text-muted-foreground text-[13px] font-medium leading-[1.4] flex-1 min-w-0">{p.category}</span>
+        <StatusPill tone={p.status === "Recruiting" ? "success" : "warn"}>
           {p.status}
-        </span>
+        </StatusPill>
       </div>
-      <Link className="card-title flex items-start justify-between gap-[5px] font-semibold text-[22px] text-[#1a2e22] leading-[1.35] m-0" style={{ fontFamily: 'var(--font-display)' }} to={`/projects/${p.id}`} state={source}>
+      <Link className="card-title flex items-start justify-between gap-[5px] font-semibold text-[18px] text-ink leading-[1.35] m-0" to={`/projects/${p.id}`} state={source}>
         {p.title}
         <ArrowUpRight size={17} />
       </Link>
-      <p className="summary flex-1 m-[12px_0_18px] min-h-0 text-[15px] leading-[1.65] !text-[#5a6b52]">{p.summary}</p>
-      <Tags items={p.skills} />
-      <div className="card-bottom flex items-center justify-between gap-[10px] m-[23px_0_16px] text-[13px] text-[#5e6e56]">
+      <p className="summary flex-1 m-[12px_0_16px] min-h-0 text-[15px] leading-[1.6] !text-muted-foreground">{p.summary}</p>
+      <Tags items={(p.skills || []).slice(0, 3)} />
+      <div className="card-bottom flex items-center justify-between gap-[10px] m-[23px_0_16px] text-[13px] text-muted-foreground">
         <span>
           <Avatar name={p.initials} small />
           {p.owner}
@@ -201,11 +203,11 @@ export function ProjectCard({ project: p }) {
           {p.members}/{p.size}
         </span>
       </div>
-      <Link className="card-foot mt-auto flex items-center justify-between gap-[10px] border-t border-line px-0 py-[15px] text-[14px] text-[#4a6b3d] !transition-[color] !duration-[120ms] !ease-[ease]" to={`/projects/${p.id}`} state={source}>
+      <Link className="card-foot mt-auto flex items-center justify-between gap-[10px] border-t border-line px-0 py-[15px] text-[14px] text-muted-foreground !transition-[color] !duration-[120ms] !ease-[ease]" to={`/projects/${p.id}`} state={source}>
         <span>
           {openRoles} open {openRoles === 1 ? "role" : "roles"}
         </span>
-        <span className="inline-flex items-center gap-[6px] text-[13px] font-semibold text-[#1f5c42]">
+        <span className="inline-flex items-center gap-[6px] text-[13px] font-semibold text-brand">
           View project <ArrowRight size={15} />
         </span>
       </Link>

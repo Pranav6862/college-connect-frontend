@@ -6,7 +6,7 @@ import { ownParticipation } from "../../services/teamParticipation";
 import ProfileSuggestions from "../../components/ProfileSuggestions";
 import { LinkEditor, LinkList } from "../../components/ProfileLinks";
 import ActivityProfile from "../../components/ActivityProfile";
-import { Heading, Tags, Avatar, AvailabilityBadge, ErrorText } from "../../components/UI";
+import { Heading, Avatar, AvailabilityBadge, ErrorText } from "../../components/UI";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 

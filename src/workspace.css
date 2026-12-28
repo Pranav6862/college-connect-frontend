@@ -78,41 +78,20 @@ button:focus-visible {
   font-size: var(--fs-9);
 }
 .workspace-v2 .main-nav a.active {
-  color: #164533;
-  background: #e4efe6;
-  border-color: var(--border);
+  color: #14261d;
+  background: #ffffff;
+  border-color: transparent;
   font-weight: 600;
 }
 .workspace-v2 .main-nav a:hover:not(.active) {
-  color: #f0f5e8;
-  background: #1d4331;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
 }
 .workspace-v2 .sidebar-create:hover {
   color: #fff;
 }
-.workspace-v2 .prototype-label > span {
-  background: #8fa889;
-}
 .workspace-v2 .role-switch select:disabled {
   opacity: 1;
-}
-.workspace-v2 .sidebar-bottom > .text-link {
-  color: #8fb89a;
-  font-size: var(--fs-10);
-  margin: 0 8px 16px;
-}
-.workspace-v2 .sidebar-profile strong {
-  color: #f0f5e8;
-  font-size: var(--fs-11);
-}
-.workspace-v2 .sidebar-profile div span {
-  color: #9fb893;
-  font-size: var(--fs-8);
-  line-height: 1.5;
-  white-space: normal;
-}
-.workspace-v2 .sidebar-profile > svg {
-  color: #8fa889;
 }
 .workspace-v2 .sidebar-profile .avatar {
   background: #dce8cc;

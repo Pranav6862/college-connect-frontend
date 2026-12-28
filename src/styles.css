@@ -4,52 +4,47 @@
    them, leaving two competing palettes. Both are now merged here so there is
    exactly one source of truth. */
 :root {
-  --bg: #f4f5f2;
+  --bg: #f6f7f5;
   --surface: #fff;
-  --ink: #1a2e22;
-  --muted: #5c6b5d;
-  --green: #1f5c42;
-  --green-dark: #164533;
-  --green-light: #e4efe6;
-  --border: #d8e2d6;
-  --border-strong: #c0d0bc;
-  --forest: #153525;
-  --sidebar-width: 260px;
-  --surface-soft: #edf1ea;
-  --accent: #9a7b2e;
-  /* Focus ring — a soft green ring that reads clearly on any surface. */
-  --ring: #5b9a78;
+  --ink: #181c1a;
+  --muted: #4d5751;
+  --green: #1b5e3f;
+  --green-dark: #144730;
+  --green-light: #e8f1ec;
+  --border: #dfe4df;
+  --border-strong: #c5cec6;
+  --forest: #14261d;
+  --sidebar-width: 252px;
+  --surface-soft: #eff2ee;
+  --accent: #1b5e3f;
+  /* Focus ring — crisp green ring that reads clearly on any surface. */
+  --ring: #2d7a56;
   /* Shadow scale. Three levels so cards, popovers and dropdowns each get
      the right elevation without ad-hoc values scattered across sheets. */
-  --shadow-xs: 0 1px 2px rgba(25, 62, 48, 0.04);
-  --shadow-sm: 0 1px 3px rgba(25, 62, 48, 0.06), 0 1px 2px rgba(25, 62, 48, 0.04);
-  --shadow-md: 0 4px 12px rgba(25, 62, 48, 0.08), 0 2px 4px rgba(25, 62, 48, 0.04);
-  --shadow-lg: 0 12px 32px rgba(25, 62, 48, 0.10), 0 4px 8px rgba(25, 62, 48, 0.06);
+  --shadow-xs: 0 1px 2px rgba(20, 38, 29, 0.04);
+  --shadow-sm: 0 1px 3px rgba(20, 38, 29, 0.06), 0 1px 2px rgba(20, 38, 29, 0.04);
+  --shadow-md: 0 4px 12px rgba(20, 38, 29, 0.08), 0 2px 4px rgba(20, 38, 29, 0.04);
+  --shadow-lg: 0 12px 32px rgba(20, 38, 29, 0.10), 0 4px 8px rgba(20, 38, 29, 0.06);
   /* Interactive transition — applies to borders, backgrounds and shadows on
      buttons, cards and inputs so state changes feel instant but smooth. */
   --t-fast: 120ms ease;
   --t-normal: 180ms ease;
-  /* Type scale — UI/UX refinement pass.
-     Bumped a full step across the board so the smallest readable text is
-     12px (was 11px), body content is 16px (was 15px), and headings gain
-     more presence. Tiny tracking labels stay at 10px. Every reference to
-     var(--fs-*) inherits the new size automatically — no per-rule edits
-     needed. The names are historical (they no longer match their px value). */
-  --fs-7: 10px;
+  /* Balanced type scale: 12px minimum for labels, 14–15px body, 18–26px headings. */
+  --fs-7: 11px;
   --fs-8: 11px;
   --fs-9: 12px;
-  --fs-10: 13px;
-  --fs-11: 14px;
-  --fs-12: 15px;
-  --fs-13: 16px;
-  --fs-14: 17px;
-  --fs-15: 18px;
-  --fs-16: 20px;
-  --fs-17: 21px;
-  --fs-18: 23px;
-  --fs-19: 25px;
-  --fs-20: 28px;
-  --fs-21: 32px;
+  --fs-10: 12px;
+  --fs-11: 13px;
+  --fs-12: 14px;
+  --fs-13: 15px;
+  --fs-14: 15px;
+  --fs-15: 16px;
+  --fs-16: 17px;
+  --fs-17: 18px;
+  --fs-18: 20px;
+  --fs-19: 21px;
+  --fs-20: 23px;
+  --fs-21: 26px;
   /* Corner radius scale. Every border-radius in the stylesheet snaps to one
      of these steps (plus 999px for pills and 50% for circles), so cards,
      buttons and inputs always share the same corner treatment. */
@@ -224,9 +219,11 @@ main {
 }
 .dashboard-heading {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 28px;
+  gap: 16px 20px;
+  margin-bottom: 20px;
 }
 
 .dashboard-heading h1 {

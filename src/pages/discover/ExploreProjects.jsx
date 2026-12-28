@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Search, Plus } from "lucide-react";
+import { Search, Plus, SlidersHorizontal } from "lucide-react";
 import { discoverProjects } from "../../services/projectSearch";
 import useQueryState from "../../hooks/useQueryState";
 import { allProjects } from "../../services/workspaceCatalog";
@@ -18,6 +18,9 @@ export default function ExploreProjects({ data, open }) {
   const [sort, setSort] = useQueryState(
     "sort",
     data.remote ? "Newest" : "Default order",
+  );
+  const [showMore, setShowMore] = useState(
+    () => Boolean(skill || size !== "Any team size"),
   );
   let all = allProjects(data);
   const result = discoverProjects(all, {
@@ -61,23 +64,6 @@ export default function ExploreProjects({ data, open }) {
               ),
             )}
           </select>
-          <Input
-            aria-label="Filter skills"
-            placeholder="Skill, e.g. React"
-            value={skill}
-            onChange={(e) => setSkill(e.target.value)}
-          />
-          <select
-            aria-label="Team size"
-            value={size}
-            onChange={(e) => setSize(e.target.value)}
-          >
-            {["Any team size", "Small teams (2–4)", "Larger teams (5+)"].map(
-              (x) => (
-                <option key={x}>{x}</option>
-              ),
-            )}
-          </select>
           <select
             aria-label="Status"
             value={status}
@@ -89,6 +75,36 @@ export default function ExploreProjects({ data, open }) {
               ),
             )}
           </select>
+          <button
+            type="button"
+            className="inline-flex items-center gap-[6px] px-[12px] py-[8px] rounded-[8px] border border-line bg-surface-soft text-ink text-[13px] font-medium hover:bg-brand-soft"
+            aria-expanded={showMore}
+            onClick={() => setShowMore((v) => !v)}
+          >
+            <SlidersHorizontal size={14} />
+            {showMore ? "Fewer filters" : "More filters"}
+          </button>
+          {showMore && (
+            <>
+              <Input
+                aria-label="Filter skills"
+                placeholder="Skill, e.g. React"
+                value={skill}
+                onChange={(e) => setSkill(e.target.value)}
+              />
+              <select
+                aria-label="Team size"
+                value={size}
+                onChange={(e) => setSize(e.target.value)}
+              >
+                {["Any team size", "Small teams (2–4)", "Larger teams (5+)"].map(
+                  (x) => (
+                    <option key={x}>{x}</option>
+                  ),
+                )}
+              </select>
+            </>
+          )}
           <button
              className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
             onClick={() => {

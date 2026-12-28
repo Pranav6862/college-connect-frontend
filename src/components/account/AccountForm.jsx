@@ -5,7 +5,6 @@ import {
   EyeOff,
   LoaderCircle,
   LockKeyhole,
-  RefreshCw,
   ShieldCheck,
 } from "lucide-react";
 import { Button } from "../ui/button";
@@ -64,7 +63,6 @@ export default function AccountForm({ access }) {
     formRef,
     change,
     submit,
-    retryConnection,
     retryWorkspace,
     switchMode,
   } = access;
@@ -93,25 +91,6 @@ export default function AccountForm({ access }) {
             ? "Create a student account and find your people."
             : "Sign in to pick up where your ideas left off."}
       </p>
-      {/* Health is surfaced only when it is a problem. A permanent
-          "server reachable" line is noise on a sign-in form, and showing a
-          healthy dot here could read as "connected" when the session itself
-          is what failed. The state stays on data-server-health for tests. */}
-      {health === "offline" && (
-        <div role="status" className="flex items-center flex-wrap gap-[6px] min-h-[26px] m-[10px_0_24px] text-[13px] text-[#9a562c]">
-          <span className="w-[5px] h-[5px] rounded-full bg-[#bc7448]" />
-          Campus server is unavailable
-          <button type="button" onClick={retryConnection} className="inline-flex items-center gap-[4px] border-0 bg-transparent text-[#476b38] text-[13px] p-[5px] underline">
-            <RefreshCw size={12} /> Retry connection
-          </button>
-        </div>
-      )}
-      {health === "offline" && (
-        <p className="bg-[#fcf3ed] border border-[#ebd2c3] rounded-[8px] p-[12px] text-[13px] leading-[1.6] text-[#87452f]! m-[0_0_20px] [overflow-wrap:anywhere]">
-          The app can’t reach its server. Retry the connection before
-          submitting. Your details stay on this page.
-        </p>
-      )}
       <AccountError access={access} />
       {authenticated ? (
         <Button
@@ -247,13 +226,12 @@ export default function AccountForm({ access }) {
           </div>
         </form>
       )}
-      <p className="flex items-start gap-[8px] text-[13px] leading-[1.6] text-[#6f7667]! m-[24px_0_0] pt-[18px] border-t border-[var(--border)]">
-        <ShieldCheck size={15} className="shrink-0 mt-[2px] text-[#8ba078]" />
-        <span>
-          Your connected campus records stay separate from the local demo.{" "}
-          {register && "New accounts have the student role."}
-        </span>
-      </p>
+      {register && (
+        <p className="flex items-start gap-[8px] text-[13px] leading-[1.6] text-muted-foreground m-[24px_0_0] pt-[18px] border-t border-line">
+          <ShieldCheck size={15} className="shrink-0 mt-[2px] text-brand" />
+          <span>New accounts have the student role.</span>
+        </p>
+      )}
     </div>
   );
 }

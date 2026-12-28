@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
-import { Check, Heart, X, Users } from "lucide-react";
+import React, { useState, useEffect, useRef } from "react";
+import { Check, Heart, X } from "lucide-react";
 import { cn } from "../../lib/utils";
 
 /**
