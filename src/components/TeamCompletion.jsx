@@ -56,8 +56,7 @@ export default function TeamCompletion({
       >
         <h3>{team.title}</h3>
         <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
-          Record actual participation. These are declared records, not
-          independently verified expertise.
+          Record the team's actual participation.
         </p>
         {members.map((member, index) => (
           <fieldset className="member-contribution border border-line rounded-[8px] p-[17px] my-[18px]" key={index}>

@@ -109,7 +109,7 @@ export default function LiveRecommendations({ data, project, open }) {
       </div>
       <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
         Uses saved campus activity, reviewed interests and self-declared
-        information. No verified expertise is inferred.
+        information.
       </p>
       {!project && !matches && !busy && !error && (
         <div className="recommendations-placeholder flex gap-[16px] items-center p-[24px_0_8px] border-t border-line">

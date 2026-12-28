@@ -381,7 +381,14 @@ export default function MyProfile({ data, update, notify }) {
 
               {/* Activity & Learning timeline — bottom of the right
                   column (see left column note). */}
-              <ActivityProfile posts={data.posts} own />
+              <ActivityProfile
+                posts={data.posts}
+                own
+                declaredSkills={(p.skills || "")
+                  .split(",")
+                  .map((s) => s.trim())
+                  .filter(Boolean)}
+              />
             </div>
           </div>
         </>

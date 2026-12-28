@@ -3,17 +3,31 @@ import { Link } from "react-router-dom";
 import { FileText, ArrowUpRight } from "lucide-react";
 import { Tags } from "./UI";
 import InfoHint from "./InfoHint";
-export default function ActivityProfile({ posts, own = false }) {
-  const skills = [
-    ...new Set(
-      posts.flatMap((p) =>
-        (p.skills || "")
-          .split(",")
-          .map((x) => x.trim())
-          .filter(Boolean),
-      ),
-    ),
-  ];
+export default function ActivityProfile({
+  posts,
+  own = false,
+  declaredSkills = [],
+}) {
+  // Skills from posts, minus ones already declared on the profile
+  // (same names shown twice on one page reads as duplication) and
+  // minus repeat mentions across posts (case-insensitive).
+  const declared = new Set(
+    declaredSkills.map((s) => s.trim().toLowerCase()).filter(Boolean),
+  );
+  const seen = new Set();
+  const skills = posts
+    .flatMap((p) =>
+      (p.skills || "")
+        .split(",")
+        .map((x) => x.trim())
+        .filter(Boolean),
+    )
+    .filter((s) => {
+      const key = s.toLowerCase();
+      if (declared.has(key) || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
   return (
     <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] activity-profile">
       <div className="section-heading flex flex-wrap items-center justify-between gap-[12px] mb-[20px]">
@@ -22,7 +36,7 @@ export default function ActivityProfile({ posts, own = false }) {
             <FileText size={17} />
             Activity & Learning
           </h2>
-          <InfoHint align="endAlways" text="Built from published posts. Mentioned skills are not verified expertise." />
+          <InfoHint align="endAlways" text="Built from published posts, with the skills they mention." />
         </div>
         {own && (
           <Link to="/posts">
