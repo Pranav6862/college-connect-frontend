@@ -774,3 +774,23 @@ fix before committing.
   no-overflow) + screenshots; lint+build pass. Note: the open
   native <select> popup overlapping the panel (user screenshot 2)
   is OS-drawn and cannot be styled — standard browser behavior.
+
+- No "not verified" disclaimers; activity skills deduped (PR #25):
+  removed the defensive "not verified" phrasing from all six
+  user-facing spots, reworded positively (state what things are):
+  Activity tooltip now "Built from published posts, with the
+  skills they mention.", Review tooltip drops its second
+  sentence, save toast is "Profile update reviewed.",
+  recommendations paragraph drops "No verified expertise is
+  inferred.", team-completion intro is "Record the team's actual
+  participation.", topic suggestions say "Select the topics that
+  fit your post." ActivityProfile gains declaredSkills prop
+  (wired from MyProfile profile.skills and PersonProfile
+  p.skills): "Skills explored in posts" chips now exclude skills
+  already declared on the profile, and post-skill dedupe is
+  case-insensitive — no skill names repeated on one page.
+  Verified by probe94 (chips == [Accessibility] only on MyProfile,
+  new tooltip texts, zero "not verified" in page text, toast text,
+  person page renders) + grep (no user-facing "verified" left in
+  JSX; LiveRecommendations/TopicSuggestions are remote-mode only,
+  covered by source+build) + screenshot; lint+build pass.

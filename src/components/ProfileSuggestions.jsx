@@ -33,7 +33,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
     setEditing(null);
     notify(
       status === "Accepted"
-        ? "Profile update reviewed. No expertise was verified."
+        ? "Profile update reviewed."
         : "Suggestion dismissed",
     );
   }
@@ -44,7 +44,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
           <h2>
             Review profile updates <CountBadge>{pending.length}</CountBadge>
           </h2>
-          <InfoHint align="end" text="Choose what your activity adds to your profile. Reviewed updates are not verified skills." />
+          <InfoHint align="end" text="Choose what your activity adds to your profile." />
         </div>
       </div>
       {pending.length === 0 && (

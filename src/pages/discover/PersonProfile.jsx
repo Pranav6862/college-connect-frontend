@@ -91,6 +91,7 @@ export default function PersonProfile({ data, open }) {
       </div>
       <ActivityProfile
         posts={communityPosts.filter((post) => post.authorId === p.id)}
+        declaredSkills={p.skills || []}
       />
     </>
   );

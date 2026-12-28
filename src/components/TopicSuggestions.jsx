@@ -36,8 +36,7 @@ export default function TopicSuggestions({ source }) {
       {topics.length > 0 && (
         <>
           <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
-            Select relevant topics. These are keyword candidates, not verified
-            skills.
+            Select the topics that fit your post.
           </p>
           <div className="button-row flex items-center gap-[8px]">
             {topics.map((topic) => (
