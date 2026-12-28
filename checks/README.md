@@ -651,3 +651,18 @@ fix before committing.
   course strings normalized to "Year N" format. Verified by probes
   70-73 (alignment metrics + save flow + invite dialog + screenshots
   at 1440/390); lint+build pass.
+
+- Structured-input audit (PR #17): new `src/utils/options.js` centralizes
+  dropdown/suggestion choice lists (project categories, exchange
+  day-parts, course + role suggestions) with a map of where each list
+  is used, so choices stay in sync with seed data and are easy to find
+  when studying the code. Skill Exchange availability changed from
+  free text to a day-part select (Weekday mornings/afternoons/evenings,
+  Saturday mornings/afternoons, Sundays, Weekends, Flexible; legacy
+  custom values preserved as an extra option). Profile Course and
+  Preferred role, plus the invite form's Proposed role, now use
+  datalist suggestions (pick or type — custom values still save).
+  Skills fields gain "e.g. React, Python, CSS" placeholders; Interests
+  label matches the skills "(comma separated)" hint. Verified by
+  probes 74-75 (datalists rendered, custom course saves, exchange
+  select create/edit preserves value, invite datalist); lint+build pass.
