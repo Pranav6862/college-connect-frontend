@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { allProjects } from "../../services/workspaceCatalog";
 import AdminUsers from "../../components/AdminUsers";
-import { Heading } from "../../components/UI";
+import { Heading, StatusPill } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 
 export default function AdminConsole({ data, update, notify, view }) {
@@ -20,10 +20,10 @@ export default function AdminConsole({ data, update, notify, view }) {
       />
       {view === "reports" ? (
         <>
-          <div className="panel">
+          <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             <h2>Reports</h2>
             {data.reports.map((r) => (
-              <div className="list-row" key={r.id} style={{ flexWrap: "wrap" }}>
+              <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={r.id} style={{ flexWrap: "wrap" }}>
                 <div
                   style={{
                     minWidth: 0,
@@ -61,7 +61,7 @@ export default function AdminConsole({ data, update, notify, view }) {
                     </details>
                   )}
                 </div>
-                <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">Report: {r.status}</span>
+                <StatusPill>Report: {r.status}</StatusPill>
                 {data.remote && r.moderation_hidden !== null && (
                   <Button
                      variant="secondary"
@@ -103,7 +103,7 @@ export default function AdminConsole({ data, update, notify, view }) {
               </div>
             ))}
           </div>
-          <div className="panel">
+          <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             <h2>Recent platform activity</h2>
             {data.notifications.map((n) => (
               <p key={n.id}>{n.text}</p>
@@ -111,7 +111,7 @@ export default function AdminConsole({ data, update, notify, view }) {
           </div>
         </>
       ) : view === "projects" ? (
-        <div className="panel overflow-auto">
+        <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] overflow-auto">
           <table>
             <thead>
               <tr>

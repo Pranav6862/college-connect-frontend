@@ -16,6 +16,7 @@ import {
   Tags,
   Empty,
 } from "../../components/UI";
+import { Eyebrow } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 
 export default function ProjectDetail({ data, open }) {
@@ -51,14 +52,14 @@ export default function ProjectDetail({ data, open }) {
               : "Explore Projects"}
       </Link>
       <Heading title={p.title}>
-        <span className="status">
+        <span className="status flex items-center gap-[5px] text-[12px] text-[#5c7545] font-medium whitespace-nowrap">
           <i />
           {p.status}
         </span>
       </Heading>
-      <div className="detail-grid">
-        <section className="panel detail-main">
-          <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">{p.category}</span>
+      <div className="detail-grid grid grid-cols-[minmax(0,1.8fr)_minmax(260px,1fr)] gap-[24px]">
+        <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] detail-main">
+          <Eyebrow>{p.category}</Eyebrow>
           <h2>Project objective</h2>
           <p>{p.summary}</p>
           {!data.remote && <h2>What we'll build</h2>}
@@ -71,7 +72,7 @@ export default function ProjectDetail({ data, open }) {
           <Tags items={p.skills} />
           <h2>{data.remote ? "Roles" : "Open roles"}</h2>
           {p.roles.map((r) => (
-            <div className="list-row" key={r}>
+            <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={r}>
               <strong>{r}</strong>
               <span>
                 {data.remote
@@ -87,7 +88,7 @@ export default function ProjectDetail({ data, open }) {
           ))}
           <RepositoryCard projectId={p.id} url={p.url} remote={data.remote} />
           <h2>{data.remote ? "Project owner" : "Current members"}</h2>
-          <div className="member-list">
+          <div className="member-list flex items-center flex-wrap gap-[10px] text-[15px]">
             <Avatar name={p.initials} />
             <div>
               <strong>{p.owner}</strong>
@@ -102,7 +103,7 @@ export default function ProjectDetail({ data, open }) {
           </div>
         </section>
         <aside>
-          <section className="panel">
+          <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             <h2>
               {data.requirements.some((x) => x.id === p.id)
                 ? "Your recruitment"
@@ -168,7 +169,7 @@ export default function ProjectDetail({ data, open }) {
       </div>
       {data.remote && (
         <button
-           className="text-link"
+           className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
           onClick={() =>
             open("report", { entity_type: "project", id: p.id, title: p.title })
           }

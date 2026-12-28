@@ -45,8 +45,8 @@ export default function AdminUsers({ data, update, notify }) {
   }
   return (
     <>
-      <div className="filter-panel">
-        <div className="search-field">
+      <div className="filter-panel rounded-[12px] border border-line bg-white p-[20px] mb-[20px] max-[700px]:p-[15px]">
+        <div className="search-field flex items-center gap-[10px] rounded-[4px] border border-line pl-[13px] text-[#8b9681]">
           <Search size={18} />
           <Input
             aria-label="Search users"
@@ -56,11 +56,11 @@ export default function AdminUsers({ data, update, notify }) {
           />
         </div>
       </div>
-      <div className="results-line" role="status">
+      <div className="results-line flex items-center justify-between mt-[20px] mb-[18px] text-[14px] text-[#5d7053] max-[700px]:gap-[10px]" role="status">
         {filtered.length} {filtered.length === 1 ? "user" : "users"}
       </div>
       <div
-        className="panel overflow-auto"
+        className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] overflow-auto"
         role="region"
         aria-label="User accounts"
         tabIndex={0}
@@ -107,10 +107,10 @@ export default function AdminUsers({ data, update, notify }) {
             {!filtered.length && (
               <tr>
                 <td colSpan={3}>
-                  <div className="table-empty">
+                  <div className="table-empty text-center px-[10px] py-[30px]">
                     <strong>No matching users</strong>
                     <p>Try a different name or email.</p>
-                    <button className="text-link" onClick={() => setQuery("")}>
+                    <button className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" onClick={() => setQuery("")}>
                       Clear search
                     </button>
                   </div>

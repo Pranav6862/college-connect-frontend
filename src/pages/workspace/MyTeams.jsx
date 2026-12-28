@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import useQueryState from "../../hooks/useQueryState";
 import { teamParticipants } from "../../services/teamParticipation";
-import { Heading, Empty, Avatar } from "../../components/UI";
+import { Heading, Empty, Avatar, StatusPill, Eyebrow } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../components/ui/tabs";
 
@@ -19,7 +19,7 @@ export default function MyTeams({ data, open }) {
     <>
       <Heading title="My Teams" />
       <Tabs value={active} onValueChange={setTabKey}>
-        <TabsList className="tabs">
+        <TabsList>
           {[
             { value: "current", label: "Current teams" },
             { value: "completed", label: "Completed Projects" },
@@ -27,7 +27,6 @@ export default function MyTeams({ data, open }) {
             <TabsTrigger
               key={t.value}
               value={t.value}
-              className={t.value === active ? "active" : ""}
             >
               {t.label}
             </TabsTrigger>
@@ -35,21 +34,21 @@ export default function MyTeams({ data, open }) {
         </TabsList>
         <TabsContent value={active}>
       {teams.map((t) => (
-        <section className="panel team-card" key={t.id}>
-          <div className="section-heading">
+        <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] team-card" key={t.id}>
+          <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
             <div>
-              <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">{t.category}</span>
+              <Eyebrow>{t.category}</Eyebrow>
               <h2>{t.title}</h2>
             </div>
-            <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{t.status}</span>
+            <StatusPill>{t.status}</StatusPill>
           </div>
           <div className="team-details grid grid-cols-[1.5fr_1fr] gap-10 pt-5">
             <div>
               <h3>Members & roles</h3>
               {teamParticipants(t, data.profile).map((member, index) => (
-                <div className="list-row" key={index}>
+                <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={index}>
                   <div>
-                    <span className="member-list">
+                    <span className="member-list flex items-center flex-wrap gap-[10px] text-[15px]">
                       <Avatar
                         name={member.name
                           .split(" ")
@@ -100,7 +99,7 @@ export default function MyTeams({ data, open }) {
       ))}
       {!teams.length && (
         <Empty title="No teams here yet">
-          <Link to="/projects" className="text-link">
+          <Link to="/projects" className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]">
             Explore Projects
           </Link>
         </Empty>

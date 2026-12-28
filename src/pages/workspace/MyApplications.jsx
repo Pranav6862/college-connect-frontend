@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import useQueryState from "../../hooks/useQueryState";
-import { Heading, Empty } from "../../components/UI";
+import { Heading, Empty, StatusPill, CountBadge } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../components/ui/tabs";
 
@@ -17,7 +17,7 @@ export default function MyApplications({ data, update, notify, pending = false }
     <>
       <Heading title="Applications & Invitations" />
       <Tabs value={active} onValueChange={setTabKey}>
-        <TabsList className="tabs">
+        <TabsList>
           {[
             { value: "applications", label: "Applications" },
             { value: "invitations", label: "Invitations" },
@@ -25,19 +25,18 @@ export default function MyApplications({ data, update, notify, pending = false }
             <TabsTrigger
               key={x.value}
               value={x.value}
-              className={x.value === active ? "active" : ""}
             >
               {x.label}{" "}
-              <span className="inline-flex items-center justify-center rounded-[4px] bg-[#e7eedb] px-[6px] py-[2px] text-[10px] font-medium text-[#476437]">
+              <CountBadge>
                 {(x.value === "applications" ? applications : data.invitations).length}
-              </span>
+              </CountBadge>
             </TabsTrigger>
           ))}
         </TabsList>
         <TabsContent value={active}>
       {tab === "Applications"
         ? applications.map((a) => (
-            <div className="panel application-card" key={a.id}>
+            <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] application-card flex items-center gap-[20px] !transition-[border-color] !duration-[180ms] !ease-[ease]" key={a.id}>
               <div>
                 <h2>
                   <Link to={`/projects/${a.projectId}`}>{a.title}</Link>
@@ -46,11 +45,9 @@ export default function MyApplications({ data, update, notify, pending = false }
                   {a.role} · Applied {a.date}
                 </p>
               </div>
-              <span
-                className={`inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px] ${a.status === "Under review" ? "bg-[#f4ecd8] text-[#80652f]" : ""}`}
-              >
+              <StatusPill tone={a.status === "Under review" ? "warn" : "success"}>
                 {a.status}
-              </span>
+              </StatusPill>
               {a.status === "Under review" && (
                 <Button
                    variant="secondary"
@@ -71,14 +68,14 @@ export default function MyApplications({ data, update, notify, pending = false }
             </div>
           ))
         : data.invitations.map((a) => (
-            <div className="panel application-card" key={a.id}>
+            <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] application-card flex items-center gap-[20px] !transition-[border-color] !duration-[180ms] !ease-[ease]" key={a.id}>
               <div>
                 <h2>{a.title}</h2>
                 <p>
                   {a.from} · {a.role}
                 </p>
               </div>
-              <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{a.status}</span>
+              <StatusPill>{a.status}</StatusPill>
               {a.status === "Pending" && (
                 <div className="button-row flex gap-2 items-center">
                   <Button

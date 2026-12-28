@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Plus, ArrowRight } from "lucide-react";
 import { allProjects, allPeople } from "../../services/workspaceCatalog";
 import ApplicantReview from "../../components/ApplicantReview";
-import { Heading, ProjectCard } from "../../components/UI";
+import { Heading, ProjectCard, StatusPill } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 
 export default function FacultyWorkspace({ data, open, update, notify, view, pending = false }) {
@@ -35,7 +35,7 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
           Post a Project Requirement
         </Button>
       </Heading>
-      <Link className="faculty-gap-link" to="/faculty/skill-gaps">
+      <Link className="faculty-gap-link flex items-center justify-between gap-[16px] bg-surface-soft border border-line rounded-[12px] px-[20px] py-[16px] mb-[24px] !transition-[border-color,box-shadow] !duration-[180ms] !ease-[ease]" to="/faculty/skill-gaps">
         <div>
           <strong>Skill Gaps</strong>
           <span>Compare project demand with students listing each skill.</span>
@@ -53,10 +53,10 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
             pending={pending}
           />
         ) : (
-          <div className="panel">
+          <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             <h2>Applicants</h2>
             {people.slice(0, 3).map((p) => (
-              <div className="list-row" key={p.id}>
+              <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={p.id}>
                 <div>
                   <strong>{p.name}</strong>
                   <p>
@@ -64,9 +64,9 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
                   </p>
                 </div>
                 {decisions[p.id] ? (
-                  <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{decisions[p.id]}</span>
+                  <StatusPill>{decisions[p.id]}</StatusPill>
                 ) : (
-                  <div className="button-row">
+                  <div className="button-row flex items-center gap-[8px]">
                     <Button
                        variant="secondary"
                       onClick={() => decision(p.id, "Declined")}
@@ -86,7 +86,7 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
           </div>
         )
       ) : (
-        <div className="explore-grid">
+        <div className="explore-grid grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[16px] items-stretch">
           {(data.remote
             ? data.requirements
             : [projects[0], ...data.requirements]
@@ -94,7 +94,7 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
             <div key={p.id}>
               <ProjectCard project={p} />
               <div className="flex items-center justify-between gap-3 mt-[14px]">
-                <Link className="text-link" to="/faculty/applicants">
+                <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/faculty/applicants">
                   Review applicants <ArrowRight size={15} />
                 </Link>
                 {p.status !== "Completed" && (
@@ -107,7 +107,7 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
                 )}
                 {data.requirements.some((x) => x.id === p.id) && (
                   <button
-                     className="text-link"
+                     className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                     onClick={() => {
                       update(
                         "requirements",

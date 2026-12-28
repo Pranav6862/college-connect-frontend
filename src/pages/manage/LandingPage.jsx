@@ -3,20 +3,20 @@ import { Link } from "react-router-dom";
 import { ArrowRight, GraduationCap } from "lucide-react";
 import { projects } from "../../data/mock";
 import CollaborationVisual from "../../components/experience/CollaborationVisual";
-import { ProjectCard } from "../../components/UI";
+import { ProjectCard, Eyebrow } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 
 export default function LandingPage() {
   return (
-    <div className="landing">
-      <nav>
+    <div className="landing max-w-[1240px] m-auto p-[30px_42px]">
+      <nav className="flex items-center justify-between">
         <Link to="/" className="brand">
           <span className="inline-flex items-center justify-center bg-brand rounded-lg w-[34px] h-9 text-white">
             <GraduationCap />
           </span>
           college<span>connect</span>
         </Link>
-        <div>
+        <div className="flex gap-[25px] items-center text-[14px]">
           <Link to="/projects">Explore Projects</Link>
           <Button asChild><Link to="/">
             Enter workspace <ArrowRight size={16} />
@@ -25,14 +25,14 @@ export default function LandingPage() {
       </nav>
       <section className="landing-hero premium-landing-hero pt-[90px] pb-[65px]">
         <div className="landing-hero-copy">
-          <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">YOUR CAMPUS. YOUR COLLABORATORS.</span>
-          <h1>
+          <Eyebrow>YOUR CAMPUS. YOUR COLLABORATORS.</Eyebrow>
+          <h1 className="text-[52px] m-[20px_0_22px] tracking-[-2px] leading-[1.15]">
             Good projects start
             <br />
             with the right people.
           </h1>
-          <p>Find academic projects, build a team, and share what you make.</p>
-          <div className="button-row">
+          <p className="text-[18px] mb-[30px]">Find academic projects, build a team, and share what you make.</p>
+          <div className="button-row flex items-center gap-[8px]">
             <Button asChild><Link to="/profile">
               Get started <ArrowRight size={16} />
             </Link></Button>
@@ -43,13 +43,13 @@ export default function LandingPage() {
         </div>
         <CollaborationVisual />
       </section>
-      <div className="section-heading">
+      <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
         <h2>Open on campus</h2>
         <Link to="/projects">
           All projects <ArrowRight size={16} />
         </Link>
       </div>
-      <div className="explore-grid">
+      <div className="explore-grid grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[16px] items-stretch">
         {projects.slice(0, 3).map((p) => (
           <ProjectCard key={p.id} project={p} />
         ))}
@@ -73,21 +73,21 @@ export default function LandingPage() {
           ],
         ].map(([n, t, d]) => (
           <div key={n}>
-            <span>{n}</span>
+            <span className="block text-[14px] text-[#98aa87] mb-[15px]">{n}</span>
             <h2>{t}</h2>
-            <p>{d}</p>
+            <p className="text-[14px]">{d}</p>
           </div>
         ))}
       </div>
-      <section className="panel">
-        <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">STUDENT SHOWCASE</span>
+      <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
+        <Eyebrow>STUDENT SHOWCASE</Eyebrow>
         <h2>A more accessible campus map</h2>
         <p>A keyboard-friendly campus map built with React and CSS.</p>
-        <Link className="text-link" to="/portfolio">
+        <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/portfolio">
           Explore student work <ArrowRight size={16} />
         </Link>
       </section>
-      <footer className="page-footer">
+      <footer className="page-footer flex justify-between border-t border-line mt-[27px] p-[16px_0_0] text-[#617554] text-[12px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[11px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col !pb-[20px]">
         College Connect <span>Frontend prototype · No sign-up required</span>
       </footer>
     </div>

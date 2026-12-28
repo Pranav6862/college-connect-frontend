@@ -36,9 +36,9 @@ export default function WorkspaceTopbar({
   dismissKey,
 }) {
   return (
-    <header className="topbar">
+    <header className="flex h-[72px] items-center justify-between bg-white px-[36px] border-b border-line [@media(min-width:701px)_and_(max-width:1250px)]:px-[25px] [@media(max-width:700px)]:h-[60px] [@media(max-width:700px)]:px-[17px]">
       <button
-        className={`icon-button ${smallScreen ? "mobile-menu" : "desktop-menu"}`}
+        className={`icon-button ${smallScreen ? "mobile-menu" : "desktop-menu"} inline-flex items-center justify-center w-[34px] h-[34px] min-w-[34px] min-h-[38px] rounded-[8px] border border-[#d8d4c6] bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease]`}
         aria-label={
           smallScreen
             ? "Open navigation"
@@ -52,19 +52,19 @@ export default function WorkspaceTopbar({
       >
         <Menu size={22} />
       </button>
-      <div className="breadcrumb">
+      <div className="flex gap-[12px] text-[14px] text-[#65755f] min-w-0 mr-auto [@media(max-width:700px)]:gap-[8px] [@media(max-width:700px)]:text-[13px]">
         {activeSection?.label !== activeTitle && (
           <>
             {activeSection?.label || "Workspace"}
-            <span>/</span>
+            <span className="text-[#c5c9c1]">/</span>
           </>
         )}
-        <strong>{activeTitle}</strong>
+        <strong className="font-medium text-[#344c35] whitespace-nowrap overflow-hidden text-ellipsis">{activeTitle}</strong>
       </div>
-      <div className="topbar-right">
-        <Link className="workspace-context" to="/account">
+      <div className="flex items-center gap-[16px] [@media(max-width:700px)]:gap-[8px]">
+        <Link className="inline-flex items-center gap-[8px] border border-line rounded-[8px] p-[7px_12px] text-[#506649] text-[13px] whitespace-nowrap [@media(max-width:1020px)]:hidden" to="/account">
           <span
-            className={`connection-dot ${data.remote ? "connected" : ""}`}
+            className={`w-[5px] h-[5px] rounded-[50%] ${data.remote ? "bg-[var(--green)]" : "bg-[#839465]"}`}
           />
           {role === "admin"
             ? "Admin"

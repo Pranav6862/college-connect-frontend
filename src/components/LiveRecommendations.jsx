@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { get } from "../services/api";
 import { Compass } from "lucide-react";
 import { ScoreCoverage } from "./ScoreCoverage";
-import { Tags } from "./UI";
+import { Tags, ErrorText } from "./UI";
 import { Button } from "./ui/button";
 const labels = {
   semantic: "Semantic relevance",
@@ -30,7 +30,7 @@ export function MatchExplanation({ match }) {
         {match.reasons.join(" · ") ||
           "Limited profile evidence. Review this opportunity rather than treating it as a strong match."}
       </p>
-      <ul className="evidence-notice">
+      <ul className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
         {match.limitations.map((s, i) => (
           <li key={i}>{s}</li>
         ))}
@@ -41,7 +41,7 @@ export function MatchExplanation({ match }) {
           {match.sourcePostIds.map((id) => (
             <Link
               key={id}
-              className="text-link"
+              className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
               to={`/student-posts#post-${id}`}
             >
               Post #{id}{" "}
@@ -57,7 +57,7 @@ export function MatchExplanation({ match }) {
           performance.
         </p>
         {Object.entries(match.components).map(([key, value]) => (
-          <div className="list-row" key={key}>
+          <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={key}>
             <span>{labels[key]}</span>
             <span>
               {value.toFixed(3)} × {match.weights[key].toFixed(3)}
@@ -96,8 +96,8 @@ export default function LiveRecommendations({ data, project, open }) {
   }
   if (project && !owned) return null;
   return (
-    <section className="panel recommended-members" id="recommended-members">
-      <div className="section-heading">
+    <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] recommended-members [scroll-margin-top:24px]" id="recommended-members">
+      <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
         <h2>{project ? "Recommended Members" : "Projects for you"}</h2>
         <Button  variant="secondary" disabled={busy} onClick={load}>
           {busy
@@ -107,12 +107,12 @@ export default function LiveRecommendations({ data, project, open }) {
               : "Find matches"}
         </Button>
       </div>
-      <p className="evidence-notice">
+      <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
         Uses saved campus activity, reviewed interests and self-declared
         information. No verified expertise is inferred.
       </p>
       {!project && !matches && !busy && !error && (
-        <div className="recommendations-placeholder">
+        <div className="recommendations-placeholder flex gap-[16px] items-center p-[24px_0_8px] border-t border-line">
           <span>
             <Compass size={25} />
           </span>
@@ -125,9 +125,9 @@ export default function LiveRecommendations({ data, project, open }) {
         </div>
       )}
       {error && (
-        <p className="!text-[#a83d36] !text-sm" role="alert">
+        <ErrorText>
           {error}
-        </p>
+        </ErrorText>
       )}
       {matches?.length === 0 && (
         <p>
@@ -146,10 +146,10 @@ export default function LiveRecommendations({ data, project, open }) {
         if (!requirement) return null;
         return (
           <article
-            className="member-recommendation"
+            className="member-recommendation border border-line rounded-[8px] p-[20px] mt-[16px] bg-[#fbfcf8]"
             key={`${match.student_id || match.project_id}:${match.role}`}
           >
-            <div className="section-heading">
+            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <div>
                 <h3>
                   {person ? (

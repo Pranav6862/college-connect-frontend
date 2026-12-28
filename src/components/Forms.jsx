@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import TopicSuggestions from "./TopicSuggestions";
 import * as api from "../services/api";
 import { splitSkills } from "../services/profileSignals";
-import { Modal } from "./UI";
+import { Modal, ErrorText, FormHint } from "./UI";
 import { Button } from "./ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -327,9 +327,9 @@ export default function Forms({ modal, close, data, update, notify, role }) {
         <>
           <p>Delete “{item.title}”? This cannot be undone.</p>
           {error && (
-            <p role="alert" className="!text-[#a83d36] !text-sm">
+            <ErrorText>
               {error}
-            </p>
+            </ErrorText>
           )}
           <div className="flex gap-[10px] justify-end pt-[18px] mt-2 border-t border-line">
             <Button  variant="secondary" onClick={close}>
@@ -412,8 +412,9 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   <option value="want-to-learn">Want to learn</option>
                 </select>
               </label>
-              <label className="checkbox-label">
+              <label className="checkbox-label !flex-row items-start !font-normal leading-[1.6]">
                 <input
+                  className="!w-[16px] h-[16px] flex-shrink-0 mt-[2px] [accent-color:var(--green)]"
                   name="recommendationUse"
                   type="checkbox"
                   defaultChecked={item?.recommendationUse !== false}
@@ -453,11 +454,11 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   accept="image/png,image/jpeg,image/webp,video/mp4,.pdf,.txt"
                 />
               </label>
-              <p className="!text-xs text-[#909986] leading-6 my-3">
+              <FormHint>
                 {data.remote
                   ? "PDF, PNG, JPEG, WebP, MP4 or UTF-8 text. Up to 10 MB per file; access follows post visibility."
                   : "Prototype: only file names are saved, not file contents."}
-              </p>
+              </FormHint>
             </>
           )}
           {type === "requirement" && (
@@ -569,9 +570,9 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                 Why are you interested?
                 <Textarea name="note" required maxLength={1000} />
               </label>
-              <p className="!text-xs text-[#909986] leading-6 my-3">
+              <FormHint>
                 Your profile is included. No resume required.
-              </p>
+              </FormHint>
             </>
           )}
           {type === "invite" && (
@@ -608,11 +609,11 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                 Message
                 <Textarea name="message" required />
               </label>
-              <p className="!text-xs text-[#909986] leading-6 my-3">
+              <FormHint>
                 {data.remote
                   ? "The recipient can accept or decline in their account."
                   : "Prototype: invitations stay in this browser; no messages are delivered."}
-              </p>
+              </FormHint>
             </>
           )}
           {type === "exchange" && (
@@ -640,11 +641,11 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   placeholder="What would you like to work on together?"
                 />
               </label>
-              <p className="!text-xs text-[#909986] leading-6 my-3">
+              <FormHint>
                 {data.remote
                   ? "Sent to the exchange owner’s account."
                   : "Prototype: this request stays in your browser."}
-              </p>
+              </FormHint>
             </>
           )}
           {type === "activity" && (
@@ -663,9 +664,9 @@ export default function Forms({ modal, close, data, update, notify, role }) {
             </>
           )}
           {error && (
-            <p className="!text-[#a83d36] !text-sm" role="alert">
+            <ErrorText>
               {error}
-            </p>
+            </ErrorText>
           )}
           <div className="flex gap-[10px] justify-end pt-[18px] mt-2 border-t border-line">
             <Button type="button"  variant="secondary" onClick={close}>

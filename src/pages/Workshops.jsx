@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Heading, Modal, Empty } from "../components/UI";
+import { Heading, Modal, Empty, StatusPill, Eyebrow } from "../components/UI";
 import { Plus, Pencil } from "lucide-react";
 import { Button } from "../components/ui/button";
 export default function Workshops({ data, update, open, role, notify }) {
@@ -66,13 +66,13 @@ export default function Workshops({ data, update, open, role, notify }) {
             r.status !== "Cancelled",
         );
         return (
-          <section className="panel" key={w.id}>
-            <div className="section-heading">
+          <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]" key={w.id}>
+            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <div>
-                <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">{w.date}</span>
+                <Eyebrow>{w.date}</Eyebrow>
                 <h2>{w.title}</h2>
               </div>
-              <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{status}</span>
+              <StatusPill>{status}</StatusPill>
             </div>
             <p>
               {w.host} · {w.skills}
@@ -96,7 +96,7 @@ export default function Workshops({ data, update, open, role, notify }) {
                   {status === "Scheduled" && (
                     <>
                       <button
-                        className="text-link"
+                        className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                         onClick={() => setCancel(w)}
                       >
                         Cancel workshop
@@ -178,7 +178,7 @@ export default function Workshops({ data, update, open, role, notify }) {
           onClose={() => setAttendees(null)}
         >
           <h3>{attendees.title}</h3>
-          <p className="evidence-notice">
+          <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
             Attendance records participation, not skill proficiency.
             {!data.remote && " Local-demo registrations only."}
           </p>
@@ -188,7 +188,7 @@ export default function Workshops({ data, update, open, role, notify }) {
           {registrations
             .filter((r) => r.workshopId === attendees.id)
             .map((r) => (
-              <div className="list-row" key={r.id}>
+              <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={r.id}>
                 <div>
                   <strong>{r.name}</strong>
                   <p>{r.status}</p>

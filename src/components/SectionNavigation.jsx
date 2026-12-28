@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { CountBadge } from "./UI";
 export default function SectionNavigation({ section, pathname, pending }) {
   if (!section?.items.length) return null;
   const selectedPath = pathname.startsWith("/projects/")
@@ -13,7 +14,7 @@ export default function SectionNavigation({ section, pathname, pending }) {
       : pathname;
   return (
     <nav
-      className="section-navigation"
+      className="section-navigation inline-flex items-center max-w-full bg-[#e9eee2] border border-line rounded-[8px] gap-[3px] p-[4px] m-[0_0_27px] overflow-x-auto [scrollbar-width:thin]"
       aria-label={`${section.label} sections`}
     >
       {section.items.map(([url, label]) => (
@@ -25,7 +26,7 @@ export default function SectionNavigation({ section, pathname, pending }) {
         >
           {label}
           {url === "/applications" && pending > 0 && (
-            <span className="inline-flex items-center justify-center rounded-[4px] bg-[#e7eedb] px-[6px] py-[2px] text-[10px] font-medium text-[#476437]">{pending}</span>
+            <CountBadge>{pending}</CountBadge>
           )}
         </Link>
       ))}

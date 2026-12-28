@@ -8,6 +8,7 @@ import {
   Tags,
   Avatar,
 } from "../../components/UI";
+import { StatusPill, Eyebrow } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 
 export default function MyPortfolio({ data }) {
@@ -21,14 +22,14 @@ export default function MyPortfolio({ data }) {
       <h2 className="my-[30px] mb-[18px]">Selected work</h2>
       <div className="portfolio-grid grid grid-cols-2 gap-[22px]">
         {data.posts.filter(isFeatured).map((p) => (
-          <article className="panel portfolio-card" key={p.id}>
-            <div className="portfolio-preview">
+          <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] portfolio-card" key={p.id}>
+            <div className="portfolio-preview flex h-[120px] flex-col items-center justify-center gap-[16px] bg-[#e8eedd] m-[-24px_-24px_20px] rounded-[8px_8px_0_0] text-[#6c8651]">
               <span>&lt;/&gt;</span>
               <strong>{p.title}</strong>
             </div>
-            <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">
+            <Eyebrow>
               {p.category} · {p.status}
-            </span>
+            </Eyebrow>
             <h2>{p.title}</h2>
             <p>{p.description}</p>
             <Tags items={p.skills.split(",").map((s) => s.trim())} />
@@ -37,7 +38,7 @@ export default function MyPortfolio({ data }) {
                 href={p.url}
                 target="_blank"
                 rel="noreferrer"
-                className="text-link"
+                className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
               >
                 Repository / demo <ExternalLink size={15} />
               </a>
@@ -56,10 +57,10 @@ export default function MyPortfolio({ data }) {
       {data.teams
         .filter((t) => t.status === "Completed")
         .map((t) => (
-          <article className="panel" key={t.id}>
-            <div className="section-heading">
+          <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]" key={t.id}>
+            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>{t.title}</h2>
-              <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">Completed</span>
+              <StatusPill>Completed</StatusPill>
             </div>
             <p>
               <strong>Your role:</strong> {t.role}
@@ -68,7 +69,7 @@ export default function MyPortfolio({ data }) {
               {ownParticipation(t, data.profile)?.contribution ||
                 t.contribution}
             </p>
-            <div className="member-list">
+            <div className="member-list flex items-center flex-wrap gap-[10px] text-[15px]">
               {t.members.map((m) => (
                 <span key={m}>
                   <Avatar

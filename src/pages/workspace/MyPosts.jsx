@@ -36,8 +36,9 @@ export default function MyPosts({ data, open, update, notify }) {
           Recruit teammates instead <ArrowUpRight size={14} />
         </Link>
       </div>
-      <div className="tabs">
+      <div className="flex gap-[24px] border-b border-line mb-[24px] pb-0">
         <select
+          className="mb-[15px]"
           aria-label="Post category"
           value={cat}
           onChange={(e) => setCat(e.target.value)}
@@ -52,21 +53,21 @@ export default function MyPosts({ data, open, update, notify }) {
       </div>
       <div className="max-w-[850px]">
         {posts.map((p) => (
-          <article className="panel post" id={`post-${p.id}`} key={p.id}>
+          <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] post" id={`post-${p.id}`} key={p.id}>
             <div className="post-meta">
               <span>{p.category}</span>
               {p.visibility === "private" && <span>Only me</span>}
               <time>{p.date}</time>
               <div className="ml-auto flex">
                 <Button
-                   variant="ghost" className="icon-button"
+                   variant="ghost" className="icon-button inline-flex items-center justify-center w-[34px] h-[34px] min-w-[34px] min-h-[38px] rounded-[8px] border border-[#d8d4c6] bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease]"
                   aria-label={`Edit ${p.title}`}
                   onClick={() => open("post", p)}
                 >
                   <Pencil size={17} />
                 </Button>
                 <Button
-                   variant="ghost" className="icon-button"
+                   variant="ghost" className="icon-button inline-flex items-center justify-center w-[34px] h-[34px] min-w-[34px] min-h-[38px] rounded-[8px] border border-[#d8d4c6] bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease]"
                   aria-label={`Delete ${p.title}`}
                   onClick={() => open("delete", p)}
                 >
@@ -76,7 +77,7 @@ export default function MyPosts({ data, open, update, notify }) {
             </div>
             <h2>{p.title}</h2>
             <button
-               className="text-link"
+               className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
               onClick={() => {
                 update(
                   "posts",
@@ -104,7 +105,7 @@ export default function MyPosts({ data, open, update, notify }) {
             />
             {p.url && (
               <a
-                className="text-link"
+                className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                 target="_blank"
                 rel="noreferrer"
                 href={p.url}

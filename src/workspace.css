@@ -53,59 +53,16 @@ button:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
-.icon-button {
-  width: 38px;
-  min-height: 38px;
-  border-radius: 8px;
-  transition: background var(--t-fast);
-}
-.text-link {
-  font-size: var(--fs-12);
-  color: var(--green);
-}
+/* .icon-button copy migrated with the styles.css base (Phase 3I);
+   utilities at the sites replicate the merged values (38px min-height). */
+/* .text-link copy migrated with the styles.css base (Phase 3F); utilities
+   at the sites replicate it (14px / var(--green)). */
 /* Distinct, quiet forest-green navigation. */
-.workspace-v2 .sidebar {
-  width: var(--sidebar-width);
-  background: var(--forest);
-  border: 0;
-  color: #f0f5e9;
-  padding: 30px 18px 0;
-}
-.workspace-v2 .brand {
-  gap: 10px;
-  padding: 0 4px;
-  color: #f7faee;
-  font-size: var(--fs-19);
-  letter-spacing: -0.7px;
-}
-.workspace-v2 .brand-light {
-  font-weight: 400;
-}
-.workspace-v2 .brand-mark {
-  background: #d8e8c8;
-  color: #254c35;
-  width: 36px;
-  height: 38px;
-  border-radius: 12px;
-}
-.workspace-v2 .brand small {
-  color: #b4c9a8;
-  font-size: var(--fs-8);
-  letter-spacing: 1.45px;
-  margin-top: 7px;
-}
-.workspace-v2 .campus-switch {
-  background: #244b3b;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  padding: 12px 11px;
-  margin: 30px 0 0;
-}
-.workspace-v2 .campus-icon {
-  background: #345d45;
-  border: none;
-  color: #d3e5bd;
-}
+/* Phase 3W1: sidebar bases migrated to utilities in WorkspaceSidebar.jsx
+   (merged winners across both sheets probed at 7 widths); markers retained
+   for descendants, states (:hover/.active/.avatar), focus rings and the
+   drawer/width media copies. Dead .brand-light/.brand-mark/.campus-icon/
+   .nav-count rules deleted (classes unused). */
 .workspace-v2 .campus-switch strong {
   font-size: var(--fs-12);
   color: #f0f5e9;
@@ -113,24 +70,6 @@ button:focus-visible {
 .workspace-v2 .campus-switch div span {
   color: #bfd0b5;
   font-size: var(--fs-10);
-}
-.workspace-v2 .nav-label {
-  color: #aec6a4;
-  font-size: var(--fs-9);
-  letter-spacing: 1.8px;
-  margin: 27px 13px 12px;
-}
-.workspace-v2 .main-nav {
-  gap: 6px;
-}
-.workspace-v2 .main-nav a {
-  color: #c6d5bd;
-  padding: 12px 14px;
-  min-height: 46px;
-  font-size: var(--fs-13);
-  border-radius: 8px;
-  gap: 12px;
-  border: 1px solid transparent;
 }
 .workspace-v2 .main-nav a.active {
   color: #244731;
@@ -142,42 +81,11 @@ button:focus-visible {
   color: #f9fbed;
   background: #2c5340;
 }
-.workspace-v2 .nav-count {
-  color: #304c2c;
-  background: #cfdcba;
-  border-radius: 4px;
-}
-.workspace-v2 .sidebar-create {
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #e3edd6;
-  margin: 20px 7px 0;
-  padding: 20px 7px 10px;
-  font-size: var(--fs-12);
-}
 .workspace-v2 .sidebar-create:hover {
   color: #fff;
 }
-.workspace-v2 .sidebar-bottom {
-  padding-top: 30px;
-}
-.workspace-v2 .prototype-label {
-  color: #b2c9a8;
-  font-size: var(--fs-8);
-  letter-spacing: 1.1px;
-}
 .workspace-v2 .prototype-label > span {
   background: #b1ca88;
-}
-.workspace-v2 .role-switch {
-  color: #bdceb1;
-  font-size: var(--fs-10);
-}
-.workspace-v2 .role-switch select {
-  background: #294e3b;
-  color: #eef4e5;
-  border-color: rgba(255, 255, 255, 0.16);
-  min-height: 32px;
-  font-size: var(--fs-11);
 }
 .workspace-v2 .role-switch select:disabled {
   opacity: 1;
@@ -186,12 +94,6 @@ button:focus-visible {
   color: #dae9c7;
   font-size: var(--fs-11);
   margin: 0 8px 18px;
-}
-.workspace-v2 .sidebar-profile {
-  background: #143728;
-  border-color: #365741;
-  padding: 20px 18px;
-  margin: 0 -18px;
 }
 .workspace-v2 .sidebar-profile strong {
   color: #f1f5e9;
@@ -221,9 +123,6 @@ button:focus-visible {
    disappear above the drawer breakpoint. .icon-button sets display:inline-flex
    and workspace.css loads after styles.css, so without this the button stays in
    the flow above the logo on tablet and desktop widths. */
-.workspace-v2 .sidebar .sidebar-close {
-  display: none;
-}
 @media (max-width: 700px) {
   /* Transparent, not the shared white icon-button fill: a white block on the
      dark sidebar hides the cross, which is drawn in a near-white colour. */
@@ -243,63 +142,15 @@ button:focus-visible {
 .workspace-v2 .sidebar select:focus-visible {
   outline-color: #e0edc6;
 }
-.workspace-v2 .app-body {
-  margin-left: var(--sidebar-width);
-  width: calc(100% - var(--sidebar-width));
-}
-.topbar {
-  height: 72px;
-  background: #fff;
-  padding: 0 36px;
-  border-color: var(--border);
-}
-.breadcrumb {
-  font-size: var(--fs-12);
-  color: #65755f;
-  gap: 12px;
-  min-width: 0;
-}
-.breadcrumb strong {
-  font-weight: 500;
-  color: #344c35;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.topbar-right {
-  gap: 16px;
-}
-.workspace-context {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 7px 12px;
-  color: #506649;
-  font-size: var(--fs-11);
-  white-space: nowrap;
-}
-.connection-dot {
-  width: 5px;
-  height: 5px;
-  background: #839465;
-  border-radius: 50%;
-}
-.connection-dot.connected {
-  background: var(--green);
-}
+/* Phase 3W2: shell bases migrated to utilities (layout components +
+   App.jsx); markers retained for the sidebar-collapsed state rule and
+   the <=700px drawer media. Dead .page-description rules deleted
+   (class unused). */
 main {
   max-width: 1480px;
   padding: 32px 40px 48px;
 }
-.page-heading {
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 24px;
-  margin-bottom: 28px;
-  align-items: center;
-  gap: 20px;
-}
+/* Phase 2B: workspace .page-heading box migrated with the styles.css base to Tailwind utilities in components/UI.jsx (Heading). The ≤700px spacing copy further down and the h1 sizing rules are retained. */
 .page-heading h1 {
   font-size: 26px;
 }
@@ -332,30 +183,10 @@ main {
   background: #f4f7ee;
 }
 /* A new dashboard composition, not just new card borders. */
-.dashboard-hero {
-  padding: 28px 32px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: var(--shadow-xs);
-  margin-bottom: 20px;
-}
-.hero-eyebrow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-.workspace-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--fs-9);
-  color: #486143;
-  font-weight: 600;
-  letter-spacing: 1.2px;
-}
+/* Phase 3R: dashboard hero cluster bases migrated to utilities in
+   DashboardHero.jsx; markers retained for descendants (:focus-within,
+   inputs, >a states) and the <=1150/<=700 media copies, which still win
+   over the layered utilities at their widths. */
 .workspace-label > span {
   width: 6px;
   height: 6px;
@@ -368,11 +199,6 @@ main {
   color: #586d4f;
   font-weight: 400;
   margin: 0;
-}
-.dashboard-heading {
-  margin: 0 0 24px;
-  gap: 20px;
-  align-items: center;
 }
 .dashboard-heading h1 {
   font-size: clamp(24px, 2.2vw, 30px);
@@ -397,17 +223,6 @@ main {
   max-width: none;
   white-space: nowrap;
 }
-.dashboard-search {
-  background: #fff;
-  height: 51px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 6px 8px 6px 16px;
-  color: #718463;
-  gap: 12px;
-  box-shadow: var(--shadow-xs);
-  margin: 0;
-}
 .dashboard-search:focus-within {
   border-color: #477149;
   box-shadow: 0 0 0 3px #27654912;
@@ -418,27 +233,8 @@ main {
   min-height: 36px;
   outline: none;
 }
-.search-submit {
-  width: 36px;
-  min-width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  background: #244f35;
-  color: #fff;
-  border-radius: 8px;
-}
 .search-submit:hover {
   background: #173e29;
-}
-.workspace-shortcuts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: var(--shadow-xs);
-  margin-bottom: 32px;
 }
 .workspace-shortcuts > a {
   display: flex;
@@ -457,16 +253,6 @@ main {
 }
 .workspace-shortcuts > a:hover {
   background: #f0f5e9;
-}
-.shortcut-icon {
-  width: 39px;
-  height: 39px;
-  flex: 0 0 39px;
-  display: grid;
-  place-items: center;
-  background: #eef3e5;
-  color: #58743e;
-  border-radius: 8px;
 }
 .workspace-shortcuts > a > span:nth-child(2) {
   min-width: 0;
@@ -487,18 +273,11 @@ main {
 .workspace-shortcuts > a > svg {
   color: #79906b;
 }
-.dashboard-columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 285px;
-  gap: 28px;
-}
-.main-column > section + section {
-  margin-top: 32px;
-}
-.section-heading {
-  gap: 12px;
-  margin-bottom: 16px;
-}
+/* Phase 3R2: dashboard sections under the hero migrated to utilities in
+   pages/Dashboard.jsx (merged winners probed at 8 widths); markers retained
+   for descendant/media rules, which still win at their widths. */
+/* Phase 3R2: dead .main-column rule deleted — no element carries the class (sections use mt-6 utilities). */
+/* Phase 3A: workspace .section-heading override (margin-bottom 16px) migrated with the styles.css base to utilities — see usage sites. h2/link rules below retained. */
 .section-heading h2 {
   font-size: var(--fs-17);
 }
@@ -527,18 +306,7 @@ main {
   color: #5d7053;
   font-size: var(--fs-10);
 }
-.recommend-note {
-  color: #5c764b;
-  font-size: var(--fs-11);
-  margin-bottom: 16px;
-}
-.recommendations-placeholder {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  padding: 24px 0 8px;
-  border-top: 1px solid var(--border);
-}
+/* Phase 3S: recommendations-placeholder/portfolio-preview/notification-entry bases migrated to utilities (markers retained for descendants/states/media); dead .notification-count rule deleted (unused). */
 .recommendations-placeholder > span {
   display: grid;
   place-items: center;
@@ -561,13 +329,6 @@ main {
 .recommended-members > .section-heading {
   align-items: flex-start;
 }
-.member-recommendation {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 20px;
-  margin-top: 16px;
-  background: #fbfcf8;
-}
 .member-recommendation h3 {
   font-size: var(--fs-16);
 }
@@ -576,34 +337,13 @@ main {
   padding-top: 13px;
 }
 /* Discovery cards have a recognizable category header and clear footer action. */
-.project-card {
-  display: flex;
-  flex-direction: column;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 0 21px;
-  overflow: hidden;
-  box-shadow: var(--shadow-xs);
-  transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
-}
+/* project-card copy migrated with the styles.css base to utilities (Phase 3P). */
 .project-card:hover {
   transform: none;
   border-color: var(--border-strong);
   box-shadow: var(--shadow-md);
 }
-.project-cover {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 60px;
-  padding: 14px 20px;
-  margin: 0 -21px 18px;
-  background: #f8faf6;
-  border-bottom: 1px solid var(--border);
-}
+/* project-cover base migrated with the styles.css base to utilities (Phase 3P). */
 .project-cover[data-theme="shield"],
 .project-cover[data-theme="brain"],
 .project-cover[data-theme="bus"],
@@ -636,47 +376,15 @@ main {
   color: #7b6532;
   background: #faf5e7;
 }
-.card-title {
-  font-size: var(--fs-19);
-  font-weight: 600;
-  color: #2a422f;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-  margin: 0;
-}
+/* card-title copy migrated with the styles.css base to utilities (Phase 3P). */
 .card-title svg {
   margin-top: 4px;
   color: #74896b;
 }
-.summary {
-  font-size: var(--fs-14);
-  color: #5b6b53;
-  line-height: 1.65;
-  min-height: 0;
-  margin: 12px 0 18px;
-  flex: 1;
-}
-.tags {
-  gap: 6px;
-}
-.tags > span {
-  border: 0;
-  padding: 5px 9px;
-  background: #f0f4e9;
-  color: #526943;
-  border-radius: 6px;
-  font-size: var(--fs-11);
-  max-width: 100%;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-.card-bottom {
-  margin: 23px 0 16px;
-  gap: 10px;
-  font-size: var(--fs-11);
-  color: #647959;
-  align-items: center;
-}
+/* summary copy migrated with the styles.css base to utilities (Phase 3P). */
+/* Phase 2: workspace .tags overrides migrated with the styles.css base to
+   Tailwind utilities in components/UI.jsx (Tags) — values replicated there. */
+/* card-bottom copy migrated with the styles.css base to utilities (Phase 3P). */
 .card-bottom > span {
   min-width: 0;
 }
@@ -688,32 +396,13 @@ main {
   height: 25px;
   font-size: var(--fs-9);
 }
-.card-foot {
-  margin-top: auto;
-  padding: 15px 0;
-  border-color: var(--border);
-  color: #587345;
-  font-size: var(--fs-12);
-  gap: 10px;
-}
-.explore-grid,
-.project-grid {
-  gap: 16px;
-  align-items: stretch;
-}
-.filter-panel {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: none;
-}
+/* card-foot copy migrated with the styles.css base to utilities (Phase 3P). */
+/* Phase 3W2-followup: .project-grid base migrated to utilities in
+   Dashboard.jsx with .explore-grid (3K); marker dropped (no descendants). */
+/* Phase 3C: workspace .filter-panel box migrated with the styles.css base to utilities at usage sites. */
 .search-field input {
   font-size: var(--fs-13);
   min-width: 0;
-}
-.filter-row {
-  gap: 10px;
 }
 .filter-row input,
 .filter-row select {
@@ -721,11 +410,7 @@ main {
   min-height: 41px;
   background: #f9fbf5;
 }
-.results-line {
-  margin: 20px 0 18px;
-  font-size: var(--fs-12);
-  color: #5d7053;
-}
+/* Phase 3C: workspace .results-line values migrated with the styles.css base to utilities at usage sites. */
 .results-line strong {
   color: #344e33;
 }
@@ -735,14 +420,7 @@ main {
   font-size: var(--fs-12);
   padding-right: 25px;
 }
-.panel {
-  background: #fff;
-  border-color: var(--border);
-  border-radius: 12px;
-  padding: 32px;
-  margin-bottom: 28px;
-  box-shadow: var(--shadow-xs);
-}
+/* Phase 3B: workspace .panel box migrated with the styles.css base to utilities at usage sites. .panel h2 and ≤700px/table-wrap rules below retained (the ≤700px padding is now replicated by a max-[700px] utility; the media copy is deleted). */
 .panel h2 {
   font-size: var(--fs-19);
 }
@@ -750,17 +428,9 @@ main {
   font-size: var(--fs-14);
   line-height: 1.6;
 }
-.eyebrow {
-  color: #647b52;
-  font-size: var(--fs-10);
-}
 .right-column section {
   border-radius: 12px;
   margin-bottom: 28px;
-}
-.attention-panel {
-  border-color: var(--border);
-  background: #fff;
 }
 .attention-panel > .section-heading {
   padding: 20px;
@@ -802,13 +472,6 @@ main {
   color: #79715b;
   font-size: var(--fs-10);
 }
-.attention-clear {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  padding: 20px;
-  color: #64764c;
-}
 .attention-clear strong {
   font-size: var(--fs-12);
 }
@@ -819,26 +482,11 @@ main {
 .attention-clear > svg {
   width: 19px;
 }
-.workshop-panel {
-  background: #fff;
-  padding: 20px;
-  /* Same rhythm as the post and teammate lists directly above it: identity on
-     the left, the action on the right. It used to put the action on its own
-     line under a full-width divider — the only list on the page that did. */
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  column-gap: 12px;
-  align-items: start;
-}
 .workshop-panel > .section-heading {
   grid-column: 1 / -1;
 }
 .workshop-panel h2 {
   font-size: var(--fs-14);
-}
-.workshop-info {
-  grid-row: 2;
-  grid-column: 2;
 }
 .workshop-info h3 {
   font-size: var(--fs-14);
@@ -847,23 +495,9 @@ main {
 }
 /* These labels were set at 7-9px against 12-14px on every neighbouring list,
    which is what made the panel read as cheap. */
-.workshop-info .eyebrow {
-  font-size: var(--fs-10);
-  margin-bottom: 6px;
-}
 .workshop-info p {
   font-size: var(--fs-12);
   margin-bottom: 0;
-}
-.workshop-date {
-  grid-row: 2;
-  grid-column: 1;
-  float: none;
-  margin: 0;
-  align-self: start;
-  background: #eef3e4;
-  border: 0;
-  color: #5d7342;
 }
 .workshop-date span {
   font-size: var(--fs-10);
@@ -877,12 +511,6 @@ main {
   padding-top: 0;
   font-size: var(--fs-12);
   white-space: nowrap;
-}
-.dashboard-post-list {
-  background: #fff;
-  border-radius: 12px;
-  border-color: var(--border);
-  padding: 0 18px;
 }
 .dashboard-post-list > a {
   padding: 16px 0;
@@ -899,18 +527,9 @@ main {
   font-size: var(--fs-12);
   color: #677d5b;
 }
-.people-row {
-  border-radius: 12px;
-  background: #fff;
-  border-color: var(--border);
-}
-.person-mini {
-  display: grid;
-  grid-template-columns: 37px minmax(0, 1fr);
-  gap: 0 11px;
-  padding: 20px 15px;
-  text-align: left;
-}
+/* Phase 3R3: people/recommendation bases migrated to utilities (merged
+   winners probed at 8 widths); markers retained for descendants, states
+   and media rules, which still win at their widths. */
 .person-mini > .avatar {
   width: 37px;
   height: 37px;
@@ -927,19 +546,14 @@ main {
   font-size: var(--fs-12);
   color: #617956;
 }
-.mini-skill {
-  font-size: var(--fs-12);
-  margin-top: 5px;
-  color: #6a795a;
-}
 .person-mini > span.person-link {
   margin-top: 9px;
   font-size: var(--fs-12);
   color: #466e3b;
 }
+/* Phase 3B: .person-card padding migrated to utilities at the usage site (24px desktop — this rule's former value — and 20px at ≤700px, which the deleted workspace .panel media copy used to supply). Border-top retained here. */
 .person-card {
   border-top: 4px solid #a4bc8c;
-  padding: 24px;
 }
 .person-card > .avatar {
   width: 56px;
@@ -948,13 +562,8 @@ main {
   background: #e4ecd8;
   color: #4f6b3d;
 }
-.profile-header {
-  padding: 28px 30px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  margin-bottom: 24px;
-}
+/* .profile-header copy migrated with the styles.css base (Phase 3K);
+   padding/margin replicated as utilities after the panel utilities. */
 .profile-header > .avatar {
   width: 72px;
   height: 72px;
@@ -974,11 +583,6 @@ main {
 .profile-header .state {
   background: #f4f8eb;
   color: #56723e;
-}
-.portfolio-preview {
-  height: 120px;
-  background: #e8eedd;
-  color: #6c8651;
 }
 .portfolio-preview > span {
   font-size: 27px;
@@ -1008,21 +612,12 @@ td a:hover {
 td select {
   font-size: var(--fs-12);
 }
-.table-empty {
-  text-align: center;
-  padding: 30px 10px;
-}
+/* .table-empty migrated to utilities (Phase 3J); p descendant retained. */
 .table-empty p {
   margin: 6px 0 14px;
   font-size: var(--fs-12);
 }
-.empty {
-  background: #edf2e5;
-  border: 1px dashed #c4d5b2;
-  border-radius: 12px;
-  padding: 50px 20px;
-  margin: 24px 0;
-}
+/* Phase 2B: workspace .empty box migrated with the styles.css base to Tailwind utilities in components/UI.jsx (Empty). Descendant rules below retained. */
 .empty h3 {
   margin: 14px 0 8px;
   color: #405d34;
@@ -1034,14 +629,7 @@ td select {
 .empty .secondary {
   margin-top: 10px;
 }
-.notification-popover {
-  width: 380px;
-  max-width: calc(100vw - 24px);
-  border-radius: 12px;
-  padding: 0;
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-}
+/* notification-popover copy migrated with the styles.css base to utilities (Phase 3M). */
 .notification-popover .section-heading {
   padding: 16px;
   margin: 0;
@@ -1055,13 +643,6 @@ td select {
 .notification-popover .text-link {
   font-size: var(--fs-11);
 }
-.notification-entry {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 16px 18px;
-  font-size: var(--fs-12);
-}
 .notification-entry i {
   flex: 0 0 5px;
   margin: 0;
@@ -1072,12 +653,7 @@ td select {
 .notification-entry.read {
   color: #64775a;
 }
-.notification-empty {
-  padding: 28px 20px;
-  text-align: center;
-  border-top: 1px solid var(--border);
-  color: #5f7b49;
-}
+/* notification-empty base migrated with the styles.css base to utilities (Phase 3M). */
 .notification-empty strong {
   display: block;
   margin: 12px 0 6px;
@@ -1102,17 +678,8 @@ td select {
 .modal textarea {
   font-size: var(--fs-13);
 }
-.toast {
-  max-width: calc(100vw - 32px);
-  border-radius: 8px;
-}
 .toast-error {
   background: #803b2e;
-}
-.page-footer {
-  margin-top: 27px;
-  color: #617554;
-  font-size: var(--fs-10);
 }
 @media (min-width: 701px) {
   .workspace-v2.sidebar-collapsed > .app-body {
@@ -1129,9 +696,6 @@ td select {
   }
   main {
     padding: 28px 25px 22px;
-  }
-  .topbar {
-    padding: 0 25px;
   }
   .dashboard-hero {
     padding: 24px;
@@ -1241,34 +805,11 @@ td select {
     padding: 9px 12px;
     font-size: var(--fs-11);
   }
-  .workspace-context {
-    display: none;
-  }
   .detail-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 700px) {
-  .workspace-v2 .app-body {
-    margin-left: 0;
-    width: 100%;
-  }
-  .workspace-v2 .sidebar {
-    width: 285px;
-    max-width: calc(100vw - 40px);
-    padding-top: 29px;
-  }
-  .topbar {
-    height: 60px;
-    padding: 0 17px;
-  }
-  .topbar-right {
-    gap: 8px;
-  }
-  .breadcrumb {
-    font-size: var(--fs-11);
-    gap: 8px;
-  }
   main {
     padding: 20px 17px 22px;
   }
@@ -1281,9 +822,6 @@ td select {
     padding-bottom: 20px;
     gap: 16px;
     margin-bottom: 23px;
-  }
-  .page-description {
-    font-size: var(--fs-12);
   }
   .section-navigation {
     gap: 2px;
@@ -1388,7 +926,6 @@ td select {
     font-size: var(--fs-11);
   }
   .workspace {
-    padding: 16px;
     gap: 12px;
   }
   .workspace strong {
@@ -1397,7 +934,6 @@ td select {
   .workspace p {
     font-size: var(--fs-11);
   }
-  .project-grid,
   .explore-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 17px;
@@ -1419,9 +955,6 @@ td select {
   .summary {
     font-size: var(--fs-14);
   }
-  .tags > span {
-    font-size: var(--fs-11);
-  }
   .card-bottom {
     font-size: var(--fs-11);
     flex-wrap: wrap;
@@ -1429,31 +962,13 @@ td select {
   .card-foot {
     font-size: var(--fs-12);
   }
-  .filter-panel {
-    padding: 15px;
-  }
-  .filter-row {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
   .filter-row > input,
   .filter-row > select {
     flex: 1 1 130px;
     min-width: 0;
     width: 100%;
   }
-  .results-line {
-    gap: 10px;
-  }
-  .panel {
-    padding: 20px;
-  }
-  .panel.table-wrap {
-    padding: 0;
-  }
-  .table-wrap table {
-    min-width: 530px;
-  }
+  /* Phase 3T: dead .table-wrap media copies deleted — class unused in JSX. */
   .people-row {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1542,22 +1057,6 @@ td select {
     min-height: 44px;
     min-width: 44px;
   }
-  .mobile-bottom-nav {
-    border-top: 1px solid var(--border);
-    background: #fffffc;
-  }
-  .mobile-bottom-nav > a {
-    min-height: 52px;
-    color: #607854;
-  }
-  .mobile-bottom-nav > a.active {
-    background: #e8f0db;
-    color: #305d35;
-  }
-  .page-footer {
-    font-size: var(--fs-9);
-    line-height: 1.6;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1574,45 +1073,20 @@ td select {
    Added for the GitHub integration and AI score disclosure. Same palette as the
    rest of the workspace: cream surfaces, sage accents, no new colours.
    --------------------------------------------------------------------------- */
-.repository-card h2 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.repository-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  list-style: none;
-  padding: 0;
-  margin: 0 0 10px;
-  font-size: 0.9rem;
-}
+/* Phase 3Q: .repository-card h2 / .repository-facts / .suggested-skills /
+   .tag / .score-coverage bases migrated to utilities in RepositoryCard.jsx
+   and ScoreCoverage.jsx; descendant (li/h3), hover/state (:hover, .tag-on,
+   .score-coverage-* tones) rules retained. Elements are API-gated in the
+   prototype, so verified mechanically (value-for-value + no competing
+   element rules) rather than by probe. */
 .repository-facts li {
   display: flex;
   align-items: center;
   gap: 5px;
 }
-.suggested-skills {
-  border-top: 1px solid var(--line, #e2dfd4);
-  padding-top: 10px;
-  margin-top: 10px;
-}
 .suggested-skills h3 {
   font-size: 0.95rem;
   margin: 0 0 2px;
-}
-.tag {
-  border: 1px solid var(--line, #d8d4c6);
-  background: #fff;
-  border-radius: 999px;
-  padding: 4px 12px;
-  font: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
 }
 .tag:hover:not(:disabled) {
   border-color: var(--sage, #5c6f3d);
@@ -1621,15 +1095,6 @@ td select {
   background: #eef1e6;
   border-color: var(--sage, #5c6f3d);
   cursor: default;
-}
-.score-coverage {
-  display: inline-block;
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid var(--line, #d8d4c6);
-  margin-top: 4px;
 }
 /* A thin or partial score is flagged, never hidden: the number is still shown. */
 .score-coverage-thin {
@@ -1645,22 +1110,18 @@ td select {
   background: #eef1e6;
   color: #4b5a31;
 }
-.muted.small,
-.small {
-  font-size: 0.82rem;
-}
+/* Phase 3Q: .muted.small/.small rule deleted — every usage sat inside
+   .panel, where the unlayered `.panel p` font-size (0,1,1) always beat
+   `.small` (0,1,0); the sites now carry text-[13.12px] utilities. */
 
 /* ---------------------------------------------------------------------------
    Profile links
    Optional website/GitHub/LinkedIn rows on the profile form and the read-only
    list on any profile view. Same palette as the rest of the workspace.
    --------------------------------------------------------------------------- */
-.profile-links-editor {
-  border: 1px solid var(--line, #e2dfd4);
-  border-radius: 8px;
-  padding: 14px 16px 16px;
-  margin: 4px 0 16px;
-}
+/* Phase 3Q: .profile-links-editor / .link-row / .profile-link-list bases
+   migrated to utilities in ProfileLinks.jsx; markers retained for the
+   legend / >p / input descendants and the <=640px .link-row media. */
 .profile-links-editor legend {
   padding: 0 6px;
   font-weight: 600;
@@ -1669,38 +1130,12 @@ td select {
 .profile-links-editor > p {
   margin: 0 0 10px;
 }
-.link-row {
-  display: grid;
-  grid-template-columns: minmax(120px, 1fr) minmax(180px, 2fr) auto;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 8px;
-}
 .link-row input {
   width: 100%;
   min-width: 0;
 }
-.icon-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--line, #d8d4c6);
-  border-radius: 8px;
-  background: #fff;
-  cursor: pointer;
-}
 .icon-button:hover {
   border-color: var(--sage, #5c6f3d);
-}
-.profile-link-list {
-  list-style: none;
-  padding: 0;
-  margin: 6px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 .profile-link-list a {
   display: inline-flex;

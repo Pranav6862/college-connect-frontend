@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { StatusPill } from "./UI";
 export default function ApplicantReview({
   data,
   update,
@@ -12,11 +13,11 @@ export default function ApplicantReview({
       data.requirements.some((p) => p.id === a.projectId),
   );
   return (
-    <section className="panel">
+    <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
       <h2>Applications to your projects</h2>
       {incoming.length === 0 && <p>No applications yet.</p>}
       {incoming.map((a) => (
-        <div className="list-row" key={a.id}>
+        <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={a.id}>
           <div>
             <strong>
               <Link to={`/people/${a.studentId}`}>{a.student_name}</Link>
@@ -27,9 +28,9 @@ export default function ApplicantReview({
             <p>{a.note}</p>
           </div>
           {a.status !== "Under review" ? (
-            <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{a.status}</span>
+            <StatusPill>{a.status}</StatusPill>
           ) : (
-            <div className="button-row">
+            <div className="button-row flex items-center gap-[8px]">
               {["Declined", "Accepted"].map((status) => (
                 <button
                   key={status}

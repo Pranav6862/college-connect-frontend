@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Bell, CheckCheck } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "./ui/button";
+import { CountBadge } from "./UI";
 
 export default function Notifications({ items, update, saving, dismissKey }) {
   const [open, setOpen] = useState(false);
@@ -50,7 +51,7 @@ export default function Notifications({ items, update, saving, dismissKey }) {
     <div className="relative" ref={container}>
       <Button
         ref={trigger}
-         variant="ghost" className="icon-button notification-button"
+         variant="ghost" className="icon-button notification-button inline-flex items-center justify-center w-[34px] h-[34px] min-w-[34px] min-h-[38px] rounded-[8px] border border-[#d8d4c6] bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease] relative text-[#747d6d]"
         aria-label="Notifications"
         aria-expanded={open}
         aria-controls="workspace-notifications"
@@ -62,16 +63,16 @@ export default function Notifications({ items, update, saving, dismissKey }) {
       {open && (
         <section
           id="workspace-notifications"
-          className="notification-popover"
+          className="notification-popover absolute top-[45px] right-[-35px] w-[380px] max-w-[calc(100vw-24px)] bg-white border border-line rounded-[12px] shadow-md z-40 p-0 overflow-hidden"
           aria-label="Notifications"
         >
-          <div className="section-heading">
+          <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
             <h3>
               Notifications{" "}
-              {unread > 0 && <span className="inline-flex items-center justify-center rounded-[4px] bg-[#e7eedb] px-[6px] py-[2px] text-[10px] font-medium text-[#476437]">{unread}</span>}
+              {unread > 0 && <CountBadge>{unread}</CountBadge>}
             </h3>
             <button
-               className="text-link"
+               className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
               disabled={!unread || saving}
               onClick={() => {
                 const result = update("notifications", (current) =>
@@ -87,7 +88,7 @@ export default function Notifications({ items, update, saving, dismissKey }) {
             <div className="max-h-[min(420px,60vh)] overflow-y-auto">
               {items.map((item) => (
                 <button
-                  className={`notification-entry ${item.read ? "read" : ""}`}
+                  className={`notification-entry ${item.read ? "read" : ""} flex items-baseline gap-[8px] w-full p-[16px_18px] text-left border-t border-line text-[14px] leading-[1.6] min-h-[44px]`}
                   key={item.id}
                   disabled={saving}
                   onClick={() => read(item)}
@@ -98,7 +99,7 @@ export default function Notifications({ items, update, saving, dismissKey }) {
               ))}
             </div>
           ) : (
-            <div className="notification-empty">
+            <div className="notification-empty px-[20px] py-[28px] text-center border-t border-line text-[#5f7b49]">
               <Bell size={24} />
               <strong>You’re all caught up</strong>
               <p>Project and team updates will appear here.</p>

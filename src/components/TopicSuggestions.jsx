@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { post } from "../services/api";
 import { Button } from "./ui/button";
+import { ErrorText } from "./UI";
 export default function TopicSuggestions({ source }) {
   const [topics, setTopics] = useState([]),
     [busy, setBusy] = useState(false),
@@ -9,7 +10,7 @@ export default function TopicSuggestions({ source }) {
     <>
       <button
         type="button"
-         className="text-link"
+         className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
         disabled={busy}
         onClick={async (e) => {
           const form = e.currentTarget.form;
@@ -34,11 +35,11 @@ export default function TopicSuggestions({ source }) {
       </button>
       {topics.length > 0 && (
         <>
-          <p className="evidence-notice">
+          <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
             Select relevant topics. These are keyword candidates, not verified
             skills.
           </p>
-          <div className="button-row">
+          <div className="button-row flex items-center gap-[8px]">
             {topics.map((topic) => (
               <Button
                 type="button"
@@ -68,9 +69,9 @@ export default function TopicSuggestions({ source }) {
         </>
       )}
       {error && (
-        <p className="!text-[#a83d36] !text-sm" role="alert">
+        <ErrorText>
           {error}
-        </p>
+        </ErrorText>
       )}
     </>
   );

@@ -26,7 +26,7 @@ const buttonVariants = cva(
           "min-h-[42px] px-5 py-[11px] text-sm font-medium rounded-card bg-brand-soft text-[#354e37] hover:bg-[#e4ecdf] active:scale-[0.98]",
         /* danger — muted red, no border */
         destructive:
-          "min-h-[42px] px-5 py-[11px] text-sm font-medium rounded-card bg-[#a83d36] text-white hover:opacity-90 active:scale-[0.98]",
+          "min-h-[42px] px-5 py-[11px] text-sm font-medium rounded-card bg-destructive text-white hover:opacity-90 active:scale-[0.98]",
         /* outline — thin border, transparent fill */
         outline:
           "min-h-[42px] px-5 py-[11px] text-sm font-medium rounded-card border border-line bg-transparent text-ink hover:bg-brand-soft active:scale-[0.98]",

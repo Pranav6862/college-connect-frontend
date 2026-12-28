@@ -46,14 +46,14 @@ export function LinkEditor({ value = [], onChange }) {
   };
 
   return (
-    <fieldset className="profile-links-editor">
+    <fieldset className="profile-links-editor border border-[#e2dfd4] rounded-[8px] p-[14px_16px_16px] m-[4px_0_16px]">
       <legend>Links (optional)</legend>
-      <p className="text-muted-foreground text-sm small">
+      <p className="text-muted-foreground text-[13.12px]">
         Your website, GitHub, LinkedIn or anything else you want people to see.
         Leave these blank if you would rather not share them.
       </p>
       {rows.map((row, index) => (
-        <div className="link-row" key={index}>
+        <div className="link-row grid grid-cols-[minmax(120px,1fr)_minmax(180px,2fr)_auto] gap-[8px] items-center mb-[8px]" key={index}>
           <label className="sr-only" htmlFor={`link-label-${index}`}>
             Label for link {index + 1}
           </label>
@@ -82,7 +82,7 @@ export function LinkEditor({ value = [], onChange }) {
           />
           <Button
             type="button"
-             variant="ghost" className="icon-button"
+             variant="ghost" className="icon-button inline-flex items-center justify-center w-[34px] h-[34px] min-w-[34px] min-h-[38px] rounded-[8px] border border-[#d8d4c6] bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease]"
             aria-label={`Remove link ${index + 1}`}
             onClick={() => remove(index)}
           >
@@ -99,7 +99,7 @@ export function LinkEditor({ value = [], onChange }) {
         <Plus size={15} /> Add another link
       </Button>
       {rows.length >= MAX_LINKS && (
-        <p className="text-muted-foreground text-sm small">That is the maximum of {MAX_LINKS} links.</p>
+        <p className="text-muted-foreground text-[13.12px]">That is the maximum of {MAX_LINKS} links.</p>
       )}
     </fieldset>
   );
@@ -109,7 +109,7 @@ export function LinkList({ links = [] }) {
   const valid = links.filter((link) => link?.url);
   if (!valid.length) return null;
   return (
-    <ul className="profile-link-list">
+    <ul className="profile-link-list list-none p-0 m-[6px_0_0] flex flex-col gap-[6px]">
       {valid.map((link) => (
         <li key={link.url}>
           <a href={link.url} target="_blank" rel="noreferrer noopener">

@@ -17,7 +17,7 @@ export default function Toast({ message, error, onDismiss }) {
   if (!message) return null;
   return (
     <div
-      className={`toast ${error ? "toast-error" : ""}`}
+      className={`toast ${error ? "toast-error" : ""} fixed bottom-[25px] left-1/2 -translate-x-1/2 z-[150] flex gap-[10px] items-center bg-[#2e4e39] text-white p-[15px_18px] rounded-[8px] shadow-md text-[14px] max-w-[calc(100vw-32px)]`}
       role={error ? "alert" : "status"}
     >
       {error ? <X size={18} /> : <Check size={18} />}

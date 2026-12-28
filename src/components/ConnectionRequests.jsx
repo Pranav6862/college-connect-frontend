@@ -1,5 +1,5 @@
 import React from "react";
-import { Empty } from "./UI";
+import { Empty, StatusPill } from "./UI";
 import { Button } from "./ui/button";
 export default function ConnectionRequests({ data, update, notify }) {
   function change(id, status) {
@@ -14,7 +14,7 @@ export default function ConnectionRequests({ data, update, notify }) {
         <Empty title="No connection requests" />
       )}
       {(data.connections || []).map((c) => (
-        <article className="panel application-card" key={c.id}>
+        <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] application-card flex items-center gap-[20px] !transition-[border-color] !duration-[180ms] !ease-[ease]" key={c.id}>
           <div>
             <h2>{c.skill}</h2>
             <p>
@@ -22,15 +22,15 @@ export default function ConnectionRequests({ data, update, notify }) {
               {c.message}
             </p>
             {!data.remote && (
-              <p className="evidence-notice">
+              <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
                 Local demo record; no external message delivered.
               </p>
             )}
           </div>
-          <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{c.status}</span>
+          <StatusPill>{c.status}</StatusPill>
           {c.status === "Pending" &&
             (c.direction === "incoming" ? (
-              <div className="button-row">
+              <div className="button-row flex items-center gap-[8px]">
                 <Button
                    variant="secondary"
                   onClick={() => change(c.id, "Declined")}

@@ -4,7 +4,7 @@ import ConfirmationDialog from "../components/ConfirmationDialog";
 import { remove } from "../services/api";
 import { Link, useLocation } from "react-router-dom";
 import { Plus, Users, ArrowRight } from "lucide-react";
-import { Heading, Tags, Empty, Avatar } from "../components/UI";
+import { Heading, Tags, Empty, Avatar, StatusPill, CountBadge, Eyebrow } from "../components/UI";
 import useQueryState from "../hooks/useQueryState";
 import { allPeople } from "../services/workspaceCatalog";
 import { Button } from "../components/ui/button";
@@ -35,7 +35,7 @@ export default function Recruitment({
         </Button>
       </Heading>
       <Tabs value={active} onValueChange={setTabKey}>
-        <TabsList className="tabs">
+        <TabsList>
           {[
             { value: "requirements", label: "My Requirements" },
             { value: "sent", label: "Sent Invitations" },
@@ -43,14 +43,13 @@ export default function Recruitment({
             <TabsTrigger
               key={t.value}
               value={t.value}
-              className={t.value === active ? "active" : ""}
             >
               {t.label}
-              <span className="inline-flex items-center justify-center rounded-[4px] bg-[#e7eedb] px-[6px] py-[2px] text-[10px] font-medium text-[#476437]">
+              <CountBadge>
                 {t.value === "requirements"
                   ? data.requirements.length
                   : (data.sentInvitations || []).length}
-              </span>
+              </CountBadge>
             </TabsTrigger>
           ))}
         </TabsList>
@@ -66,10 +65,10 @@ export default function Recruitment({
       {tab === "My Requirements" ? (
         data.requirements.length ? (
           data.requirements.map((p) => (
-            <article className="panel recruitment-card" key={p.id}>
-              <div className="section-heading">
+            <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] recruitment-card" key={p.id}>
+              <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
                 <div>
-                  <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">{p.category}</span>
+                  <Eyebrow>{p.category}</Eyebrow>
                   <h2>
                     <Link
                       to={`/projects/${p.id}?context=recruitment`}
@@ -79,18 +78,18 @@ export default function Recruitment({
                     </Link>
                   </h2>
                 </div>
-                <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">{p.status}</span>
+                <StatusPill>{p.status}</StatusPill>
               </div>
               <p>{p.summary}</p>
               <Tags items={p.skills} />
-              <div className="recruitment-roles">
+              <div className="recruitment-roles mt-[20px] flex flex-wrap gap-[10px] text-[14px] text-[#5d6b54]">
                 <strong>Open roles</strong>
                 {p.roles.join(" · ")}
                 <span>
                   {p.members}/{p.size} members · {p.availability}
                 </span>
               </div>
-              <div className="recruitment-actions">
+              <div className="recruitment-actions flex flex-wrap items-center gap-[12px] mt-[20px] pt-[20px] border-t border-line">
                 <Button asChild><Link to={`/projects/${p.id}?context=recruitment#recommended-members`} state={{ from: location.pathname + location.search }}>
                   <Users size={16} />
                   View Recommended Members
@@ -107,12 +106,12 @@ export default function Recruitment({
                   </Button>
                 )}
                 {p.status !== "Completed" && (
-                  <button  className="text-link" onClick={() => setRemoving(p)}>
+                  <button  className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" onClick={() => setRemoving(p)}>
                     Remove project
                   </button>
                 )}
                 <button
-                   className="text-link"
+                   className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                   disabled={p.status === "Completed"}
                   onClick={() => {
                     update(
@@ -156,7 +155,7 @@ export default function Recruitment({
         (data.sentInvitations || []).map((i) => {
           const person = people.find((p) => p.id === i.personId);
           return (
-            <article className="panel application-card" key={i.id}>
+            <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] application-card flex items-center gap-[20px] !transition-[border-color] !duration-[180ms] !ease-[ease]" key={i.id}>
               <Avatar name={person?.initials || "?"} color={person?.color} />
               <div>
                 <h2>{person?.name || "Student"}</h2>
@@ -165,13 +164,13 @@ export default function Recruitment({
                 </p>
                 <p>{i.message}</p>
               </div>
-              <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">
+              <StatusPill>
                 {i.status === "Sent"
                   ? data.remote
                     ? "Pending"
                     : "Saved locally"
                   : i.status}
-              </span>
+              </StatusPill>
               {i.status === "Sent" && (
                 <Button
                    variant="secondary"
@@ -193,14 +192,14 @@ export default function Recruitment({
         })
       ) : (
         <Empty title="No sent invitations">
-          <Link className="text-link" to="/teammates">
+          <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/teammates">
             Find Teammates <ArrowRight size={15} />
           </Link>
         </Empty>
       )}
         </TabsContent>
       </Tabs>
-      <p className="evidence-notice">
+      <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
         Prototype: invitations are saved in this browser, not delivered to other
         students.
       </p>

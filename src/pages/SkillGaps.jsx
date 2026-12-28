@@ -9,7 +9,7 @@ import {
   Info,
   Download,
 } from "lucide-react";
-import { Heading, Empty, Modal } from "../components/UI";
+import { Heading, Empty, Modal, StatusPill } from "../components/UI";
 import { buildSkillGaps, normalizeSkill } from "../services/skillGapReport";
 import { Button } from "../components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -175,7 +175,7 @@ export default function SkillGaps({ data, open }) {
           ))}
         </select>
       </div>
-      <div className="results-line">{result.length} requested skills</div>
+      <div className="results-line flex items-center justify-between mt-[20px] mb-[18px] text-[14px] text-[#5d7053] max-[700px]:gap-[10px]">{result.length} requested skills</div>
       {result.length ? (
         <section className="panel gap-table p-[10px] px-[18px] w-full overflow-x-auto">
           <table>
@@ -228,9 +228,9 @@ export default function SkillGaps({ data, open }) {
                     </strong>
                   </td>
                   <td>
-                    <span className={`inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px] ${r.gap ? "bg-[#f4ecd8] text-[#80652f]" : ""}`}>
+                    <StatusPill tone={r.gap ? "warn" : "success"}>
                       {r.status}
-                    </span>
+                    </StatusPill>
                   </td>
                   <td>
                     <Button  variant="secondary" onClick={() => plan(r)}>
@@ -246,7 +246,7 @@ export default function SkillGaps({ data, open }) {
       ) : (
         <Empty title="No matching skill gaps">
           <button
-             className="text-link"
+             className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
             onClick={() => {
               setQ("");
               setFilter("All requested skills");
@@ -270,9 +270,9 @@ export default function SkillGaps({ data, open }) {
               <strong>{selected.suppressed ? "—" : selected.supply}</strong>
               <span>Students listing skill</span>
             </div>
-            <span className={`inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px] ${selected.gap ? "bg-[#f4ecd8] text-[#80652f]" : ""}`}>
+            <StatusPill tone={selected.gap ? "warn" : "success"}>
               {selected.status}
-            </span>
+            </StatusPill>
           </div>
           <h3>Projects requesting {selected.name}</h3>
           <div className="gap-source-list mb-[25px]">
@@ -294,7 +294,7 @@ export default function SkillGaps({ data, open }) {
             ))}
           </div>
           <h3>Student representation (aggregate)</h3>
-          <p className="evidence-notice">
+          <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
             {selected.suppressed
               ? "Representation is suppressed to protect small groups and complementary counts."
               : selected.supply === 0
@@ -305,7 +305,7 @@ export default function SkillGaps({ data, open }) {
             Individual profiles are not exposed by this report.
           </p>
           {data.remote && (
-            <p className="evidence-notice">
+            <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
               Applicants without a self-declaration for the selected role:{" "}
               {selected.unmet === null ? "Suppressed" : selected.unmet}. Missing
               declarations are not proof of missing ability. Applicant counts
@@ -321,7 +321,7 @@ export default function SkillGaps({ data, open }) {
                 .some((s) => normalizeSkill(s) === selected.key),
             )
             .map((w) => (
-              <div className="list-row" key={w.id}>
+              <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={w.id}>
                 <Link to="/workshops" onClick={() => setSelectedKey(null)}>
                   {w.title}
                 </Link>
@@ -333,9 +333,9 @@ export default function SkillGaps({ data, open }) {
               .split(",")
               .some((s) => normalizeSkill(s) === selected.key),
           ) && (
-            <p className="evidence-notice">No workshop lists this skill yet.</p>
+            <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">No workshop lists this skill yet.</p>
           )}
-          <p className="evidence-notice">
+          <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
             This is an aggregate planning report, not an individual skill
             assessment or vacancy count.
           </p>

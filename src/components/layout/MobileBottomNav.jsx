@@ -15,17 +15,17 @@ import { Link } from "react-router-dom";
  */
 export default function MobileBottomNav({ nav, activeSection, pending }) {
   return (
-    <nav className="mobile-bottom-nav" aria-label="Mobile main navigation">
+    <nav className="mobile-bottom-nav hidden [@media(max-width:700px)]:flex fixed inset-x-0 bottom-0 bg-[#fffffc] border-t border-line items-stretch justify-around z-[25] gap-[2px] p-[6px_4px_calc(7px_+_env(safe-area-inset-bottom))]" aria-label="Mobile main navigation">
       {nav.map(({ id, path, icon: Icon, label }) => (
         <Link
           key={id}
           to={path}
-          className={activeSection?.id === id ? "active" : ""}
+          className={`flex flex-1 flex-col items-center justify-center gap-[5px] p-[6px_2px] min-h-[52px] text-[12px] leading-[1.3] rounded-[4px] text-center ${activeSection?.id === id ? "bg-[#e8f0db] text-[#305d35] font-semibold" : "text-[#607854]"}`}
           aria-current={activeSection?.id === id ? "page" : undefined}
         >
-          <span>
+          <span className="relative flex">
             <Icon size={20} />
-            {id === "teams" && pending > 0 && <i />}
+            {id === "teams" && pending > 0 && <i className="absolute right-[-4px] top-0 w-[5px] h-[5px] rounded-[50%] bg-[var(--green)]" />}
           </span>
           {label}
         </Link>

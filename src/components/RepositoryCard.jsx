@@ -52,8 +52,8 @@ export default function RepositoryCard({ projectId, url, remote }) {
   const loading = remote && !repo;
 
   return (
-    <section className="panel repository-card" id="repository">
-      <h2>
+    <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] repository-card" id="repository">
+      <h2 className="flex items-center gap-[8px]">
         <Github size={18} /> Repository
       </h2>
 
@@ -76,7 +76,7 @@ export default function RepositoryCard({ projectId, url, remote }) {
             <strong>{repo.full_name}</strong>
             {repo.description && <span> — {repo.description}</span>}
           </p>
-          <ul className="repository-facts">
+          <ul className="repository-facts flex flex-wrap gap-[16px] list-none p-0 m-[0_0_10px] text-[14.4px]">
             {repo.language && (
               <li>
                 <strong>{repo.language}</strong> primary language
@@ -90,13 +90,13 @@ export default function RepositoryCard({ projectId, url, remote }) {
             </li>
           </ul>
           {repo.topics?.length > 0 && (
-            <p className="text-muted-foreground text-sm small">Topics: {repo.topics.join(" · ")}</p>
+            <p className="text-muted-foreground text-[13.12px]">Topics: {repo.topics.join(" · ")}</p>
           )}
 
           {repo.suggested_skills?.length > 0 && (
-            <div className="suggested-skills">
+            <div className="suggested-skills border-t border-[#e2dfd4] pt-[10px] mt-[10px]">
               <h3>Suggested skills</h3>
-              <p className="text-muted-foreground text-sm small">
+              <p className="text-muted-foreground text-[13.12px]">
                 Read from the repository, not from your profile. Accept the ones
                 you actually used.
               </p>
@@ -105,7 +105,7 @@ export default function RepositoryCard({ projectId, url, remote }) {
                   <button
                     key={skill}
                     type="button"
-                    className={`tag ${accepted.includes(skill) ? "tag-on" : ""}`}
+                    className={`tag ${accepted.includes(skill) ? "tag-on" : ""} border border-[#d8d4c6] bg-white rounded-[999px] px-[12px] py-[4px] [font-family:inherit] [font-weight:inherit] [font-style:inherit] [line-height:inherit] text-[13.6px] cursor-pointer inline-flex items-center gap-[4px]`}
                     onClick={() => accept(skill)}
                     disabled={accepted.includes(skill)}
                   >
@@ -114,7 +114,7 @@ export default function RepositoryCard({ projectId, url, remote }) {
                 ))}
               </div>
               {accepted.length > 0 && (
-                <p className="text-muted-foreground text-sm small">
+                <p className="text-muted-foreground text-[13.12px]">
                   {accepted.length} selected. Add them on your profile page — this
                   card never edits your skills for you.
                 </p>
@@ -124,7 +124,7 @@ export default function RepositoryCard({ projectId, url, remote }) {
 
           <button
             type="button"
-            className="text-link"
+            className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
             onClick={refresh}
             disabled={busy}
           >

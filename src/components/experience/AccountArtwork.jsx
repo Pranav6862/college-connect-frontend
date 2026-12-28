@@ -50,7 +50,7 @@ export default function AccountArtwork() {
   return (
     <div
       ref={ref}
-      className="account-artwork"
+      className="relative h-[265px] m-[6px_-20px_4px] perspective-[900px] touch-pan-y [--account-turn:0deg] [--account-lean:0deg] [@media(max-width:1100px)_and_(min-width:701px)]:scale-[0.88] [@media(max-width:1100px)_and_(min-width:701px)]:mx-[-30px] [@media(max-width:700px)]:absolute [@media(max-width:700px)]:right-[-25px] [@media(max-width:700px)]:top-0 [@media(max-width:700px)]:w-[220px] [@media(max-width:700px)]:h-[190px] [@media(max-width:700px)]:m-0 [@media(max-width:700px)]:scale-[0.65] [@media(max-width:700px)]:origin-[center_right]"
       aria-hidden="true"
       onPointerMove={move}
       onPointerLeave={reset}

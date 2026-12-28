@@ -25,7 +25,7 @@ const DialogOverlay = React.forwardRef(function DialogOverlay(
   return (
     <DialogPrimitive.Overlay
       ref={ref}
-      className={cn("modal-backdrop", className)}
+      className={cn("modal-backdrop fixed inset-0 bg-[#17291d55] [backdrop-filter:blur(3px)] flex items-center justify-center p-[24px] z-[100]", className)}
       {...props}
     />
   );
@@ -41,10 +41,10 @@ const DialogContent = React.forwardRef(function DialogContent(
           PARENT of the panel, otherwise its flex centering and z-index stop
           applying (Radix renders Overlay and Content as siblings). Radix still
           receives outside-click and Escape through the Content layer. */}
-      <div className="modal-backdrop">
+      <div className="modal-backdrop fixed inset-0 bg-[#17291d55] [backdrop-filter:blur(3px)] flex items-center justify-center p-[24px] z-[100]">
         <DialogPrimitive.Content
           ref={ref}
-          className={cn("modal", className)}
+          className={cn("modal bg-white border border-line rounded-[16px] w-[560px] max-h-[90vh] overflow-auto p-[27px] shadow-lg", className)}
           {...props}
         >
           {children}

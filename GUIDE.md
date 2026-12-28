@@ -29,11 +29,12 @@ The app runs in **local prototype** mode using sample data in `src/data/mock.js`
   - `layout/` — `WorkspaceSidebar.jsx`, `WorkspaceTopbar.jsx`, `MobileBottomNav.jsx`, `AppDialogs.jsx`, `Toast.jsx`
   - `experience/` — Intentional 3D / depth visuals (`CollaborationVisual.jsx`, `DepthMark.jsx`, Three.js scene files)
   - `ui/` — Base shadcn/ui primitives (`button.jsx`, `dialog.jsx`, `input.jsx`, `tabs.jsx`, `textarea.jsx`)
-  - `UI.jsx` — Shared cards/badges (`ProjectCard`, `Avatar`, `Tags`, `AvailabilityBadge`, `Modal`)
+  - `UI.jsx` — Shared cards/badges (`ProjectCard`, `Avatar`, `Tags`, `AvailabilityBadge`, `Modal`, plus Phase 1 shared Tailwind patterns: `StatusPill`, `CountBadge`, `Eyebrow`, `ErrorText`, `FormHint`)
   - `Forms.jsx` — Create/edit modal forms
 - `src/data/` — Navigation config (`navigation.js`) and sample data (`mock.js`, `community.js`).
 - `src/services/` — Local state store (`localWorkspaceStore.js`), matching/search helpers, and API client (`api.js`).
 - `src/hooks/` — Custom hooks (`useWorkspaceData.js`, `useMediaQuery.js`, `useQueryState.js`, etc.).
+- `checks/` — Visual-baseline screenshots for migration safety (`visual-baseline.mjs`, see `checks/README.md`). Screenshots themselves are gitignored.
 
 ---
 
@@ -44,6 +45,25 @@ The app runs in **local prototype** mode using sample data in `src/data/mock.js`
 3. `src/workspace.css` — Workspace shell, sidebar, dashboard, and discovery overrides
 4. `src/premium-depth.css` — Landing hero and 3D/depth visual styles
 5. `src/account.css` — Account/sign-in page styles
-6. `src/tailwind.css` — Tailwind CSS v4 utilities (loaded last)
+6. `src/tailwind.css` — Tailwind CSS v4 utilities (loaded last). It also imports `src/base.css` (element-level defaults, in `@layer base`) and re-exposes the `:root` palette as `@theme` tokens (`bg-surface`, `text-ink`, `border-line`, `bg-success-soft`, …). Repeated brand/status hexes belong there as tokens — not as arbitrary values in JSX.
 
 **Tip:** When changing colors or corner radii, check `:root` at the top of `src/styles.css` first.
+
+---
+
+## 4. Visual Baseline Checks (migration safety net)
+
+Before/after any styling migration step, screenshot the app and diff:
+
+```sh
+npx playwright install chromium   # one-time
+npm run dev                       # leave running
+node checks/visual-baseline.mjs checks/screenshots/before
+# ...make the change, then:
+node checks/visual-baseline.mjs checks/screenshots/after
+```
+
+48 shots (24 routes × desktop/mobile). A correct migration step diffs at
+0% — see `checks/README.md` for the compare snippet and known exceptions
+(`/welcome` 3D canvas, account artwork animation). Build + lint passing is
+necessary but never sufficient proof that a page still looks right.

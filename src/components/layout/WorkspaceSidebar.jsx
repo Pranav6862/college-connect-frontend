@@ -53,25 +53,25 @@ export default function WorkspaceSidebar({
       role={drawerOpen ? "dialog" : undefined}
       aria-modal={drawerOpen ? true : undefined}
       aria-label="Workspace navigation"
-      className={`sidebar ${drawerOpen ? "is-open" : ""}`}
+      className={`sidebar ${drawerOpen ? "is-open" : ""} fixed top-0 bottom-0 left-0 w-[var(--sidebar-width)] bg-[#193e30] border-0 text-[#f0f5e9] p-[30px_18px_0] flex flex-col z-[30] overflow-y-auto [@media(max-width:700px)]:w-[285px] [@media(max-width:700px)]:max-w-[calc(100vw-40px)] [@media(max-width:700px)]:pt-[29px]`}
     >
       <Button
-         variant="ghost" className="icon-button sidebar-close"
+         variant="ghost" className="icon-button sidebar-close hidden items-center justify-center w-[34px] h-[34px] min-w-[34px] min-h-[38px] rounded-[8px] border border-[#d8d4c6] bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease]"
         aria-label="Close navigation"
         onClick={onClose}
       >
         <X size={20} />
       </Button>
-      <Link className="brand" to="/">
+      <Link className="brand flex items-center gap-[10px] px-[4px] py-0 text-[22px] font-bold tracking-[-0.7px] text-[#f7faee] whitespace-nowrap" to="/">
         <span className="inline-flex items-center justify-center bg-brand rounded-lg w-[34px] h-9 text-white">
           <GraduationCap size={24} />
         </span>
         <span>
           college<span className="font-normal">connect</span>
-          <small>CAMPUS COLLABORATION</small>
+          <small className="block !text-[10px] tracking-[1.45px] text-[#b4c9a8] font-medium mt-[7px]">CAMPUS COLLABORATION</small>
         </span>
       </Link>
-      <div className="campus-switch">
+      <div className="campus-switch flex gap-[8px] items-center p-[12px_11px] bg-[#244b3b] border border-[rgba(255,255,255,0.08)] rounded-[8px] mt-[30px]">
         <span className="flex bg-white border border-line rounded-[4px] p-[7px] text-[#667260]">
           <GraduationCap size={17} />
         </span>
@@ -86,14 +86,14 @@ export default function WorkspaceSidebar({
           </span>
         </div>
       </div>
-      <div className="nav-label">WORKSPACE</div>
-      <nav className="main-nav" aria-label="Main navigation">
+      <div className="nav-label text-[11px] font-semibold tracking-[1.8px] text-[#aec6a4] m-[27px_13px_12px]">WORKSPACE</div>
+      <nav className="main-nav flex flex-col gap-[6px]" aria-label="Main navigation">
         {nav.map(({ id, path, icon: Icon, label }) => (
           <Link
             key={id}
             to={path}
             onClick={onNavigate}
-            className={activeSection?.id === id ? "active" : ""}
+            className={`${activeSection?.id === id ? "active" : ""} flex items-center gap-[12px] text-[15px] text-[#c6d5bd] p-[12px_14px] rounded-[8px] min-h-[46px] border border-transparent !transition-[background,color] !duration-[120ms] !ease-[ease]`}
             aria-current={activeSection?.id === id ? "page" : undefined}
           >
             <Icon size={19} />
@@ -106,7 +106,7 @@ export default function WorkspaceSidebar({
       </nav>
       {role === "student" && (
         <button
-           className="sidebar-create"
+           className="sidebar-create flex items-center gap-[10px] m-[20px_7px_0] p-[20px_7px_10px] border-t border-[rgba(255,255,255,0.14)] font-medium text-[14px] text-[#e3edd6]"
           onClick={() => {
             onNavigate();
             onOpenModal("post");
@@ -116,14 +116,15 @@ export default function WorkspaceSidebar({
           Create Post
         </button>
       )}
-      <div className="sidebar-bottom">
-        <div className="prototype-label">
+      <div className="sidebar-bottom mt-auto pt-[30px]">
+        <div className="prototype-label flex items-center gap-[8px] text-[10px] tracking-[1.1px] text-[#b2c9a8] m-[0_9px_12px]">
           <span />
           {data.remote ? "CONNECTED · POSTGRESQL" : "LOCAL PROTOTYPE"}
         </div>
-        <label className="role-switch">
+        <label className="role-switch flex items-center gap-[6px] text-[12px] text-[#bdceb1] m-[0_8px_18px]">
           {data.remote ? "Account role" : "Preview as"}
           <select
+            className="!p-[5px] !bg-[#294e3b] !text-[#eef4e5] !border-[rgba(255,255,255,0.16)] !min-h-[32px] !text-[13px] w-[116px]"
             aria-label="Preview role"
             disabled={!!data.remote}
             value={role}
@@ -137,10 +138,10 @@ export default function WorkspaceSidebar({
             <option value="admin">Administrator</option>
           </select>
         </label>
-        <Link to="/account" className="text-link">
+        <Link to="/account" className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]">
           {signInLabel}
         </Link>
-        <Link className="sidebar-profile" to="/profile" onClick={onNavigate}>
+        <Link className="sidebar-profile flex items-center gap-[10px] bg-[#143728] border-t border-[#365741] m-[0_-18px] p-[20px_18px]" to="/profile" onClick={onNavigate}>
           <Avatar name={initials(data.profile.name)} color="sage" />
           <div>
             <strong>{data.profile.name}</strong>

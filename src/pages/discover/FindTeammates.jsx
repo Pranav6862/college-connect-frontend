@@ -34,8 +34,8 @@ export default function Teammates({ data, open }) {
   return (
     <>
       <Heading title="Find Teammates" />
-      <div className="filter-panel">
-        <div className="search-field">
+      <div className="filter-panel rounded-[12px] border border-line bg-white p-[20px] mb-[20px] max-[700px]:p-[15px]">
+        <div className="search-field flex items-center gap-[10px] rounded-[4px] border border-line pl-[13px] text-[#8b9681]">
           <Search size={18} />
           <Input
             aria-label="Search teammates"
@@ -44,7 +44,7 @@ export default function Teammates({ data, open }) {
             onChange={(e) => setQ(e.target.value)}
           />
         </div>
-        <div className="filter-row">
+        <div className="filter-row flex flex-wrap items-center gap-[10px] max-[700px]:gap-[8px]">
           <select
             aria-label="Preferred role"
             value={role}
@@ -75,10 +75,10 @@ export default function Teammates({ data, open }) {
           </select>
         </div>
       </div>
-      <div className="results-line">{result.length} students</div>
+      <div className="results-line flex items-center justify-between mt-[20px] mb-[18px] text-[14px] text-[#5d7053] max-[700px]:gap-[10px]">{result.length} students</div>
       <div className="people-grid grid grid-cols-2 gap-5">
         {result.map((p) => (
-          <article className="panel person-card" key={p.id}>
+          <article className="panel rounded-[12px] border border-line bg-white mb-[28px] p-[24px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] person-card" key={p.id}>
             <Avatar name={p.initials} color={p.color} />
             <h2>
               <Link
@@ -92,7 +92,7 @@ export default function Teammates({ data, open }) {
             <strong>{p.role}</strong>
             <Tags items={p.skills} />
             <p>{p.interests}</p>
-            <div className="person-facts">
+            <div className="person-facts border-t border-line pt-[15px] flex justify-between gap-[10px] text-[12px] text-muted-foreground m-[20px_0]">
               <span>
                 <Clock size={15} />
                 {p.availability}

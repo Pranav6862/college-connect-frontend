@@ -3,7 +3,7 @@ import { get } from "../services/api";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, CalendarDays, Users, ArrowUpRight } from "lucide-react";
 import { allProjects } from "../services/workspaceCatalog";
-import { Heading, Empty } from "../components/UI";
+import { Heading, Empty, StatusPill } from "../components/UI";
 import useQueryState from "../hooks/useQueryState";
 import { studentGaps, mentionsSkill } from "../services/studentGapAnalysis";
 import { Button } from "../components/ui/button";
@@ -26,8 +26,8 @@ export default function StudentSkillGaps({ data, open }) {
     return () => { active = false; };
   }, [data.remote, p, selected, data.profile, data.posts, data.profileReviews, retry]);
   if (!p) return <Empty title="Project not found" />;
-  if (data.remote && gapError) return <div className="panel" role="alert"><p>{gapError}</p><Button  variant="secondary" onClick={() => setRetry((n) => n + 1)}>Retry skill gaps</Button></div>;
-  if (data.remote && (!remoteGaps || remoteGaps.role !== selected || remoteGaps.projectId !== p.id)) return <div className="panel" role="status">Loading skill gaps…</div>;
+  if (data.remote && gapError) return <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]" role="alert"><p>{gapError}</p><Button  variant="secondary" onClick={() => setRetry((n) => n + 1)}>Retry skill gaps</Button></div>;
+  if (data.remote && (!remoteGaps || remoteGaps.role !== selected || remoteGaps.projectId !== p.id)) return <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]" role="status">Loading skill gaps…</div>;
   const gaps = data.remote ? {
     ...remoteGaps,
     skills: remoteGaps.skills.map((row) => ({
@@ -47,7 +47,7 @@ export default function StudentSkillGaps({ data, open }) {
           Review profile updates
         </Link></Button>
       </Heading>
-      <div className="panel">
+      <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
         <label className="flex flex-col gap-[9px] text-sm max-w-[400px] mb-5">
           Project role
           <select
@@ -60,18 +60,18 @@ export default function StudentSkillGaps({ data, open }) {
             ))}
           </select>
         </label>
-        <p className="evidence-notice">
+        <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
           Self-declared skills and activity evidence are shown separately. An
           unlisted skill does not mean you cannot do it.
         </p>
         {gaps.projectWide && (
-          <p className="evidence-notice">
+          <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
             This requirement has no role-specific skill list yet. Showing
             project-wide skills.
           </p>
         )}
         {gaps.skills.map((row) => (
-          <div className="list-row" key={row.skill}>
+          <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={row.skill}>
             <div>
               <strong>{row.skill}</strong>
               <p>
@@ -81,7 +81,7 @@ export default function StudentSkillGaps({ data, open }) {
                     {" "}
                     ·{" "}
                     <Link
-                      className="text-link"
+                      className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                       to={`/posts#post-${row.evidence[0].id}`}
                     >
                       View activity evidence
@@ -90,16 +90,14 @@ export default function StudentSkillGaps({ data, open }) {
                 )}
               </p>
             </div>
-            <span
-              className={`inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px] ${row.status === "Not yet evidenced" ? "bg-[#f4ecd8] text-[#80652f]" : ""}`}
-            >
+            <StatusPill tone={row.status === "Not yet evidenced" ? "warn" : "success"}>
               {row.status}
-            </span>
+            </StatusPill>
           </div>
         ))}
       </div>
-      <div className="detail-grid">
-        <section className="panel">
+      <div className="detail-grid grid grid-cols-[minmax(0,1.8fr)_minmax(260px,1fr)] gap-[24px]">
+        <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
           <h2>
             <Users size={18} /> Skill Exchange partners
           </h2>
@@ -124,7 +122,7 @@ export default function StudentSkillGaps({ data, open }) {
                 <h3>{row.skill}</h3>
                 {offers.length ? (
                   offers.map((offer) => (
-                    <div className="list-row" key={offer.id}>
+                    <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={offer.id}>
                       <div>
                         <strong>{offer.name}</strong>
                         <p>
@@ -142,7 +140,7 @@ export default function StudentSkillGaps({ data, open }) {
                 ) : (
                   <p>
                     No matching help offers.{" "}
-                    <Link className="text-link" to="/skills">
+                    <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/skills">
                       Request help <ArrowUpRight size={13} />
                     </Link>
                   </p>
@@ -150,11 +148,11 @@ export default function StudentSkillGaps({ data, open }) {
               </div>
             );
           })}
-          <Link className="text-link" to="/skills">
+          <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/skills">
             Explore Skill Exchange <ArrowUpRight size={15} />
           </Link>
         </section>
-        <section className="panel">
+        <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
           <h2>
             <CalendarDays size={18} /> Relevant workshops
           </h2>
@@ -165,7 +163,7 @@ export default function StudentSkillGaps({ data, open }) {
                 develop.some((row) => mentionsSkill(w.skills, row.skill)),
             )
             .map((w) => (
-              <Link className="activity-link" to="/workshops" key={w.id}>
+              <Link className="activity-link block border-t border-line px-0 py-[18px] !transition-[background] !duration-[120ms] !ease-[ease]" to="/workshops" key={w.id}>
                 <h3>{w.title}</h3>
                 <span className="text-muted-foreground text-sm">
                   {w.date} · {w.skills}
@@ -177,7 +175,7 @@ export default function StudentSkillGaps({ data, open }) {
               (data.remote ? gaps.workshops.some((workshop) => workshop.id === w.id) : w.status !== "Cancelled") &&
               develop.some((row) => mentionsSkill(w.skills, row.skill)),
           ) && <p>No matching workshops currently listed.</p>}
-          <Link className="text-link" to="/workshops">
+          <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/workshops">
             All workshops <ArrowUpRight size={15} />
           </Link>
         </section>

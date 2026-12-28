@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { FileText, ArrowUpRight } from "lucide-react";
-import { Tags } from "./UI";
+import { Tags, Eyebrow } from "./UI";
 export default function ActivityProfile({ posts, own = false }) {
   const skills = [
     ...new Set(
@@ -14,8 +14,8 @@ export default function ActivityProfile({ posts, own = false }) {
     ),
   ];
   return (
-    <section className="panel activity-profile">
-      <div className="section-heading">
+    <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] activity-profile">
+      <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
         <h2>
           <FileText size={17} />
           Activity & Learning
@@ -26,7 +26,7 @@ export default function ActivityProfile({ posts, own = false }) {
           </Link>
         )}
       </div>
-      <p className="evidence-notice">
+      <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
         Built from published posts. Mentioned skills are not verified expertise.
       </p>
       {skills.length > 0 && (
@@ -44,9 +44,9 @@ export default function ActivityProfile({ posts, own = false }) {
             >
               <span className="w-[7px] h-[7px] flex-shrink-0 bg-[#8aa574] rounded-full mt-[5px]" />
               <div>
-                <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">
+                <Eyebrow>
                   {post.category} · {post.date}
-                </span>
+                </Eyebrow>
                 <h3>{post.title}</h3>
                 <span className="text-[13px] text-[#68795b]">{post.skills}</span>
               </div>
@@ -58,7 +58,7 @@ export default function ActivityProfile({ posts, own = false }) {
         <div className="empty-activity pt-4 pb-[3px]">
           <p>No activity published yet. Learning updates count, too.</p>
           {own && (
-            <Link className="text-link" to="/posts">
+            <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/posts">
               Create your first post
             </Link>
           )}

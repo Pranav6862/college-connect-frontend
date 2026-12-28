@@ -38,7 +38,7 @@ export function ScoreCoverage({ match }) {
       ? "Every factor had data, so this score is directly comparable."
       : "Some factors had no data and were left out. This score is not directly comparable with a score that used different factors.";
   return (
-    <span className={`score-coverage score-coverage-${level}`} title={title}>
+    <span className={`score-coverage score-coverage-${level} inline-block text-[12px] tracking-[0.02em] px-[8px] py-[2px] rounded-[999px] border border-[#d8d4c6] mt-[4px]`} title={title}>
       {label}
     </span>
   );

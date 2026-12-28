@@ -81,7 +81,7 @@ export default function StudentPosts({ data, open }) {
           <div className="max-w-[850px]">
             {filtered.map((p) => (
               <article
-                className="panel post campus-post"
+                className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] post campus-post"
                 id={`post-${p.id}`}
                 key={p.id}
               >
@@ -119,7 +119,7 @@ export default function StudentPosts({ data, open }) {
                 {data.remote && <EvidenceFiles files={p.files} />}
                 <div className="border-t border-line pt-[17px] mt-5 flex justify-between">
                   <Link
-                    className="text-link"
+                    className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                     to={p.isOwn ? "/profile" : `/people/${p.authorId}`}
                     state={{ from: location.pathname + location.search }}
                   >
@@ -127,7 +127,7 @@ export default function StudentPosts({ data, open }) {
                   </Link>
                   {data.remote && !p.isOwn && (
                     <button
-                       className="text-link"
+                       className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                       onClick={() =>
                         open("report", {
                           entity_type: "post",
@@ -140,7 +140,7 @@ export default function StudentPosts({ data, open }) {
                     </button>
                   )}
                   {p.isOwn && (
-                    <Link className="text-link" to="/posts">
+                    <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/posts">
                       Edit post
                     </Link>
                   )}
@@ -150,7 +150,7 @@ export default function StudentPosts({ data, open }) {
             {!filtered.length && (
               <Empty title="No matching posts">
                 <button
-                   className="text-link"
+                   className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                   onClick={() => {
                     setParams({});
                   }}
@@ -162,7 +162,7 @@ export default function StudentPosts({ data, open }) {
           </div>
         </div>
         <aside className="posts-aside">
-          <section className="panel">
+          <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             <span className="inline-flex p-[10px] text-brand bg-brand-soft rounded-lg">
               <FileText size={21} />
             </span>
@@ -193,11 +193,11 @@ export default function StudentPosts({ data, open }) {
             <Button asChild variant="secondary" className="w-full"><Link to="/profile">
               View Activity & Learning <ArrowUpRight size={15} />
             </Link></Button>
-            <p className="evidence-notice">
+            <p className="!text-[12px] !text-[#64745a] leading-[1.6] m-[13px_0_0]">
               Post topics stay separate from your self-declared skills.
             </p>
           </section>
-          <section className="panel">
+          <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             <span className="inline-flex p-[10px] text-brand bg-brand-soft rounded-lg">
               <Users size={21} />
             </span>

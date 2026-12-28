@@ -7,6 +7,7 @@ import {
 } from "../services/profileSignals";
 import { Button } from "./ui/button";
 import { Input } from "@/components/ui/input";
+import { CountBadge } from "./UI";
 export default function ProfileSuggestions({ data, update, notify }) {
   const [editing, setEditing] = useState(null);
   const suggestions = activitySuggestions(data);
@@ -36,13 +37,13 @@ export default function ProfileSuggestions({ data, update, notify }) {
     );
   }
   return (
-    <section className="panel" id="profile-updates">
-      <div className="section-heading">
+    <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]" id="profile-updates">
+      <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
         <h2>
-          Review profile updates <span className="inline-flex items-center justify-center rounded-[4px] bg-[#e7eedb] px-[6px] py-[2px] text-[10px] font-medium text-[#476437]">{pending.length}</span>
+          Review profile updates <CountBadge>{pending.length}</CountBadge>
         </h2>
       </div>
-      <p className="evidence-notice">
+      <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
         Choose what your activity adds to your profile. Reviewed updates are not
         verified skills.
       </p>
@@ -53,11 +54,11 @@ export default function ProfileSuggestions({ data, update, notify }) {
         </p>
       )}
       {pending.map((s) => (
-        <div className="list-row" key={s.id}>
+        <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={s.id}>
           <div>
             <strong>{s.skill}</strong>
             <p>
-              <Link className="text-link" to={`/posts#post-${s.post.id}`}>
+              <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to={`/posts#post-${s.post.id}`}>
                 {s.post.title}
               </Link>
             </p>
@@ -100,8 +101,8 @@ export default function ProfileSuggestions({ data, update, notify }) {
               </form>
             )}
           </div>
-          <div className="button-row">
-            <button  className="text-link" onClick={() => save(s, "Dismissed")}>
+          <div className="button-row flex items-center gap-[8px]">
+            <button  className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" onClick={() => save(s, "Dismissed")}>
               Dismiss
             </button>
             <Button
@@ -119,7 +120,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
         <>
           <h3>Reviewed activity updates</h3>
           {accepted.map((s) => (
-            <div className="list-row" key={s.id}>
+            <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={s.id}>
               <div>
                 <strong>{s.skill}</strong>
                 <p>
@@ -132,7 +133,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
                 </p>
               </div>
               <button
-                 className="text-link"
+                 className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                 onClick={() => save(s, "Dismissed")}
               >
                 Remove update

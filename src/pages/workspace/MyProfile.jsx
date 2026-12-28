@@ -6,7 +6,7 @@ import { ownParticipation } from "../../services/teamParticipation";
 import ProfileSuggestions from "../../components/ProfileSuggestions";
 import { LinkEditor, LinkList } from "../../components/ProfileLinks";
 import ActivityProfile from "../../components/ActivityProfile";
-import { Heading, Tags, Avatar, AvailabilityBadge } from "../../components/UI";
+import { Heading, Tags, Avatar, AvailabilityBadge, Eyebrow, ErrorText } from "../../components/UI";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -31,7 +31,7 @@ export default function MyProfile({ data, update, notify }) {
           {editing ? "Cancel" : "Edit profile"}
         </Button>
       </Heading>
-      <div className="profile-header panel">
+      <div className="profile-header panel rounded-[12px] border border-line bg-white p-[32px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] flex items-center flex-wrap gap-[20px] px-[30px] py-[28px] mb-[24px]">
         <Avatar
           name={p.name
             .split(" ")
@@ -49,7 +49,7 @@ export default function MyProfile({ data, update, notify }) {
       </div>
       {editing ? (
         <form
-          className="panel profile-form"
+          className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] profile-form"
           onSubmit={async (e) => {
             e.preventDefault();
             setSaving(true);
@@ -97,8 +97,9 @@ export default function MyProfile({ data, update, notify }) {
             <Textarea name="bio" defaultValue={p.bio} />
           </label>
           <LinkEditor value={links} onChange={setLinks} />
-          <label className="checkbox-label">
+          <label className="checkbox-label !flex-row items-start !gap-[10px] !font-normal leading-[1.6] max-w-[60ch]">
             <input
+              className="!w-[16px] h-[16px] flex-shrink-0 mt-[2px] [accent-color:var(--green)]"
               type="checkbox"
               name="open_to_projects"
               checked={openToProjects}
@@ -108,17 +109,17 @@ export default function MyProfile({ data, update, notify }) {
             profile and hides you from Find Teammates.
           </label>
           {error && (
-            <p className="!text-[#a83d36] !text-sm" role="alert">
+            <ErrorText>
               {error}
-            </p>
+            </ErrorText>
           )}
           <Button disabled={saving}>
             {saving ? "Saving…" : "Save profile"}
           </Button>
         </form>
       ) : (
-        <div className="detail-grid">
-          <section className="panel">
+        <div className="detail-grid grid grid-cols-[minmax(0,1.8fr)_minmax(260px,1fr)] gap-[24px]">
+          <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             {p.bio && (
               <>
                 <h2>About</h2>
@@ -154,7 +155,7 @@ export default function MyProfile({ data, update, notify }) {
                 href={p.portfolio}
                 target="_blank"
                 rel="noreferrer"
-                className="text-link"
+                className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
               >
                 Portfolio <ExternalLink size={15} />
               </a>
@@ -180,11 +181,11 @@ export default function MyProfile({ data, update, notify }) {
                 )}
           </section>
           <section>
-            <div className="panel">
+            <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
               <h2>Recent work & activity</h2>
               {data.posts.slice(0, 3).map((post) => (
-                <Link className="activity-link" to="/posts" key={post.id}>
-                  <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">{post.category}</span>
+                <Link className="activity-link block border-t border-line px-0 py-[18px] !transition-[background] !duration-[120ms] !ease-[ease]" to="/posts" key={post.id}>
+                  <Eyebrow>{post.category}</Eyebrow>
                   <h3>{post.title}</h3>
                   <span className="text-muted-foreground text-sm">{post.date}</span>
                 </Link>
@@ -207,7 +208,7 @@ export default function MyProfile({ data, update, notify }) {
         <>
           <ProfileSuggestions data={data} update={update} notify={notify} />
           <ActivityProfile posts={data.posts} own />
-          <section className="panel">
+          <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             <h2>Recorded project participation</h2>
             {!data.teams.some((t) => t.status === "Completed") && (
               <p className="text-muted-foreground text-sm">
@@ -220,13 +221,13 @@ export default function MyProfile({ data, update, notify }) {
               .map((t) => {
                 const member = ownParticipation(t, data.profile);
                 return (
-                  <div className="activity-link" key={t.id}>
+                  <div className="activity-link block border-t border-line px-0 py-[18px] !transition-[background] !duration-[120ms] !ease-[ease]" key={t.id}>
                     <h3>{t.title}</h3>
                     <p>
                       {member?.role || t.role} ·{" "}
                       {member?.contribution || "Contribution not recorded"}
                     </p>
-                    <Link className="text-link" to="/teams?tab=completed">
+                    <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/teams?tab=completed">
                       View participation record
                     </Link>
                   </div>

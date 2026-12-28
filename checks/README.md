@@ -1,0 +1,375 @@
+# Visual baseline checks
+
+The migration safety net. `npm run build` passing does **not** prove a page
+still looks right — these screenshots do.
+
+## Shoot a set
+
+```sh
+npx playwright install chromium   # one-time
+npm run dev                       # terminal A (leave running)
+node checks/visual-baseline.mjs checks/screenshots/before   # terminal B
+```
+
+48 shots: 24 routes (every route in `src/AppRoutes.jsx`, plus `/welcome` and
+a 404) × desktop 1440px + mobile 390px, full-page JPEGs + `manifest.json`
+(per-page `<h1>`, size, console errors — a cheap "did the right page render?"
+check).
+
+Notes:
+
+- No backend is needed: the app is a local prototype, so requests to `/api`
+  fail (500 via the Vite proxy) and the UI falls back to sample data. That
+  console error in the manifest is expected.
+- `/welcome` contains an animated Three.js canvas (`CollaborationVisual`),
+  which never renders identically twice. Exclude it from strict diffs and
+  judge it by eye.
+- Screenshots default to `checks/screenshots/` and are gitignored — they are
+  a local diffing aid, not repo content.
+
+## Compare two sets (pixel-identical check)
+
+```sh
+node checks/visual-baseline.mjs checks/screenshots/after
+python3 - <<'PY'
+from PIL import Image
+import pathlib
+before = pathlib.Path("checks/screenshots/before")
+after = pathlib.Path("checks/screenshots/after")
+for b in sorted(before.glob("*.jpg")):
+    a = after / b.name
+    if b.name.startswith("desktop-welcome") or b.name.startswith("mobile-welcome"):
+        print(f"{b.name:35} SKIP (animated 3D canvas)"); continue
+    ia, ib = Image.open(b).convert("RGB"), Image.open(a).convert("RGB")
+    if ia.size != ib.size:
+        print(f"{b.name:35} SIZE {ia.size} -> {ib.size}"); continue
+    pa, pb = ia.load(), ib.load()
+    w, h = ia.size
+    diff = sum(1 for y in range(h) for x in range(w)
+               if any(abs(int(pa[x,y][c]) - int(pb[x,y][c])) > 8 for c in range(3)))
+    print(f"{b.name:35} {diff/(w*h)*100:6.3f}% pixels differ")
+PY
+```
+
+A migration step with **0%** (or JPEG-noise-only, ≪0.1%) is pixel-identical.
+Anything larger is either a labelled, intended improvement — or a break to
+fix before committing.
+
+## Phase 0 record
+
+- Baseline (`before`) set captured at migration start: 48/48 shots, correct
+  `<h1>` on every route.
+- Guarded changes verified against it: duplicate `@theme` token removal,
+  `@theme inline` shadow/radius tokens, destructive red aligned to `#a83d36`,
+  and 84 arbitrary-hex utilities tokenized (`bg-success-soft`, `text-sage`,
+  `bg-badge-soft`, `text-destructive`, …) — values unchanged by construction.
+
+## Phase 1 record
+
+- **1A (pixel-identical):** shared patterns extracted to `StatusPill`,
+  `CountBadge`, `Eyebrow`, `ErrorText`, `FormHint` in `src/components/UI.jsx`
+  (47 former copy-pasted sites). Diff vs baseline: 0.0000% on 43/46 pages;
+  `desktop-home` 0.017% proven harness jitter (same code re-shot twice
+  differs by the same amount — subpixel 1px divider); account diffs are
+  animated-artwork frames.
+- **1B (labelled micro-redesign):** `success-soft` (#eaf2df) and
+  `badge-soft` (#e7eedb) unified onto `var(--green-light)` (#eaf1e8) with
+  `brand-soft`. Vs the 1A set: 25 pill/badge pages shift by ≤0.35% of
+  pixels, transitions exclusively the intended pale-green change.
+
+## Phase 2 record
+
+- **2A Avatar + Tags:** tones mapped in-component; base rules deleted,
+  markers retained for contextual rules. Caught+fixed en route: three dead
+  responsive `.tags > span` copies springing to life after base deletion
+  (deleted after probe proof). Computed-style probes identical (20 jobs).
+- **2B Empty + Heading:** base boxes migrated, markers retained; one dead
+  `.page-heading` align copy deleted. Caught by screenshot: direct
+  `heading-actions` usage in DashboardHero lost `display:flex` (−8px mobile
+  row gap) — fixed with utilities there. Probes identical (except invisible
+  borderTopColor on a 0-width border); screenshots clean.
+
+## Phase 3 record (in progress)
+
+- **3A section-heading:** base box to utilities at 17 sites; probes +
+  screenshots exact (43/46, rest jitter/artwork).
+- **3B panel:** box to utilities at 45 sites; base + both ≤700px media
+  copies deleted (utility replicates 20px). Caught by screenshots:
+  `.person-card` margin/padding cascade — margin rule deleted, dead
+  `.recommended-members` media padding deleted, person-card padding
+  replicated as 24px/20px utilities after removing the workspace
+  declaration. Final: teammates + project-detail exact 0% at both widths.
+- **3C filter family:** `.filter-panel` / `.search-field` / `.filter-row` /
+  `.results-line` base boxes to utilities at 17 sites in 6 files; markers
+  retained for descendant rules (`.filter-panel > .filter-row` margin-top,
+  `.search-field input`, `.gap-filters`, `.student-post-filters`). Deleted
+  both sheets' bases, the dead styles ≤700px `.filter-panel{padding:12px}`
+  copy (workspace 15px always won), the dead `.student-post-filters`
+  padding:12px declaration (workspace `.filter-panel` 20px/15px always
+  won), and workspace ≤700px copies (replicated by utilities). Probe4
+  (12 jobs, incl. gap/student-posts/skill-exchange/admin variants):
+  all computed values identical. Screenshots vs 3B set: 45/48 exact 0%;
+  remaining 3 are the known artwork/jitter family (desktop-account
+  2.33%, desktop-home 0.10%, mobile-account 0.01%).
+- **3D tabs:** `.tabs` list/trigger boxes baked as defaults into the shared
+  `ui/tabs.jsx` components; per-page conditional `active` classes removed —
+  active styling now comes from Radix `data-state="active"` variants.
+  MyPosts' plain `.tabs` div + select got utilities directly. The whole
+  `.tabs` CSS block (styles.css only) deleted. Probe5 (8 jobs): container,
+  active/inactive triggers, select all identical. Caught en route:
+  `--fs-13` is 15px, not 13px. Screenshots vs 3C set: 45/48 exact 0%
+  (rest = known artwork/jitter family).
+- **3E list-row:** base box to utilities at 13 sites (marker retained for
+  `:last-child`, `> span`, `p` descendants and the `.team-details` /
+  `#profile-updates` ≤700px contextual overrides, which still win as
+  unlayered rules — probe-confirmed at mobile). Probe6 (9 jobs) identical.
+  Screenshots vs 3D set: 45/48 exact 0%; `mobile-welcome` 0.58% proven
+  same-code jitter (re-shots of identical code differ 2.89% there).
+- **3F text-link:** base box to utilities at 40 sites, both sheets' bases
+  deleted, marker retained for 8 contextual overrides (all unlayered, still
+  winning). Two cascade lessons: (1) workspace.css has a GLOBAL unlayered
+  `button,a,input,textarea,select{transition: background-color/border-color/
+  box-shadow .15s}` — layered transition utilities lose to it, so the
+  transition utilities carry `!` (ErrorText precedent). (2) Tailwind v4's
+  `hover:` variant is `@media (hover:hover)`-gated; headless Chrome reports
+  hover:none so it is unverifiable here and would change touch behaviour —
+  the `.text-link:hover` underline rule is therefore retained in styles.css.
+  Probe7 (8 jobs incl. hover): identical. Screenshots vs 3E set: 44/48
+  exact 0%, rest known artwork/jitter family.
+- **3G evidence-notice:** fully migrated (class retired) at 19 sites; both
+  rules deleted. `!` utilities replicate the original `!important`s vs the
+  unlayered `.panel p`/`p` rules. Lesson: layered `!important` BEATS
+  unlayered `!important` (important layer order reverses), so the
+  `.posts-aside` override could not survive as CSS — its values (12px,
+  margin-top 13px) are utilities at its single site (StudentPosts), the
+  person-card precedent from 3B. Probe8 (aside/recruitment/profile items)
+  identical; screenshots vs 3F set: 44/48 exact 0%, rest known jitter.
+- **3H button-row:** base box to utilities at 9 sites, marker retained for
+  `.person-card .button-row > *{flex:1}`. Probe9 identical; screenshots vs
+  3G set: 45/48 exact 0% (rest known jitter family).
+- **3I icon-button:** merged box (styles + two workspace copies) to
+  utilities at 7 sites, marker retained. Hovers retained as CSS (TW
+  hover: is (hover:hover)-gated, see 3F); transition utilities carry `!`
+  vs the global workspace transition rule. Deleted the always-dead
+  `min-height:40px` in the styles ≤700px copy (workspace's later 38px
+  always won — probe-confirmed); its `min-width:40px` retained and still
+  wins over utilities at mobile. Button-ghost sites verified via probe10
+  (5 jobs incl. hover): identical. Screenshots vs 3H set: 44/48 exact 0%.
+- **3J singletons batch:** `section-navigation` (merged box to utilities;
+  media copies + `>a` descendants retained, mobile values unchanged),
+  `member-contribution`, `table-empty`, `profile-review-form` bases to
+  utilities; markers retained for descendants. member-contribution /
+  profile-review-form are dialog/edit-gated in prototype data (verified
+  mechanically + dist check); section-navigation and search-triggered
+  table-empty probe-identical. Screenshots vs 3I set: 44/48 exact 0%.
+- **3K layouts batch:** `application-card`, `explore-grid` (workspace base
+  rule narrowed to `.project-grid`), `detail-grid`, `profile-header`,
+  `faculty-gap-link` bases to utilities; all media/descendant/contextual
+  copies retained (they still win at their breakpoints). Lessons: same-
+  property utility conflicts (panel `mb-[28px]` vs profile-header
+  `mb-[24px]`) are decided by stylesheet order, not class order — remove
+  the superseded token at the site. faculty-gap-link transitionDuration
+  list folds 0.18s,0.18s -> 0.18s (benign serialization). Probe12
+  identical (modulo that fold); screenshots vs 3J set: 44/48 exact 0%.
+- **3L batch:** `member-list`, `activity-link` (hover retained as CSS),
+  `form-grid`, `empty-activity` bases to utilities at 11 sites; media/
+  descendant/contextual rules retained. `people-grid` already utility-based
+  (only retained <=950px media override — no-op). `checkbox-label`
+  deferred to Forms/MyProfile page batches (entangled with unlayered
+  `.profile-form label` base). Probe13 identical; screenshots vs 3K set:
+  44/48 exact 0%, rest known jitter.
+- **3M batch:** `profile-timeline` (margin only), `notification-button`
+  (position/color appended; marker for dot descendant), `notification-
+  popover` (merged box; all media copies + descendants retained),
+  `notification-empty`, `learning-path` bases to utilities. `activity-
+  profile` has no base rule (pure scope marker — no-op). Deleted the
+  always-dead `overflow:auto` in the styles <=700px popover media
+  (workspace base overflow:hidden always won; probe-caught when the base
+  deletion un-deadened it). Probe14 (incl. click-opened popover at both
+  widths) identical modulo benign TW shadow serialization; screenshots
+  vs 3L set: 44/48 exact 0%, rest known jitter.
+- **3N batch:** `person-facts` and `team-details` bases to utilities
+  (markers + descendants/media retained). `person-card`, `team-card`,
+  `exchange-card` confirmed pure markers now (descendant rules only —
+  no-op, same category as activity-profile). Probe15 identical;
+  screenshots vs 3M set: 45/48 exact 0%, rest known jitter.
+- **3O batch:** `status` (both rules merged; contextual project-cover /
+  data-status / media rules retained), `recruitment-roles`,
+  `recruitment-actions` bases to utilities. `recruitment-card` and
+  `detail-main` are pure markers (descendants only — no-op). Deleted the
+  always-dead <=700px `.status{font-size:fs-8}` (later top-level override
+  always won; probe/screenshot-caught when base deletion un-deadened it).
+  Probe16 identical. Screenshots vs 3N set: 44/48 exact 0%; desktop-
+  welcome 2.38% proven canvas-paint-timing jitter (same-code captures
+  differ by the same 2.3833%; phase3n-vs-reshoot 0.0%) — welcome shots
+  are flaky in both directions, treat as known-jitter family.
+- **3P ProjectCard:** card/cover/icon/title/summary/bottom/foot boxes to
+  utilities in UI.jsx (tones keep winning via their !important; hovers and
+  all media/contextual rules retained — premium hover media included).
+  Deleting the bases un-deadened a third styles.css "refinements" block
+  and several media copies that workspace always overrode — 19 dead rules
+  deleted (verified by a 9-width computed-style probe against a worktree
+  at the pre-3P commit: 0 diffs). Summary <p> color uses `!` vs the global
+  unlayered `p{color}` rule. Screenshots vs 3O set: 44/48 exact 0%.
+- **3Q RepositoryCard/ProfileLinks:** repository-facts, suggested-skills,
+  tag (font longhands as separate inherit utilities — the `[font:inherit]`
+  shorthand emits after the font-size utility in TW v4 and would reset it),
+  score-coverage, profile-links-editor, link-row, profile-link-list and
+  the repo h2 to utilities; `.small` rule deleted (dead inside .panel —
+  `.panel p` always won). Repository innards are API/data-gated in the
+  prototype, so those were verified mechanically + in dist CSS; the link
+  editor was probed live at 1440/390 via the Edit-profile toggle (0 diffs).
+  Screenshots vs 3P set: 44/48 exact 0%.
+- **3R Dashboard hero:** dashboard-hero/hero-eyebrow/workspace-label/
+  dashboard-heading/dashboard-subtitle/home-create-actions/
+  dashboard-search/search-submit/workspace-shortcuts/shortcut-icon to
+  utilities in DashboardHero.jsx; styles.css bases deleted (display/align
+  folded in), two dead gap refinements and one ≤950 align-items copy
+  deleted (would have un-deadened). All media/descendant/hover rules
+  retained via markers. Verified by 7-width probe (0 real diffs; only
+  shadow-xs serialization). Screenshots vs 3Q set: 44/48 exact 0%.
+  (First pass missed the subtitle <p> margin-bottom — the deleted base's
+  `margin: 10px 0 0` had zeroed the UA 1em; restored with mb-0, verified by
+  element-rect comparison against a pre-3R worktree.)
+- **3R2 Dashboard sections:** dashboard-columns/home-workspace/workspace/
+  stack/recommend-note/dashboard-post-list/attention-panel/attention-item/
+  application-note/attention-clear(workshop mechanical)/workshop-panel/
+  workshop-date/workshop-info/home-attention-links to utilities in
+  pages/Dashboard.jsx. Split bases merged via 8-width probe; several dead
+  styles copies deleted (recommend-note base/media, dashboard-columns
+  min-1450/≤1150 media, ≤700 attention paddings, workspace ≤700 padding).
+  Dead .main-column/.workspace-icon/.attention-type/.tiny-icon rules
+  deleted (classes unused in JSX). 0 probe diffs; vs 3R: 44/48 exact 0%.
+  (First pass missed recommend-note's live -6px margin-top from the styles
+  base; restored with mt-[-6px], rect-verified.)
+- **3R3 People/recommendations:** people-row/person-mini/mini-skill (Dashboard)
+  and recommended-members(scroll-margin)/member-recommendation/
+  recommended-person/recommended-name/suggested-role/recommend-reasons/
+  evidence-link/recommend-footer to utilities; split bases merged via
+  8-width probes on / and /projects/1, dead styles copies deleted
+  (mini-skill base/refinement/media, member-recommendation ≤700 padding,
+  person-mini ≤700 gap row axis). 0 probe diffs; vs 3R2: 45/48 exact 0%.
+- **3S Leftovers:** portfolio-preview, notification-entry and
+  recommendations-placeholder (mechanical, API-gated) bases to utilities;
+  dead .notification-count rule and the entire unused .profile-panel/
+  .profile-graphic/.profile-progress/.profile-checks family deleted from
+  styles.css (grouped selectors narrowed to their live partners).
+  LiveRecommendations placeholder verified mechanically. 0 probe diffs;
+  screenshots vs 3R3 set: 44+/48 exact (jitter family only).
+- **3T Modals/toast/tables:** modal-backdrop/modal/modal-heading/toast
+  bases to utilities (dialog.jsx, UI.jsx, Toast.jsx; toast mechanical —
+  state-gated), merged winners probed via a live dialog at 1440/390
+  (only shadow-lg serialization diffs). Dead .modal-actions and
+  .table-wrap rules deleted (unused). Markers retained for .modal
+  descendants and <=700 media. Screenshots vs 3S set: jitter family only.
+- **3U checkbox-label + dead rules:** checkbox-label migrated at MyProfile
+  (profile-form context) and Forms dialog (modal context) with `!`
+  utilities where the retained grouped label rules compete; probed live at
+  both sites (0 diffs). Dead .greeting-dot/.eyebrow/.workshop-info .eyebrow
+  and contextual .state rules deleted (classes never emitted; the
+  .profile-header > button grouping narrowed, not deleted).
+  Screenshots vs 3T set: jitter family only.
+- **3V Landing:** landing/nav/nav-links/hero/h1/hero-p/steps/step-span/
+  step-p/footer-padding to utilities in LandingPage.jsx (styles-only
+  bases deleted; ≤700 media and premium-depth rules retained via markers
+  and still win). Footer uses `!pb-[20px]` vs the .page-footer shorthand
+  (shell batch migrates .page-footer proper). 0 probe diffs vs 3U set.
+- **3W1 Sidebar:** sidebar/brand(+small)/campus-switch/nav-label/main-nav(+link/
+  active)/sidebar-create/bottom/prototype-label/role-switch(+select)/sidebar-profile/
+  sidebar-close to utilities in WorkspaceSidebar.jsx; sidebar base rules deleted
+  from both sheets (transcribed merged winners: ws width token
+  var(--sidebar-width) with the ≤1150px styles padding was dead, 224px from the
+  ≤1250px token — probed at 7 widths; select globals beat plain utilities, so
+  the select got `!` forms). Markers retained for .is-open drawer state,
+  :hover/.active/.avatar descendants, focus ring, and the ≤700px transform media.
+  Dead copies deleted incl. ≤1150/≤700 sizes styles.css carried but workspace
+  always overrode (brand/campus/link/profile), and unused classes
+  brand-light/campus-icon/nav-count/semester. Probe26 (sidebar parts ×7 widths)
+  0 diffs; shots vs 3V 44/48 exact, jitter family only.
+- **3W2 shell rest:** topbar(+breadcrumb/strong/span, topbar-right,
+  workspace-context, connection-dot, divider), app-body, page-footer (dashboard
+  + landing), mobile-bottom-nav(+links/span/dot), skip-link, sidebar-overlay
+  to utilities; bases deleted from both sheets. Responsive transcriptions use
+  literal `[@media(max-width:700px)]`-style variants because Tailwind v4
+  `max-[700px]:` is strict `<700px` (`not all and (min-width:700px)`) while the
+  hand CSS breakpoints are inclusive — probed at exactly 700/390 to confirm.
+  Markers retained: app-body (sidebar-collapsed state rule), page-footer
+  (>span:first-child ≤700 rule), mobile-bottom-nav/sidebar-overlay (≥701px
+  hide group + reduced-motion). Dead: unused .page-description family, styles
+  ≤700/min-1450/≤1150 shell copies the workspace sheet always overrode — incl.
+  the min-width:1450 `.sidebar{width:250px}` copy 3W1 un-deadened (sidebar at
+  ≥1450px is back to the pre-3W1 248px token; also completed the sidebar's
+  ≤700px 285px/max-width/padding-top media transcription 3W1 left in CSS).
+  Element rules (main/h1/p/inputs) intentionally untouched for Phase 4.
+  Probe28 (9 widths incl. 1500px, drawer-open overlay) 0 diffs except the
+  sidebar@1500 restoration; probe26 sidebar parts still 0 vs pre-3W1; shots
+  vs 3W1 43/48 exact, jitter family only.
+- **Phase 4 Preflight ON:** `tailwindcss/preflight.css` imported into the
+  base layer before base.css, with the rendered output kept pixel-identical.
+  Two mechanisms mattered. (1) base.css lost its inner `@layer base` wrapper:
+  imported with `layer(base)` from tailwind.css, the wrapper nested its rules
+  into a sublayer sorting BEFORE Preflight's direct base rules, so the reset
+  won ties it should lose (inputs lost padding/background/border, h2 lost its
+  size). Unwrapped, the project defaults are direct base rules imported after
+  Preflight and win again. (2) Elements that had relied on UA defaults lost
+  them to the reset; the relied-upon ones are restored in base.css exactly as
+  the UA computed them: `body{line-height:normal}` (stops Preflight's html
+  1.5 inheriting everywhere), `p{margin-bottom:1em}`, h3 margin/weight,
+  `small{font-size:smaller}`, svg inline/baseline (inline icons in headings
+  had dropped to their own line), and `button[data-slot="button"]`'s UA
+  2px outset border (shadcn buttons are borderless by design but kept the UA
+  edge in the baseline; Preflight removed 4px/button — anchors rendered via
+  asChild excluded, they never had it). Detached-element probe (probe29)
+  confirms only unused elements differ now (h4–h6, sub/sup, pre, blockquote,
+  figure, hr have no usages; ul/ol/img/fieldset/button-padding sites are all
+  classed and screenshot-exact). Probe28 shell parts still 0 diffs (except
+  the 3W2 sidebar@1500 restoration); shots vs 3W2 43/48 exact, jitter family
+  only. Baseline saved as /tmp/phase4-shots.
+- **Post-Phase-4 fixes (merge-readiness, no conflict with main):** (1) Removed
+  stray `sr-only` from the skill-gaps table `<section>` in SkillGaps.jsx (same
+  fix as main's f552ff9; the class was meant only for the "Actions" header
+  span). The faculty skill-gaps table now renders — faculty-skill-gaps shots
+  intentionally differ (taller pages); new baseline /tmp/phase4fix-shots.
+  (2) `.project-grid` (last score-20 candidate from the parallel main audit)
+  migrated to utilities in Dashboard.jsx; merged winners probed (probe31,
+  4 widths, 0 diffs): base 2-col/gap-16px/stretch + workspace ≤700px
+  1-col/gap-17px transcribed as an inclusive media variant; dead styles.css
+  ≤700px gap-12px copy and both duplicate grouped ≤390/≤700 copies deleted
+  (explore-grid twin keeps its workspace ≤700px rule). Shots vs Phase 4:
+  exact everywhere except the intentional faculty-skill-gaps change and the
+  jitter family.
+- **`MAIN-HOTFIX.patch` (repo root)** — generated against `origin/main` HEAD
+  (b690f0b) and verified to apply cleanly (`git apply --check`): restores the
+  responsive media rules deleted by main's Batch 2/3 conversions
+  (`.posts-layout`/`.posts-aside` ≤1050px, `.team-details`/`.portfolio-grid`
+  ≤950px, `.skill-gap-overview` ≤850px, `.form-grid`/`.landing-steps` ≤700px —
+  values copied verbatim from the pre-batch stylesheet), restores
+  `NativeLifecycle` + `mobile.css` in `main.jsx` (dropped in main's 98ef7ef,
+  never restored), and re-adds the `topbar-divider` class so its ≤700px hide
+  rule applies again. Verified in a detached worktree of main (probe32:
+  computed columns/gaps at 1440/1000/900/800/390 all match the original
+  winners; modal `.form-grid` included). Apply on main with
+  `git apply MAIN-HOTFIX.patch`. This branch does not contain the regressions
+  (its conversions retained/probed the media behavior), so merging needs no
+  equivalent change here.
+- **Account sheet (account.css 649 → 222 lines):** layout/form/connected
+  states migrated to utilities (Account.jsx, AccountForm.jsx, artwork root in
+  AccountArtwork.jsx). Kept in CSS deliberately: the 3D artwork sculpture
+  geometry/keyframes + auth spinner (spinner class is referenced from
+  AccountForm). Dead `.account-story-footer` rule deleted (no JSX uses it;
+  probe-confirmed absent).
+  Cascade trap found by probe34: workspace.css is UNLAYERED with global
+  `p{color:#617064}`, `h2{letter-spacing:-0.01em}`, `.panel p/h2`, and an
+  `input:focus-visible` outline rule — these beat layered utilities, whereas
+  the old account.css won by (later source order at equal/higher
+  specificity). Affected utilities carry `!` (text colors on copy/intro/
+  hint/field-errors/private-note, h2 letter-spacing, connected-branch
+  `.panel`-descendant values, input/auth-error focus outlines). TW scale
+  utilities use the CSS `scale` property (rects identical at 900/390).
+  Probe33 (before) vs probes34–36 (after): all computed values identical at
+  1440/900/700/390 incl. offline status, field errors, and focus ring;
+  before/after screenshots of the form state diff at jitter level
+  (0.03–0.19 mean abs). The signed-in branch cannot be probed without the
+  API (fresh context renders the form); its utilities transcribe the CSS
+  values verbatim and carry `!` where the `.panel` descendants are exposed.
+  (Also noted: premium-depth.css `.account-depth-mark` is dead — no JSX.)

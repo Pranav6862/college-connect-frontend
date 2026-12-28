@@ -2,7 +2,7 @@ import React from "react";
 import { Plus, Clock } from "lucide-react";
 import useQueryState from "../../hooks/useQueryState";
 import ConnectionRequests from "../../components/ConnectionRequests";
-import { Heading, Empty, Avatar } from "../../components/UI";
+import { Heading, Empty, Avatar, StatusPill, CountBadge } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../components/ui/tabs";
@@ -25,19 +25,17 @@ export default function SkillExchange({ data, open, update, notify }) {
         </Button>
       </Heading>
       <Tabs value={tab} onValueChange={setTab}>
-        <TabsList className="tabs">
+        <TabsList>
           <TabsTrigger
             value="discover"
-            className={tab === "discover" ? "active" : ""}
           >
             Discover exchanges
           </TabsTrigger>
           <TabsTrigger
             value="requests"
-            className={tab === "requests" ? "active" : ""}
           >
             Connection requests{" "}
-            <span className="inline-flex items-center justify-center rounded-[4px] bg-[#e7eedb] px-[6px] py-[2px] text-[10px] font-medium text-[#476437]">{(data.connections || []).length}</span>
+            <CountBadge>{(data.connections || []).length}</CountBadge>
           </TabsTrigger>
         </TabsList>
         <TabsContent value={tab}>
@@ -45,7 +43,7 @@ export default function SkillExchange({ data, open, update, notify }) {
         <ConnectionRequests data={data} update={update} notify={notify} />
       ) : (
         <>
-          <div className="filter-panel filter-row">
+          <div className="filter-panel rounded-[12px] border border-line bg-white p-[20px] mb-[20px] max-[700px]:p-[15px] filter-row flex flex-wrap items-center gap-[10px] max-[700px]:gap-[8px]">
             <Input
               aria-label="Search skills"
               placeholder="Search a skill"
@@ -64,15 +62,13 @@ export default function SkillExchange({ data, open, update, notify }) {
           </div>
           <div className="people-grid grid grid-cols-2 gap-5">
             {list.map((x) => (
-              <article className="panel exchange-card" key={x.id}>
-                <span
-                  className={`inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px] ${x.type === "Requesting" ? "bg-[#f4ecd8] text-[#80652f]" : ""}`}
-                >
+              <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] exchange-card" key={x.id}>
+                <StatusPill tone={x.type === "Requesting" ? "warn" : "success"}>
                   {x.type} help
-                </span>
+                </StatusPill>
                 <h2>{x.skill}</h2>
                 <p>{x.description}</p>
-                <div className="member-list">
+                <div className="member-list flex items-center flex-wrap gap-[10px] text-[15px]">
                   <Avatar name={x.initials} small />
                   <strong>{x.name}</strong>
                 </div>

@@ -13,3 +13,6 @@ npm-debug.log*
 .DS_Store
 .vscode/
 .idea/
+
+# visual baseline screenshots (regenerable: node checks/visual-baseline.mjs)
+checks/screenshots/

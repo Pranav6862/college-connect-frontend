@@ -5,7 +5,7 @@ import { Users, Clock, ArrowUpRight, Check, FileText } from "lucide-react";
 import { people } from "../data/mock";
 import { getMemberSuggestions } from "../services/memberMatching";
 import { communityPosts } from "../data/community";
-import { Avatar, Tags } from "./UI";
+import { Avatar, Tags, StatusPill } from "./UI";
 import { Button } from "./ui/button";
 export default function RecommendedMembers(props) {
   return props.data.remote ? (
@@ -22,15 +22,15 @@ function DemoRecommendedMembers({ project, data, open }) {
   const { kind, members: suggestions } = getMemberSuggestions(project);
   const owned = data.requirements.some((p) => p.id === project.id);
   return (
-    <section className="panel recommended-members" id="recommended-members">
-      <div className="section-heading">
+    <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] recommended-members [scroll-margin-top:24px]" id="recommended-members">
+      <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
         <h2>
           <Users size={19} />
           Recommended Members
         </h2>
-        <span className="inline-flex items-center whitespace-nowrap bg-[#eaf2df] text-[#54713e] px-[9px] py-[6px] rounded-[4px] text-[11px]">Curated preview</span>
+        <StatusPill>Curated preview</StatusPill>
       </div>
-      <p className="evidence-notice">
+      <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
         {kind === "category"
           ? "Category-based example shortlist—not matched to your custom requirements. Review skills and open roles before inviting."
           : "Mock suggestions with visible evidence—not live AI matching. Availability is self-reported."}
@@ -64,7 +64,7 @@ function DemoRecommendedMembers({ project, data, open }) {
                   <Link
                     to={`/people/${person.id}`}
                     state={source}
-                    className="recommended-name"
+                    className="recommended-name flex items-center gap-[8px] text-[17px] font-semibold"
                   >
                     {person.name}
                     <ArrowUpRight size={14} />
@@ -72,7 +72,7 @@ function DemoRecommendedMembers({ project, data, open }) {
                   <p>{person.course}</p>
                 </div>
               </div>
-              <div className="suggested-role">
+              <div className="suggested-role flex gap-[10px] m-[20px_0_13px] items-center text-[14px]">
                 <span>
                   {kind === "category"
                     ? "Preferred role"
@@ -92,7 +92,7 @@ function DemoRecommendedMembers({ project, data, open }) {
               </div>
               {evidence && (
                 <Link
-                  className="evidence-link"
+                  className="evidence-link flex items-center gap-[11px] p-[12px] bg-[#f5f7f0] border border-line rounded-[4px] text-[#60784c]"
                   to={`/student-posts#post-${evidence.id}`}
                 >
                   <FileIcon />
@@ -109,7 +109,7 @@ function DemoRecommendedMembers({ project, data, open }) {
                   {person.availability}
                 </span>
                 <Link
-                  className="text-link"
+                  className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                   to={`/people/${person.id}`}
                   state={source}
                 >

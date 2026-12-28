@@ -294,7 +294,7 @@ export default function App() {
   // 1. Session restore in progress.
   if (restoring)
     return (
-      <main className="panel" role="status">
+      <main className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]" role="status">
         Loading your connected workspace…
       </main>
     );
@@ -318,7 +318,7 @@ export default function App() {
   // 4. The workspace shell.
   return (
     <>
-      <a className="skip-link" href="#main-content">
+      <a className="fixed top-[-80px] left-[20px] z-[200] p-[12px_18px] bg-[var(--green)] text-white rounded-[4px] focus:top-[10px]" href="#main-content">
         Skip to content
       </a>
       <div
@@ -326,7 +326,7 @@ export default function App() {
         inert={modal ? true : undefined}
       >
         {drawerOpen && (
-          <div className="sidebar-overlay" onClick={() => setMobile(false)} />
+          <div className="sidebar-overlay fixed inset-0 bg-[#17291d55] z-[29]" onClick={() => setMobile(false)} />
         )}
 
         <WorkspaceSidebar
@@ -351,7 +351,7 @@ export default function App() {
           }
         />
 
-        <div className="app-body" inert={drawerOpen ? true : undefined}>
+        <div className="app-body ml-[var(--sidebar-width)] w-[calc(100%-var(--sidebar-width))] min-w-0 [@media(max-width:700px)]:ml-0 [@media(max-width:700px)]:w-full [@media(max-width:700px)]:pb-[85px]" inert={drawerOpen ? true : undefined}>
           <WorkspaceTopbar
             role={role}
             data={data}
@@ -376,7 +376,7 @@ export default function App() {
               pending={pendingInvitations}
             />
             {saving && (
-              <p role="status" className="evidence-notice">
+              <p role="status" className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
                 Saving to PostgreSQL…
               </p>
             )}
