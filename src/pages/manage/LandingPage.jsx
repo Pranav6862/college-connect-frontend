@@ -50,7 +50,7 @@ export default function LandingPage() {
         </div>
         <CollaborationVisual />
       </section>
-      <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
+      <div className="section-heading flex items-center justify-between gap-[12px] mb-[20px]">
         <h2>Open on campus</h2>
         <Link to="/projects">
           All projects <ArrowRight size={16} />

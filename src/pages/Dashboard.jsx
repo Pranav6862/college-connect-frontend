@@ -30,16 +30,16 @@ export default function Dashboard({ data, open }) {
     <>
       <DashboardHero name={data.profile.name} open={open} />
       <div className="dashboard-columns grid grid-cols-[minmax(0,1fr)_300px] gap-[32px] items-start">
-        <div className="min-w-0 space-y-[32px]">
+        <div className="min-w-0 space-y-[40px]">
           <section className="team-section home-workspace">
-              <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
+              <div className="section-heading flex items-center justify-between gap-[12px] mb-[20px]">
               <h2>Your workspace</h2>
               <Link to="/teams">
                 My teams <ArrowRight size={15} />
               </Link>
             </div>
             {currentTeam ? (
-              <div className="workspace flex items-center gap-[12px] p-[20px] bg-[var(--surface-soft)] border border-line rounded-[12px] transition-[border-color,box-shadow] duration-[180ms] ease-[ease]">
+              <div className="workspace flex items-center gap-[12px] p-[24px] bg-[var(--surface-soft)] border border-line rounded-[12px] transition-[border-color,box-shadow] duration-[180ms] ease-[ease]">
                 <div className="bg-[#edf0e7] text-[#899872] rounded-lg flex p-[10px]">
                   <BookIcon />
                 </div>
@@ -65,7 +65,7 @@ export default function Dashboard({ data, open }) {
                 </Link>
               </div>
             ) : (
-              <div className="workspace flex items-center gap-[12px] p-[20px] bg-[var(--surface-soft)] border border-line rounded-[12px] transition-[border-color,box-shadow] duration-[180ms] ease-[ease]">
+              <div className="workspace flex items-center gap-[12px] p-[24px] bg-[var(--surface-soft)] border border-line rounded-[12px] transition-[border-color,box-shadow] duration-[180ms] ease-[ease]">
                 <Users size={20} />
                 <div>
                   <strong>No current team</strong>
@@ -82,7 +82,7 @@ export default function Dashboard({ data, open }) {
             <LiveRecommendations data={data} open={open} />
           ) : (
             <section>
-              <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
+              <div className="section-heading flex items-center justify-between gap-[12px] mb-[20px]">
                 <h2>
                   Projects for you{" "}
                   <CountBadge>{projects.length}</CountBadge>
@@ -91,7 +91,7 @@ export default function Dashboard({ data, open }) {
                   Explore all <ArrowRight size={15} />
                 </Link>
               </div>
-              <div className="grid grid-cols-2 gap-[16px] items-stretch [@media(max-width:700px)]:grid-cols-[minmax(0,1fr)] [@media(max-width:700px)]:gap-[17px]">
+              <div className="grid grid-cols-2 gap-[20px] items-stretch [@media(max-width:700px)]:grid-cols-[minmax(0,1fr)] [@media(max-width:700px)]:gap-[17px]">
                 {projects.slice(0, 2).map((p) => (
                   <ProjectCard key={p.id} project={p} />
                 ))}
@@ -100,7 +100,7 @@ export default function Dashboard({ data, open }) {
           )}
           {people.length > 0 && (
           <section>
-            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
+            <div className="section-heading flex items-center justify-between gap-[12px] mb-[20px]">
               <h2>Meet your next teammate</h2>
               <Link to="/teammates">
                 Find teammates <ArrowRight size={15} />
@@ -111,7 +111,7 @@ export default function Dashboard({ data, open }) {
                 <Link
                   to={`/people/${p.id}`}
                   key={p.id}
-                  className="flex flex-col gap-[10px] p-[18px] hover:bg-surface-soft transition-colors first:rounded-l-[12px] last:rounded-r-[12px] [@media(max-width:700px)]:first:rounded-l-none [@media(max-width:700px)]:last:rounded-r-none"
+                  className="flex flex-col gap-[12px] p-[22px] hover:bg-surface-soft transition-colors first:rounded-l-[12px] last:rounded-r-[12px] [@media(max-width:700px)]:first:rounded-l-none [@media(max-width:700px)]:last:rounded-r-none"
                 >
                   <div className="flex items-center gap-[10px] min-w-0">
                     <Avatar name={p.initials} color={p.color} />
@@ -132,9 +132,9 @@ export default function Dashboard({ data, open }) {
           </section>
           )}
         </div>
-        <aside className="right-column space-y-[24px]">
+        <aside className="right-column space-y-[32px]">
           <section className="attention-panel border border-line bg-white rounded-[12px] overflow-hidden">
-            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
+            <div className="section-heading flex items-center justify-between gap-[12px] mb-[20px]">
               <h2>Needs your attention</h2>
               <CountBadge tone="warn">
                 {data.invitations.filter((x) => x.status === "Pending").length +
@@ -146,7 +146,7 @@ export default function Dashboard({ data, open }) {
               .filter((x) => x.status === "Pending")
               .slice(0, 1)
               .map((x) => (
-                <div className="attention-item p-[20px]" key={x.id}>
+                <div className="attention-item p-[24px]" key={x.id}>
                   <div className="flex items-center gap-2 text-[13px] font-medium text-warn-deep mb-[10px]">
                     <span className="inline-flex bg-warn-soft p-[6px] rounded-[6px] text-warn-deep">
                       <Users size={15} />
@@ -163,7 +163,7 @@ export default function Dashboard({ data, open }) {
                 </div>
               ))}
             {pendingApplications > 0 ? (
-              <Link to="/applications" className="application-note flex items-center gap-[8px] p-[20px] border-t border-line text-muted-foreground hover:bg-surface-soft transition-colors">
+              <Link to="/applications" className="application-note flex items-center gap-[8px] p-[24px] border-t border-line text-muted-foreground hover:bg-surface-soft transition-colors">
                 <Clock size={18} />
                 <div>
                   <strong>
@@ -180,7 +180,7 @@ export default function Dashboard({ data, open }) {
                 <ChevronRight size={16} />
               </Link>
             ) : pendingInvites === 0 ? (
-              <div className="attention-clear flex gap-[10px] items-start p-[20px] text-muted-foreground">
+              <div className="attention-clear flex gap-[10px] items-start p-[24px] text-muted-foreground">
                 <CheckCircleIcon className="text-brand shrink-0 mt-[2px]" size={18} />
                 <div>
                   <strong className="text-ink">You’re all caught up</strong>
@@ -189,8 +189,8 @@ export default function Dashboard({ data, open }) {
               </div>
             ) : null}
           </section>
-          <section className="workshop-panel grid grid-cols-[auto_minmax(0,1fr)] gap-x-[14px] items-start bg-white p-[20px] rounded-[12px] border border-line">
-            <div className="section-heading col-span-full flex items-center justify-between gap-[12px] mb-[16px]">
+          <section className="workshop-panel grid grid-cols-[auto_minmax(0,1fr)] gap-x-[14px] items-start bg-white p-[24px] rounded-[12px] border border-line">
+            <div className="section-heading col-span-full flex items-center justify-between gap-[12px] mb-[20px]">
               <h2>On campus</h2>
               <CalendarDays size={17} />
             </div>
@@ -229,7 +229,7 @@ export default function Dashboard({ data, open }) {
           </section>
         </aside>
       </div>
-      <footer className="page-footer flex justify-between border-t border-line mt-[27px] p-[16px_0_0] text-muted-foreground text-[13px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[13px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col">
+      <footer className="page-footer flex justify-between border-t border-line mt-[36px] p-[16px_0_0] text-muted-foreground text-[13px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[13px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col">
         <span>
           {data.remote
             ? "Connected workspace"
