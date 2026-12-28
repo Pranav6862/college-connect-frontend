@@ -8,6 +8,11 @@ import { Button } from "./ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { WEEKLY_AVAILABILITY_RANGES } from "../utils/availability";
+import {
+  PROJECT_CATEGORIES,
+  EXCHANGE_AVAILABILITY_OPTIONS,
+  ROLE_SUGGESTIONS,
+} from "../utils/options";
 const categories = [
   "Project showcase",
   "Personal experiment",
@@ -427,6 +432,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
               )}
               {field("skills", "Skills & technologies (comma separated)", {
                 required: true,
+                placeholder: "e.g. React, Python, CSS",
               })}
               <label className="checkbox-label !flex-row items-start !font-normal leading-[1.6]">
                 <input
@@ -492,15 +498,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   aria-label="Category"
                   defaultValue={item?.category}
                 >
-                  {[
-                    "Web Development",
-                    "Artificial Intelligence",
-                    "IoT",
-                    "Cybersecurity",
-                    "Mobile Apps",
-                    "Data Analysis",
-                    "Sustainability",
-                  ].map((x) => (
+                  {PROJECT_CATEGORIES.map((x) => (
                     <option key={x}>{x}</option>
                   ))}
                 </select>
@@ -508,6 +506,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
               {text("summary", "Project objective")}
               {field("skills", "Required skills (comma separated)", {
                 required: true,
+                placeholder: "e.g. React, Python, Firebase",
               })}
               {data.remote && <TopicSuggestions source="summary" />}
               {field("roles", "Open roles (comma separated)", {
@@ -636,7 +635,17 @@ export default function Forms({ modal, close, data, update, notify, role }) {
               </label>
               <label>
                 Proposed role
-                <Input name="role" required defaultValue={item.role} />
+                <Input
+                  name="role"
+                  required
+                  defaultValue={item.role}
+                  list="role-suggestions"
+                />
+                <datalist id="role-suggestions">
+                  {ROLE_SUGGESTIONS.map((r) => (
+                    <option key={r} value={r} />
+                  ))}
+                </datalist>
               </label>
               <label>
                 Message
@@ -660,7 +669,22 @@ export default function Forms({ modal, close, data, update, notify, role }) {
               </label>
               {field("skill", "Skill", { required: true })}
               {text("description", "What would you like to work on?")}
-              {field("availability", "Availability", { required: true })}
+              <label>
+                Availability
+                <select
+                  name="availability"
+                  defaultValue={item?.availability || "Weekday evenings"}
+                  required
+                >
+                  {item?.availability &&
+                    !EXCHANGE_AVAILABILITY_OPTIONS.includes(
+                      item.availability,
+                    ) && <option>{item.availability}</option>}
+                  {EXCHANGE_AVAILABILITY_OPTIONS.map((a) => (
+                    <option key={a}>{a}</option>
+                  ))}
+                </select>
+              </label>
             </>
           )}
           {type === "connect" && (

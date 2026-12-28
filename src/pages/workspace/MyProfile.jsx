@@ -10,6 +10,10 @@ import { Heading, Avatar, AvailabilityBadge, ErrorText } from "../../components/
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { WEEKLY_AVAILABILITY_RANGES } from "../../utils/availability";
+import {
+  COURSE_SUGGESTIONS,
+  ROLE_SUGGESTIONS,
+} from "../../utils/options";
 
 export default function MyProfile({ data, update, notify }) {
   const [editing, setEditing] = useState(false);
@@ -80,7 +84,7 @@ export default function MyProfile({ data, update, notify }) {
               ["year", "Academic year"],
               ["role", "Preferred role"],
               ["skills", "Skills (comma separated)"],
-              ["interests", "Interests"],
+              ["interests", "Interests (comma separated)"],
               ["availability", "Weekly availability"],
               ["portfolio", "Portfolio URL"],
             ].map(([key, label]) => (
@@ -107,11 +111,31 @@ export default function MyProfile({ data, update, notify }) {
                     defaultValue={p[key]}
                     required={["name", "course", "year"].includes(key)}
                     type={key === "portfolio" ? "url" : "text"}
+                    list={
+                      key === "course"
+                        ? "course-suggestions"
+                        : key === "role"
+                          ? "role-suggestions"
+                          : undefined
+                    }
+                    placeholder={
+                      key === "skills" ? "e.g. React, Python, CSS" : undefined
+                    }
                   />
                 )}
               </label>
             ))}
           </div>
+          <datalist id="course-suggestions">
+            {COURSE_SUGGESTIONS.map((c) => (
+              <option key={c} value={c} />
+            ))}
+          </datalist>
+          <datalist id="role-suggestions">
+            {ROLE_SUGGESTIONS.map((r) => (
+              <option key={r} value={r} />
+            ))}
+          </datalist>
           <label>
             About you
             <Textarea name="bio" defaultValue={p.bio} />
