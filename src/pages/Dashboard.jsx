@@ -13,7 +13,7 @@ import {
   CircleCheck as CheckCircleIcon,
 } from "lucide-react";
 import { allProjects, allPeople, campusActivity } from "../services/workspaceCatalog";
-import { Avatar, ProjectCard, CountBadge, Eyebrow } from "../components/UI";
+import { Avatar, ProjectCard, CountBadge } from "../components/UI";
 import { Button } from "../components/ui/button";
 export default function Dashboard({ data, open }) {
   const projects = allProjects(data),
@@ -246,25 +246,25 @@ export default function Dashboard({ data, open }) {
               </div>
             )}
           </section>
-          <section className="workshop-panel grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-[12px] items-start bg-white p-[20px] rounded-[12px]">
-            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
+          <section className="workshop-panel grid grid-cols-[auto_minmax(0,1fr)] gap-x-[14px] items-start bg-white p-[20px] rounded-[12px] border border-line">
+            <div className="section-heading col-span-full flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>On campus</h2>
               <CalendarDays size={17} />
             </div>
-            <div className="workshop-date flex flex-col text-center bg-[#eef3e4] border-0 rounded-[4px] p-[8px_10px] m-0 text-[#5d7342] [grid-row:2] [grid-column:1] self-start">
-              <strong>
+            <div className="workshop-date flex flex-col items-center gap-[2px] text-center bg-[#eef3e4] border-0 rounded-[6px] px-[10px] py-[8px] m-0 text-[#5d7342] [grid-row:2] [grid-column:1] self-start">
+              <strong className="leading-none">
                 {data.remote
                   ? data.workshops[0]?.date?.slice(8, 10) || "—"
                   : "02"}
               </strong>
-              <span>
+              <span className="leading-none">
                 {data.remote
                   ? data.workshops[0]?.date?.slice(0, 7) || ""
                   : "NOV"}
               </span>
             </div>
-            <div className="pt-[1px]">
-              <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">WORKSHOP</span>
+            <div className="workshop-info [grid-row:2] [grid-column:2] min-w-0 pt-[1px]">
+              <span className="block text-[11px] uppercase font-semibold tracking-[0.6px] text-[#68745e] mb-[4px]">WORKSHOP</span>
               <h3>
                 {data.workshops[0]?.title ||
                   (data.remote
@@ -277,7 +277,7 @@ export default function Dashboard({ data, open }) {
                   : "3:00 PM · Innovation Lab"}
               </p>
             </div>
-            <Link to="/workshops" className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]">
+            <Link to="/workshops" className="text-link col-span-full mt-[14px] pt-[12px] border-t border-line inline-flex items-center justify-between gap-[8px] text-brand text-[13px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]">
               {data.remote && !data.workshops[0]
                 ? "Browse workshops"
                 : "View workshop"}{" "}
