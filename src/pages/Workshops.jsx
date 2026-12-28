@@ -69,7 +69,7 @@ export default function Workshops({ data, update, open, role, notify }) {
           <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]" key={w.id}>
             <div className="section-heading flex items-center justify-between gap-[12px] mb-[20px]">
               <div>
-                <Eyebrow>{w.date}</Eyebrow>
+                <Eyebrow>{w.date}{w.time ? ` · ${w.time}` : ""}</Eyebrow>
                 <h2>{w.title}</h2>
               </div>
               <StatusPill>{status}</StatusPill>
