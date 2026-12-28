@@ -5,6 +5,7 @@ import { Plus, Search, ArrowUpRight, FileText, Users } from "lucide-react";
 import useQueryState from "../hooks/useQueryState";
 import { allPeople, campusActivity } from "../services/workspaceCatalog";
 import { Heading, Avatar, Tags, Empty } from "../components/UI";
+import InfoHint from "../components/InfoHint";
 import { Button } from "../components/ui/button";
 import { Input } from "@/components/ui/input";
 export default function StudentPosts({ data, open }) {
@@ -166,8 +167,10 @@ export default function StudentPosts({ data, open }) {
             <span className="inline-flex p-[10px] text-brand bg-brand-soft rounded-lg">
               <FileText size={21} />
             </span>
-            <h2>Your activity</h2>
-            <p>Posts you publish appear on your profile too.</p>
+            <div className="flex items-center gap-[8px]">
+              <h2>Your activity</h2>
+              <InfoHint align="start" text="Posts you publish appear on your profile too." />
+            </div>
             <div className="flex justify-between text-[14px] py-3 border-b border-line text-[#66755c]">
               <span>Posts</span>
               <strong>{data.posts.length}</strong>

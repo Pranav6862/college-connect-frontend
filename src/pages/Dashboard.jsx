@@ -28,9 +28,10 @@ export default function Dashboard({ data, open }) {
     (i) => i.status === "Under review",
   ).length;
   // "Needs your attention" panel is collapsible (chevron in its
-  // header) so the dashboard can be kept clean; the count badge
-  // stays visible while collapsed. Expanded by default.
-  const [attentionOpen, setAttentionOpen] = useState(true);
+  // header) and collapsed by default so the dashboard stays clean;
+  // the count badge stays visible while collapsed so pending
+  // items are never hidden silently.
+  const [attentionOpen, setAttentionOpen] = useState(false);
   return (
     <>
       <DashboardHero name={data.profile.name} open={open} />

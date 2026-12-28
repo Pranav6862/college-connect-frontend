@@ -8,6 +8,7 @@ import {
 import { Button } from "./ui/button";
 import { Input } from "@/components/ui/input";
 import { CountBadge } from "./UI";
+import InfoHint from "./InfoHint";
 export default function ProfileSuggestions({ data, update, notify }) {
   const [editing, setEditing] = useState(null);
   const suggestions = activitySuggestions(data);
@@ -39,14 +40,13 @@ export default function ProfileSuggestions({ data, update, notify }) {
   return (
     <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]" id="profile-updates">
       <div className="section-heading flex items-center justify-between gap-[12px] mb-[20px]">
-        <h2>
-          Review profile updates <CountBadge>{pending.length}</CountBadge>
-        </h2>
+        <div className="flex items-center gap-[8px]">
+          <h2>
+            Review profile updates <CountBadge>{pending.length}</CountBadge>
+          </h2>
+          <InfoHint align="end" text="Choose what your activity adds to your profile. Reviewed updates are not verified skills." />
+        </div>
       </div>
-      <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
-        Choose what your activity adds to your profile. Reviewed updates are not
-        verified skills.
-      </p>
       {pending.length === 0 && (
         <p>
           No pending updates. New learning and activity posts can suggest
