@@ -417,3 +417,23 @@ fix before committing.
   main.jsx keeping the env-gated Router. `.gap-table{padding:10px 18px}`
   retained rule still wins over the section's p-[32px] utility — same as
   pre-merge (verified identical rule at 47b61de), not a regression.
+- **Second main integration (full merge, main's design wins):** PR #1 merged
+  at 3580936; main then gained a parallel redesign (global design system,
+  React Bits/Bencho, UI/UX refinement, 9bdaaf4). Merging origin/main into
+  this branch conflicted in 15 design files; resolved favoring main's
+  design wholesale (its fs ramp/lh 1.65/darker sage-faint/focus ring
+  supersede the UX pass above). Ported back only functional items, each
+  probe-verified on the new design: landing-steps ≤700 variants (main's
+  LandingPage rewrite had dropped them; the other five grids' variants
+  survived auto-merge), topbar-divider ≤700px hide, main{} gutters
+  44/28/20px. Two main-side leftovers fixed: base.css body had both
+  `line-height:1.65` (new) and the Phase-4 `line-height:normal` in the
+  same rule — the stale declaration shadowed the new one; and styles.css
+  `.app-body{margin-left:260px}` unlayered beat the ≤700 `ml-0` utility,
+  squeezing mobile content to ~130px (rule deleted; utilities + token
+  now govern, 252px token wins on desktop). MobileBottomNav inactive tabs
+  used `text-muted` = main's near-white `--color-muted` surface token
+  (invisible on white) → `text-muted-foreground`. NativeLifecycle/
+  mobile.css survived the auto-merge in main.jsx. Verified: build+lint,
+  probe44/45 (grids, app-body, divider, body lh), screenshots home/
+  welcome/skill-gaps/account-mobile.

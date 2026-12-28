@@ -72,7 +72,7 @@ export default function LandingPage() {
         trigger="view"
         duration={0.6}
         stagger={0.12}
-        className="landing-steps grid grid-cols-3 gap-10 pt-[60px] pb-[35px]"
+        className="landing-steps grid grid-cols-3 gap-10 pt-[60px] pb-[35px] [@media(max-width:700px)]:grid-cols-[minmax(0,1fr)] [@media(max-width:700px)]:gap-[20px] [@media(max-width:700px)]:pt-[35px]"
       >
         {[
           [

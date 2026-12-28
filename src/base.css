@@ -20,10 +20,6 @@ body {
   margin: 0;
   font-size: var(--fs-13);
   line-height: 1.65;
-  /* Phase 4: Preflight sets html line-height 1.5, which would inherit into
-     every element that relied on the UA 'normal'. Cascading 'normal' on
-     body stops that inheritance and restores the pre-Preflight metrics. */
-  line-height: normal;
 }
 
 /* shadcn/ui buttons (data-slot="button") are excluded: Tailwind utilities
