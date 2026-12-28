@@ -182,7 +182,7 @@ export function ProjectCard({ project: p }) {
         <span className={`project-icon ${p.color} inline-flex h-[35px] w-[35px] flex-none basis-[35px] items-center justify-center rounded-[8px]`}>
           <Icon size={24} />
         </span>
-        <span className="text-muted-foreground text-[13px] font-medium leading-[1.4] flex-1 min-w-0">{p.category}</span>
+        <span className="text-muted-foreground text-[14px] font-medium leading-[1.4] flex-1 min-w-0">{p.category}</span>
         <StatusPill tone={p.status === "Recruiting" ? "success" : "warn"}>
           {p.status}
         </StatusPill>
@@ -193,7 +193,7 @@ export function ProjectCard({ project: p }) {
       </Link>
       <p className="summary flex-1 m-[12px_0_16px] min-h-0 text-[15px] leading-[1.6] !text-muted-foreground">{p.summary}</p>
       <Tags items={(p.skills || []).slice(0, 3)} />
-      <div className="card-bottom flex items-center justify-between gap-[10px] m-[23px_0_16px] text-[13px] text-muted-foreground">
+      <div className="card-bottom flex items-center justify-between gap-[10px] m-[23px_0_16px] text-[14px] text-muted-foreground">
         <span>
           <Avatar name={p.initials} small />
           {p.owner}
@@ -207,7 +207,7 @@ export function ProjectCard({ project: p }) {
         <span>
           {openRoles} open {openRoles === 1 ? "role" : "roles"}
         </span>
-        <span className="inline-flex items-center gap-[6px] text-[13px] font-semibold text-brand">
+        <span className="inline-flex items-center gap-[6px] text-[14px] font-semibold text-brand">
           View project <ArrowRight size={15} />
         </span>
       </Link>

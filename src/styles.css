@@ -459,7 +459,7 @@ main {
   color: var(--muted);
 }
 .workshop-panel .section-heading h2 {
-  font-size: var(--fs-14);
+  font-size: var(--fs-17);
   color: var(--muted);
   font-weight: 600;
 }
@@ -525,7 +525,7 @@ main {
   margin-top: 32px;
   padding: 20px 0 0;
   color: #6c7868;
-  font-size: var(--fs-9);
+  font-size: var(--fs-11);
 }
 .page-heading {
   display: flex;
@@ -1246,7 +1246,7 @@ td select {
     gap: 12px;
   }
   .right-column .section-heading h2 {
-    font-size: var(--fs-12);
+    font-size: var(--fs-16);
   }
   .attention-panel > .section-heading {
     padding: 15px 13px;
@@ -1385,7 +1385,7 @@ td select {
 
 /* status override migrated to utilities (Phase 3O); marker + contextual/media rules retained. */
 .section-heading > a {
-  font-size: var(--fs-11);
+  font-size: var(--fs-12);
   color: #536e40;
 }
 .person-mini > strong {
@@ -1501,7 +1501,7 @@ td select {
     grid-template-columns: 1fr;
   }
   .right-column .section-heading h2 {
-    font-size: var(--fs-14);
+    font-size: var(--fs-15);
   }
   .dashboard-heading .primary,
   .page-heading .primary {
@@ -2298,7 +2298,7 @@ td select {
     font-size: 25px;
   }
   .home-workspace .workspace p {
-    font-size: var(--fs-11);
+    font-size: var(--fs-12);
   }
   .heading-actions {
     flex-wrap: wrap;
