@@ -8,7 +8,6 @@ import useBodyScrollLock from "../hooks/useBodyScrollLock";
 import React from "react";
 import {
   X,
-  ArrowUpRight,
   Leaf,
   Brain,
   Shield,
@@ -187,9 +186,8 @@ export function ProjectCard({ project: p }) {
           {p.status}
         </StatusPill>
       </div>
-      <Link className="card-title flex items-start justify-between gap-[5px] font-semibold text-[18px] text-ink leading-[1.35] m-0" to={`/projects/${p.id}`} state={source}>
+      <Link className="card-title block font-semibold text-[18px] text-ink leading-[1.35] m-0" to={`/projects/${p.id}`} state={source}>
         {p.title}
-        <ArrowUpRight size={17} />
       </Link>
       <p className="summary flex-1 m-[12px_0_16px] min-h-0 text-[15px] leading-[1.6] !text-muted-foreground">{p.summary}</p>
       <Tags items={(p.skills || []).slice(0, 3)} />
