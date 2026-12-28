@@ -41,8 +41,7 @@ function DemoRecommendedMembers({ project, data, open }) {
         <div className="empty-activity pt-4 pb-[3px]">
           <h3>No recommendations for this new requirement yet</h3>
           <p>
-            Your roles and skills are saved. Browse students and invite them
-            while recommendation services are not connected.
+            Your roles and skills are saved. Browse students and invite them.
           </p>
           <Button asChild variant="secondary"><Link to="/teammates">
             Find Teammates <ArrowUpRight size={15} />
