@@ -543,3 +543,20 @@ fix before committing.
   initials (12-13px label conventions), body/summary text (already
   14-15px), h1/card titles. Verified by probe53/54 computed sizes at
   1440/1000/390 + screenshots (dashboard d/m, explore); build+lint pass.
+- **Create Post progressive disclosure:** The form now adapts to the
+  post type instead of asking for everything at once. Default for a new
+  post is "Learning update" (short form: Title, Type, Description,
+  Skills, suggestions checkbox, Date prefilled today). Project-style
+  types (showcase/personal experiment/hackathon/achievement) additionally
+  show GitHub/demo URL and supporting media; showcase/personal/hackathon
+  also show Status. Removed the "Activity intent" select (overlapped the
+  type choices) — intent is now derived from type on submit
+  (learning/teaching/want-to-learn/activity) so existing data consumers
+  (profileSignals revision hash) are unaffected. Suggestions checkbox
+  moved under Skills with plain wording ("Use my skills from this post
+  for teammate and project suggestions"); "Category" relabeled "Type of
+  post". Payload-safe: submit guards optional media input, hidden fields
+  keep prior values on edit (item spread), status only exists where
+  shown. Verified by probe56 (10 assertions: learning short form w/
+  prefilled date, showcase reveals fields, publishing both kinds, media
+  guard, hackathon status) + screenshots d/m; build+lint pass.
