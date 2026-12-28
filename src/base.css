@@ -1,10 +1,10 @@
 /* ---- Base element styles ----
- Element-level defaults (typography, form controls, focus rings) live here
- rather than as utility classes on every element. This is the standard
- Tailwind pattern: one rule per element type, not repeated className
- strings across every component. Moved from styles.css so the base layer
- and the utility layer share one file. tailwind.css imports this file into
- @layer base AFTER Preflight (Phase 4). */
+   Element-level defaults (typography, form controls, focus rings) live here
+   rather than as utility classes on every element. This is the standard
+   Tailwind pattern: one rule per element type, not repeated className
+   strings across every component. Moved from styles.css so the base layer
+   and the utility layer share one file. tailwind.css imports this file into
+   @layer base AFTER Preflight (Phase 4). */
 
 /* Phase 4: no @layer wrapper here — tailwind.css imports this file with
  layer(base), and Preflight is imported just before it. Wrapping the rules
@@ -18,7 +18,8 @@
 
 body {
   margin: 0;
-  font-size: var(--fs-14);
+  font-size: var(--fs-13);
+  line-height: 1.65;
   /* Phase 4: Preflight sets html line-height 1.5, which would inherit into
      every element that relied on the UA 'normal'. Cascading 'normal' on
      body stops that inheritance and restores the pre-Preflight metrics. */
@@ -97,23 +98,23 @@ p {
 }
 
 h1 {
-  font-size: 29px;
-  letter-spacing: -0.02em;
-  font-weight: 600;
+  font-size: 34px;
+  letter-spacing: -0.025em;
+  font-weight: 650;
   margin-bottom: 0;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 
 h2 {
-  font-size: var(--fs-17);
+  font-size: var(--fs-18);
   letter-spacing: -0.01em;
-  font-weight: 600;
-  margin-bottom: 16px;
+  font-weight: 650;
+  margin-bottom: 18px;
 }
 
 h3 {
-  font-size: var(--fs-14);
-  line-height: 1.5;
+  font-size: var(--fs-15);
+  line-height: 1.45;
   /* Phase 4: UA margin/weight restored (Preflight zeroes both). */
   margin-bottom: 1em;
   font-weight: 700;
@@ -121,7 +122,7 @@ h3 {
 
 p {
   color: #737a74;
-  line-height: 1.6;
+  line-height: 1.65;
   /* Phase 4: paragraph bottom margin was the UA 1em; Preflight zeroes it.
      Restored as 1em (not a fixed 16px) so it tracks the element's own
      font-size exactly as the UA did — a fixed 16px grew 15px paragraphs
@@ -148,11 +149,12 @@ input:not([data-slot]),
 textarea:not([data-slot]),
 select:not([data-slot]) {
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: var(--radius);
   background: #fff;
   color: var(--ink);
-  padding: 11px 12px;
+  padding: 13px 14px;
   min-width: 0;
+  font-size: var(--fs-13);
 }
 
 input::placeholder,
@@ -175,8 +177,9 @@ select {
 input:focus,
 textarea:focus,
 select:focus {
-  outline: 2px solid var(--ring);
+  outline: 3px solid var(--ring);
   outline-offset: 1px;
+  border-color: var(--ring);
 }
 
 a:not([data-slot="button"]):focus-visible,

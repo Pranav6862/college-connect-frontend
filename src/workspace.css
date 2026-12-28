@@ -152,35 +152,36 @@ main {
 }
 /* Phase 2B: workspace .page-heading box migrated with the styles.css base to Tailwind utilities in components/UI.jsx (Heading). The ≤700px spacing copy further down and the h1 sizing rules are retained. */
 .page-heading h1 {
-  font-size: 26px;
+  font-size: 30px;
 }
 .section-navigation {
   display: inline-flex;
   max-width: 100%;
-  background: #e9eee2;
+  background: var(--surface-soft);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  gap: 3px;
-  padding: 4px;
-  margin: 0 0 27px;
+  border-radius: var(--radius);
+  gap: 4px;
+  padding: 5px;
+  margin: 0 0 28px;
   overflow-x: auto;
 }
 .section-navigation > a {
-  padding: 9px 15px;
-  min-height: 37px;
+  padding: 10px 18px;
+  min-height: 40px;
   font-size: var(--fs-12);
-  color: #5b6f51;
+  color: var(--muted);
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 .section-navigation > a.active {
-  color: #244c32;
+  color: var(--green);
   background: #fff;
   box-shadow: var(--shadow-xs);
-  border: 0;
+  font-weight: 600;
 }
 .section-navigation > a:hover {
   background: #f4f7ee;
+  color: var(--green);
 }
 /* A new dashboard composition, not just new card borders. */
 /* Phase 3R: dashboard hero cluster bases migrated to utilities in
@@ -188,44 +189,44 @@ main {
    inputs, >a states) and the <=1150/<=700 media copies, which still win
    over the layered utilities at their widths. */
 .workspace-label > span {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #60814b;
+  background: var(--green);
 }
 .hero-eyebrow .date-label {
   font-size: var(--fs-11);
   letter-spacing: 0;
-  color: #586d4f;
+  color: var(--muted);
   font-weight: 400;
   margin: 0;
 }
 .dashboard-heading h1 {
-  font-size: clamp(24px, 2.2vw, 30px);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  color: #1f3629;
+  font-size: clamp(28px, 2.5vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--ink);
 }
 .dashboard-subtitle {
-  color: #4f6245;
+  color: var(--muted);
   font-size: var(--fs-14);
   margin: 10px 0 0;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 .home-create-actions {
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
   justify-content: flex-end;
 }
 .home-create-actions > .secondary {
-  background: #f8faf3;
+  background: var(--surface-soft);
   border-color: var(--border);
   max-width: none;
   white-space: nowrap;
 }
 .dashboard-search:focus-within {
-  border-color: #477149;
-  box-shadow: 0 0 0 3px #27654912;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px rgba(91, 154, 120, 0.15);
 }
 .dashboard-search input {
   font-size: var(--fs-13);
@@ -234,22 +235,22 @@ main {
   outline: none;
 }
 .search-submit:hover {
-  background: #173e29;
+  background: var(--green-dark);
 }
 .workspace-shortcuts > a {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
-  padding: 20px;
+  padding: 22px 22px;
   border-right: 1px solid var(--border);
 }
 .workspace-shortcuts > a:first-child {
-  border-radius: 12px 0 0 12px;
+  border-radius: var(--radius-xl) 0 0 var(--radius-xl);
 }
 .workspace-shortcuts > a:last-child {
   border-right: 0;
-  border-radius: 0 12px 12px 0;
+  border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
 }
 .workspace-shortcuts > a:hover {
   background: #f0f5e9;
@@ -260,18 +261,18 @@ main {
 }
 .workspace-shortcuts strong {
   display: block;
-  font-size: var(--fs-13);
+  font-size: var(--fs-14);
   font-weight: 600;
 }
 .workspace-shortcuts small {
   display: block;
-  color: #6a7a5f;
-  font-size: var(--fs-10);
+  color: var(--muted);
+  font-size: var(--fs-11);
   margin-top: 5px;
   line-height: 1.5;
 }
 .workspace-shortcuts > a > svg {
-  color: #79906b;
+  color: var(--green);
 }
 /* Phase 3R2: dashboard sections under the hero migrated to utilities in
    pages/Dashboard.jsx (merged winners probed at 8 widths); markers retained

@@ -39,7 +39,7 @@ export default function DashboardHero({ name, open }) {
   const navigate = useNavigate();
   return (
     <>
-      <section className="dashboard-hero p-[28px_32px] bg-white border border-line rounded-[16px] shadow-xs mb-[20px]" aria-label="Workspace overview">
+      <section className="dashboard-hero p-[36px] bg-white border border-line rounded-[24px] shadow-sm mb-[24px]" aria-label="Workspace overview">
         <DepthMark className="dashboard-depth-mark" />
         <div className="hero-eyebrow flex justify-between items-center gap-[12px] mb-[24px]">
           <span className="workspace-label inline-flex items-center gap-[8px] text-[11px] text-[#486143] font-semibold tracking-[1.2px]">
@@ -64,18 +64,18 @@ export default function DashboardHero({ name, open }) {
             </p>
           </div>
           <div className="inline-flex items-center gap-[10px] home-create-actions">
-            <Button  variant="secondary" onClick={() => open("requirement")}>
+            <Button variant="secondary" onClick={() => open("requirement")} className="text-sm">
               <Users size={16} />
               Post a Project Requirement
             </Button>
-            <Button  onClick={() => open("post")}>
+            <Button variant="ghost" onClick={() => open("post")} className="text-sm text-muted-foreground hover:text-ink">
               <Plus size={16} />
               Create Post
             </Button>
           </div>
         </div>
         <form
-          className="dashboard-search flex items-center gap-[12px] h-[51px] p-[6px_8px_6px_16px] m-0 bg-white border border-line rounded-[8px] text-[#718463] shadow-xs"
+          className="dashboard-search flex items-center gap-[12px] h-[52px] p-[6px_10px_6px_16px] m-0 bg-white border border-line rounded-[16px] text-[#718463] shadow-sm"
           onSubmit={(event) => {
             event.preventDefault();
             const search = new FormData(event.currentTarget)
@@ -103,10 +103,10 @@ export default function DashboardHero({ name, open }) {
           </button>
         </form>
       </section>
-      <nav className="workspace-shortcuts grid grid-cols-[repeat(3,minmax(0,1fr))] border border-line rounded-[12px] bg-white shadow-xs mb-[32px]" aria-label="Workspace shortcuts">
+      <nav className="workspace-shortcuts grid grid-cols-[repeat(3,minmax(0,1fr))] border border-line rounded-[24px] bg-white shadow-xs mb-[28px]" aria-label="Workspace shortcuts">
         {shortcuts.map(({ to, icon: Icon, title, subtitle }) => (
           <Link to={to} key={to}>
-            <span className="shortcut-icon flex-[0_0_39px] h-[39px] w-[39px] grid place-items-center bg-[#eef3e5] text-[#58743e] rounded-[8px]">
+            <span className="shortcut-icon flex-[0_0_42px] h-[42px] w-[42px] grid place-items-center bg-[var(--green-light)] text-[var(--green)] rounded-[12px]">
               <Icon size={21} />
             </span>
             <span>

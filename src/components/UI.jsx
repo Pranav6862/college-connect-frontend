@@ -172,7 +172,7 @@ export function ProjectCard({ project: p }) {
       : 0;
   let Icon = icons[p.icon] || BookOpen;
   return (
-    <article className="project-card flex flex-col min-w-0 bg-white border border-line rounded-[12px] px-[21px] py-0 overflow-hidden shadow-xs !transition-[border-color,box-shadow] !duration-[150ms] !ease-[ease]">
+    <article className="project-card flex flex-col min-w-0 bg-white border border-line rounded-[16px] px-[20px] py-0 overflow-hidden shadow-xs !transition-[border-color,box-shadow,transform] !duration-[180ms] !ease-[ease]">
       <div className="project-cover flex items-center gap-[10px] min-h-[60px] px-[20px] py-[14px] m-[0_-21px_18px] bg-[#f8faf6] border-b border-line" data-theme={p.icon || "book"}>
         <span className={`project-icon ${p.color} inline-flex h-[35px] w-[35px] flex-none basis-[35px] items-center justify-center rounded-[8px]`}>
           <Icon size={24} />
@@ -278,7 +278,7 @@ export function Heading({ title, description, children }) {
     <div className="page-heading mb-[28px] flex items-center justify-between gap-[20px] border-b border-line pb-[24px]">
       <div>
         <h1>{title}</h1>
-        {description && <p className="text-[15px] text-muted-foreground mt-[6px] leading-6">{description}</p>}
+        {description && <p className="text-[16px] text-muted-foreground mt-[8px] leading-7">{description}</p>}
       </div>
       <div className="inline-flex items-center gap-[10px]">{children}</div>
     </div>

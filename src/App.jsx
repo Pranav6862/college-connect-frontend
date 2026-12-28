@@ -351,7 +351,7 @@ export default function App() {
           }
         />
 
-        <div className="app-body ml-[var(--sidebar-width)] w-[calc(100%-var(--sidebar-width))] min-w-0 [@media(max-width:700px)]:ml-0 [@media(max-width:700px)]:w-full [@media(max-width:700px)]:pb-[85px]" inert={drawerOpen ? true : undefined}>
+        <div className="app-body ml-[var(--sidebar-width)] w-[calc(100%-var(--sidebar-width))] min-w-0 [@media(max-width:700px)]:ml-0 [@media(max-width:700px)]:w-full [@media(max-width:700px)]:pb-[92px]" inert={drawerOpen ? true : undefined}>
           <WorkspaceTopbar
             role={role}
             data={data}
