@@ -697,3 +697,17 @@ fix before committing.
   by probes 82-83 (toggle both ways, badge persists collapsed,
   computed html bg rgb(247,246,241), chevron rotate) + screenshots
   at 1440/390; lint+build pass.
+
+- MyProfile column flow + Remove-update wrap (PR #20): the separate
+  bottom row (Review updates + Activity & Learning) is removed;
+  ProfileSuggestions now sits at the bottom of the left identity
+  column and ActivityProfile at the bottom of the right activity
+  column, with items-start on the detail grid. This eliminates the
+  ~150px dead band that appeared under the shorter column inside
+  the stretched grid row (now a uniform 20px column gap between
+  stacked panels). Reviewed-update "Remove update" button gains
+  shrink-0 + whitespace-nowrap (was wrapping to two lines, 46px
+  tall; now single-line 23px) and its text div min-w-0. Verified by
+  probe85 (gap measurements, single-line button, remove flow,
+  panel/column alignment, mobile stacking order) + screenshots;
+  lint+build pass.

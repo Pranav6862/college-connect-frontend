@@ -136,7 +136,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
           <h3>Reviewed activity updates</h3>
           {accepted.map((s) => (
             <div className="list-row flex items-start justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={s.id}>
-              <div>
+              <div className="min-w-0">
                 <strong>{s.skill}</strong>
                 <p>
                   {s.destination === "learning"
@@ -148,7 +148,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
                 </p>
               </div>
               <button
-                 className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
+                 className="text-link inline-flex shrink-0 items-center gap-[8px] whitespace-nowrap p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
                 onClick={() => save(s, "Dismissed")}
               >
                 Remove update
