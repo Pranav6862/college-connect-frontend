@@ -666,3 +666,22 @@ fix before committing.
   label matches the skills "(comma separated)" hint. Verified by
   probes 74-75 (datalists rendered, custom course saves, exchange
   select create/edit preserves value, invite datalist); lint+build pass.
+
+- Forms.jsx split + workshop time (PR #18): the ~730-line Forms.jsx is
+  now an orchestrator (modal state, titles, submit(), delete
+  confirmation) with each form body in its own presentational file
+  under src/components/forms/ (PostForm 135 lines incl. its category
+  lists, RequirementForm, ApplyForm, InviteForm, ExchangeForm,
+  ConnectForm, ActivityForm, ReportForm, WorkshopForm, plus
+  helpers.jsx exporting makeFieldHelpers). Bodies were moved
+  mechanically/verbatim — verified submit() (264 lines) and the
+  delete branch are byte-identical to HEAD before/after. Workshop
+  form gains a Time input (type=time) stored via the existing
+  FormData spread and shown on the card as "date · time" only when
+  set (attendance logic still compares date only). Verified by
+  probes 76-81 exercising every modal flow (post create+delete,
+  requirement publish with role fieldsets, apply, invite, exchange,
+  connect, activity, workshop+time; report has no local-mode UI
+  entry — remote-only button — so it is covered by lint/build +
+  verbatim-move diff); lint+build pass. Legacy CSS conversion
+  deliberately NOT included (kept deferred; not-breaking priority).

@@ -1,42 +1,19 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import TopicSuggestions from "./TopicSuggestions";
 import * as api from "../services/api";
 import { splitSkills } from "../services/profileSignals";
-import { Modal, ErrorText, FormHint } from "./UI";
+import { Modal, ErrorText } from "./UI";
 import { Button } from "./ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { WEEKLY_AVAILABILITY_RANGES } from "../utils/availability";
-import {
-  PROJECT_CATEGORIES,
-  EXCHANGE_AVAILABILITY_OPTIONS,
-  ROLE_SUGGESTIONS,
-} from "../utils/options";
-const categories = [
-  "Project showcase",
-  "Personal experiment",
-  "Hackathon / competition",
-  "Achievement / certification",
-  "Workshop",
-  "Learning update",
-  "Academic / technical activity",
-  "Skill Exchange",
-];
-
-// Progressive disclosure for the post form: link/status/media only
-// apply to project-style posts; a learning update stays short.
-const SHOW_URL_CATEGORIES = [
-  "Project showcase",
-  "Personal experiment",
-  "Hackathon / competition",
-  "Achievement / certification",
-];
-const SHOW_STATUS_CATEGORIES = [
-  "Project showcase",
-  "Personal experiment",
-  "Hackathon / competition",
-];
+import { makeFieldHelpers } from "./forms/helpers";
+import ReportForm from "./forms/ReportForm";
+import PostForm from "./forms/PostForm";
+import RequirementForm from "./forms/RequirementForm";
+import ApplyForm from "./forms/ApplyForm";
+import InviteForm from "./forms/InviteForm";
+import ExchangeForm from "./forms/ExchangeForm";
+import ConnectForm from "./forms/ConnectForm";
+import ActivityForm from "./forms/ActivityForm";
+import WorkshopForm from "./forms/WorkshopForm";
 // "Activity intent" used to be a separate select overlapping the type
 // choices; it is now derived from the type (field kept for existing data).
 const derivedIntent = (cat) =>
@@ -47,6 +24,14 @@ const derivedIntent = (cat) =>
       : cat === "Skill Exchange"
         ? "want-to-learn"
         : "activity";
+/**
+ * Modal orchestrator: owns modal state, titles, the submit handler
+ * (one branch per form type), and the delete confirmation. Each
+ * form's fields live in ./forms/<Type>Form.jsx (presentational;
+ * input names are the contract with submit() below). To study one
+ * form, open its file in ./forms/; to study submission, read the
+ * matching branch of submit().
+ */
 export default function Forms({ modal, close, data, update, notify, role }) {
   const { type, item } = modal;
   const navigate = useNavigate();
@@ -58,23 +43,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
     notify(msg);
     close();
   };
-  const field = (name, label, opts = {}) => (
-    <label>
-      {label}
-      <Input name={name} defaultValue={item?.[name] || ""} {...opts} />
-    </label>
-  );
-  const text = (name, label, required = true) => (
-    <label>
-      {label}
-      <Textarea
-        aria-label={label}
-        name={name}
-        required={required}
-        defaultValue={item?.[name] || ""}
-      />
-    </label>
-  );
+  const { field, text } = makeFieldHelpers(item);
   async function submit(e) {
     e.preventDefault();
     if (saving) return;
@@ -391,334 +360,31 @@ export default function Forms({ modal, close, data, update, notify, role }) {
       ) : (
         <form onSubmit={submit}>
           {type === "report" && (
-            <>
-              <h3>{item.title}</h3>
-              {text("reason", "Reason")}
-            </>
+            <ReportForm item={item} text={text} />
           )}
           {type === "post" && (
-            <>
-              <p className="text-sm bg-[#f1f5eb] p-[12px] px-[15px] rounded-[6px] text-[#5d7350] mb-5">
-                Share personal work or learning. This post will appear in
-                Student Posts and your Activity & Learning profile.
-              </p>
-              {field("title", "Title", { required: true, maxLength: 120 })}
-              <label>
-                Type of post
-                <select
-                  name="category"
-                  aria-label="Type of post"
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                >
-                  {categories.map((x) => (
-                    <option key={x}>{x}</option>
-                  ))}
-                </select>
-              </label>
-              {text("description", "Description")}
-              {data.remote && (
-                <label>
-                  Visibility
-                  <select
-                    name="visibility"
-                    aria-label="Visibility"
-                    defaultValue={item?.visibility || "campus"}
-                  >
-                    <option value="campus">Campus</option>
-                    <option value="private">Only me</option>
-                  </select>
-                </label>
-              )}
-              {field("skills", "Skills & technologies (comma separated)", {
-                required: true,
-                placeholder: "e.g. React, Python, CSS",
-              })}
-              <label className="checkbox-label !flex-row items-start !font-normal leading-[1.6]">
-                <input
-                  className="!w-[16px] h-[16px] flex-shrink-0 mt-[2px] [accent-color:var(--green)]"
-                  name="recommendationUse"
-                  type="checkbox"
-                  defaultChecked={item?.recommendationUse !== false}
-                />
-                Use my skills from this post for teammate and project suggestions
-              </label>
-              {data.remote && <TopicSuggestions source="description" />}
-              {SHOW_URL_CATEGORIES.includes(category) &&
-                field("url", "GitHub repository or live demo URL", {
-                  type: "url",
-                })}
-              <div className="form-grid grid grid-cols-2 gap-4 [@media(max-width:700px)]:grid-cols-[minmax(0,1fr)] [@media(max-width:700px)]:gap-[0px]">
-                {field("date", "Date", {
-                  type: "date",
-                  required: true,
-                  defaultValue:
-                    item?.date || new Date().toISOString().slice(0, 10),
-                })}
-                {SHOW_STATUS_CATEGORIES.includes(category) && (
-                  <label>
-                    Status
-                    <select
-                      name="status"
-                      defaultValue={item?.status || "In progress"}
-                    >
-                      <option>In progress</option>
-                      <option>Completed</option>
-                    </select>
-                  </label>
-                )}
-              </div>
-              {SHOW_URL_CATEGORIES.includes(category) && (
-                <>
-                  <label>
-                    Supporting media & files
-                    <Input
-                      name="media"
-                      type="file"
-                      multiple
-                      accept="image/png,image/jpeg,image/webp,video/mp4,.pdf,.txt"
-                    />
-                  </label>
-                  {data.remote && (
-                    <FormHint>
-                      PDF, PNG, JPEG, WebP, MP4 or UTF-8 text. Up to 10 MB per file; access follows post visibility.
-                    </FormHint>
-                  )}
-                </>
-              )}
-            </>
+            <PostForm item={item} field={field} text={text} data={data} category={category} setCategory={setCategory} />
           )}
           {type === "requirement" && (
-            <>
-              {field("title", "Project title", { required: true })}
-              <label>
-                Category
-                <select
-                  name="category"
-                  aria-label="Category"
-                  defaultValue={item?.category}
-                >
-                  {PROJECT_CATEGORIES.map((x) => (
-                    <option key={x}>{x}</option>
-                  ))}
-                </select>
-              </label>
-              {text("summary", "Project objective")}
-              {field("skills", "Required skills (comma separated)", {
-                required: true,
-                placeholder: "e.g. React, Python, Firebase",
-              })}
-              {data.remote && <TopicSuggestions source="summary" />}
-              {field("roles", "Open roles (comma separated)", {
-                required: true,
-                onChange: (e) => setRoleNames(splitSkills(e.target.value)),
-              })}
-              {roleNames.map((name, index) => (
-                <fieldset className="member-contribution border border-line rounded-[8px] p-[17px] my-[18px]" key={index}>
-                  <legend>{name}</legend>
-                  <label>
-                    Required skills for {name}
-                    <Input
-                      name={`required-${index}`}
-                      defaultValue={
-                        item?.roleRequirements?.[name]?.required?.join(", ") ||
-                        ""
-                      }
-                      placeholder="Comma separated"
-                    />
-                  </label>
-                  <label>
-                    Desirable skills for {name}
-                    <Input
-                      name={`desired-${index}`}
-                      defaultValue={
-                        item?.roleRequirements?.[name]?.desired?.join(", ") ||
-                        ""
-                      }
-                      placeholder="Comma separated"
-                    />
-                  </label>
-                  <label>
-                    Vacancy limit for {name}
-                    <Input
-                      name={`vacancies-${index}`}
-                      type="number"
-                      min="1"
-                      max="20"
-                      defaultValue={
-                        item?.roleRequirements?.[name]?.vacancies || 1
-                      }
-                      required
-                    />
-                  </label>
-                </fieldset>
-              ))}
-              <div className="form-grid grid grid-cols-2 gap-4 [@media(max-width:700px)]:grid-cols-[minmax(0,1fr)] [@media(max-width:700px)]:gap-[0px]">
-                {field("size", "Total team size", {
-                  type: "number",
-                  min: 2,
-                  max: 20,
-                  required: true,
-                })}
-                <label>
-                  Weekly availability
-                  <select
-                    name="availability"
-                    defaultValue={item?.availability || "4–6 hours / week"}
-                    required
-                  >
-                    {item?.availability &&
-                      !WEEKLY_AVAILABILITY_RANGES.includes(item.availability) && (
-                        <option>{item.availability}</option>
-                      )}
-                    {WEEKLY_AVAILABILITY_RANGES.map((a) => (
-                      <option key={a}>{a}</option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-              <label>
-                Experience expectations
-                <select name="level" defaultValue={item?.level}>
-                  <option>Beginners welcome</option>
-                  <option>All levels welcome</option>
-                  <option>Some project experience</option>
-                </select>
-              </label>
-            </>
+            <RequirementForm item={item} field={field} text={text} data={data} roleNames={roleNames} setRoleNames={setRoleNames} />
           )}
           {type === "apply" && (
-            <>
-              <h3>{item.title}</h3>
-              <label>
-                Role
-                <select name="role">
-                  {item.roles.map((r) => (
-                    <option key={r}>{r}</option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Why are you interested?
-                <Textarea name="note" required maxLength={1000} />
-              </label>
-              <FormHint>
-                Your profile is included. No resume required.
-              </FormHint>
-            </>
+            <ApplyForm item={item} text={text} />
           )}
           {type === "invite" && (
-            <>
-              <label>
-                Project
-                <select
-                  name="team"
-                  aria-label="Project"
-                  required
-                  defaultValue={item.project?.id || ""}
-                >
-                  <option value="">Choose a current team or project</option>
-                  {(data.remote
-                    ? data.requirements.filter((p) => p.status === "Recruiting")
-                    : [
-                        ...data.teams.filter((t) => t.status !== "Completed"),
-                        ...data.requirements.filter(
-                          (p) => p.status === "Recruiting",
-                        ),
-                      ]
-                  ).map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.title}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Proposed role
-                <Input
-                  name="role"
-                  required
-                  defaultValue={item.role}
-                  list="role-suggestions"
-                />
-                <datalist id="role-suggestions">
-                  {ROLE_SUGGESTIONS.map((r) => (
-                    <option key={r} value={r} />
-                  ))}
-                </datalist>
-              </label>
-              <label>
-                Message
-                <Textarea name="message" required />
-              </label>
-              {data.remote && (
-                <FormHint>
-                  The recipient can accept or decline in their account.
-                </FormHint>
-              )}
-            </>
+            <InviteForm item={item} data={data} />
           )}
           {type === "exchange" && (
-            <>
-              <label>
-                Type
-                <select name="type" defaultValue={item?.type || "Offering"}>
-                  <option value="Offering">Offering help</option>
-                  <option value="Requesting">Looking for help</option>
-                </select>
-              </label>
-              {field("skill", "Skill", { required: true })}
-              {text("description", "What would you like to work on?")}
-              <label>
-                Availability
-                <select
-                  name="availability"
-                  defaultValue={item?.availability || "Weekday evenings"}
-                  required
-                >
-                  {item?.availability &&
-                    !EXCHANGE_AVAILABILITY_OPTIONS.includes(
-                      item.availability,
-                    ) && <option>{item.availability}</option>}
-                  {EXCHANGE_AVAILABILITY_OPTIONS.map((a) => (
-                    <option key={a}>{a}</option>
-                  ))}
-                </select>
-              </label>
-            </>
+            <ExchangeForm item={item} field={field} text={text} />
           )}
           {type === "connect" && (
-            <>
-              <h3>{item.skill}</h3>
-              <label>
-                Message
-                <Textarea
-                  name="message"
-                  required
-                  placeholder="What would you like to work on together?"
-                />
-              </label>
-              {data.remote && (
-                <FormHint>
-                  Sent to the exchange owner’s account.
-                </FormHint>
-              )}
-            </>
+            <ConnectForm item={item} data={data} />
           )}
           {type === "activity" && (
-            <label>
-              Team update
-              <Textarea name="update" required />
-            </label>
+            <ActivityForm />
           )}
           {type === "workshop" && (
-            <>
-              {field("title", "Workshop title", { required: true })}
-              {field("date", "Date", { required: true, type: "date" })}
-              {field("skills", "Skills covered", { required: true })}
-              {field("location", "Location or meeting URL")}
-              {text("description", "Workshop details", false)}
-            </>
+            <WorkshopForm field={field} text={text} />
           )}
           {error && (
             <ErrorText>
