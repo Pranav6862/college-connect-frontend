@@ -1151,7 +1151,10 @@ td select {
   font-size: var(--fs-10);
   color: #728064;
 }
-.dashboard-search:focus-within,
+.dashboard-search:focus-within {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
 @media (max-width: 700px) {
   /* Phase 3P: dead declarations deleted — workspace.css bases (later
      sheet) always overrode these; utilities in UI.jsx now replicate the
