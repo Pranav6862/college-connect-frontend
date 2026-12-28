@@ -437,3 +437,13 @@ fix before committing.
   mobile.css survived the auto-merge in main.jsx. Verified: build+lint,
   probe44/45 (grids, app-body, divider, body lh), screenshots home/
   welcome/skill-gaps/account-mobile.
+- **Dashboard de-crowding pass (spacing-led):** Removed the hero's decorative
+  DepthMark + floating date row and the shortcuts triplet (duplicated sidebar/
+  bottom-nav destinations; Skill Exchange remains reachable via Discover tabs),
+  cutting ~120px before content. Vertical rhythm widened: dashboard sections
+  space-y 32→40px, right rail 24→32px, section-heading margin 16→20px at 16
+  sites, Heading component 28/24→34/28px, hero 28/24→36/28px, page footer
+  mt 27→36px. Card padding up: workspace/attention/workshop cards 20→24px,
+  teammate strip 18→22px, ProjectCard 20→24px (cover bleed adjusted -21→-25px
+  to match), project grid gap 16→20px. Verified: build+lint, before/after
+  screenshots (home d/m, projects, teams) — calmer hierarchy, no overflow.

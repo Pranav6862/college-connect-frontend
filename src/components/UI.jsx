@@ -177,8 +177,8 @@ export function ProjectCard({ project: p }) {
       : 0;
   let Icon = icons[p.icon] || BookOpen;
   return (
-    <article className="project-card flex flex-col min-w-0 bg-white border border-line rounded-[16px] px-[20px] py-0 overflow-hidden shadow-xs !transition-[border-color,box-shadow,transform] !duration-[180ms] !ease-[ease]">
-      <div className="project-cover flex items-center gap-[10px] min-h-[60px] px-[20px] py-[14px] m-[0_-21px_18px] bg-surface-soft border-b border-line" data-theme={p.icon || "book"}>
+    <article className="project-card flex flex-col min-w-0 bg-white border border-line rounded-[16px] px-[24px] py-0 overflow-hidden shadow-xs !transition-[border-color,box-shadow,transform] !duration-[180ms] !ease-[ease]">
+      <div className="project-cover flex items-center gap-[10px] min-h-[60px] px-[24px] py-[14px] m-[0_-25px_18px] bg-surface-soft border-b border-line" data-theme={p.icon || "book"}>
         <span className={`project-icon ${p.color} inline-flex h-[35px] w-[35px] flex-none basis-[35px] items-center justify-center rounded-[8px]`}>
           <Icon size={24} />
         </span>
@@ -279,7 +279,7 @@ export function Empty({ title, children, level = 3 }) {
  */
 export function Heading({ title, description, children }) {
   return (
-    <div className="page-heading mb-[28px] flex items-center justify-between gap-[20px] border-b border-line pb-[24px]">
+    <div className="page-heading mb-[34px] flex items-center justify-between gap-[20px] border-b border-line pb-[28px]">
       <div>
         <h1>{title}</h1>
         {description && <p className="text-[16px] text-muted-foreground mt-[8px] leading-7">{description}</p>}

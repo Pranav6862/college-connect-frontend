@@ -23,7 +23,7 @@ function DemoRecommendedMembers({ project, data, open }) {
   const owned = data.requirements.some((p) => p.id === project.id);
   return (
     <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] recommended-members [scroll-margin-top:24px]" id="recommended-members">
-      <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
+      <div className="section-heading flex items-center justify-between gap-[12px] mb-[20px]">
         <h2>
           <Users size={19} />
           Recommended Members
