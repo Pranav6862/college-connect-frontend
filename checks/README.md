@@ -759,3 +759,18 @@ fix before committing.
   intact) + screenshot; lint+build pass. Note: .card-title svg
   CSS in styles/workspace now inert — left in place per the
   deferred-CSS policy (deleting CSS is the risky part).
+
+- ExploreProjects filter bar cleanup (PR #24): "More filters"
+  button and skill input matched to the selects' 46px height
+  (were 39px/47px, tops visibly offset in the row); "Reset
+  filters" only renders when a filter/search/sort is actually
+  active (was always shown); results-line sort gains a visible
+  "Sort" label. Category needs no new work: the requirement form
+  already stores a category per project (shared PROJECT_CATEGORIES
+  dropdown), cards display it in their header, and this filter's
+  options are derived from the categories present in posted
+  projects — verified by probe93 (heights, reset visibility
+  lifecycle, filter+reset round-trip, derived options, mobile
+  no-overflow) + screenshots; lint+build pass. Note: the open
+  native <select> popup overlapping the panel (user screenshot 2)
+  is OS-drawn and cannot be styled — standard browser behavior.

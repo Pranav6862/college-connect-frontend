@@ -22,6 +22,13 @@ export default function ExploreProjects({ data, open }) {
   const [showMore, setShowMore] = useState(
     () => Boolean(skill || size !== "Any team size"),
   );
+  const hasActiveFilters =
+    q.trim() !== "" ||
+    category !== "All categories" ||
+    status !== "All statuses" ||
+    skill.trim() !== "" ||
+    size !== "Any team size" ||
+    sort !== (data.remote ? "Newest" : "Default order");
   let all = allProjects(data);
   const result = discoverProjects(all, {
     q,
@@ -77,7 +84,7 @@ export default function ExploreProjects({ data, open }) {
           </select>
           <button
             type="button"
-            className="inline-flex items-center gap-[6px] px-[12px] py-[8px] rounded-[8px] border border-line bg-surface-soft text-ink text-[13px] font-medium hover:bg-brand-soft"
+            className="inline-flex min-h-[46px] items-center gap-[6px] px-[12px] py-[8px] rounded-[8px] border border-line bg-surface-soft text-ink text-[13px] font-medium hover:bg-brand-soft"
             aria-expanded={showMore}
             onClick={() => setShowMore((v) => !v)}
           >
@@ -87,6 +94,7 @@ export default function ExploreProjects({ data, open }) {
           {showMore && (
             <>
               <Input
+                className="h-[46px]"
                 aria-label="Filter skills"
                 placeholder="Skill, e.g. React"
                 value={skill}
@@ -105,14 +113,16 @@ export default function ExploreProjects({ data, open }) {
               </select>
             </>
           )}
-          <button
-             className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
-            onClick={() => {
-              setParams({});
-            }}
-          >
-            Reset filters
-          </button>
+          {hasActiveFilters && (
+            <button
+               className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
+              onClick={() => {
+                setParams({});
+              }}
+            >
+              Reset filters
+            </button>
+          )}
         </div>
       </div>
       <div className="results-line flex items-center justify-between mt-[20px] mb-[18px] text-[14px] text-[#5d7053] max-[700px]:gap-[10px]">
@@ -121,19 +131,22 @@ export default function ExploreProjects({ data, open }) {
           {result.length === 1 ? "project" : "projects"}
           {result.length !== all.length ? ` of ${all.length}` : ""}
         </span>
-        <select
-          aria-label="Sort projects"
-          value={sort}
-          onChange={(e) => setSort(e.target.value)}
-        >
-          {[
-            data.remote ? "Newest" : "Default order",
-            "Title A–Z",
-            "Most open seats",
-          ].map((x) => (
-            <option key={x}>{x}</option>
-          ))}
-        </select>
+        <span className="inline-flex items-center gap-[8px]">
+          <span className="text-muted-foreground">Sort</span>
+          <select
+            aria-label="Sort projects"
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+          >
+            {[
+              data.remote ? "Newest" : "Default order",
+              "Title A–Z",
+              "Most open seats",
+            ].map((x) => (
+              <option key={x}>{x}</option>
+            ))}
+          </select>
+        </span>
       </div>
       {result.length ? (
         <div className="explore-grid grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[16px] items-stretch">
