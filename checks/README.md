@@ -560,3 +560,14 @@ fix before committing.
   shown. Verified by probe56 (10 assertions: learning short form w/
   prefilled date, showcase reveals fields, publishing both kinds, media
   guard, hackathon status) + screenshots d/m; build+lint pass.
+- **Plain wording for Student Posts profile card + invitation note fully
+  removed:** "Your evolving profile / Published work and learning updates
+  appear on your profile automatically / Activity topics / View Activity
+  & Learning / Post topics stay separate from your self-declared skills"
+  rewritten as "Your activity / Posts you publish appear on your profile
+  too. / Posts / Skills in posts / View your profile / Skills in posts
+  are kept separate from the skills listed on your profile." (feature,
+  counts and link unchanged). Invitation browser-only disclaimer removed
+  entirely per latest instruction (invite hint now remote-only like the
+  other forms; no "browser/delivered/prototype" UI text remains).
+  Verified by probe57 DOM text checks + grep; build+lint pass.

@@ -166,17 +166,14 @@ export default function StudentPosts({ data, open }) {
             <span className="inline-flex p-[10px] text-brand bg-brand-soft rounded-lg">
               <FileText size={21} />
             </span>
-            <h2>Your evolving profile</h2>
-            <p>
-              Published work and learning updates appear on your profile
-              automatically.
-            </p>
+            <h2>Your activity</h2>
+            <p>Posts you publish appear on your profile too.</p>
             <div className="flex justify-between text-[14px] py-3 border-b border-line text-[#66755c]">
-              <span>Published posts</span>
+              <span>Posts</span>
               <strong>{data.posts.length}</strong>
             </div>
             <div className="flex justify-between text-[14px] py-3 border-b border-line text-[#66755c]">
-              <span>Activity topics</span>
+              <span>Skills in posts</span>
               <strong>
                 {
                   new Set(
@@ -191,10 +188,10 @@ export default function StudentPosts({ data, open }) {
               </strong>
             </div>
             <Button asChild variant="secondary" className="w-full"><Link to="/profile">
-              View Activity & Learning <ArrowUpRight size={15} />
+              View your profile <ArrowUpRight size={15} />
             </Link></Button>
             <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[13px_0_0]">
-              Post topics stay separate from your self-declared skills.
+              Skills in posts are kept separate from the skills listed on your profile.
             </p>
           </section>
           <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
