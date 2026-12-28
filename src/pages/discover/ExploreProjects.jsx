@@ -42,17 +42,17 @@ export default function ExploreProjects({ data, open }) {
           Post a Project Requirement
         </Button>
       </Heading>
-      <div className="filter-panel rounded-[12px] border border-line bg-white p-[20px] mb-[20px] max-[700px]:p-[15px]">
-        <div className="search-field flex items-center gap-[10px] rounded-[6px] border border-line pl-[13px] text-[#6c7868]">
+      <div className="rounded-[16px] border border-line bg-white p-[20px] mb-[24px]">
+        <div className="flex items-center gap-[10px] rounded-[8px] border border-line pl-[14px] text-[#6c7868] focus-within:outline-2 focus-within:outline-solid focus-within:outline-[var(--ring)] focus-within:outline-offset-2">
           <Search size={18} />
           <Input
-            aria-label="Search projects"
+            aria-label="Search projects" className="flex-1 border-0 bg-transparent text-[15px]"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search by title, topic, or skill"
           />
         </div>
-        <div className="filter-row flex flex-wrap items-center gap-[10px] max-[700px]:gap-[8px]">
+        <div className="filter-row flex flex-wrap items-center gap-[10px] max-[700px]:gap-[8px] mt-[16px]">
           <select
             aria-label="Category"
             value={category}

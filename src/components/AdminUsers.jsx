@@ -45,11 +45,11 @@ export default function AdminUsers({ data, update, notify }) {
   }
   return (
     <>
-      <div className="filter-panel rounded-[12px] border border-line bg-white p-[20px] mb-[20px] max-[700px]:p-[15px]">
-        <div className="search-field flex items-center gap-[10px] rounded-[6px] border border-line pl-[13px] text-[#6c7868]">
+      <div className="rounded-[16px] border border-line bg-white p-[20px] mb-[24px]">
+        <div className="flex items-center gap-[10px] rounded-[8px] border border-line pl-[14px] text-[#6c7868] focus-within:outline-2 focus-within:outline-solid focus-within:outline-[var(--ring)] focus-within:outline-offset-2">
           <Search size={18} />
           <Input
-            aria-label="Search users"
+            aria-label="Search users" className="flex-1 border-0 bg-transparent text-[15px]"
             placeholder="Search by name or email"
             value={query}
             onChange={(event) => setQuery(event.target.value)}

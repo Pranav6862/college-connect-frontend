@@ -43,7 +43,7 @@ export default function SkillExchange({ data, open, update, notify }) {
         <ConnectionRequests data={data} update={update} notify={notify} />
       ) : (
         <>
-          <div className="filter-panel rounded-[12px] border border-line bg-white p-[20px] mb-[20px] max-[700px]:p-[15px] filter-row flex flex-wrap items-center gap-[10px] max-[700px]:gap-[8px]">
+          <div className="rounded-[16px] border border-line bg-white p-[20px] mb-[24px] filter-row flex flex-wrap items-center gap-[10px] max-[700px]:gap-[8px]">
             <Input
               aria-label="Search skills"
               placeholder="Search a skill"
