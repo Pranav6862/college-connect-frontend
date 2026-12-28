@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import DashboardHero from "../components/DashboardHero";
 import LiveRecommendations from "../components/LiveRecommendations";
 import { Link } from "react-router-dom";
@@ -9,6 +9,7 @@ import {
   Users,
   CalendarDays,
   ChevronRight,
+  ChevronDown,
   CircleCheck as CheckCircleIcon,
 } from "lucide-react";
 import { allProjects, allPeople } from "../services/workspaceCatalog";
@@ -26,6 +27,10 @@ export default function Dashboard({ data, open }) {
   const pendingApplications = data.applications.filter(
     (i) => i.status === "Under review",
   ).length;
+  // "Needs your attention" panel is collapsible (chevron in its
+  // header) so the dashboard can be kept clean; the count badge
+  // stays visible while collapsed. Expanded by default.
+  const [attentionOpen, setAttentionOpen] = useState(true);
   return (
     <>
       <DashboardHero name={data.profile.name} open={open} />
@@ -135,13 +140,34 @@ export default function Dashboard({ data, open }) {
         <aside className="right-column space-y-[32px]">
           <section className="attention-panel border border-line bg-white rounded-[12px] overflow-hidden">
             <div className="section-heading flex items-center justify-between gap-[12px] mb-[20px]">
-              <h2>Needs your attention</h2>
-              <CountBadge tone="warn">
-                {data.invitations.filter((x) => x.status === "Pending").length +
-                  data.applications.filter((x) => x.status === "Under review")
-                    .length}
-              </CountBadge>
+              <div className="flex items-center gap-[10px]">
+                <h2>Needs your attention</h2>
+                <CountBadge tone="warn">
+                  {data.invitations.filter((x) => x.status === "Pending").length +
+                    data.applications.filter((x) => x.status === "Under review")
+                      .length}
+                </CountBadge>
+              </div>
+              <button
+                type="button"
+                className="inline-flex items-center justify-center rounded-[6px] p-[4px] text-muted-foreground transition-colors hover:bg-surface-soft hover:text-ink"
+                aria-expanded={attentionOpen}
+                aria-controls="attention-panel-body"
+                aria-label={
+                  attentionOpen
+                    ? "Collapse Needs your attention"
+                    : "Expand Needs your attention"
+                }
+                onClick={() => setAttentionOpen((v) => !v)}
+              >
+                <ChevronDown
+                  size={18}
+                  className={`transition-transform duration-200 ${attentionOpen ? "rotate-180" : ""}`}
+                />
+              </button>
             </div>
+            {attentionOpen && (
+              <div id="attention-panel-body">
             {data.invitations
               .filter((x) => x.status === "Pending")
               .slice(0, 1)
@@ -188,6 +214,8 @@ export default function Dashboard({ data, open }) {
                 </div>
               </div>
             ) : null}
+              </div>
+            )}
           </section>
           <section className="workshop-panel grid grid-cols-[auto_minmax(0,1fr)] gap-x-[14px] items-start bg-white p-[24px] rounded-[12px] border border-line">
             <div className="section-heading col-span-full flex items-center justify-between gap-[12px] mb-[20px]">
