@@ -497,3 +497,21 @@ fix before committing.
   screenshots; build+lint pass. Deliberately kept: the Recommended Members
   "not a live AI recommendation" sample-matching label (explicit earlier
   requirement) and code comments (not user-facing).
+- **Find Teammates project-specific recommendations:** If the user has
+  project requirements, a "Recommendations for" selector appears at the top
+  of the filter panel (All students + each requirement; URL param
+  ?project=). Selecting a project re-ranks the directory: matched students
+  first (rank order from `getMemberSuggestions(project, data, people)`),
+  with a "Recommended" pill and their top reason line on the card; invite
+  prefills that project + suggested role. Search/role/availability filters
+  still apply to the whole list; "All students" restores the plain
+  directory. With no requirements, behavior is unchanged plus a small
+  message ("Post a project requirement to get project-specific teammate
+  recommendations.", opening phrase links to the requirement form).
+  Matcher generalized: optional people pool (fixtures + evidence posts
+  stay demo-only; string-skills tolerant) so remote catalogs rank too.
+  Per point 4, the two invitation browser-only disclaimers were restored
+  (invite form hint + Recruitment footnote) — other Prototype notes stay
+  removed. Verified by probe49 (14 assertions: both states, selector
+  ranking Rohan>Dev for an IoT/Python project, All-students restore,
+  disclaimers) + screenshots d/m; matcher unit checks incl. custom pool.
