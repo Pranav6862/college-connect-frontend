@@ -7,17 +7,22 @@
 body {
   -webkit-font-smoothing: antialiased;
 }
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
 h1 {
   font-size: 34px;
   letter-spacing: -0.02em;
   font-weight: 600;
 }
 h2 {
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   font-weight: 600;
 }
 p {
-  color: #617064;
+  color: #6c7868;
 }
 button,
 a,
@@ -64,49 +69,50 @@ button:focus-visible {
    drawer/width media copies. Dead .brand-light/.brand-mark/.campus-icon/
    .nav-count rules deleted (classes unused). */
 .workspace-v2 .campus-switch strong {
-  font-size: var(--fs-12);
-  color: #f0f5e9;
+  font-size: var(--fs-11);
+  color: #e8efe2;
+  font-family: var(--font-display);
 }
 .workspace-v2 .campus-switch div span {
-  color: #bfd0b5;
-  font-size: var(--fs-10);
+  color: #8fa889;
+  font-size: var(--fs-9);
 }
 .workspace-v2 .main-nav a.active {
-  color: #244731;
-  background: #e8efdc;
+  color: #164533;
+  background: #e4efe6;
   border-color: var(--border);
   font-weight: 600;
 }
 .workspace-v2 .main-nav a:hover:not(.active) {
-  color: #f9fbed;
-  background: #2c5340;
+  color: #f0f5e8;
+  background: #1d4331;
 }
 .workspace-v2 .sidebar-create:hover {
   color: #fff;
 }
 .workspace-v2 .prototype-label > span {
-  background: #b1ca88;
+  background: #8fa889;
 }
 .workspace-v2 .role-switch select:disabled {
   opacity: 1;
 }
 .workspace-v2 .sidebar-bottom > .text-link {
-  color: #dae9c7;
-  font-size: var(--fs-11);
-  margin: 0 8px 18px;
+  color: #8fb89a;
+  font-size: var(--fs-10);
+  margin: 0 8px 16px;
 }
 .workspace-v2 .sidebar-profile strong {
-  color: #f1f5e9;
-  font-size: var(--fs-12);
+  color: #f0f5e8;
+  font-size: var(--fs-11);
 }
 .workspace-v2 .sidebar-profile div span {
-  color: #b4c5a8;
-  font-size: var(--fs-9);
+  color: #9fb893;
+  font-size: var(--fs-8);
   line-height: 1.5;
   white-space: normal;
 }
 .workspace-v2 .sidebar-profile > svg {
-  color: #b8cda9;
+  color: #8fa889;
 }
 .workspace-v2 .sidebar-profile .avatar {
   background: #dce8cc;
@@ -114,10 +120,10 @@ button:focus-visible {
   border: none;
 }
 .workspace-v2 .sidebar .icon-button {
-  color: #e8efdb;
+  color: #e8efe2;
 }
 .workspace-v2 .sidebar .icon-button:hover {
-  background: #355b43;
+  background: #1d4331;
 }
 /* The close button is the only icon-button inside the sidebar chrome that must
    disappear above the drawer breakpoint. .icon-button sets display:inline-flex
@@ -180,7 +186,7 @@ main {
   font-weight: 600;
 }
 .section-navigation > a:hover {
-  background: #f4f7ee;
+  background: var(--surface-soft);
   color: var(--green);
 }
 /* A new dashboard composition, not just new card borders. */
@@ -283,7 +289,7 @@ main {
   font-size: var(--fs-17);
 }
 .section-heading > a {
-  color: #3d643b;
+  color: #1f5c42;
   font-size: var(--fs-11);
 }
 .home-workspace {
@@ -349,7 +355,7 @@ main {
 .project-cover[data-theme="brain"],
 .project-cover[data-theme="bus"],
 .project-cover[data-theme="leaf"] {
-  background: #f8faf6;
+  background: var(--surface-soft);
 }
 .project-cover .project-icon {
   width: 35px;
@@ -362,8 +368,8 @@ main {
 .project-cover .status {
   padding: 5px 8px;
   border: 1px solid var(--border);
-  color: #486938;
-  background: #fbfdf5;
+  color: #1f5c42;
+  background: var(--surface-soft);
   border-radius: 6px;
   font-size: var(--fs-11);
   gap: 4px;
@@ -371,7 +377,7 @@ main {
 }
 .status[data-status="Completed"] {
   background: #f0f2ec;
-  color: #5f6c57;
+  color: #5c6b5d;
 }
 .status[data-status="In progress"] {
   color: #7b6532;
@@ -449,14 +455,14 @@ main {
 }
 .attention-item p {
   font-size: var(--fs-12);
-  color: #786f58;
+  color: #6c7868;
   line-height: 1.6;
 }
 .attention-item .secondary {
   font-size: var(--fs-11);
   background: #fffdf7;
   border-color: #ddd3b7;
-  color: #746139;
+  color: #6c7868;
   padding: 10px 12px;
   min-height: 38px;
 }
@@ -470,7 +476,7 @@ main {
   font-size: var(--fs-12);
 }
 .application-note div span {
-  color: #79715b;
+  color: #6c7868;
   font-size: var(--fs-10);
 }
 .attention-clear strong {
@@ -520,7 +526,7 @@ main {
 .dashboard-post-list > a div > span:not(.avatar),
 .dashboard-post-list > a div > small {
   font-size: var(--fs-12);
-  color: #677d5b;
+  color: #5e6e56;
 }
 /* Phase 3R3: people/recommendation bases migrated to utilities (merged
    winners probed at 8 widths); markers retained for descendants, states
@@ -544,11 +550,11 @@ main {
 .person-mini > span.person-link {
   margin-top: 9px;
   font-size: var(--fs-12);
-  color: #466e3b;
+  color: #1f5c42;
 }
 /* Phase 3B: .person-card padding migrated to utilities at the usage site (24px desktop — this rule's former value — and 20px at ≤700px, which the deleted workspace .panel media copy used to supply). Border-top retained here. */
 .person-card {
-  border-top: 4px solid #a4bc8c;
+  border-top: 4px solid #8fa889;
 }
 .person-card > .avatar {
   width: 56px;
@@ -577,7 +583,7 @@ main {
 }
 .profile-header .state {
   background: #f4f8eb;
-  color: #56723e;
+  color: #5c6b5d;
 }
 .portfolio-preview > span {
   font-size: 27px;
@@ -598,7 +604,7 @@ tbody tr:hover {
   background: #f8fbf3;
 }
 td a {
-  color: #3e6138;
+  color: #1f5c42;
   font-weight: 500;
 }
 td a:hover {
@@ -795,7 +801,7 @@ td select {
     align-items: center;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: #fbf8ef;
+    background: var(--surface-soft);
     color: #776332;
     padding: 9px 12px;
     font-size: var(--fs-11);

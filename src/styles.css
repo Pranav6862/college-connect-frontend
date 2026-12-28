@@ -4,18 +4,19 @@
    them, leaving two competing palettes. Both are now merged here so there is
    exactly one source of truth. */
 :root {
-  --bg: #f7f8f4;
+  --bg: #f4f5f2;
   --surface: #fff;
-  --ink: #1f3326;
-  --muted: #5e6e5d;
-  --green: #276549;
-  --green-dark: #1e4f3a;
-  --green-light: #eaf1e8;
-  --border: #d9e3d4;
-  --border-strong: #c4d3ba;
-  --forest: #193e30;
+  --ink: #1a2e22;
+  --muted: #5c6b5d;
+  --green: #1f5c42;
+  --green-dark: #164533;
+  --green-light: #e4efe6;
+  --border: #d8e2d6;
+  --border-strong: #c0d0bc;
+  --forest: #153525;
   --sidebar-width: 260px;
-  --surface-soft: #eef3ea;
+  --surface-soft: #edf1ea;
+  --accent: #9a7b2e;
   /* Focus ring — a soft green ring that reads clearly on any surface. */
   --ring: #5b9a78;
   /* Shadow scale. Three levels so cards, popovers and dropdowns each get
@@ -57,12 +58,13 @@
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 24px;
-  font-family:
-    Inter,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
+  /* Fraunces: a soft, characterful serif for display headings — carries the
+     academic personality of the campus collaboration subject.
+     Sora: a clean geometric sans for UI and body text.
+     Both are deliberate choices, not the default system stack. */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-ui: "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: var(--font-ui);
   color: var(--ink);
   background: var(--bg);
   font-synthesis: none;
@@ -88,20 +90,21 @@
   font-size: var(--fs-11);
   font-weight: 600;
   display: block;
+  font-family: var(--font-display);
 }
 .campus-switch div span {
-  font-size: var(--fs-10);
-  color: var(--muted);
+  font-size: var(--fs-9);
+  color: #8fa889;
   display: block;
-  margin-top: 4px;
+  margin-top: 3px;
 }
 .main-nav a:hover {
-  background: #f5f7f1;
-  color: var(--green);
+  background: #1d4331;
+  color: #f0f5e8;
 }
 .main-nav a.active {
-  background: #e9f2e7;
-  color: var(--green);
+  background: #e4efe6;
+  color: #164533;
   font-weight: 600;
   box-shadow: var(--shadow-xs);
 }
@@ -112,25 +115,27 @@
   height: 5px;
   width: 5px;
   border-radius: 50%;
-  background: #8daa76;
+  background: #8fa889;
 }
 .sidebar-profile > div {
   flex: 1;
   min-width: 0;
 }
 .sidebar-profile strong {
-  font-size: var(--fs-12);
+  font-size: var(--fs-11);
   display: block;
+  color: #f0f5e8;
 }
 .sidebar-profile div span {
-  font-size: var(--fs-9);
-  white-space: nowrap;
+  font-size: var(--fs-8);
+  white-space: normal;
   display: block;
-  color: var(--muted);
-  margin-top: 4px;
+  color: #9fb893;
+  margin-top: 3px;
+  line-height: 1.5;
 }
 .sidebar-profile > svg {
-  color: var(--muted);
+  color: #8fa889;
 }
 /* Phase 2: .avatar base + .avatar.small migrated to Tailwind utilities in
    components/UI.jsx (Avatar). The `avatar` class remains as a marker for
@@ -178,7 +183,7 @@
   color: var(--ink);
 }
 .breadcrumb > span {
-  color: #c5c9c1;
+  color: #6c7868;
 }
 .topbar-right {
   display: flex;
@@ -189,7 +194,7 @@
 
 .notification-button {
   position: relative;
-  color: #747d6d;
+  color: #6c7868;
 }
 .notification-button > i {
   position: absolute;
@@ -261,7 +266,7 @@ main {
   gap: 8px;
   font-size: var(--fs-10);
   font-weight: 500;
-  color: #728063;
+  color: #5a6b52;
   white-space: nowrap;
 }
 /* Phase 3R2: styles.css .recommend-note base deleted; display/align/gap folded into the Dashboard utilities, the rest was overridden by the workspace copy. */
@@ -296,7 +301,7 @@ main {
 .status i {
   width: 5px;
   height: 5px;
-  background: #7d9a61;
+  background: #5c6b5d;
   border-radius: 50%;
   display: inline-block;
 }
@@ -304,7 +309,7 @@ main {
    marker + descendants/contextual/media rules retained. */
 .card-title svg {
   margin-top: 2px;
-  color: #8b967d;
+  color: #6c7868;
 }
 /* summary base migrated to utilities in UI.jsx ProjectCard (Phase 3P);
    marker + descendants/contextual/media rules retained. */
@@ -369,7 +374,7 @@ main {
   border: 0;
 }
 .person-mini:hover {
-  background: #fbfcf8;
+  background: var(--surface-soft);
 }
 .person-mini > .avatar {
   width: 46px;
@@ -383,7 +388,7 @@ main {
 }
 .person-mini > span:not(.avatar) {
   font-size: var(--fs-10);
-  color: #8a9281;
+  color: #5c6b5d;
 }
 .person-mini .person-link {
   display: flex;
@@ -432,11 +437,11 @@ main {
   font-size: var(--fs-11);
   line-height: 1.6;
   margin-bottom: 15px;
-  color: #949b8a;
+  color: #6c7868;
 }
 .attention-item .secondary {
   font-size: var(--fs-11);
-  color: #7e8d6e;
+  color: #6c7868;
   min-height: 34px;
   padding: 8px;
   justify-content: space-between;
@@ -454,7 +459,7 @@ main {
   display: block;
   font-size: var(--fs-10);
   margin-top: 5px;
-  color: #9da68f;
+  color: #6c7868;
 }
 /* Phase 3S: dead .profile-panel family rule deleted — no element uses these classes anywhere in the JSX. */
 .workshop-panel .section-heading {
@@ -489,7 +494,7 @@ main {
 }
 .workshop-info p {
   font-size: var(--fs-11);
-  color: #9ca68f;
+  color: #6c7868;
   margin-bottom: 18px;
 }
 .workshop-panel > .text-link {
@@ -504,7 +509,7 @@ main {
 .requirement-prompt {
   text-align: center;
   font-size: var(--fs-11);
-  color: #9ba58e;
+  color: #6c7868;
   padding: 1px 3px;
 }
 .requirement-prompt > span {
@@ -516,7 +521,7 @@ main {
   gap: 8px;
   align-items: center;
   justify-content: center;
-  color: #7b8f63;
+  color: #6c7868;
   font-size: var(--fs-11);
   margin: auto;
 }
@@ -526,7 +531,7 @@ main {
   border-top: 1px solid var(--border);
   margin-top: 32px;
   padding: 20px 0 0;
-  color: #a4ad99;
+  color: #6c7868;
   font-size: var(--fs-9);
 }
 .page-heading {
@@ -551,7 +556,7 @@ main {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding-left: 14px;
-  color: #8b9681;
+  color: #6c7868;
 }
 .search-field input {
   border: 0;
@@ -877,7 +882,7 @@ main {
   background: #edf1e6;
   margin: -24px -24px 20px;
   border-radius: 8px 8px 0 0;
-  color: #788e63;
+  color: #5a6b52;
   gap: 16px;
 }
 .portfolio-preview > span {
@@ -904,7 +909,7 @@ main {
 }
 /* Phase 2B: .empty base box migrated to Tailwind utilities in components/UI.jsx (Empty). Marker class retained for descendant rules (.empty > svg, h3, p, .primary) kept here until Phase 3. */
 .empty > svg {
-  color: #9aaa89;
+  color: #6c7868;
   margin-bottom: 15px;
 }
 .empty h3 {
@@ -977,7 +982,7 @@ td select {
 }
 .landing-steps > div > span {
   font-size: var(--fs-12);
-  color: #98aa87;
+  color: #6c7868;
   display: block;
   margin-bottom: 15px;
 }
@@ -1413,7 +1418,7 @@ td select {
 }
 .wide-project div > span {
   font-size: var(--fs-10);
-  color: #707c64;
+  color: #5c6b5d;
 }
 .workspace strong {
   font-size: var(--fs-13);
@@ -1517,7 +1522,7 @@ td select {
   color: var(--green);
 }
 .dashboard-actions-strip > a:hover {
-  border-color: #a5b996;
+  border-color: #8fa889;
   background: #f4f7ef;
 }
 .dashboard-actions-strip > a > div {
@@ -1562,7 +1567,7 @@ td select {
   color: #6c7c5c;
 }
 .dashboard-post-list > a > svg {
-  color: #718565;
+  color: #5c6b5d;
 }
 .post-composer {
   padding: 16px;
@@ -1610,7 +1615,7 @@ td select {
 }
 .post-author > div > span {
   display: block;
-  color: #6d7962;
+  color: #5c6b5d;
   font-size: var(--fs-10);
   margin-top: 5px;
 }
@@ -1626,7 +1631,7 @@ td select {
 }
 .campus-post .post-status {
   background: none;
-  color: #6a785e;
+  color: #5c6b5d;
   padding-left: 0;
 }
 .campus-post {
@@ -1731,12 +1736,12 @@ td select {
   margin: 5px 0 0;
 }
 .suggested-role > span {
-  color: #718164;
+  color: #5c6b5d;
   font-size: var(--fs-10);
 }
 .suggested-role > strong {
   font-weight: 500;
-  color: #456a36;
+  color: #1f5c42;
 }
 .recommend-reasons h3 {
   font-size: var(--fs-12);
@@ -1753,7 +1758,7 @@ td select {
 }
 .recommend-reasons svg {
   margin-top: 3px;
-  color: #77985e;
+  color: #6c7868;
 }
 .evidence-link > div {
   flex: 1;
@@ -1938,7 +1943,7 @@ td select {
   align-items: center;
 }
 .skill-gap-overview svg {
-  color: #6e885a;
+  color: #5c6b5d;
 }
 .skill-gap-overview strong {
   font-size: 27px;
@@ -1955,7 +1960,7 @@ td select {
   align-items: flex-start;
   gap: 12px;
   padding: 20px;
-  background: #eef3e9;
+  background: var(--surface-soft);
   border: 1px solid var(--border);
   border-radius: 8px;
   margin-bottom: 24px;
@@ -2024,7 +2029,7 @@ td select {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  background: #f5f7f1;
+  background: var(--surface-soft);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 16px;
@@ -2095,7 +2100,7 @@ td select {
   font-size: var(--fs-12);
 }
 .faculty-gap-link:hover {
-  border-color: #98b182;
+  border-color: #5c6b5d;
 }
 @media (max-width: 850px) {
     .skill-gap-overview > div {

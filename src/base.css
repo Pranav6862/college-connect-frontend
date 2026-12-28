@@ -97,36 +97,37 @@ p {
   margin-top: 0;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
 h1 {
   font-size: 34px;
-  letter-spacing: -0.025em;
-  font-weight: 650;
+  letter-spacing: -0.02em;
+  font-weight: 600;
   margin-bottom: 0;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 h2 {
   font-size: var(--fs-18);
-  letter-spacing: -0.01em;
-  font-weight: 650;
+  letter-spacing: -0.015em;
+  font-weight: 600;
   margin-bottom: 18px;
 }
 
 h3 {
   font-size: var(--fs-15);
   line-height: 1.45;
-  /* Phase 4: UA margin/weight restored (Preflight zeroes both). */
-  margin-bottom: 1em;
-  font-weight: 700;
+  margin-bottom: 0.8em;
+  font-weight: 600;
 }
 
 p {
-  color: #737a74;
+  color: #6c7868;
   line-height: 1.65;
-  /* Phase 4: paragraph bottom margin was the UA 1em; Preflight zeroes it.
-     Restored as 1em (not a fixed 16px) so it tracks the element's own
-     font-size exactly as the UA did — a fixed 16px grew 15px paragraphs
-     by 1px (verified on /faculty/applicants). */
   margin-bottom: 1em;
 }
 

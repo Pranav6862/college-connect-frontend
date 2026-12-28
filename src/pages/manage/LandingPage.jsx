@@ -10,11 +10,11 @@ export default function LandingPage() {
   return (
     <div className="landing max-w-[1240px] m-auto p-[30px_42px]">
       <nav className="flex items-center justify-between">
-        <Link to="/" className="brand">
-          <span className="inline-flex items-center justify-center bg-brand rounded-lg w-[34px] h-9 text-white">
+        <Link to="/" className="brand" style={{ fontFamily: 'var(--font-display)' }}>
+          <span className="inline-flex items-center justify-center bg-[#1f5c42] rounded-lg w-[34px] h-9 text-white">
             <GraduationCap />
           </span>
-          college<span>connect</span>
+          college<span style={{ fontFamily: 'var(--font-ui)', fontWeight: 400 }}>connect</span>
         </Link>
         <div className="flex gap-[25px] items-center text-[14px]">
           <Link to="/projects">Explore Projects</Link>
@@ -25,13 +25,13 @@ export default function LandingPage() {
       </nav>
       <section className="landing-hero premium-landing-hero pt-[90px] pb-[65px]">
         <div className="landing-hero-copy">
-          <Eyebrow>YOUR CAMPUS. YOUR COLLABORATORS.</Eyebrow>
-          <h1 className="text-[52px] m-[20px_0_22px] tracking-[-2px] leading-[1.15]">
+          <Eyebrow>Your campus. Your collaborators.</Eyebrow>
+          <h1 className="text-[52px] m-[20px_0_22px] tracking-[-0.02em] leading-[1.12]">
             Good projects start
             <br />
             with the right people.
           </h1>
-          <p className="text-[18px] mb-[30px]">Find academic projects, build a team, and share what you make.</p>
+          <p className="text-[18px] mb-[30px] text-[#5a6b52]">Find academic projects, build a team, and share what you make.</p>
           <div className="button-row flex items-center gap-[8px]">
             <Button asChild><Link to="/profile">
               Get started <ArrowRight size={16} />
@@ -73,21 +73,21 @@ export default function LandingPage() {
           ],
         ].map(([n, t, d]) => (
           <div key={n}>
-            <span className="block text-[14px] text-[#98aa87] mb-[15px]">{n}</span>
+            <span className="block text-[13px] text-[#5c6b5d] mb-[15px] font-medium">{n}</span>
             <h2>{t}</h2>
-            <p className="text-[14px]">{d}</p>
+            <p className="text-[14px] text-[#5a6b52]">{d}</p>
           </div>
         ))}
       </div>
       <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
-        <Eyebrow>STUDENT SHOWCASE</Eyebrow>
+        <Eyebrow>Student showcase</Eyebrow>
         <h2>A more accessible campus map</h2>
         <p>A keyboard-friendly campus map built with React and CSS.</p>
         <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/portfolio">
           Explore student work <ArrowRight size={16} />
         </Link>
       </section>
-      <footer className="page-footer flex justify-between border-t border-line mt-[27px] p-[16px_0_0] text-[#617554] text-[13px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[13px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col !pb-[20px]">
+      <footer className="page-footer flex justify-between border-t border-line mt-[27px] p-[16px_0_0] text-[#6c7868] text-[13px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[13px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col !pb-[20px]">
         College Connect <span>Frontend prototype · No sign-up required</span>
       </footer>
     </div>

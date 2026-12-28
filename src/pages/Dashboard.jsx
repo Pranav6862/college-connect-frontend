@@ -61,7 +61,7 @@ export default function Dashboard({ data, open }) {
               </Link>
             </div>
             {currentTeam ? (
-              <div className="workspace flex items-center gap-[12px] p-[20px] bg-[#eef3ea] border border-line rounded-[12px] transition-[border-color,box-shadow] duration-[180ms] ease-[ease]">
+              <div className="workspace flex items-center gap-[12px] p-[20px] bg-[var(--surface-soft)] border border-line rounded-[12px] transition-[border-color,box-shadow] duration-[180ms] ease-[ease]">
                 <div className="bg-[#edf0e7] text-[#899872] rounded-lg flex p-[10px]">
                   <BookIcon />
                 </div>
@@ -87,7 +87,7 @@ export default function Dashboard({ data, open }) {
                 </Link>
               </div>
             ) : (
-              <div className="workspace flex items-center gap-[12px] p-[20px] bg-[#eef3ea] border border-line rounded-[12px] transition-[border-color,box-shadow] duration-[180ms] ease-[ease]">
+              <div className="workspace flex items-center gap-[12px] p-[20px] bg-[var(--surface-soft)] border border-line rounded-[12px] transition-[border-color,box-shadow] duration-[180ms] ease-[ease]">
                 <Users size={20} />
                 <div>
                   <strong>No current team</strong>
@@ -169,7 +169,7 @@ export default function Dashboard({ data, open }) {
                   <Avatar name={p.initials} color={p.color} />
                   <strong>{p.name}</strong>
                   <span>{p.role}</span>
-                  <div className="mini-skill text-[14px] mt-[5px] text-[#6a795a]">
+                  <div className="mini-skill text-[14px] mt-[5px] text-[#5a6b52]">
                     {p.skills.slice(0, 2).join(" · ")}
                   </div>
                   <span className="person-link">
@@ -196,7 +196,7 @@ export default function Dashboard({ data, open }) {
               .slice(0, 1)
               .map((x) => (
                 <div className="attention-item p-[20px]" key={x.id}>
-                  <div className="flex items-center gap-2 text-[13px] tracking-[0.6px] text-[#8a7845] mb-[13px]">
+                  <div className="flex items-center gap-2 text-[13px] tracking-[0.6px] text-[#9a7b2e] mb-[13px]">
                     <span className="inline-flex bg-warn-soft p-[6px] rounded-[6px] text-warn-deep">
                       <Users size={15} />
                     </span>
@@ -251,7 +251,7 @@ export default function Dashboard({ data, open }) {
               <h2>On campus</h2>
               <CalendarDays size={17} />
             </div>
-            <div className="workshop-date flex flex-col items-center gap-[2px] text-center bg-[#eef3e4] border-0 rounded-[6px] px-[10px] py-[8px] m-0 text-[#5d7342] [grid-row:2] [grid-column:1] self-start">
+            <div className="workshop-date flex flex-col items-center gap-[2px] text-center bg-[var(--surface-soft)] border-0 rounded-[6px] px-[10px] py-[8px] m-0 text-[#5d7342] [grid-row:2] [grid-column:1] self-start">
               <strong className="leading-none">
                 {data.remote
                   ? data.workshops[0]?.date?.slice(8, 10) || "—"
@@ -286,7 +286,7 @@ export default function Dashboard({ data, open }) {
           </section>
         </aside>
       </div>
-      <footer className="page-footer flex justify-between border-t border-line mt-[27px] p-[16px_0_0] text-[#617554] text-[13px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[13px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col">
+      <footer className="page-footer flex justify-between border-t border-line mt-[27px] p-[16px_0_0] text-[#6c7868] text-[13px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[13px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col">
         <span>
           {data.remote
             ? "Connected account · Changes saved to PostgreSQL"

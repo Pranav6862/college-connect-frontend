@@ -73,11 +73,11 @@ export const Tags = ({ items = [] }) => {
   const clean = items.filter((x) => String(x ?? "").trim());
   if (!clean.length) return null;
   return (
-    <div className="tags mt-[4px] flex flex-wrap gap-[6px]">
+    <div className="tags mt-[6px] flex flex-wrap gap-[6px]">
       {clean.map((x) => (
         <span
           key={x}
-          className="max-w-full rounded-[6px] bg-[#f0f4e9] px-[9px] py-[5px] text-[13px] text-[#526943] [overflow-wrap:anywhere]"
+          className="max-w-full inline-flex items-center rounded-[8px] border border-[var(--border)] bg-[var(--surface-soft)] px-[10px] py-[5px] text-[13px] text-[#5a6b52] [overflow-wrap:anywhere] !transition-[border-color,background] !duration-[120ms] !ease-[ease] hover:border-[var(--border-strong)] hover:bg-[var(--green-light)]"
         >
           {x}
         </span>
@@ -121,14 +121,16 @@ export const CountBadge = ({ className, children }) => (
   </span>
 );
 
-/** Uppercase sage section label above a heading/card title. */
+/** Small sage label above a heading — sentence case, dot accent, not a
+    tracked ALL-CAPS eyebrow (a generic AI tell). */
 export const Eyebrow = ({ className, children }) => (
   <span
     className={cn(
-      "block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2",
+      "inline-flex items-center gap-[6px] text-[12px] font-medium text-sage mb-2",
       className,
     )}
   >
+    <span className="h-[3px] w-[3px] rounded-[50%] bg-sage" />
     {children}
   </span>
 );
@@ -173,23 +175,23 @@ export function ProjectCard({ project: p }) {
   let Icon = icons[p.icon] || BookOpen;
   return (
     <article className="project-card flex flex-col min-w-0 bg-white border border-line rounded-[16px] px-[20px] py-0 overflow-hidden shadow-xs !transition-[border-color,box-shadow,transform] !duration-[180ms] !ease-[ease]">
-      <div className="project-cover flex items-center gap-[10px] min-h-[60px] px-[20px] py-[14px] m-[0_-21px_18px] bg-[#f8faf6] border-b border-line" data-theme={p.icon || "book"}>
+      <div className="project-cover flex items-center gap-[10px] min-h-[60px] px-[20px] py-[14px] m-[0_-21px_18px] bg-[var(--surface-soft)] border-b border-line" data-theme={p.icon || "book"}>
         <span className={`project-icon ${p.color} inline-flex h-[35px] w-[35px] flex-none basis-[35px] items-center justify-center rounded-[8px]`}>
           <Icon size={24} />
         </span>
-        <span className="text-[#586d49] text-[13px] font-medium leading-[1.4] flex-1 min-w-0">{p.category}</span>
-        <span className="status flex items-center gap-[5px] text-[13px] text-[#5c7545] font-medium whitespace-nowrap" data-status={p.status}>
+        <span className="text-[#4a6b3d] text-[13px] font-medium leading-[1.4] flex-1 min-w-0">{p.category}</span>
+        <span className="status flex items-center gap-[5px] text-[13px] text-[#3d6438] font-medium whitespace-nowrap" data-status={p.status}>
           <i />
           {p.status}
         </span>
       </div>
-      <Link className="card-title flex items-start justify-between gap-[5px] font-semibold text-[22px] text-[#2a422f] leading-[1.4] tracking-[-0.01em] m-0" to={`/projects/${p.id}`} state={source}>
+      <Link className="card-title flex items-start justify-between gap-[5px] font-semibold text-[22px] text-[#1a2e22] leading-[1.35] m-0" style={{ fontFamily: 'var(--font-display)' }} to={`/projects/${p.id}`} state={source}>
         {p.title}
         <ArrowUpRight size={17} />
       </Link>
-      <p className="summary flex-1 m-[12px_0_18px] min-h-0 text-[16px] leading-[1.65] !text-[#5b6b53]">{p.summary}</p>
+      <p className="summary flex-1 m-[12px_0_18px] min-h-0 text-[15px] leading-[1.65] !text-[#5a6b52]">{p.summary}</p>
       <Tags items={p.skills} />
-      <div className="card-bottom flex items-center justify-between gap-[10px] m-[23px_0_16px] text-[13px] text-[#647959]">
+      <div className="card-bottom flex items-center justify-between gap-[10px] m-[23px_0_16px] text-[13px] text-[#5e6e56]">
         <span>
           <Avatar name={p.initials} small />
           {p.owner}
@@ -199,11 +201,11 @@ export function ProjectCard({ project: p }) {
           {p.members}/{p.size}
         </span>
       </div>
-      <Link className="card-foot mt-auto flex items-center justify-between gap-[10px] border-t border-line px-0 py-[15px] text-[14px] text-[#587345] !transition-[color] !duration-[120ms] !ease-[ease]" to={`/projects/${p.id}`} state={source}>
+      <Link className="card-foot mt-auto flex items-center justify-between gap-[10px] border-t border-line px-0 py-[15px] text-[14px] text-[#4a6b3d] !transition-[color] !duration-[120ms] !ease-[ease]" to={`/projects/${p.id}`} state={source}>
         <span>
           {openRoles} open {openRoles === 1 ? "role" : "roles"}
         </span>
-        <span className="inline-flex items-center gap-[6px] text-[13px] font-semibold text-[#345f35]">
+        <span className="inline-flex items-center gap-[6px] text-[13px] font-semibold text-[#1f5c42]">
           View project <ArrowRight size={15} />
         </span>
       </Link>

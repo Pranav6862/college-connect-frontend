@@ -56,7 +56,7 @@ export default function WorkspaceTopbar({
         {activeSection?.label !== activeTitle && (
           <>
             {activeSection?.label || "Workspace"}
-            <span className="text-[#c5c9c1]">/</span>
+            <span className="text-[#6c7868]">/</span>
           </>
         )}
         <strong className="font-medium text-[#344c35] whitespace-nowrap overflow-hidden text-ellipsis">{activeTitle}</strong>

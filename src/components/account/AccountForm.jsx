@@ -32,7 +32,7 @@ function TextField({ name, title, access, ...input }) {
       <label htmlFor={`account-${name}`} className="block text-[13px] font-semibold text-[#3a5033] mb-[18px]">
         {title}
         <Input
-          className="w-full h-[46px] bg-white border border-[#d9e3d4] rounded-[8px] text-[14px] px-[13px] py-[12px] text-[#25432e] mt-[8px] shadow-[0_1px_2px_#193e3003] placeholder:text-[#a1aa99] placeholder:font-normal focus:border-[#6e9356] focus:[outline:3px_solid_var(--ring)]! focus:outline-offset-[1px]! aria-invalid:border-[#b66d51] [@media(max-width:700px)]:text-[18px]"
+          className="w-full h-[46px] bg-white border border-[#d9e3d4] rounded-[8px] text-[14px] px-[13px] py-[12px] text-[#25432e] mt-[8px] shadow-[0_1px_2px_#15352503] placeholder:text-[#6c7868] placeholder:font-normal focus:border-[#6e9356] focus:[outline:3px_solid_var(--ring)]! focus:outline-offset-[1px]! aria-invalid:border-[#b66d51] [@media(max-width:700px)]:text-[18px]"
           id={`account-${name}`}
           name={name}
           required
@@ -165,7 +165,7 @@ export default function AccountForm({ access }) {
             <label htmlFor="account-password" className="block text-[13px] font-semibold text-[#3a5033] mb-[8px]">Password</label>
             <div className="relative">
               <Input
-                className="w-full h-[46px] bg-white border border-[#d9e3d4] rounded-[8px] text-[14px] px-[13px] py-[12px] text-[#25432e] mt-[8px] shadow-[0_1px_2px_#193e3003] placeholder:text-[#a1aa99] placeholder:font-normal focus:border-[#6e9356] focus:[outline:3px_solid_var(--ring)]! focus:outline-offset-[1px]! aria-invalid:border-[#b66d51] [@media(max-width:700px)]:text-[18px] mt-[0px] pr-[48px]"
+                className="w-full h-[46px] bg-white border border-[#d9e3d4] rounded-[8px] text-[14px] px-[13px] py-[12px] text-[#25432e] mt-[8px] shadow-[0_1px_2px_#15352503] placeholder:text-[#6c7868] placeholder:font-normal focus:border-[#6e9356] focus:[outline:3px_solid_var(--ring)]! focus:outline-offset-[1px]! aria-invalid:border-[#b66d51] [@media(max-width:700px)]:text-[18px] mt-[0px] pr-[48px]"
                 id="account-password"
                 name="password"
                 type={showPassword ? "text" : "password"}
