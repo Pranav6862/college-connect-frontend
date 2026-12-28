@@ -7,7 +7,7 @@
  * copied into it.
  */
 import { initial } from "../data/mock";
-const KEY = "college-connect-v1";
+const KEY = "college-connect-v2";
 export function loadData() {
   try {
     return {

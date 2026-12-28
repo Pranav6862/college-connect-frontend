@@ -55,16 +55,16 @@ export default function SkillExchange({ data, open, update, notify }) {
               value={type}
               onChange={(e) => setType(e.target.value)}
             >
-              {["All", "Offering", "Requesting"].map((t) => (
-                <option key={t}>{t}</option>
-              ))}
+              <option value="All">All</option>
+              <option value="Offering">Offering help</option>
+              <option value="Requesting">Looking for help</option>
             </select>
           </div>
           <div className="people-grid grid grid-cols-2 gap-5">
             {list.map((x) => (
               <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] exchange-card" key={x.id}>
                 <StatusPill tone={x.type === "Requesting" ? "warn" : "success"}>
-                  {x.type} help
+                  {x.type === "Offering" ? "Offering help" : "Looking for help"}
                 </StatusPill>
                 <h2>{x.skill}</h2>
                 <p>{x.description}</p>
@@ -100,7 +100,7 @@ export default function SkillExchange({ data, open, update, notify }) {
                       ? data.remote
                         ? "Request active"
                         : "Request saved"
-                      : "Connect"}
+                      : x.type === "Offering" ? "Request help" : "Offer help"}
                 </Button>
               </article>
             ))}

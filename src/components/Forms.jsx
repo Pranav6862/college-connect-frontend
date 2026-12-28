@@ -7,6 +7,7 @@ import { Modal, ErrorText, FormHint } from "./UI";
 import { Button } from "./ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { WEEKLY_AVAILABILITY_RANGES } from "../utils/availability";
 const categories = [
   "Project showcase",
   "Personal experiment",
@@ -560,10 +561,22 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   max: 20,
                   required: true,
                 })}
-                {field("availability", "Weekly availability", {
-                  required: true,
-                  placeholder: "e.g. 4–6 hours / week",
-                })}
+                <label>
+                  Weekly availability
+                  <select
+                    name="availability"
+                    defaultValue={item?.availability || "4–6 hours / week"}
+                    required
+                  >
+                    {item?.availability &&
+                      !WEEKLY_AVAILABILITY_RANGES.includes(item.availability) && (
+                        <option>{item.availability}</option>
+                      )}
+                    {WEEKLY_AVAILABILITY_RANGES.map((a) => (
+                      <option key={a}>{a}</option>
+                    ))}
+                  </select>
+                </label>
               </div>
               <label>
                 Experience expectations
@@ -641,8 +654,8 @@ export default function Forms({ modal, close, data, update, notify, role }) {
               <label>
                 Type
                 <select name="type" defaultValue={item?.type || "Offering"}>
-                  <option>Offering</option>
-                  <option>Requesting</option>
+                  <option value="Offering">Offering help</option>
+                  <option value="Requesting">Looking for help</option>
                 </select>
               </label>
               {field("skill", "Skill", { required: true })}

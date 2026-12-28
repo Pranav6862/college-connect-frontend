@@ -9,6 +9,7 @@ import ActivityProfile from "../../components/ActivityProfile";
 import { Heading, Avatar, AvailabilityBadge, ErrorText } from "../../components/UI";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { WEEKLY_AVAILABILITY_RANGES } from "../../utils/availability";
 
 export default function MyProfile({ data, update, notify }) {
   const [editing, setEditing] = useState(false);
@@ -19,6 +20,17 @@ export default function MyProfile({ data, update, notify }) {
     data.profile.open_to_projects !== false,
   );
   const p = data.profile;
+  const YEAR_OPTIONS = ["Year 1", "Year 2", "Year 3", "Year 4"];
+  const yearValue = YEAR_OPTIONS.includes(p.year)
+    ? p.year
+    : `Year ${String(p.year || "").match(/[1-4]/)?.[0] || "1"}`;
+  const availabilityOptions = [
+    ...(p.availability &&
+    !WEEKLY_AVAILABILITY_RANGES.includes(p.availability)
+      ? [p.availability]
+      : []),
+    ...WEEKLY_AVAILABILITY_RANGES,
+  ];
 
   const hasContent =
     p.bio ||
@@ -74,12 +86,29 @@ export default function MyProfile({ data, update, notify }) {
             ].map(([key, label]) => (
               <label key={key}>
                 {label}
-                <Input
-                  name={key}
-                  defaultValue={p[key]}
-                  required={["name", "course", "year"].includes(key)}
-                  type={key === "portfolio" ? "url" : "text"}
-                />
+                {key === "year" ? (
+                  <select name="year" defaultValue={yearValue} required>
+                    {YEAR_OPTIONS.map((y) => (
+                      <option key={y}>{y}</option>
+                    ))}
+                  </select>
+                ) : key === "availability" ? (
+                  <select
+                    name="availability"
+                    defaultValue={p.availability || "4–6 hours / week"}
+                  >
+                    {availabilityOptions.map((a) => (
+                      <option key={a}>{a}</option>
+                    ))}
+                  </select>
+                ) : (
+                  <Input
+                    name={key}
+                    defaultValue={p[key]}
+                    required={["name", "course", "year"].includes(key)}
+                    type={key === "portfolio" ? "url" : "text"}
+                  />
+                )}
               </label>
             ))}
           </div>
