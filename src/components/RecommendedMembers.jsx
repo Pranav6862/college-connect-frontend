@@ -57,7 +57,7 @@ function DemoRecommendedMembers({ project, data, open }) {
               i.status === "Sent",
           );
           return (
-            <article className="member-recommendation" key={person.id}>
+            <article className="member-recommendation border border-line rounded-[8px] p-[20px] mt-[16px] bg-[#fbfcf8]" key={person.id}>
               <div className="recommended-person flex items-center gap-3">
                 <Avatar name={person.initials} color={person.color} />
                 <div>

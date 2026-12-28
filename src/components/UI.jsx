@@ -280,7 +280,7 @@ export function Heading({ title, description, children }) {
         <h1>{title}</h1>
         {description && <p className="text-[15px] text-muted-foreground mt-[6px] leading-6">{description}</p>}
       </div>
-      <div className="inline-flex items-center gap-[10px]">{children}</div>
+      <div className="heading-actions flex items-center gap-[10px]">{children}</div>
     </div>
   );
 }

@@ -20,7 +20,7 @@ export default function MyPortfolio({ data }) {
         </Link></Button>
       </Heading>
       <h2 className="my-[30px] mb-[18px]">Selected work</h2>
-      <div className="portfolio-grid grid grid-cols-2 gap-[22px]">
+      <div className="portfolio-grid grid grid-cols-2 gap-[22px] [@media(max-width:950px)]:grid-cols-[minmax(0,1fr)]">
         {data.posts.filter(isFeatured).map((p) => (
           <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] portfolio-card" key={p.id}>
             <div className="portfolio-preview flex h-[120px] flex-col items-center justify-center gap-[16px] bg-[#e8eedd] m-[-24px_-24px_20px] rounded-[8px_8px_0_0] text-[#6c8651]">

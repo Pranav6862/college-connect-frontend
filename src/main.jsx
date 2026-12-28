@@ -2,6 +2,8 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, HashRouter } from "react-router-dom";
 import App from "./App";
+import NativeLifecycle from "./mobile/NativeLifecycle";
+import "./mobile/mobile.css";
 import "./tailwind.css";
 import "./styles.css";
 import "./workspace.css";
@@ -25,6 +27,7 @@ const routerProps = useHashRouting ? {} : { basename: base };
 
 createRoot(document.getElementById("root")).render(
   <Router {...routerProps}>
+    <NativeLifecycle />
     <App />
   </Router>,
 );

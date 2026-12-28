@@ -398,3 +398,22 @@ fix before committing.
   home/account mobile) — readable, calm, no overflow/clipping; lint
   clean. Welcome-page hero/animation untouched (brand moment, separate
   from workspace density).
+- **Main-merge restoration:** Merging origin/main (3580936) auto-took main's
+  base-only utility strings for form-grid/posts-layout/landing-steps/
+  portfolio-grid/team-details/skill-gap-overview (no responsive variants),
+  resurrected ~167 lines of deleted styles.css bases (.app-body 239px,
+  .topbar, .breadcrumb, .search-field, …) that beat utilities — mobile
+  content was squeezed to 111px by the 239px margin — dropped the
+  topbar-divider ≤700px hide, and lost NativeLifecycle/mobile.css from
+  main.jsx. Restored: styles.css/workspace.css from 47b61de + UX edits
+  re-applied (diff vs 47b61de = only the UX lines + date-label color);
+  responsive variants added to the six grids (probe38/43: all track
+  counts/gaps correct at 1440/1000/900/800/500/390 incl. modal form-grid;
+  ≤500px skill-gap gap carries `!` because TW orders the ≤850px variant
+  later); JSX strings restored where main's relied on deleted CSS
+  (search-field, filter-panel ×2, gap-table section, member-recommendation,
+  post-author, DashboardHero date-label/heading-actions, UI Heading
+  actions, topbar divider); NativeLifecycle + mobile.css restored in
+  main.jsx keeping the env-gated Router. `.gap-table{padding:10px 18px}`
+  retained rule still wins over the section's p-[32px] utility — same as
+  pre-merge (verified identical rule at 47b61de), not a regression.

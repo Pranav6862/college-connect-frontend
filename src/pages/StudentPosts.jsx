@@ -54,10 +54,10 @@ export default function StudentPosts({ data, open }) {
           Create Post
         </Button>
       </Heading>
-      <div className="posts-layout grid grid-cols-[minmax(0,1fr)_270px] gap-6">
+      <div className="posts-layout grid grid-cols-[minmax(0,1fr)_270px] gap-6 [@media(max-width:1050px)]:grid-cols-[minmax(0,1fr)]">
         <div>
-          <div className="filter-panel student-post-filters flex gap-[10px] items-center">
-            <div className="search-field">
+          <div className="filter-panel rounded-[12px] border border-line bg-white p-[20px] mb-[20px] max-[700px]:p-[15px] student-post-filters">
+            <div className="search-field flex items-center gap-[10px] rounded-[4px] border border-line pl-[13px] text-[#8b9681]">
               <Search size={17} />
               <Input
                 aria-label="Search student posts"
@@ -85,7 +85,7 @@ export default function StudentPosts({ data, open }) {
                 id={`post-${p.id}`}
                 key={p.id}
               >
-                <div className="post-author flex items-center gap-[10px] mb-[18px]">
+                <div className="post-author">
                   <Link
                     to={p.isOwn ? "/profile" : `/people/${p.authorId}`}
                     state={{ from: location.pathname + location.search }}
