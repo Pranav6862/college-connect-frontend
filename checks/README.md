@@ -598,3 +598,19 @@ fix before committing.
   responsive utilities use inclusive [@media(max-width:Npx)] to match the
   old media queries at the exact breakpoint (Tailwind max-[Npx] is
   exclusive in v4). styles.css 2407->1909 lines, workspace.css 1136->932.
+- **Follow-up fix (user-reported "colours feel missing", found by
+  pixel-diff):** The conversion's `.search-field:focus-within` deletion
+  matched mid-selector-list (the rule was
+  `.dashboard-search:focus-within, .search-field:focus-within {...}`),
+  deleting the shared outline block and gluing the following
+  `@media (max-width: 700px)` header onto `.dashboard-search:focus-within`.
+  The whole block (heading `.primary` font sizes, `.summary`, `.card-top`,
+  `.right-column`, `.icon-button`, `.sidebar-create`, `.card-foot`, ...)
+  became a nested rule applying only while the dashboard search is focused,
+  so <=700px layouts lost those styles (e.g. Create Post button 14px->12px,
+  no longer wrapping under the heading; desktop unaffected). Repaired by
+  restoring the `.dashboard-search:focus-within` rule + media header.
+  Verified by structural audit of every rule path in both sheets (zero
+  missing/moved rules beyond intended deletions), before/after pixel-diffs
+  0.000% on 6 pages at 1440+390 (welcome390 0.007% = landing animation
+  frame), probe58 17/17, lint+build pass.
