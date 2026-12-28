@@ -469,3 +469,14 @@ fix before committing.
   apply intact; owner flow: post requirement → detail shows Rohan Das for
   Arduino/Python+IoT-role project), before/after screenshots, build+lint.
   Explore `ProjectCard`s never rendered member lists (verified) — untouched.
+- **Section-tab bar back-link glue fix:** `.section-navigation` was
+  `display:inline-flex` (governed by the unlayered `workspace.css` base rule,
+  which beats the layered utility), so pages whose first element is an
+  inline-flex back link (ProjectDetail, PersonProfile, StudentSkillGaps)
+  rendered it on the same line, glued to the right of the tab bar. Fix at
+  the root: nav is now `display:flex; width:fit-content` (workspace.css rule
+  + JSX utility aligned) — block-level own line, shrink-wrap width preserved.
+  Verified by geometry probe47 (before: backlink top 122 < nav bottom 163,
+  left = nav right edge; after: top 191 ≥ 163 on all three pages; nav width
+  unchanged 588px desktop / 350px mobile; explore/teams unaffected) +
+  screenshots @1440/390. Build+lint pass.

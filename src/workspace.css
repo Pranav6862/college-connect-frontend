@@ -140,7 +140,8 @@ main {
   font-size: 30px;
 }
 .section-navigation {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   max-width: 100%;
   background: var(--surface-soft);
   border: 1px solid var(--border);
