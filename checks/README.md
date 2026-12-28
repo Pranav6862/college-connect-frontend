@@ -614,3 +614,23 @@ fix before committing.
   missing/moved rules beyond intended deletions), before/after pixel-diffs
   0.000% on 6 pages at 1440+390 (welcome390 0.007% = landing animation
   frame), probe58 17/17, lint+build pass.
+- **Skill Exchange peer-learning wording + profile selects + persona
+  rename:** Skill Exchange kept as a lightweight peer-help board (no
+  workshop scheduling/registration/attendance): filters renamed
+  Offering/Requesting -> Offering help / Looking for help (stored values
+  unchanged), card pill follows, and the generic Connect button becomes
+  "Request help" on offering listings and "Offer help" on
+  looking-for-help listings (own listings keep "Edit exchange";
+  connection requests stay in their own tab; cards already show skill,
+  description, student name, availability). Demo persona renamed
+  Alex Morgan -> Ethan Parker everywhere (seed profile + team member
+  lists; localStorage seed key bumped v1->v2 so returning demo users
+  re-seed). Profile form: Academic year is now a Year 1-4 select (was
+  free text like "3rd year"; legacy values digit-normalized), Weekly
+  availability a fixed-range select (1-3 / 4-6 / 7-9 / 10+ hours per
+  week via shared WEEKLY_AVAILABILITY_RANGES; seed values remapped,
+  unknown legacy values preserved as an extra option). Same
+  availability select in the project form. Verified by probe68 (27
+  assertions: rename on profile/teams, selects + save/persist, filter
+  labels + filtering, create/edit own listing, connect-request flow)
+  + screenshots; lint+build pass.

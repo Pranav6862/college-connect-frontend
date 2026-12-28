@@ -34,7 +34,7 @@ export const projects = [
     color: "lavender",
     icon: "brain",
     level: "Some project experience",
-    availability: "5–8 hours / week",
+    availability: "7–9 hours / week",
     reason: "A frontend role that complements your skills",
   },
   {
@@ -53,7 +53,7 @@ export const projects = [
     color: "peach",
     icon: "shield",
     level: "Beginners welcome",
-    availability: "3–5 hours / week",
+    availability: "4–6 hours / week",
     reason: "Explore your interest in cybersecurity",
   },
   {
@@ -90,7 +90,7 @@ export const projects = [
     color: "sage",
     icon: "chart",
     level: "Beginners welcome",
-    availability: "3–4 hours / week",
+    availability: "4–6 hours / week",
   },
   {
     id: 6,
@@ -108,7 +108,7 @@ export const projects = [
     color: "blue",
     icon: "book",
     level: "All levels welcome",
-    availability: "4 hours / week",
+    availability: "4–6 hours / week",
   },
 ];
 export const people = [
@@ -132,7 +132,7 @@ export const people = [
     role: "IoT developer",
     skills: ["Arduino", "Python", "IoT"],
     interests: "Smart campuses, hardware",
-    availability: "5–8 hours / week",
+    availability: "7–9 hours / week",
     experience: "1 project",
     color: "peach",
   },
@@ -144,7 +144,7 @@ export const people = [
     role: "Frontend developer",
     skills: ["HTML", "CSS", "JavaScript"],
     interests: "Web development, education",
-    availability: "3–5 hours / week",
+    availability: "4–6 hours / week",
     experience: "Looking for a first project",
     color: "blue",
   },
@@ -163,9 +163,9 @@ export const people = [
 ];
 export const initial = {
   profile: {
-    name: "Alex Morgan",
+    name: "Ethan Parker",
     course: "Computer Science",
-    year: "3rd year",
+    year: "Year 3",
     skills: "React, JavaScript, CSS",
     interests: "Sustainability, education",
     role: "Frontend developer",
@@ -212,7 +212,7 @@ export const initial = {
       title: "Open Library",
       category: "Web Development",
       role: "Frontend developer",
-      members: ["Alex Morgan", "Dev Patel", "Ananya Sharma"],
+      members: ["Ethan Parker", "Dev Patel", "Ananya Sharma"],
       activity: "Ananya added the new search screen",
       date: "2 hours ago",
       status: "In progress",
@@ -223,7 +223,7 @@ export const initial = {
       title: "Campus event finder",
       category: "Mobile Apps",
       role: "Frontend developer",
-      members: ["Alex Morgan", "Rohan Das", "Sana Khan"],
+      members: ["Ethan Parker", "Rohan Das", "Sana Khan"],
       activity: "Project completed",
       date: "Sep 28",
       status: "Completed",

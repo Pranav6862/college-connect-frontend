@@ -1,7 +1,7 @@
 /**
  * initials.js — turn a full name into avatar letters.
  *
- * "Alex Morgan" -> "AM". Used by avatars, which show the first letter of each
+ * "Ethan Parker" -> "EP". Used by avatars, which show the first letter of each
  * word. Kept in one place so every avatar agrees.
  */
 export default function initials(name = "") {
