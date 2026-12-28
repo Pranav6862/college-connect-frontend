@@ -154,7 +154,17 @@ main {
 .page-heading h1 {
   font-size: 26px;
 }
-/* .section-navigation copy migrated with the styles.css base (Phase 3J). */
+.section-navigation {
+  display: inline-flex;
+  max-width: 100%;
+  background: #e9eee2;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  gap: 3px;
+  padding: 4px;
+  margin: 0 0 27px;
+  overflow-x: auto;
+}
 .section-navigation > a {
   padding: 9px 15px;
   min-height: 37px;
@@ -196,7 +206,17 @@ main {
   letter-spacing: -0.02em;
   color: #1f3629;
 }
-/* Phase 3U: dead .greeting-dot/.eyebrow rules deleted (classes unused; Eyebrow component uses utilities). */
+.dashboard-subtitle {
+  color: #4f6245;
+  font-size: var(--fs-14);
+  margin: 10px 0 0;
+  line-height: 1.6;
+}
+.home-create-actions {
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
 .home-create-actions > .secondary {
   background: #f8faf3;
   border-color: var(--border);
@@ -265,7 +285,15 @@ main {
   color: #3d643b;
   font-size: var(--fs-11);
 }
-/* Phase 3R2: dead .workspace-icon rule deleted — class unused in JSX. */
+.home-workspace {
+  margin-bottom: 24px;
+}
+.workspace {
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  border-left: 3px solid #759b58;
+}
 .workspace strong {
   font-size: var(--fs-14);
 }
@@ -411,7 +439,9 @@ main {
 .attention-panel h2 {
   font-size: var(--fs-14);
 }
-/* Phase 3R2: dead .attention-type/.tiny-icon rules deleted — classes unused in JSX (utilities at the sites). */
+.attention-item {
+  padding: 20px;
+}
 .attention-item > strong {
   font-size: var(--fs-15);
   line-height: 1.5;
@@ -428,6 +458,11 @@ main {
   color: #746139;
   padding: 10px 12px;
   min-height: 38px;
+}
+.application-note {
+  padding: 20px 20px;
+  color: #8c825f;
+  border-color: var(--border);
 }
 .application-note strong {
   color: #6c654d;
@@ -628,7 +663,16 @@ td select {
   font-size: var(--fs-12);
   margin: 0;
 }
-/* Phase 3T: modal/toast bases migrated to utilities in ui/dialog.jsx, UI.jsx and Toast.jsx (merged winners probed via a live dialog); markers retained for descendants and <=700 media. Dead .modal-actions/.table-wrap rules deleted (unused). */
+.modal {
+  border-radius: 16px;
+  padding: 27px;
+  border-color: var(--border);
+}
+.modal-heading {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
 .modal input,
 .modal select,
 .modal textarea {

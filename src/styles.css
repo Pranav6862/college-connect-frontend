@@ -153,12 +153,44 @@
   background: #e6edf2 !important;
   color: #54697d !important;
 }
-/* Phase 3W2: shell bases (app-body/topbar/breadcrumb/topbar-right/divider/
-   page-footer/skip-link/mobile-bottom-nav) migrated to utilities in the
-   layout components; merged winners probed at 7 widths incl. 1500px.
-   Markers retained where descendant/state/media rules still apply. */
-/* Phase 3W1: dead .semester rule deleted (unused). */
-/* notification-button base migrated to utilities (Phase 3M); marker + descendants/media retained. */.notification-button > i {
+.app-body {
+  margin-left: 239px;
+  width: calc(100% - 239px);
+}
+.topbar {
+  height: 73px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+}
+.breadcrumb {
+  display: flex;
+  gap: 12px;
+  font-size: var(--fs-11);
+  color: #6f746c;
+}
+.breadcrumb strong {
+  font-weight: 500;
+  color: #4e5a4b;
+}
+.breadcrumb > span {
+  color: #c5c9c1;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+
+.notification-button {
+  position: relative;
+  color: #747d6d;
+}
+.notification-button > i {
   position: absolute;
   height: 5px;
   width: 5px;
@@ -184,16 +216,13 @@ main {
   max-width: 1560px;
   margin: auto;
 }
-/* Phase 3R: styles.css .dashboard-heading base deleted with the workspace
-   copy; utilities in DashboardHero.jsx replicate the merged values
-   (display/align/justify survived from here, margin/gap from workspace). */
-.date-label {
-  font-size: var(--fs-9);
-  color: #90978a;
-  font-weight: 500;
-  letter-spacing: 1.2px;
-  margin: 0 0 11px;
+.dashboard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
 }
+
 .dashboard-heading h1 {
   font-size: 28px;
 }
@@ -436,7 +465,13 @@ main {
   margin-top: 2px;
   letter-spacing: 1px;
 }
-/* Phase 3U: dead .workshop-info .eyebrow deleted (Eyebrow component emits utilities, not the class). */
+
+.workshop-info .eyebrow {
+  font-size: var(--fs-7);
+  letter-spacing: 0.8px;
+  margin-bottom: 5px;
+  color: #707865;
+}
 .workshop-info h3 {
   font-size: var(--fs-11);
   line-height: 1.6;
@@ -476,9 +511,39 @@ main {
   font-size: var(--fs-10);
   margin: auto;
 }
-/* Phase 2B: .page-heading/.heading-actions base layout migrated to Tailwind utilities in components/UI.jsx (Heading). Marker classes retained on the element for the responsive h1/.primary/contextual rules kept below and in workspace.css. */
-/* Phase 3C: .filter-panel base box migrated to Tailwind utilities at usage sites (workspace values win: radius 12px/padding 20px; 15px at <=700px). Marker retained for .filter-panel > .filter-row spacing. */
-/* Phase 3C: .search-field base migrated to Tailwind utilities at usage sites. Marker retained for .search-field input sizing in workspace.css. */
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  margin-top: 28px;
+  padding: 16px 0 0;
+  color: #a4ad99;
+  font-size: var(--fs-9);
+}
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.filter-panel {
+  background: white;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding-left: 13px;
+  color: #8b9681;
+}
 .search-field input {
   border: 0;
   flex: 1;
@@ -573,8 +638,6 @@ main {
   align-items: center;
   gap: 6px;
 }
-/* .button-row migrated to utilities (Phase 3H); marker retained for
-   the .person-card child flex rule below. */
 .person-card .button-row > * {
   flex: 1;
 }
@@ -596,7 +659,6 @@ main {
 .profile-form {
   max-width: 850px;
 }
-/* form-grid base migrated to utilities (Phase 3L); marker + descendants/media retained. */
 .profile-form label,
 .modal label {
   display: flex;
@@ -684,7 +746,6 @@ main {
 .team-card h2 {
   margin: 8px 0 0 !important;
 }
-/* team-details base migrated to utilities (Phase 3N); marker + descendants/media retained. */
 .team-details h3 {
   font-size: var(--fs-11);
   margin-bottom: 8px;
@@ -697,12 +758,18 @@ main {
   display: flex;
   margin-top: 20px;
 }
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+.portfolio-preview {
+  height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #edf1e6;
+  margin: -24px -24px 20px;
+  border-radius: 8px 8px 0 0;
+  color: #788e63;
+  gap: 16px;
 }
-/* Phase 3S: styles.css .portfolio-preview/notification-entry bases deleted with their workspace copies; utilities carry the merged winners. */
 .portfolio-preview > span {
   font-family: monospace;
   font-size: 36px;
@@ -772,9 +839,44 @@ td select {
 .mobile-menu {
   display: none;
 }
-/* Phase 3V: landing bases migrated to utilities in LandingPage.jsx; the
-   .landing marker and <=700 media copies retained (premium-depth rules
-   still win where they compete). */
+.landing {
+  max-width: 1240px;
+  margin: auto;
+  padding: 30px 42px;
+}
+.landing nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.landing nav > div {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  font-size: var(--fs-12);
+}
+.landing-hero h1 {
+  font-size: 52px;
+  margin: 20px 0 22px;
+  letter-spacing: -2px;
+  line-height: 1.15;
+}
+.landing-hero p {
+  font-size: var(--fs-16);
+  margin-bottom: 30px;
+}
+.landing-steps > div > span {
+  font-size: var(--fs-12);
+  color: #98aa87;
+  display: block;
+  margin-bottom: 15px;
+}
+.landing-steps p {
+  font-size: var(--fs-12);
+}
+.landing footer {
+  padding-bottom: 20px;
+}
 @media (min-width: 1450px) {
   main {
     padding: 40px 48px 20px;
@@ -908,10 +1010,7 @@ td select {
   .people-grid {
     grid-template-columns: 1fr;
   }
-  .portfolio-grid {
-    grid-template-columns: 1fr;
-  }
-  .application-card {
+    .application-card {
     flex-wrap: wrap;
   }
   /* Phase 2B: dead .page-heading align-items copy deleted (workspace.css base always won; probe-verified at 1440px and 390px). */
@@ -925,11 +1024,7 @@ td select {
   .person-mini {
     padding: 20px 12px;
   }
-  .team-details {
-    grid-template-columns: 1fr;
-    gap: 20px;
   }
-}
 @media (max-width: 700px) {
   .sidebar {
     transform: translateX(-100%);
@@ -1080,13 +1175,7 @@ td select {
   .modal-heading h2 {
     font-size: var(--fs-18);
   }
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-  .form-grid {
-    gap: 0;
-  }
-  .notification-popover {
+      .notification-popover {
     right: -45px;
     width: min(335px, 90vw);
   }
@@ -1108,10 +1197,7 @@ td select {
   .landing nav .primary {
     font-size: var(--fs-10);
   }
-  .landing-hero {
-    padding: 65px 0 45px;
-  }
-  .landing-hero h1 {
+    .landing-hero h1 {
     font-size: 38px;
   }
   .landing-hero p {
@@ -1120,12 +1206,7 @@ td select {
   .landing .explore-grid {
     grid-template-columns: 1fr;
   }
-  .landing-steps {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding-top: 35px;
-  }
-  .landing-steps h2 {
+    .landing-steps h2 {
     margin-bottom: 8px;
   }
 }
@@ -1373,11 +1454,6 @@ td select {
 .dashboard-post-list > a > svg {
   color: #718565;
 }
-.posts-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 270px;
-  gap: 24px;
-}
 .post-composer {
   padding: 16px;
   display: flex;
@@ -1404,12 +1480,6 @@ td select {
 .post-composer button > svg {
   margin-left: auto;
 }
-.student-post-filters {
-  display: flex;
-  gap: 10px;
-  /* Phase 3C: padding removed here — workspace .filter-panel padding (20px, 15px at <=700px) always won over this 12px; now replicated by filter-panel utilities at the usage site. */
-  align-items: center;
-}
 .student-post-filters .search-field {
   flex: 1;
   min-width: 0;
@@ -1421,12 +1491,6 @@ td select {
 .student-post-filters input {
   font-size: var(--fs-11);
   width: 100%;
-}
-.post-author {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
 }
 .post-author > div {
   flex: 1;
@@ -1546,6 +1610,12 @@ td select {
 .recommended-members .section-heading h2 {
   margin: 0;
 }
+.member-recommendation {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 18px;
+}
 .recommended-person p {
   font-size: var(--fs-11);
   margin: 5px 0 0;
@@ -1603,7 +1673,7 @@ td select {
 .activity-profile h3 {
   font-size: var(--fs-12);
 }
-/* profile-timeline base migrated to utilities (Phase 3M); marker + descendants/media retained. */.profile-timeline > a {
+.profile-timeline > a {
   display: flex;
   gap: 16px;
   padding: 16px 0;
@@ -1620,15 +1690,11 @@ td select {
 .profile-timeline > a > svg {
   color: #8ba079;
 }
-/* empty-activity base migrated to utilities (Phase 3L); marker + descendants/media retained. */
 .empty-activity p {
   font-size: var(--fs-12);
 }
 @media (max-width: 1050px) {
-  .posts-layout {
-    grid-template-columns: 1fr;
-  }
-  .posts-aside {
+    .posts-aside {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
@@ -1682,10 +1748,7 @@ td select {
     font-size: var(--fs-11);
     line-height: 1.6;
   }
-  .student-post-filters {
-    flex-wrap: wrap;
-  }
-  .student-post-filters .search-field {
+    .student-post-filters .search-field {
     flex-basis: 100%;
   }
   .student-post-filters select {
@@ -1730,10 +1793,7 @@ td select {
     flex-direction: column;
     gap: 6px;
   }
-  .recommend-footer {
-    gap: 12px 10px;
-  }
-  .recommend-footer > span {
+    .recommend-footer > span {
     flex-basis: 100%;
   }
   .recommend-footer > .secondary {
@@ -1757,12 +1817,6 @@ td select {
 }
 
 /* Faculty demand/supply planning. Counts are descriptive, not AI scores. */
-.skill-gap-overview {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 20px;
-}
 .skill-gap-overview > div {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -1812,11 +1866,6 @@ td select {
 .gap-method div > span {
   font-size: var(--fs-10);
   color: #66785a;
-}
-.gap-filters {
-  display: flex;
-  gap: 12px;
-  align-items: center;
 }
 .gap-filters .search-field {
   flex: 1;
@@ -1880,9 +1929,6 @@ td select {
   font-size: var(--fs-10);
   color: #6b795f;
 }
-.gap-source-list {
-  margin-bottom: 25px;
-}
 .gap-source-list > a {
   display: flex;
   gap: 10px;
@@ -1906,14 +1952,18 @@ td select {
   margin-top: 7px;
   line-height: 1.6;
 }
-.gap-no-students {
-  font-size: var(--fs-12);
-  background: #faf6e9;
-  padding: 14px;
-  border-radius: 4px;
-  color: #857140;
+.faculty-gap-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  transition: border-color var(--t-normal), box-shadow var(--t-normal);
 }
-/* faculty-gap-link base migrated to utilities (Phase 3K); marker + descendants/media retained. */
 .faculty-gap-link:hover {
   border-color: var(--border-strong);
   box-shadow: var(--shadow-sm);
@@ -1938,16 +1988,10 @@ td select {
   border-color: #98b182;
 }
 @media (max-width: 850px) {
-  .skill-gap-overview {
-    gap: 12px;
-  }
-  .skill-gap-overview > div {
+    .skill-gap-overview > div {
     padding: 16px;
   }
-  .gap-filters {
-    flex-wrap: wrap;
-  }
-  .gap-filters .search-field {
+    .gap-filters .search-field {
     flex-basis: 100%;
   }
   .gap-filters select {
@@ -1961,11 +2005,7 @@ td select {
   }
 }
 @media (max-width: 500px) {
-  .skill-gap-overview {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .skill-gap-overview > div {
+    .skill-gap-overview > div {
     display: flex;
     gap: 12px;
     padding: 16px;
@@ -2229,7 +2269,7 @@ td select {
 }
 
 /* New workflows reuse the existing design tokens and components. */
-/* .profile-review-form migrated to utilities (Phase 3J); descendants + media retained. */.profile-review-form label{display:flex;flex-direction:column;gap:7px;font-size:var(--fs-11)}.profile-review-form .primary{align-self:flex-end}
+.profile-review-form label{display:flex;flex-direction:column;gap:7px;font-size:var(--fs-11)}.profile-review-form .primary{align-self:flex-end}.modal .checkbox-label{display:flex;flex-direction:row;align-items:flex-start;font-weight:400;line-height:1.6}.modal .checkbox-label input{width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-color:var(--green)}
 @media(max-width:700px){#profile-updates .list-row{align-items:flex-start;flex-wrap:wrap}.profile-review-form{flex-direction:column;align-items:stretch}.profile-review-form .primary{align-self:stretch}}
-/* learning-path chunk migrated to utilities (Phase 3M); marker + descendants/media retained. */.learning-path>p{font-size:var(--fs-12)}.panel h2>svg{vertical-align:middle;margin-right:6px}
-/* .member-contribution migrated to utilities (Phase 3J); legend rule retained. */.member-contribution legend{font-size:var(--fs-13);font-weight:600;padding:0 6px}.team-details>div>.secondary+.secondary{margin-top:10px}
+.learning-path>p{font-size:var(--fs-12)}.panel h2>svg{vertical-align:middle;margin-right:6px}
+.member-contribution legend{font-size:var(--fs-13);font-weight:600;padding:0 6px}.team-details>div>.secondary+.secondary{margin-top:10px}

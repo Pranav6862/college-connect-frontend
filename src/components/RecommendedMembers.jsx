@@ -36,7 +36,7 @@ function DemoRecommendedMembers({ project, data, open }) {
           : "Mock suggestions with visible evidence—not live AI matching. Availability is self-reported."}
       </p>
       {!suggestions.length ? (
-        <div className="empty-activity px-0 pt-[16px] pb-[3px]">
+        <div className="empty-activity pt-4 pb-[3px]">
           <h3>No recommendations for this new requirement yet</h3>
           <p>
             Your roles and skills are saved. Browse students and invite them
@@ -57,8 +57,8 @@ function DemoRecommendedMembers({ project, data, open }) {
               i.status === "Sent",
           );
           return (
-            <article className="member-recommendation border border-line rounded-[8px] p-[20px] mt-[16px] bg-[#fbfcf8]" key={person.id}>
-              <div className="recommended-person flex items-center gap-[12px]">
+            <article className="member-recommendation" key={person.id}>
+              <div className="recommended-person flex items-center gap-3">
                 <Avatar name={person.initials} color={person.color} />
                 <div>
                   <Link
@@ -81,7 +81,7 @@ function DemoRecommendedMembers({ project, data, open }) {
                 <strong>{s.role}</strong>
               </div>
               <Tags items={person.skills} />
-              <div className="recommend-reasons m-[19px_0]">
+              <div className="recommend-reasons my-[19px]">
                 <h3>Why this student</h3>
                 {s.reasons.map((r) => (
                   <p key={r}>
@@ -103,7 +103,7 @@ function DemoRecommendedMembers({ project, data, open }) {
                   <ArrowUpRight size={15} />
                 </Link>
               )}
-              <div className="recommend-footer flex items-center gap-[16px] mt-[17px] flex-wrap">
+              <div className="recommend-footer flex items-center gap-4 mt-[17px] flex-wrap">
                 <span>
                   <Clock size={14} />
                   {person.availability}

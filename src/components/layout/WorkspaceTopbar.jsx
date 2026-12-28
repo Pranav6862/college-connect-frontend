@@ -73,7 +73,7 @@ export default function WorkspaceTopbar({
               : "Student"}{" "}
           workspace
         </Link>
-        <span className="h-[19px] w-[1px] bg-[var(--border)] [@media(max-width:700px)]:hidden" />
+        <span className="h-[19px] w-px bg-line" />
         <Notifications
           items={data.notifications}
           update={update}

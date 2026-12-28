@@ -263,8 +263,8 @@ export default function Dashboard({ data, open }) {
                   : "NOV"}
               </span>
             </div>
-            <div className="workshop-info [grid-row:2] [grid-column:2] pt-[1px]">
-              <Eyebrow>WORKSHOP</Eyebrow>
+            <div className="pt-[1px]">
+              <span className="block text-xs uppercase font-semibold tracking-[0.5px] text-[#68745e] mb-2">WORKSHOP</span>
               <h3>
                 {data.workshops[0]?.title ||
                   (data.remote

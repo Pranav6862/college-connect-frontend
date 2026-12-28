@@ -60,7 +60,7 @@ export default function TeamCompletion({
           independently verified expertise.
         </p>
         {members.map((member, index) => (
-          <fieldset className="member-contribution border border-line rounded-[8px] p-[17px] m-[18px_0]" key={index}>
+          <fieldset className="member-contribution border border-line rounded-[8px] p-[17px] my-[18px]" key={index}>
             <legend>{member.name}</legend>
             <label>
               Role
