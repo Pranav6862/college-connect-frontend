@@ -35,7 +35,7 @@ export default function ExploreProjects({ data, open }) {
     <>
       <Heading
         title="Explore Projects"
-        description="Find a meaningful project. Bring what you know, learn what’s next."
+        description="Browse open projects and find ones that fit your skills and interests."
       >
         <Button  onClick={() => open("requirement")}>
           <Plus size={16} />

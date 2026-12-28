@@ -28,7 +28,7 @@ export default function Recruitment({
   const tab = active === "sent" ? "Sent Invitations" : "My Requirements";
   return (
     <>
-      <Heading title="Project Recruitment">
+      <Heading title="Project Recruitment" description="Review applicants and find recommended teammates for your projects.">
         <Button  onClick={() => open("requirement")}>
           <Plus size={16} />
           Post a Project Requirement
