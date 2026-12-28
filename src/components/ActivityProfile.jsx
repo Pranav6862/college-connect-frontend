@@ -16,13 +16,13 @@ export default function ActivityProfile({ posts, own = false }) {
   ];
   return (
     <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] activity-profile">
-      <div className="section-heading flex items-center justify-between gap-[12px] mb-[20px]">
-        <div className="flex items-center gap-[8px]">
+      <div className="section-heading flex flex-wrap items-center justify-between gap-[12px] mb-[20px]">
+        <div className="flex min-w-0 items-center gap-[8px]">
           <h2>
             <FileText size={17} />
             Activity & Learning
           </h2>
-          <InfoHint align="start" text="Built from published posts. Mentioned skills are not verified expertise." />
+          <InfoHint align="endAlways" text="Built from published posts. Mentioned skills are not verified expertise." />
         </div>
         {own && (
           <Link to="/posts">
