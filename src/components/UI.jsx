@@ -56,7 +56,7 @@ export const Avatar = ({ name = "", color = "", small = false }) => (
   <span
     className={cn(
       "avatar inline-flex h-[39px] w-[39px] shrink-0 items-center justify-center rounded-[50%] border border-line bg-[#ecefe7] text-[14px] font-semibold text-[#616e5b]",
-      small && "h-[27px] w-[27px] text-[11px]",
+      small && "h-[27px] w-[27px] text-[12px]",
       AVATAR_TONES[color],
     )}
   >
@@ -77,7 +77,7 @@ export const Tags = ({ items = [] }) => {
       {clean.map((x) => (
         <span
           key={x}
-          className="max-w-full rounded-[6px] bg-[#f0f4e9] px-[9px] py-[5px] text-[13px] text-[#526943] [overflow-wrap:anywhere]"
+          className="max-w-full rounded-[6px] bg-[#f0f4e9] px-[9px] py-[5px] text-[14px] text-[#526943] [overflow-wrap:anywhere]"
         >
           {x}
         </span>
@@ -98,7 +98,7 @@ export const Tags = ({ items = [] }) => {
 export const StatusPill = ({ tone = "success", className, children }) => (
   <span
     className={cn(
-      "inline-flex items-center whitespace-nowrap px-[9px] py-[6px] rounded-[4px] text-[11px]",
+      "inline-flex items-center whitespace-nowrap px-[9px] py-[6px] rounded-[4px] text-[12px]",
       tone === "warn"
         ? "bg-warn-soft text-warn-deep"
         : "bg-success-soft text-success-deep",
@@ -113,7 +113,7 @@ export const StatusPill = ({ tone = "success", className, children }) => (
 export const CountBadge = ({ className, children }) => (
   <span
     className={cn(
-      "inline-flex items-center justify-center rounded-[4px] bg-badge-soft px-[6px] py-[2px] text-[10px] font-medium text-badge-ink",
+      "inline-flex items-center justify-center rounded-[4px] bg-badge-soft px-[6px] py-[2px] text-[12px] font-medium text-badge-ink",
       className,
     )}
   >
@@ -125,7 +125,7 @@ export const CountBadge = ({ className, children }) => (
 export const Eyebrow = ({ className, children }) => (
   <span
     className={cn(
-      "block text-xs uppercase font-semibold tracking-[0.5px] text-sage mb-2",
+      "block text-[13px] uppercase font-semibold tracking-[0.5px] text-sage mb-2",
       className,
     )}
   >
@@ -150,7 +150,7 @@ export const ErrorText = ({ className, children }) => (
 
 /** Small muted guidance under a form field. (`!` — see ErrorText above.) */
 export const FormHint = ({ className, children }) => (
-  <p className={cn("!text-xs text-faint leading-6 my-3", className)}>{children}</p>
+  <p className={cn("text-[13px]! text-faint leading-6 my-3", className)}>{children}</p>
 );
 
 // Whether a person wants to be put forward for new projects. One component so
@@ -177,8 +177,8 @@ export function ProjectCard({ project: p }) {
         <span className={`project-icon ${p.color} inline-flex h-[35px] w-[35px] flex-none basis-[35px] items-center justify-center rounded-[8px]`}>
           <Icon size={24} />
         </span>
-        <span className="text-[#586d49] text-[12px] font-medium leading-[1.4] flex-1 min-w-0">{p.category}</span>
-        <span className="status flex items-center gap-[5px] text-[12px] text-[#5c7545] font-medium whitespace-nowrap" data-status={p.status}>
+        <span className="text-[#586d49] text-[13px] font-medium leading-[1.4] flex-1 min-w-0">{p.category}</span>
+        <span className="status flex items-center gap-[5px] text-[13px] text-[#5c7545] font-medium whitespace-nowrap" data-status={p.status}>
           <i />
           {p.status}
         </span>
@@ -189,7 +189,7 @@ export function ProjectCard({ project: p }) {
       </Link>
       <p className="summary flex-1 m-[12px_0_18px] min-h-0 text-[16px] leading-[1.65] !text-[#5b6b53]">{p.summary}</p>
       <Tags items={p.skills} />
-      <div className="card-bottom flex items-center justify-between gap-[10px] m-[23px_0_16px] text-[13px] text-[#647959]">
+      <div className="card-bottom flex items-center justify-between gap-[10px] m-[23px_0_16px] text-[14px] text-[#647959]">
         <span>
           <Avatar name={p.initials} small />
           {p.owner}
@@ -203,7 +203,7 @@ export function ProjectCard({ project: p }) {
         <span>
           {openRoles} open {openRoles === 1 ? "role" : "roles"}
         </span>
-        <span className="inline-flex items-center gap-[6px] text-[13px] font-semibold text-[#345f35]">
+        <span className="inline-flex items-center gap-[6px] text-[14px] font-semibold text-[#345f35]">
           View project <ArrowRight size={15} />
         </span>
       </Link>

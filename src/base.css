@@ -19,10 +19,11 @@
 body {
   margin: 0;
   font-size: var(--fs-14);
-  /* Phase 4: Preflight sets html line-height 1.5, which would inherit into
-     every element that relied on the UA 'normal'. Cascading 'normal' on
-     body stops that inheritance and restores the pre-Preflight metrics. */
-  line-height: normal;
+  /* UX readability pass: 1.5 body line-height (deliberately supersedes the
+     Phase-4 UA-'normal' restoration for body only; p keeps 1.6 and the
+     restored UA margins/weights below are untouched). Tight 'normal'
+     (~1.15) was a main cause of the crowded feel. */
+  line-height: 1.5;
 }
 
 /* shadcn/ui buttons (data-slot="button") are excluded: Tailwind utilities
@@ -119,8 +120,13 @@ h3 {
   font-weight: 700;
 }
 
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
 p {
-  color: #737a74;
+  color: #4c5c48;
   line-height: 1.6;
   /* Phase 4: paragraph bottom margin was the UA 1em; Preflight zeroes it.
      Restored as 1em (not a fixed 16px) so it tracks the element's own

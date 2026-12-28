@@ -22,7 +22,7 @@ export default function ConnectionRequests({ data, update, notify }) {
               {c.message}
             </p>
             {!data.remote && (
-              <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
+              <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
                 Local demo record; no external message delivered.
               </p>
             )}

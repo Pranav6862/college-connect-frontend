@@ -42,7 +42,7 @@ export default function DashboardHero({ name, open }) {
       <section className="dashboard-hero p-[28px_32px] bg-white border border-line rounded-[16px] shadow-xs mb-[20px]" aria-label="Workspace overview">
         <DepthMark className="dashboard-depth-mark" />
         <div className="hero-eyebrow flex justify-between items-center gap-[12px] mb-[24px]">
-          <span className="workspace-label inline-flex items-center gap-[8px] text-[11px] text-[#486143] font-semibold tracking-[1.2px]">
+          <span className="workspace-label inline-flex items-center gap-[8px] text-[12px] text-[#486143] font-semibold tracking-[1.2px]">
             <span /> YOUR CAMPUS WORKSPACE
           </span>
           <span className="date-label">

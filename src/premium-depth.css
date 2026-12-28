@@ -300,9 +300,6 @@
   transform-origin: top right;
   opacity: 0.8;
 }
-.account-depth-mark {
-  margin: -13px 4px -8px 0;
-}
 .workspace-v2 .profile-header {
   box-shadow:
     0 3px 0 #e1e8da,

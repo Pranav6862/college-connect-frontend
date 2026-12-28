@@ -87,7 +87,7 @@ export default function LandingPage() {
           Explore student work <ArrowRight size={16} />
         </Link>
       </section>
-      <footer className="page-footer flex justify-between border-t border-line mt-[27px] p-[16px_0_0] text-[#617554] text-[12px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[11px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col !pb-[20px]">
+      <footer className="page-footer flex justify-between border-t border-line mt-[27px] p-[16px_0_0] text-[#617554] text-[13px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[12px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col !pb-[20px]">
         College Connect <span>Frontend prototype · No sign-up required</span>
       </footer>
     </div>

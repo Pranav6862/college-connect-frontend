@@ -17,7 +17,7 @@ h2 {
   font-weight: 600;
 }
 p {
-  color: #617064;
+  color: #4c5c48;
 }
 button,
 a,
@@ -148,7 +148,7 @@ button:focus-visible {
    (class unused). */
 main {
   max-width: 1480px;
-  padding: 32px 40px 48px;
+  padding: 36px 44px 56px;
 }
 /* Phase 2B: workspace .page-heading box migrated with the styles.css base to Tailwind utilities in components/UI.jsx (Heading). The ≤700px spacing copy further down and the h1 sizing rules are retained. */
 .page-heading h1 {
@@ -651,7 +651,7 @@ td select {
     font-size: var(--fs-17);
   }
   main {
-    padding: 28px 25px 22px;
+    padding: 28px 28px 24px;
   }
   .dashboard-hero {
     padding: 24px;
@@ -767,7 +767,7 @@ td select {
 }
 @media (max-width: 700px) {
   main {
-    padding: 20px 17px 22px;
+    padding: 22px 20px 26px;
   }
   h1,
   .page-heading h1 {

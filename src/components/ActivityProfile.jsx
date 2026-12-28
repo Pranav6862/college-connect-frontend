@@ -26,7 +26,7 @@ export default function ActivityProfile({ posts, own = false }) {
           </Link>
         )}
       </div>
-      <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
+      <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
         Built from published posts. Mentioned skills are not verified expertise.
       </p>
       {skills.length > 0 && (
@@ -48,7 +48,7 @@ export default function ActivityProfile({ posts, own = false }) {
                   {post.category} · {post.date}
                 </Eyebrow>
                 <h3>{post.title}</h3>
-                <span className="text-[13px] text-[#68795b]">{post.skills}</span>
+                <span className="text-[14px] text-[#68795b]">{post.skills}</span>
               </div>
               <ArrowUpRight size={15} />
             </Link>

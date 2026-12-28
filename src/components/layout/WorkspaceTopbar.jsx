@@ -52,7 +52,7 @@ export default function WorkspaceTopbar({
       >
         <Menu size={22} />
       </button>
-      <div className="flex gap-[12px] text-[14px] text-[#65755f] min-w-0 mr-auto [@media(max-width:700px)]:gap-[8px] [@media(max-width:700px)]:text-[13px]">
+      <div className="flex gap-[12px] text-[14px] text-[#65755f] min-w-0 mr-auto [@media(max-width:700px)]:gap-[8px] [@media(max-width:700px)]:text-[14px]">
         {activeSection?.label !== activeTitle && (
           <>
             {activeSection?.label || "Workspace"}
@@ -62,7 +62,7 @@ export default function WorkspaceTopbar({
         <strong className="font-medium text-[#344c35] whitespace-nowrap overflow-hidden text-ellipsis">{activeTitle}</strong>
       </div>
       <div className="flex items-center gap-[16px] [@media(max-width:700px)]:gap-[8px]">
-        <Link className="inline-flex items-center gap-[8px] border border-line rounded-[8px] p-[7px_12px] text-[#506649] text-[13px] whitespace-nowrap [@media(max-width:1020px)]:hidden" to="/account">
+        <Link className="inline-flex items-center gap-[8px] border border-line rounded-[8px] p-[7px_12px] text-[#506649] text-[14px] whitespace-nowrap [@media(max-width:1020px)]:hidden" to="/account">
           <span
             className={`w-[5px] h-[5px] rounded-[50%] ${data.remote ? "bg-[var(--green)]" : "bg-[#839465]"}`}
           />

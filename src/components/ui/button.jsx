@@ -39,8 +39,8 @@ const buttonVariants = cva(
       },
       size: {
         default: "",
-        xs: "min-h-[30px] px-3 text-[12px]",
-        sm: "min-h-[34px] px-3.5 text-[13px]",
+        xs: "min-h-[30px] px-3 text-[13px]",
+        sm: "min-h-[34px] px-3.5 text-[14px]",
         lg: "min-h-[48px] px-6 text-base",
         icon: "min-w-[38px] min-h-[38px] px-0 rounded-card",
       },

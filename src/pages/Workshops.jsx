@@ -178,7 +178,7 @@ export default function Workshops({ data, update, open, role, notify }) {
           onClose={() => setAttendees(null)}
         >
           <h3>{attendees.title}</h3>
-          <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
+          <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
             Attendance records participation, not skill proficiency.
             {!data.remote && " Local-demo registrations only."}
           </p>

@@ -7,7 +7,6 @@ import {
   ArrowUpRight,
   Clock,
   Users,
-  CalendarDays,
   ChevronRight,
   Sparkles,
   CircleCheck as CheckCircleIcon,
@@ -35,7 +34,7 @@ export default function Dashboard({ data, open }) {
         <div className="home-attention-links hidden">
           {pendingInvites > 0 && (
             <Link to="/applications?tab=invitations">
-              <span className="bg-[#f2eee0] text-[#b3995e] px-[5px] py-[2px] text-[11px] rounded-[4px]">{pendingInvites}</span>{" "}
+              <span className="bg-[#f2eee0] text-[#b3995e] px-[5px] py-[2px] text-[12px] rounded-[4px]">{pendingInvites}</span>{" "}
               {pendingInvites === 1 ? "Team invitation" : "Team invitations"}
               <ArrowRight size={14} />
             </Link>
@@ -113,7 +112,7 @@ export default function Dashboard({ data, open }) {
                   Explore all <ArrowRight size={15} />
                 </Link>
               </div>
-              <div className="recommend-note flex items-center gap-[8px] text-[#5c764b] text-[13px] mt-[-6px] mb-[16px]">
+              <div className="recommend-note flex items-center gap-[8px] text-[#5c764b] text-[14px] mt-[-6px] mb-[16px]">
                 <Sparkles size={15} /> Curated project preview{" "}
                 <Link to="/profile">Edit profile</Link>
               </div>
@@ -185,7 +184,7 @@ export default function Dashboard({ data, open }) {
           <section className="attention-panel border border-line bg-white rounded-[12px] overflow-hidden mb-[28px]">
             <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>Needs your attention</h2>
-              <span className="bg-[#f2eee0] text-[#b3995e] px-[5px] py-[2px] text-[11px] rounded-[4px]">
+              <span className="bg-[#f2eee0] text-[#b3995e] px-[5px] py-[2px] text-[12px] rounded-[4px]">
                 {data.invitations.filter((x) => x.status === "Pending").length +
                   data.applications.filter((x) => x.status === "Under review")
                     .length}
@@ -196,7 +195,7 @@ export default function Dashboard({ data, open }) {
               .slice(0, 1)
               .map((x) => (
                 <div className="attention-item p-[20px]" key={x.id}>
-                  <div className="flex items-center gap-2 text-[10px] tracking-[0.6px] text-[#8a7845] mb-[13px]">
+                  <div className="flex items-center gap-2 text-[12px] tracking-[0.6px] text-[#8a7845] mb-[13px]">
                     <span className="inline-flex bg-[#f7f4e9] p-[5px] rounded-[4px]">
                       <Users size={15} />
                     </span>
@@ -247,9 +246,14 @@ export default function Dashboard({ data, open }) {
             )}
           </section>
           <section className="workshop-panel grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-[12px] items-start bg-white p-[20px] rounded-[12px]">
-            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
+            <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px] [grid-column:1/-1]">
               <h2>On campus</h2>
-              <CalendarDays size={17} />
+              <Link to="/workshops" className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold shrink-0 !transition-[color] !duration-[120ms] !ease-[ease]">
+                {data.remote && !data.workshops[0]
+                  ? "Browse workshops"
+                  : "View workshop"}{" "}
+                <ArrowUpRight size={16} />
+              </Link>
             </div>
             <div className="workshop-date flex flex-col text-center bg-[#eef3e4] border-0 rounded-[4px] p-[8px_10px] m-0 text-[#5d7342] [grid-row:2] [grid-column:1] self-start">
               <strong>
@@ -263,7 +267,7 @@ export default function Dashboard({ data, open }) {
                   : "NOV"}
               </span>
             </div>
-            <div className="workshop-info [grid-row:2] [grid-column:2] pt-[1px]">
+            <div className="workshop-info [grid-row:2] [grid-column:2/-1] pt-[1px]">
               <Eyebrow>WORKSHOP</Eyebrow>
               <h3>
                 {data.workshops[0]?.title ||
@@ -277,16 +281,10 @@ export default function Dashboard({ data, open }) {
                   : "3:00 PM · Innovation Lab"}
               </p>
             </div>
-            <Link to="/workshops" className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]">
-              {data.remote && !data.workshops[0]
-                ? "Browse workshops"
-                : "View workshop"}{" "}
-              <ArrowUpRight size={16} />
-            </Link>
           </section>
         </aside>
       </div>
-      <footer className="page-footer flex justify-between border-t border-line mt-[27px] p-[16px_0_0] text-[#617554] text-[12px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[11px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col">
+      <footer className="page-footer flex justify-between border-t border-line mt-[27px] p-[16px_0_0] text-[#617554] text-[13px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[12px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col">
         <span>
           {data.remote
             ? "Connected account · Changes saved to PostgreSQL"

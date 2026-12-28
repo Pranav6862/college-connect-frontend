@@ -68,7 +68,7 @@ export default function WorkspaceSidebar({
         </span>
         <span>
           college<span className="font-normal">connect</span>
-          <small className="block !text-[10px] tracking-[1.45px] text-[#b4c9a8] font-medium mt-[7px]">CAMPUS COLLABORATION</small>
+          <small className="block !text-[12px] tracking-[1.45px] text-[#b4c9a8] font-medium mt-[7px]">CAMPUS COLLABORATION</small>
         </span>
       </Link>
       <div className="campus-switch flex gap-[8px] items-center p-[12px_11px] bg-[#244b3b] border border-[rgba(255,255,255,0.08)] rounded-[8px] mt-[30px]">
@@ -86,7 +86,7 @@ export default function WorkspaceSidebar({
           </span>
         </div>
       </div>
-      <div className="nav-label text-[11px] font-semibold tracking-[1.8px] text-[#aec6a4] m-[27px_13px_12px]">WORKSPACE</div>
+      <div className="nav-label text-[12px] font-semibold tracking-[1.8px] text-[#aec6a4] m-[27px_13px_12px]">WORKSPACE</div>
       <nav className="main-nav flex flex-col gap-[6px]" aria-label="Main navigation">
         {nav.map(({ id, path, icon: Icon, label }) => (
           <Link
@@ -99,7 +99,7 @@ export default function WorkspaceSidebar({
             <Icon size={19} />
             <span>{label}</span>
             {id === "teams" && pending > 0 && (
-              <span className="ml-auto bg-[#e6ebe0] text-muted-foreground rounded-[6px] px-[7px] py-[2px] text-xs font-medium">{pending}</span>
+              <span className="ml-auto bg-[#e6ebe0] text-muted-foreground rounded-[6px] px-[7px] py-[2px] text-[14px] font-medium">{pending}</span>
             )}
           </Link>
         ))}
@@ -117,14 +117,14 @@ export default function WorkspaceSidebar({
         </button>
       )}
       <div className="sidebar-bottom mt-auto pt-[30px]">
-        <div className="prototype-label flex items-center gap-[8px] text-[10px] tracking-[1.1px] text-[#b2c9a8] m-[0_9px_12px]">
+        <div className="prototype-label flex items-center gap-[8px] text-[12px] tracking-[1.1px] text-[#b2c9a8] m-[0_9px_12px]">
           <span />
           {data.remote ? "CONNECTED · POSTGRESQL" : "LOCAL PROTOTYPE"}
         </div>
-        <label className="role-switch flex items-center gap-[6px] text-[12px] text-[#bdceb1] m-[0_8px_18px]">
+        <label className="role-switch flex items-center gap-[6px] text-[13px] text-[#bdceb1] m-[0_8px_18px]">
           {data.remote ? "Account role" : "Preview as"}
           <select
-            className="!p-[5px] !bg-[#294e3b] !text-[#eef4e5] !border-[rgba(255,255,255,0.16)] !min-h-[32px] !text-[13px] w-[116px]"
+            className="!p-[5px] !bg-[#294e3b] !text-[#eef4e5] !border-[rgba(255,255,255,0.16)] !min-h-[32px] !text-[14px] w-[116px]"
             aria-label="Preview role"
             disabled={!!data.remote}
             value={role}

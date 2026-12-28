@@ -7,7 +7,7 @@
   --bg: #f7f8f4;
   --surface: #fff;
   --ink: #1f3326;
-  --muted: #5e6e5d;
+  --muted: #4c5c48;
   --green: #276549;
   --green-dark: #1e4f3a;
   --green-light: #eaf1e8;
@@ -34,13 +34,13 @@
      pixel values so every `font-size: var(--fs-*)` reference keeps working —
      only the values changed. Badges and counts use Tailwind utilities and
      are unaffected. Sizes outside this range are one-off display values. */
-  --fs-7: 9px;
-  --fs-8: 10px;
-  --fs-9: 11px;
-  --fs-10: 12px;
-  --fs-11: 13px;
-  --fs-12: 14px;
-  --fs-13: 15px;
+  --fs-7: 10px;
+  --fs-8: 11px;
+  --fs-9: 12px;
+  --fs-10: 13px;
+  --fs-11: 14px;
+  --fs-12: 15px;
+  --fs-13: 16px;
   --fs-14: 16px;
   --fs-15: 17px;
   --fs-16: 18px;

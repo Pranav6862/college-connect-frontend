@@ -59,8 +59,8 @@
   --color-warn-deep: #80652f;
   --color-badge-soft: var(--green-light);
   --color-badge-ink: #476437;
-  --color-sage: #68745e;
-  --color-faint: #909986;
+  --color-sage: #55634c;
+  --color-faint: #6d7a68;
 
   /* Transitions — so duration-fast/normal utilities resolve */
   --transition-fast: var(--t-fast);

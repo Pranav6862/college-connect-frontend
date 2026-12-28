@@ -171,11 +171,11 @@ export default function StudentPosts({ data, open }) {
               Published work and learning updates appear on your profile
               automatically.
             </p>
-            <div className="flex justify-between text-[13px] py-3 border-b border-line text-[#66755c]">
+            <div className="flex justify-between text-[14px] py-3 border-b border-line text-[#66755c]">
               <span>Published posts</span>
               <strong>{data.posts.length}</strong>
             </div>
-            <div className="flex justify-between text-[13px] py-3 border-b border-line text-[#66755c]">
+            <div className="flex justify-between text-[14px] py-3 border-b border-line text-[#66755c]">
               <span>Activity topics</span>
               <strong>
                 {
@@ -193,7 +193,7 @@ export default function StudentPosts({ data, open }) {
             <Button asChild variant="secondary" className="w-full"><Link to="/profile">
               View Activity & Learning <ArrowUpRight size={15} />
             </Link></Button>
-            <p className="!text-[12px] !text-[#64745a] leading-[1.6] m-[13px_0_0]">
+            <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[13px_0_0]">
               Post topics stay separate from your self-declared skills.
             </p>
           </section>

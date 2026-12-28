@@ -373,3 +373,28 @@ fix before committing.
   API (fresh context renders the form); its utilities transcribe the CSS
   values verbatim and carry `!` where the `.panel` descendants are exposed.
   (Also noted: premium-depth.css `.account-depth-mark` is dead — no JSX.)
+- **UX readability pass (crowded/distracted feel):** Audit found the real
+  causes: 9–13px light-grey meta text (`--color-faint` #909986 = 2.8:1,
+  base `p` #737a74 = 4.1:1), body line-height `normal` (~1.15) inherited
+  everywhere, 40px page gutters, and the dashboard workshop card crushing
+  its text to one word per line (link auto-placed in grid col 3).
+  Changes: `--fs-*` ramp +1px at the small end (9→12, 10→13, 11→14, 12→15,
+  13→16; body 16px unchanged — deliberately moderate, no oversized type);
+  75 JSX `text-[10–13px]` literals +1px; Eyebrow 12→13px. Text colors
+  strengthened to ~6.7:1 on the canvas (`p` #617064/#737a74 → #4c5c48,
+  `--muted` same, sage #68745e→#55634c, faint #909986→#6d7a68 ≈4.5:1 on
+  white cards). Body line-height `normal`→1.5 (supersedes the Phase-4
+  restoration for body only; `p` stays 1.6, UA margins/weights untouched).
+  Page gutters up (main padding winners only: 40→44px desktop, 25→28px
+  ≤1100px, 17→20px ≤700px; the dead styles.css copies left as-is so they
+  stay dead). Global `:focus-visible` ring added in base.css (2px
+  var(--ring), offset 2px; component rings still win as utilities).
+  Workshop card restructured: heading spans all columns with the
+  "View workshop" link in the heading row, info spans cols 2–3
+  (text column ~60px → ~181px at 1440). Dead `.account-depth-mark`
+  decoration deleted. Verified: probe37 (body 16/1.5, gutters
+  44/28/20, workshop width at 3 widths, Tab focus ring on skip link)
+  and screenshots (home/projects/welcome/teams/account desktop +
+  home/account mobile) — readable, calm, no overflow/clipping; lint
+  clean. Welcome-page hero/animation untouched (brand moment, separate
+  from workspace density).
