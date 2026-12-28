@@ -612,7 +612,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
               <FormHint>
                 {data.remote
                   ? "The recipient can accept or decline in their account."
-                  : "Prototype: invitations stay in this browser; no messages are delivered."}
+                  : "Invitations stay in this browser only. No messages are delivered to students."}
               </FormHint>
             </>
           )}

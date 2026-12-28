@@ -69,7 +69,7 @@ export default function ProjectDetail({ data, open }) {
           <p>{p.summary}</p>
           {!data.remote && <h2>What we'll build</h2>}
           <p hidden={data.remote}>
-            A working prototype, tested with students and documented so the next
+            A working first version, tested with students and documented so the next
             team can keep building. We work in weekly milestones, share
             progress, and learn from one another.
           </p>

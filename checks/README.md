@@ -515,3 +515,13 @@ fix before committing.
   removed. Verified by probe49 (14 assertions: both states, selector
   ranking Rohan>Dev for an IoT/Python project, All-students restore,
   disclaimers) + screenshots d/m; matcher unit checks incl. custom pool.
+- **Prototype wording removal (UI kept disclaimer, simplified):** No
+  user-facing text now contains "prototype" (code comments only). The
+  invitation disclaimer stays visible at send time with simple wording
+  ("Invitations stay in this browser only. No messages are delivered to
+  students.") so delivery is never implied; the duplicate Recruitment
+  footnote, "in this prototype" (Recommended Members), "working
+  prototype" (ProjectDetail deliverable -> "working first version") and
+  landing-footer "Frontend prototype" were removed/reworded. Verified by
+  probe50 DOM text checks on recruitment/invite/landing/detail +
+  screenshot; build+lint pass.

@@ -35,7 +35,7 @@ function DemoRecommendedMembers({ project, data, open }) {
       <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
         {kind === "project"
           ? "Mock suggestions with visible evidence—not live AI matching. Availability is self-reported."
-          : "Matched against this project's required skills and roles using listed profile information. Sample matching in this prototype—not a live AI recommendation. Review profiles before inviting; availability is self-reported."}
+          : "Matched against this project's required skills and roles using listed profile information. Sample matching — not a live AI recommendation. Review profiles before inviting; availability is self-reported."}
       </p>
       {!suggestions.length ? (
         <div className="empty-activity pt-4 pb-[3px]">
