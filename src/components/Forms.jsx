@@ -17,10 +17,34 @@ const categories = [
   "Academic / technical activity",
   "Skill Exchange",
 ];
+
+// Progressive disclosure for the post form: link/status/media only
+// apply to project-style posts; a learning update stays short.
+const SHOW_URL_CATEGORIES = [
+  "Project showcase",
+  "Personal experiment",
+  "Hackathon / competition",
+  "Achievement / certification",
+];
+const SHOW_STATUS_CATEGORIES = [
+  "Project showcase",
+  "Personal experiment",
+  "Hackathon / competition",
+];
+// "Activity intent" used to be a separate select overlapping the type
+// choices; it is now derived from the type (field kept for existing data).
+const derivedIntent = (cat) =>
+  cat === "Learning update"
+    ? "learning"
+    : cat === "Workshop"
+      ? "teaching"
+      : cat === "Skill Exchange"
+        ? "want-to-learn"
+        : "activity";
 export default function Forms({ modal, close, data, update, notify, role }) {
   const { type, item } = modal;
   const navigate = useNavigate();
-  const [category, setCategory] = useState(item?.category || categories[0]);
+  const [category, setCategory] = useState(item?.category || "Learning update");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [roleNames, setRoleNames] = useState(item?.roles || []);
@@ -66,7 +90,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
         return;
       }
       if (type === "post") {
-        const files = [...e.currentTarget.elements.media.files];
+        const files = [...(e.currentTarget.elements.media?.files || [])];
         if (files.some((x) => x.size > 10 * 1024 * 1024)) {
           setError("Each supporting file must be under 10 MB.");
           return;
@@ -76,6 +100,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
           ...f,
           id: item?.id || Date.now(),
           recommendationUse: f.recommendationUse === "on",
+          intent: f.intent || derivedIntent(f.category || item?.category),
           updatedAt: new Date().toISOString(),
           ...(data.remote ? { pendingFiles: files } : {}),
           attachments: files.length
@@ -373,10 +398,10 @@ export default function Forms({ modal, close, data, update, notify, role }) {
               </p>
               {field("title", "Title", { required: true, maxLength: 120 })}
               <label>
-                Category
+                Type of post
                 <select
                   name="category"
-                  aria-label="Category"
+                  aria-label="Type of post"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                 >
@@ -399,19 +424,9 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   </select>
                 </label>
               )}
-              <label>
-                Activity intent
-                <select
-                  aria-label="Activity intent"
-                  name="intent"
-                  defaultValue={item?.intent || "activity"}
-                >
-                  <option value="activity">Share work or activity</option>
-                  <option value="learning">Currently learning</option>
-                  <option value="teaching">Can offer help</option>
-                  <option value="want-to-learn">Want to learn</option>
-                </select>
-              </label>
+              {field("skills", "Skills & technologies (comma separated)", {
+                required: true,
+              })}
               <label className="checkbox-label !flex-row items-start !font-normal leading-[1.6]">
                 <input
                   className="!w-[16px] h-[16px] flex-shrink-0 mt-[2px] [accent-color:var(--green)]"
@@ -419,20 +434,21 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   type="checkbox"
                   defaultChecked={item?.recommendationUse !== false}
                 />
-                Use this activity for profile suggestions and recommendations
+                Use my skills from this post for teammate and project suggestions
               </label>
-              {field("skills", "Skills & technologies (comma separated)", {
-                required: true,
-              })}
               {data.remote && <TopicSuggestions source="description" />}
-              {field("url", "GitHub repository or live demo URL", {
-                type: "url",
-              })}
+              {SHOW_URL_CATEGORIES.includes(category) &&
+                field("url", "GitHub repository or live demo URL", {
+                  type: "url",
+                })}
               <div className="form-grid grid grid-cols-2 gap-4 [@media(max-width:700px)]:grid-cols-[minmax(0,1fr)] [@media(max-width:700px)]:gap-[0px]">
-                {field("date", "Date", { type: "date", required: true })}
-                {["Project showcase", "Personal experiment"].includes(
-                  category,
-                ) && (
+                {field("date", "Date", {
+                  type: "date",
+                  required: true,
+                  defaultValue:
+                    item?.date || new Date().toISOString().slice(0, 10),
+                })}
+                {SHOW_STATUS_CATEGORIES.includes(category) && (
                   <label>
                     Status
                     <select
@@ -445,19 +461,23 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   </label>
                 )}
               </div>
-              <label>
-                Supporting media & files
-                <Input
-                  name="media"
-                  type="file"
-                  multiple
-                  accept="image/png,image/jpeg,image/webp,video/mp4,.pdf,.txt"
-                />
-              </label>
-              {data.remote && (
-                <FormHint>
-                  PDF, PNG, JPEG, WebP, MP4 or UTF-8 text. Up to 10 MB per file; access follows post visibility.
-                </FormHint>
+              {SHOW_URL_CATEGORIES.includes(category) && (
+                <>
+                  <label>
+                    Supporting media & files
+                    <Input
+                      name="media"
+                      type="file"
+                      multiple
+                      accept="image/png,image/jpeg,image/webp,video/mp4,.pdf,.txt"
+                    />
+                  </label>
+                  {data.remote && (
+                    <FormHint>
+                      PDF, PNG, JPEG, WebP, MP4 or UTF-8 text. Up to 10 MB per file; access follows post visibility.
+                    </FormHint>
+                  )}
+                </>
               )}
             </>
           )}
