@@ -54,73 +54,88 @@ export default function ProfileSuggestions({ data, update, notify }) {
         </p>
       )}
       {pending.map((s) => (
-        <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={s.id}>
-          <div>
-            <strong>{s.skill}</strong>
-            <p>
-              <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to={`/posts#post-${s.post.id}`}>
-                {s.post.title}
-              </Link>
-            </p>
-            {editing === s.id && (
-              <form
-                className="profile-review-form flex gap-3 flex-wrap my-[15px] items-end"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const f = new FormData(e.currentTarget);
-                  save(
-                    s,
-                    "Accepted",
-                    f.get("skill").trim(),
-                    f.get("destination"),
-                  );
-                }}
+        <div className="list-row border-b border-line py-[18px] text-[16px]" key={s.id}>
+          <div className="flex items-start justify-between gap-[16px]">
+            <div className="min-w-0">
+              <strong>{s.skill}</strong>
+              <p>
+                <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to={`/posts#post-${s.post.id}`}>
+                  {s.post.title}
+                </Link>
+              </p>
+            </div>
+            <div className="button-row flex shrink-0 items-center gap-[10px]">
+              <button  className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" onClick={() => save(s, "Dismissed")}>
+                Dismiss
+              </button>
+              <Button
+                 variant="secondary"
+                aria-label={
+                  editing === s.id
+                    ? `Cancel reviewing ${s.skill}`
+                    : `Review ${s.skill} from ${s.post.title}`
+                }
+                onClick={() => setEditing(editing === s.id ? null : s.id)}
               >
-                <label>
-                  Skill or topic
-                  <Input
-                    name="skill"
-                    defaultValue={s.skill}
-                    required
-                    pattern=".*\S.*"
-                  />
-                </label>
-                <label>
-                  Add as
-                  <select name="destination">
-                    <option value="learning">Currently learning</option>
-                    <option value="teaching">
-                      Can offer help (self-declared)
-                    </option>
-                    <option value="interest">Interest</option>
-                  </select>
-                </label>
-                <Button  type="submit">
-                  Save reviewed update
-                </Button>
-              </form>
-            )}
+                {editing === s.id ? (
+                  "Cancel"
+                ) : (
+                  <>
+                    <Pencil size={14} />
+                    Review
+                  </>
+                )}
+              </Button>
+            </div>
           </div>
-          <div className="button-row flex items-center gap-[8px]">
-            <button  className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" onClick={() => save(s, "Dismissed")}>
-              Dismiss
-            </button>
-            <Button
-               variant="secondary"
-              aria-label={`Review ${s.skill} from ${s.post.title}`}
-              onClick={() => setEditing(editing === s.id ? null : s.id)}
+          {editing === s.id && (
+            <form
+              className="profile-review-form mt-[16px] grid grid-cols-[minmax(0,1fr)_auto] items-end gap-[12px] max-[700px]:grid-cols-1"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const f = new FormData(e.currentTarget);
+                save(
+                  s,
+                  "Accepted",
+                  f.get("skill").trim(),
+                  f.get("destination"),
+                );
+              }}
             >
-              <Pencil size={14} />
-              Review
-            </Button>
-          </div>
+              <label className="col-span-2 flex flex-col gap-[7px] max-[700px]:col-span-1">
+                Skill or topic
+                <Input
+                  name="skill"
+                  className="w-full"
+                  defaultValue={s.skill}
+                  required
+                  pattern=".*\S.*"
+                />
+              </label>
+              <label
+                className="flex min-w-[200px] flex-col gap-[7px]"
+              >
+                Add as
+                <select name="destination" className="w-full">
+                  <option value="learning">Currently learning</option>
+                  <option value="teaching">
+                    Can offer help (self-declared)
+                  </option>
+                  <option value="interest">Interest</option>
+                </select>
+              </label>
+              <Button  type="submit" className="shrink-0">
+                Save reviewed update
+              </Button>
+            </form>
+          )}
         </div>
       ))}
       {accepted.length > 0 && (
         <>
           <h3>Reviewed activity updates</h3>
           {accepted.map((s) => (
-            <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={s.id}>
+            <div className="list-row flex items-start justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={s.id}>
               <div>
                 <strong>{s.skill}</strong>
                 <p>

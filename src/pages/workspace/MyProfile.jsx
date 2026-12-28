@@ -155,13 +155,13 @@ export default function MyProfile({ data, update, notify }) {
                   </p>
                 )}
                 {p.role && (
-                  <p className="identity-meta inline-flex items-center gap-[6px] mt-[4px]">
+                  <p className="identity-meta flex items-center gap-[6px] mt-[4px]">
                     <Briefcase size={14} />
                     {p.role}
                   </p>
                 )}
                 {p.availability && (
-                  <p className="identity-meta inline-flex items-center gap-[6px] mt-[2px]">
+                  <p className="identity-meta flex items-center gap-[6px] mt-[2px]">
                     <Clock size={14} />
                     {p.availability}
                   </p>
@@ -351,7 +351,7 @@ export default function MyProfile({ data, update, notify }) {
           {/* ── Bottom row: Suggestions + Activity timeline side by side ──
               Two distinct panels side by side instead of stacked full-width,
               so the page ends with a balanced two-column rhythm. */}
-          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-[24px] mb-[28px] max-[900px]:grid-cols-[minmax(0,1fr)]">
+          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] items-start gap-[24px] mb-[28px] max-[900px]:grid-cols-[minmax(0,1fr)]">
             <ProfileSuggestions
               data={data}
               update={update}

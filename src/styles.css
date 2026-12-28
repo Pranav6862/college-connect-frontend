@@ -456,14 +456,7 @@ main {
   flex: 1;
 }
 /* profile-header base migrated to utilities (Phase 3K); marker + descendants/media retained. */
-.profile-header > .avatar {
-  width: 65px;
-  height: 65px;
-  font-size: var(--fs-20);
-}
-.profile-header h1 {
-  font-size: 24px;
-}
+/* .profile-header avatar/h1 sizes came from .profile-identity in the person header now. */
 .profile-header p {
   margin: 6px 0 0;
 }
