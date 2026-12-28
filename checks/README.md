@@ -685,3 +685,15 @@ fix before committing.
   entry — remote-only button — so it is covered by lint/build +
   verbatim-move diff); lint+build pass. Legacy CSS conversion
   deliberately NOT included (kept deferred; not-breaking priority).
+
+- Collapsible attention panel + warmer background (PR #19): Dashboard
+  "Needs your attention" panel is now collapsible via a header
+  chevron button (aria-expanded/aria-controls, chevron rotates
+  180deg, expanded by default); the count badge stays visible while
+  collapsed so pending items are never hidden silently. Page
+  background token --bg warmed #f6f7f5 -> #f7f6f1 (single token;
+  body + tailwind canvas/background derive from it) — same
+  lightness, slightly less blue, white cards unaffected. Verified
+  by probes 82-83 (toggle both ways, badge persists collapsed,
+  computed html bg rgb(247,246,241), chevron rotate) + screenshots
+  at 1440/390; lint+build pass.
