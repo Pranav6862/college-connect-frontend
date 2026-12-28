@@ -711,3 +711,23 @@ fix before committing.
   probe85 (gap measurements, single-line button, remove flow,
   panel/column alignment, mobile stacking order) + screenshots;
   lint+build pass.
+
+- InfoHint tooltips + attention collapsed by default (PR #21): new
+  src/components/InfoHint.jsx — circled-i icon showing short
+  explanatory text as a tooltip on hover/focus (standard pattern).
+  JS-free: absolute + pointer-events-none (no layout shift, no
+  click blocking), width capped min(240px,72vw), per-instance
+  small-screen anchoring (align start/end; centered >=640px) so it
+  cannot run off either viewport edge; ancestor-hover via arbitrary
+  variant (Tailwind group-hover is @media(hover:hover)-gated and
+  silently dead on some environments — verified in headless).
+  Applied where a whole paragraph existed only to explain a
+  heading: "Review profile updates" (text: "Choose what your
+  activity adds to your profile. Reviewed updates are not verified
+  skills."), "Activity & Learning" (own + others' profiles via the
+  shared component), and Student Posts "Your activity" aside.
+  Dashboard "Needs your attention" now collapsed by default
+  (badge still visible; chevron expands). Verified by probe86
+  (16 assertions: default-collapsed + badge, expand, tooltip
+  text/visibility on hover+focus, zero layout shift, viewport
+  bounds desktop+mobile) + screenshots; lint+build pass.
