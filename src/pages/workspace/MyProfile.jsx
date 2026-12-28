@@ -202,7 +202,7 @@ export default function MyProfile({ data, update, notify }) {
               Right: activity and participation records.
               Internal dividers separate identity sections so they read as
               distinct blocks, not a stack of text. */}
-          <div className="detail-grid grid grid-cols-[minmax(0,1.6fr)_minmax(280px,1fr)] gap-[24px] mb-[24px]">
+          <div className="detail-grid grid grid-cols-[minmax(0,1.6fr)_minmax(280px,1fr)] items-start gap-[24px] mb-[24px]">
             {/* LEFT: Identity content */}
             <div className="profile-animate profile-animate-2 flex flex-col gap-[20px]">
               <section className="panel rounded-[16px] border border-line bg-white p-[28px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
@@ -305,6 +305,15 @@ export default function MyProfile({ data, update, notify }) {
                   </p>
                 </section>
               )}
+
+              {/* Reviewable profile updates — bottom of the left
+                  column, so each column flows continuously with no
+                  dead band under the shorter column. */}
+              <ProfileSuggestions
+                data={data}
+                update={update}
+                notify={notify}
+              />
             </div>
 
             {/* RIGHT: Activity and participation */}
@@ -369,19 +378,11 @@ export default function MyProfile({ data, update, notify }) {
                     );
                   })}
               </section>
-            </div>
-          </div>
 
-          {/* ── Bottom row: Suggestions + Activity timeline side by side ──
-              Two distinct panels side by side instead of stacked full-width,
-              so the page ends with a balanced two-column rhythm. */}
-          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] items-start gap-[24px] mb-[28px] max-[900px]:grid-cols-[minmax(0,1fr)]">
-            <ProfileSuggestions
-              data={data}
-              update={update}
-              notify={notify}
-            />
-            <ActivityProfile posts={data.posts} own />
+              {/* Activity & Learning timeline — bottom of the right
+                  column (see left column note). */}
+              <ActivityProfile posts={data.posts} own />
+            </div>
           </div>
         </>
       )}
