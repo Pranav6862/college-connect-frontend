@@ -447,3 +447,25 @@ fix before committing.
   teammate strip 18→22px, ProjectCard 20→24px (cover bleed adjusted -21→-25px
   to match), project grid gap 16→20px. Verified: build+lint, before/after
   screenshots (home d/m, projects, teams) — calmer hierarchy, no overflow.
+- **Recommended-members ownership + per-project matching fix:** Defects found:
+  (1) demo `ProjectDetail` rendered the full Recommended Members section (with
+  invite buttons) to every viewer of every project — students saw owner-only
+  recruitment info; remote mode was already owner-gated. (2) Non-sample
+  projects fell back to shared category fixtures (same list per category;
+  a Python/PostgreSQL backend project got an IoT developer). (3) Owner/team/
+  already-invited exclusions were not applied. Fix: `ProjectDetail` computes
+  `owned` (remote: ownerId; demo: posted requirements) and gates both the
+  aside anchor and the section; `DemoRecommendedMembers` also returns null
+  for non-owners (defense in depth) and drops the "Invite to my project"
+  path. `getMemberSuggestions(project, data)` now: keeps curated fixtures
+  for the six sample projects, otherwise computes per-project matches from
+  listed skills (normalized overlap with required skills), open-role fit
+  (synonym groups), and interest overlap — ranked, top 3, with reasons and
+  the person's own post as evidence; exclusions (owner name, current team
+  members, already-sent invitations) apply on both paths. Copy now honestly
+  labels demo matching as sample/frontend matching, not live AI. Verified:
+  matcher unit checks (IoT/web/data projects differ correctly; owner+invited
+  excluded), browser probe46 (student views @1440/390: section+text absent,
+  apply intact; owner flow: post requirement → detail shows Rohan Das for
+  Arduino/Python+IoT-role project), before/after screenshots, build+lint.
+  Explore `ProjectCard`s never rendered member lists (verified) — untouched.
