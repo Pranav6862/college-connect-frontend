@@ -70,7 +70,7 @@ export default function MyProfile({ data, update, notify }) {
             }
           }}
         >
-          <div className="form-grid grid grid-cols-2 gap-[16px]">
+          <div className="form-grid grid grid-cols-2 gap-4">
             {[
               ["name", "Full name"],
               ["course", "Course"],

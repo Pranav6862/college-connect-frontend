@@ -23,7 +23,7 @@ export default function LandingPage() {
           </Link></Button>
         </div>
       </nav>
-      <section className="landing-hero premium-landing-hero p-[90px_0_65px]">
+      <section className="landing-hero premium-landing-hero pt-[90px] pb-[65px]">
         <div className="landing-hero-copy">
           <Eyebrow>YOUR CAMPUS. YOUR COLLABORATORS.</Eyebrow>
           <h1 className="text-[52px] m-[20px_0_22px] tracking-[-2px] leading-[1.15]">
@@ -54,7 +54,7 @@ export default function LandingPage() {
           <ProjectCard key={p.id} project={p} />
         ))}
       </div>
-      <div className="landing-steps grid grid-cols-[repeat(3,1fr)] gap-[40px] p-[60px_0_35px]">
+      <div className="landing-steps grid grid-cols-3 gap-10 pt-[60px] pb-[35px]">
         {[
           [
             "01",

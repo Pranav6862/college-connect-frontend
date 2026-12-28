@@ -428,7 +428,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
               {field("url", "GitHub repository or live demo URL", {
                 type: "url",
               })}
-              <div className="form-grid grid grid-cols-2 gap-[16px]">
+              <div className="form-grid grid grid-cols-2 gap-4">
                 {field("date", "Date", { type: "date", required: true })}
                 {["Project showcase", "Personal experiment"].includes(
                   category,
@@ -494,7 +494,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                 onChange: (e) => setRoleNames(splitSkills(e.target.value)),
               })}
               {roleNames.map((name, index) => (
-                <fieldset className="member-contribution border border-line rounded-[8px] p-[17px] m-[18px_0]" key={index}>
+                <fieldset className="member-contribution border border-line rounded-[8px] p-[17px] my-[18px]" key={index}>
                   <legend>{name}</legend>
                   <label>
                     Required skills for {name}
@@ -533,7 +533,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   </label>
                 </fieldset>
               ))}
-              <div className="form-grid grid grid-cols-2 gap-[16px]">
+              <div className="form-grid grid grid-cols-2 gap-4">
                 {field("size", "Total team size", {
                   type: "number",
                   min: 2,

@@ -79,7 +79,7 @@ export default function Workshops({ data, update, open, role, notify }) {
             </p>
             {w.location && <p>{w.location}</p>}
             {w.description && <p>{w.description}</p>}
-            <div className="button-row flex items-center gap-[8px]">
+            <div className="button-row flex gap-2 items-center">
               {canManage(w) ? (
                 <>
                   <Button

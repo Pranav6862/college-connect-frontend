@@ -77,7 +77,7 @@ export default function MyApplications({ data, update, notify, pending = false }
               </div>
               <StatusPill>{a.status}</StatusPill>
               {a.status === "Pending" && (
-                <div className="button-row flex items-center gap-[8px]">
+                <div className="button-row flex gap-2 items-center">
                   <Button
                      variant="secondary"
                     disabled={pending}
