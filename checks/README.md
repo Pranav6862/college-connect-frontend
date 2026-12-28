@@ -731,3 +731,19 @@ fix before committing.
   (16 assertions: default-collapsed + badge, expand, tooltip
   text/visibility on hover+focus, zero layout shift, viewport
   bounds desktop+mobile) + screenshots; lint+build pass.
+
+- Profile right-column alignment fixes (PR #22): (1) MyProfile
+  detail-grid panels normalized p-[28px] -> p-[32px] so all column
+  headings share one left edge (Activity/Review panels were 32,
+  the rest 28 — a visible 4px heading offset). (2) Activity &
+  Learning header row now flex-wrap with a min-w-0 heading group:
+  "Manage posts" wraps below the heading instead of squeezing it
+  to 3 lines and overflowing the panel (was +17px past the
+  viewport at 1024px). (3) InfoHint gains an "endAlways" anchor;
+  Activity hint uses it — at laptop widths the icon sits near the
+  panel's right edge, so centered/start tooltips overflowed the
+  viewport (hidden tooltip still counts toward scrollable
+  overflow: +116px at 1024, +65px at 320). Verified by probes
+  87-90 + 89 rerun: heading left edges equal, heading <=2 lines,
+  Manage posts inside panel, zero horizontal overflow at
+  1440/1280/1024/768/390/320; screenshots checked; lint+build pass.

@@ -56,7 +56,7 @@ export default function MyProfile({ data, update, notify }) {
 
       {editing ? (
         <form
-          className="panel rounded-[16px] border border-line bg-white p-[28px] mb-[28px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] profile-form"
+          className="panel rounded-[16px] border border-line bg-white p-[32px] mb-[28px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] profile-form"
           onSubmit={async (e) => {
             e.preventDefault();
             setSaving(true);
@@ -205,7 +205,7 @@ export default function MyProfile({ data, update, notify }) {
           <div className="detail-grid grid grid-cols-[minmax(0,1.6fr)_minmax(280px,1fr)] items-start gap-[24px] mb-[24px]">
             {/* LEFT: Identity content */}
             <div className="profile-animate profile-animate-2 flex flex-col gap-[20px]">
-              <section className="panel rounded-[16px] border border-line bg-white p-[28px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
+              <section className="panel rounded-[16px] border border-line bg-white p-[32px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
                 {/* About — a lead paragraph, not a form field. */}
                 {p.bio && (
                   <>
@@ -218,7 +218,7 @@ export default function MyProfile({ data, update, notify }) {
               {/* Skills and Interests — grouped together as identity
                   attributes, separated by a divider inside one panel. */}
               {(p.skills.trim() || p.interests) && (
-                <section className="panel rounded-[16px] border border-line bg-white p-[28px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
+                <section className="panel rounded-[16px] border border-line bg-white p-[32px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
                   {p.skills.trim() && (
                     <>
                       <h2>Skills</h2>
@@ -274,7 +274,7 @@ export default function MyProfile({ data, update, notify }) {
 
               {/* Portfolio + Links — grouped as outbound actions. */}
               {(p.portfolio || (p.links?.length > 0)) && (
-                <section className="panel rounded-[16px] border border-line bg-white p-[28px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
+                <section className="panel rounded-[16px] border border-line bg-white p-[32px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
                   <h2>Portfolio & Links</h2>
                   <div className="mt-[8px]">
                     {p.portfolio && (
@@ -298,7 +298,7 @@ export default function MyProfile({ data, update, notify }) {
 
               {/* An empty profile is worse than a prompt. */}
               {!hasContent && (
-                <section className="panel rounded-[16px] border border-line bg-white p-[28px] shadow-sm max-[700px]:p-[20px]">
+                <section className="panel rounded-[16px] border border-line bg-white p-[32px] shadow-sm max-[700px]:p-[20px]">
                   <p className="text-muted-foreground text-sm">
                     Your profile is empty. Add a course, your skills and
                     availability so teammates can find you.
@@ -318,7 +318,7 @@ export default function MyProfile({ data, update, notify }) {
 
             {/* RIGHT: Activity and participation */}
             <div className="profile-animate profile-animate-3 flex flex-col gap-[20px]">
-              <section className="panel rounded-[16px] border border-line bg-white p-[28px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
+              <section className="panel rounded-[16px] border border-line bg-white p-[32px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
                 <h2>Recent work</h2>
                 {data.posts.slice(0, 3).map((post) => (
                   <Link
@@ -346,7 +346,7 @@ export default function MyProfile({ data, update, notify }) {
                 </Button>
               </section>
 
-              <section className="panel rounded-[16px] border border-line bg-white p-[28px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
+              <section className="panel rounded-[16px] border border-line bg-white p-[32px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
                 <h2>Recorded project participation</h2>
                 {!data.teams.some((t) => t.status === "Completed") && (
                   <p className="text-muted-foreground text-sm">

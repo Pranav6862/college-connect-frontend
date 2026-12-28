@@ -169,7 +169,7 @@ export default function StudentPosts({ data, open }) {
             </span>
             <div className="flex items-center gap-[8px]">
               <h2>Your activity</h2>
-              <InfoHint align="start" text="Posts you publish appear on your profile too." />
+              <InfoHint text="Posts you publish appear on your profile too." />
             </div>
             <div className="flex justify-between text-[14px] py-3 border-b border-line text-[#66755c]">
               <span>Posts</span>

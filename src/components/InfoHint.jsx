@@ -17,10 +17,14 @@ import { Info } from "lucide-react";
  *   `group-focus-within`, so it works with mouse, keyboard focus,
  *   and tap-focus on touch devices.
  * - Width capped at min(240px, 72vw) so it cannot run off-screen.
- * - `align` controls small-screen anchoring (centered on >=640px
- *   always): "start" anchors the tooltip's left edge to the icon,
- *   "end" its right edge — pick based on where the icon sits on a
- *   narrow screen so the tooltip can never run off either edge.
+ * - `align` controls anchoring so the tooltip can never run off
+ *   either viewport edge: centered by default; "start"/"end" anchor
+ *   one edge to the icon below 640px (centered above); "endAbove"
+ *   anchors the right edge at >=640px and centers below; "endAlways"
+ *   anchors the right edge at every width — for icons that sit near
+ *   the right edge of a narrow panel (heading fills the row) yet
+ *   never within one tooltip-width of the viewport's left edge.
+ *   Pick based on where the icon sits at each width.
  *   Place the hint just after a heading's text, not at a panel edge.
  * - Do not use inside an `overflow: hidden` ancestor (clips it).
  */
@@ -28,8 +32,12 @@ export default function InfoHint({ label, text, align = "center" }) {
   const alignClasses =
     align === "start"
       ? "left-0 sm:left-1/2 sm:-translate-x-1/2"
-      : align === "end"
-        ? "right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2"
+      : align === "endAlways"
+        ? "right-0"
+        : align === "endAbove"
+        ? "left-1/2 -translate-x-1/2 sm:left-auto sm:right-0 sm:translate-x-0"
+        : align === "end"
+          ? "right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2"
         : "left-1/2 -translate-x-1/2";
   return (
     <span className="group relative inline-flex align-middle">
