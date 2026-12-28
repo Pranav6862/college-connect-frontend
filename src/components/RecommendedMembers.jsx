@@ -19,8 +19,10 @@ function DemoRecommendedMembers({ project, data, open }) {
   const source = {
     from: location.pathname + location.search + "#recommended-members",
   };
-  const { kind, members: suggestions } = getMemberSuggestions(project);
+  const { kind, members: suggestions } = getMemberSuggestions(project, data);
   const owned = data.requirements.some((p) => p.id === project.id);
+  // Owner-only recruitment view: never render recommendations to other viewers.
+  if (!owned) return null;
   return (
     <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] recommended-members [scroll-margin-top:24px]" id="recommended-members">
       <div className="section-heading flex items-center justify-between gap-[12px] mb-[20px]">
@@ -28,12 +30,12 @@ function DemoRecommendedMembers({ project, data, open }) {
           <Users size={19} />
           Recommended Members
         </h2>
-        <StatusPill>Curated preview</StatusPill>
+        <StatusPill>Owner preview</StatusPill>
       </div>
       <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
-        {kind === "category"
-          ? "Category-based example shortlist—not matched to your custom requirements. Review skills and open roles before inviting."
-          : "Mock suggestions with visible evidence—not live AI matching. Availability is self-reported."}
+        {kind === "project"
+          ? "Mock suggestions with visible evidence—not live AI matching. Availability is self-reported."
+          : "Matched against this project's required skills and roles using listed profile information. Sample matching in this prototype—not a live AI recommendation. Review profiles before inviting; availability is self-reported."}
       </p>
       {!suggestions.length ? (
         <div className="empty-activity pt-4 pb-[3px]">
@@ -74,9 +76,7 @@ function DemoRecommendedMembers({ project, data, open }) {
               </div>
               <div className="suggested-role flex gap-[10px] m-[20px_0_13px] items-center text-[14px]">
                 <span>
-                  {kind === "category"
-                    ? "Preferred role"
-                    : "Suggested contribution"}
+                  {kind === "matched" ? "Suggested role" : "Suggested contribution"}
                 </span>
                 <strong>{s.role}</strong>
               </div>
@@ -119,18 +119,10 @@ function DemoRecommendedMembers({ project, data, open }) {
                    variant="secondary"
                   disabled={invited || project.status !== "Recruiting"}
                   onClick={() =>
-                    open("invite", {
-                      ...person,
-                      project: owned ? project : null,
-                      role: s.role,
-                    })
+                    open("invite", { ...person, project, role: s.role })
                   }
                 >
-                  {invited
-                    ? "Invitation saved"
-                    : owned
-                      ? "Invite to this project"
-                      : "Invite to my project"}
+                  {invited ? "Invitation saved" : "Invite to this project"}
                 </Button>
               </div>
             </article>

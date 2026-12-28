@@ -39,6 +39,11 @@ export default function ProjectDetail({ data, open }) {
   const applied = data.applications.some(
     (x) => x.projectId === p.id && x.status !== "Withdrawn",
   );
+  // Recommended members are the project owner's recruitment tool, not
+  // public project information — only render them for the owner.
+  const owned = data.remote
+    ? p.ownerId === data.user.id
+    : data.requirements.some((x) => x.id === p.id);
   return (
     <>
       <Link className="inline-flex items-center gap-2 text-muted-foreground text-sm mb-[22px]" to={from}>
@@ -109,7 +114,7 @@ export default function ProjectDetail({ data, open }) {
                 ? "Your recruitment"
                 : "Join the team"}
             </h2>
-            {(!data.remote || p.ownerId === data.user.id) && (
+            {owned && (
               <a className="flex items-center gap-2 text-sm text-brand border border-line p-3 rounded-lg bg-[#f2f6eb] mb-5" href="#recommended-members">
                 <Users size={16} />
                 Recommended Members <ArrowUpRight size={15} />
@@ -177,7 +182,7 @@ export default function ProjectDetail({ data, open }) {
           Report requirement
         </button>
       )}
-      <RecommendedMembers project={p} data={data} open={open} />
+      {owned && <RecommendedMembers project={p} data={data} open={open} />}
     </>
   );
 }
