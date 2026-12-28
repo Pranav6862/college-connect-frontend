@@ -145,92 +145,118 @@ export default function MyProfile({ data, update, notify }) {
           </div>
 
           {/* ── Two-column layout ──
-              Left: identity details. Right: activity and participation.
-              Role and availability already live in the hero above — the body
-              carries the narrative content that gives the profile depth. */}
-          <div className="detail-grid grid grid-cols-[minmax(0,1.8fr)_minmax(280px,1fr)] gap-[28px]">
-            <section className="profile-animate profile-animate-2 panel rounded-[16px] border border-line bg-white p-[28px] mb-[28px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
-              {/* About — a lead paragraph, not a form field. Set at a
-                  comfortable reading size with extra line-height. */}
-              {p.bio && (
-                <>
-                  <h2>About</h2>
-                  <p className="!text-[16px] !leading-[1.7] !text-[var(--ink)]">{p.bio}</p>
-                </>
-              )}
+              Left: identity content (About, Skills, Interests, outbound).
+              Right: activity and participation records.
+              Internal dividers separate identity sections so they read as
+              distinct blocks, not a stack of text. */}
+          <div className="detail-grid grid grid-cols-[minmax(0,1.6fr)_minmax(280px,1fr)] gap-[24px] mb-[24px]">
+            {/* LEFT: Identity content */}
+            <div className="profile-animate profile-animate-2 flex flex-col gap-[20px]">
+              <section className="panel rounded-[16px] border border-line bg-white p-[28px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
+                {/* About — a lead paragraph, not a form field. */}
+                {p.bio && (
+                  <>
+                    <h2>About</h2>
+                    <p className="!text-[16px] !leading-[1.7] !text-[var(--ink)]">{p.bio}</p>
+                  </>
+                )}
+              </section>
 
-              {/* Skills — a horizontal row of larger, more present pills.
-                  Not generic tags; each one carries the identity of the
-                  skill with a green accent. */}
-              {p.skills.trim() && (
-                <>
-                  <h2>Skills</h2>
-                  <div className="profile-skills mt-[8px] flex flex-wrap gap-[8px]">
-                    {p.skills.split(",").map((x) => x.trim()).filter(Boolean).map((skill) => (
-                      <span
-                        key={skill}
-                        className="profile-skill inline-flex items-center gap-[6px] rounded-[10px] bg-[var(--green-light)] px-[14px] py-[7px] text-[14px] font-medium text-[var(--green-dark)] border border-[var(--border)] !transition-[transform,box-shadow] !duration-[150ms] !ease-[ease] hover:-translate-y-[1px] hover:shadow-xs"
-                      >
-                        <span className="h-[5px] w-[5px] rounded-[50%] bg-[var(--green)]" />
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </>
-              )}
-
-              {/* Interests — a quiet, tinted panel. Distinct from skills so
-                  the eye can tell the two apart at a glance. */}
-              {p.interests && (
-                <>
-                  <h2>Interests</h2>
-                  <div className="profile-interests mt-[8px] flex flex-wrap gap-[8px]">
-                    {p.interests.split(",").map((x) => x.trim()).filter(Boolean).map((interest) => (
-                      <span
-                        key={interest}
-                        className="inline-flex items-center rounded-[10px] bg-[var(--surface-soft)] px-[14px] py-[7px] text-[14px] font-medium text-[var(--muted)] border border-[var(--border)]"
-                      >
-                        {interest}
-                      </span>
-                    ))}
-                  </div>
-                </>
-              )}
-
-              {/* Portfolio + Links — grouped at the bottom as outbound
-                  actions, distinct from the identity content above. */}
-              {(p.portfolio || (p.links?.length > 0)) && (
-                <div className="profile-outbound mt-[24px] pt-[20px] border-t border-[var(--border)]">
-                  {p.portfolio && (
-                    <a
-                      href={p.portfolio}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
-                    >
-                      Portfolio <ExternalLink size={15} />
-                    </a>
-                  )}
-                  {p.links?.length > 0 && (
+              {/* Skills and Interests — grouped together as identity
+                  attributes, separated by a divider inside one panel. */}
+              {(p.skills.trim() || p.interests) && (
+                <section className="panel rounded-[16px] border border-line bg-white p-[28px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
+                  {p.skills.trim() && (
                     <>
-                      <h2 className="mt-[16px]">Links</h2>
-                      <LinkList links={p.links} />
+                      <h2>Skills</h2>
+                      <div className="profile-skills mt-[8px] flex flex-wrap gap-[8px]">
+                        {p.skills.split(",").map((x) => x.trim()).filter(Boolean).map((skill) => (
+                          <span
+                            key={skill}
+                            className="profile-skill inline-flex items-center gap-[6px] rounded-[10px] bg-[var(--green-light)] px-[14px] py-[7px] text-[14px] font-medium text-[var(--green-dark)] border border-[var(--border)] !transition-[transform,box-shadow] !duration-[150ms] !ease-[ease] hover:-translate-y-[1px] hover:shadow-xs"
+                          >
+                            <span className="h-[5px] w-[5px] rounded-[50%] bg-[var(--green)]" />
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
                     </>
                   )}
-                </div>
+                  {p.interests && (
+                    <>
+                      {p.skills.trim() && (
+                        <div className="mt-[20px] pt-[20px] border-t border-[var(--border)]">
+                          <h2>Interests</h2>
+                          <div className="profile-interests mt-[8px] flex flex-wrap gap-[8px]">
+                            {p.interests.split(",").map((x) => x.trim()).filter(Boolean).map((interest) => (
+                              <span
+                                key={interest}
+                                className="inline-flex items-center rounded-[10px] bg-[var(--surface-soft)] px-[14px] py-[7px] text-[14px] font-medium text-[var(--muted)] border border-[var(--border)]"
+                              >
+                                {interest}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      {!p.skills.trim() && (
+                        <>
+                          <h2>Interests</h2>
+                          <div className="profile-interests mt-[8px] flex flex-wrap gap-[8px]">
+                            {p.interests.split(",").map((x) => x.trim()).filter(Boolean).map((interest) => (
+                              <span
+                                key={interest}
+                                className="inline-flex items-center rounded-[10px] bg-[var(--surface-soft)] px-[14px] py-[7px] text-[14px] font-medium text-[var(--muted)] border border-[var(--border)]"
+                              >
+                                {interest}
+                              </span>
+                            ))}
+                          </div>
+                        </>
+                      )}
+                    </>
+                  )}
+                </section>
               )}
 
-              {/* An empty panel is worse than a prompt: say what is missing. */}
+              {/* Portfolio + Links — grouped as outbound actions. */}
+              {(p.portfolio || (p.links?.length > 0)) && (
+                <section className="panel rounded-[16px] border border-line bg-white p-[28px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
+                  <h2>Portfolio & Links</h2>
+                  <div className="mt-[8px]">
+                    {p.portfolio && (
+                      <a
+                        href={p.portfolio}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
+                      >
+                        {p.portfolio} <ExternalLink size={15} />
+                      </a>
+                    )}
+                    {p.links?.length > 0 && (
+                      <div className="mt-[12px]">
+                        <LinkList links={p.links} />
+                      </div>
+                    )}
+                  </div>
+                </section>
+              )}
+
+              {/* An empty profile is worse than a prompt. */}
               {!hasContent && (
-                <p className="text-muted-foreground text-sm">
-                  Your profile is empty. Add a course, your skills and
-                  availability so teammates can find you.
-                </p>
+                <section className="panel rounded-[16px] border border-line bg-white p-[28px] shadow-sm max-[700px]:p-[20px]">
+                  <p className="text-muted-foreground text-sm">
+                    Your profile is empty. Add a course, your skills and
+                    availability so teammates can find you.
+                  </p>
+                </section>
               )}
-            </section>
+            </div>
 
-            <div>
-              <section className="profile-animate profile-animate-3 panel rounded-[16px] border border-line bg-white p-[28px] mb-[24px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
+            {/* RIGHT: Activity and participation */}
+            <div className="profile-animate profile-animate-3 flex flex-col gap-[20px]">
+              <section className="panel rounded-[16px] border border-line bg-white p-[28px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
                 <h2>Recent work</h2>
                 {data.posts.slice(0, 3).map((post) => (
                   <Link
@@ -257,48 +283,53 @@ export default function MyProfile({ data, update, notify }) {
                   </Link>
                 </Button>
               </section>
+
+              <section className="panel rounded-[16px] border border-line bg-white p-[28px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
+                <h2>Recorded project participation</h2>
+                {!data.teams.some((t) => t.status === "Completed") && (
+                  <p className="text-muted-foreground text-sm">
+                    No completed team projects yet. Contributions appear here once a
+                    project you joined is completed.
+                  </p>
+                )}
+                {data.teams
+                  .filter((t) => t.status === "Completed")
+                  .map((t) => {
+                    const member = ownParticipation(t, data.profile);
+                    return (
+                      <div
+                        className="activity-link block border-t border-line px-0 py-[18px] !transition-[background] !duration-[120ms] !ease-[ease]"
+                        key={t.id}
+                      >
+                        <h3>{t.title}</h3>
+                        <p>
+                          {member?.role || t.role} ·{" "}
+                          {member?.contribution || "Contribution not recorded"}
+                        </p>
+                        <Link
+                          className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
+                          to="/teams?tab=completed"
+                        >
+                          View participation record
+                        </Link>
+                      </div>
+                    );
+                  })}
+              </section>
             </div>
           </div>
 
-          <ProfileSuggestions
-            data={data}
-            update={update}
-            notify={notify}
-          />
-          <ActivityProfile posts={data.posts} own />
-
-          <section className="profile-animate profile-animate-4 panel rounded-[16px] border border-line bg-white p-[28px] mb-[28px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
-            <h2>Recorded project participation</h2>
-            {!data.teams.some((t) => t.status === "Completed") && (
-              <p className="text-muted-foreground text-sm">
-                No completed team projects yet. Contributions appear here once a
-                project you joined is completed.
-              </p>
-            )}
-            {data.teams
-              .filter((t) => t.status === "Completed")
-              .map((t) => {
-                const member = ownParticipation(t, data.profile);
-                return (
-                  <div
-                    className="activity-link block border-t border-line px-0 py-[18px] !transition-[background] !duration-[120ms] !ease-[ease]"
-                    key={t.id}
-                  >
-                    <h3>{t.title}</h3>
-                    <p>
-                      {member?.role || t.role} ·{" "}
-                      {member?.contribution || "Contribution not recorded"}
-                    </p>
-                    <Link
-                      className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
-                      to="/teams?tab=completed"
-                    >
-                      View participation record
-                    </Link>
-                  </div>
-                );
-              })}
-          </section>
+          {/* ── Bottom row: Suggestions + Activity timeline side by side ──
+              Two distinct panels side by side instead of stacked full-width,
+              so the page ends with a balanced two-column rhythm. */}
+          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-[24px] mb-[28px] max-[900px]:grid-cols-[minmax(0,1fr)]">
+            <ProfileSuggestions
+              data={data}
+              update={update}
+              notify={notify}
+            />
+            <ActivityProfile posts={data.posts} own />
+          </div>
         </>
       )}
     </>
