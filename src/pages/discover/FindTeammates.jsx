@@ -33,7 +33,7 @@ export default function Teammates({ data, open }) {
   );
   return (
     <>
-      <Heading title="Find Teammates" />
+      <Heading title="Find Teammates" description="Search students by name, skill, or interest to find your next teammate." />
       <div className="filter-panel rounded-[12px] border border-line bg-white p-[20px] mb-[20px] max-[700px]:p-[15px]">
         <div className="search-field flex items-center gap-[10px] rounded-[6px] border border-line pl-[13px] text-[#6c7868]">
           <Search size={18} />

@@ -480,3 +480,11 @@ fix before committing.
   left = nav right edge; after: top 191 ≥ 163 on all three pages; nav width
   unchanged 588px desktop / 350px mobile; explore/teams unaffected) +
   screenshots @1440/390. Build+lint pass.
+- **Page subtitle copy (Explore / Find Teammates / Project Recruitment):**
+  The drafted descriptions were not in the codebase: Explore had a
+  poetic/vague subtitle, the other two had none. Replaced/added functional,
+  verb-led subtitles matched to each page's actual controls (Explore
+  search+filters; Teammates name/skill/interest search; Recruitment owned
+  requirements + applicants/recommendations links). Before/after
+  screenshots @1440 verified; build+lint pass. Note: most other pages are
+  title-only by design (Explore was the exception) — left as follow-up.
