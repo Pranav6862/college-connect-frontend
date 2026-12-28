@@ -367,7 +367,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
           )}
           {type === "post" && (
             <>
-              <p className="text-sm bg-[#f1f5eb] p-[12px] px-[15px] rounded-[4px] text-[#5d7350] mb-5">
+              <p className="text-sm bg-[#f1f5eb] p-[12px] px-[15px] rounded-[6px] text-[#5d7350] mb-5">
                 Share personal work or learning. This post will appear in
                 Student Posts and your Activity & Learning profile.
               </p>

@@ -933,7 +933,7 @@ td select {
 }
 @media (max-width: 1150px) {
   .sidebar-profile div span {
-    font-size: var(--fs-7);
+    font-size: var(--fs-9);
   }
   .campus-switch strong {
     font-size: var(--fs-10);
@@ -966,14 +966,14 @@ td select {
     font-size: var(--fs-10);
   }
   .person-mini > span:not(.avatar) {
-    font-size: var(--fs-8);
+    font-size: var(--fs-9);
   }
   /* Phase 3R3: dead copy deleted — workspace base (later sheet) always overrode it. */
   .explore-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .wide-project-role {
-    font-size: var(--fs-8);
+    font-size: var(--fs-9);
     gap: 5px;
   }
   .wide-project strong {
@@ -984,7 +984,7 @@ td select {
     padding: 12px;
   }
   .wide-project div > span {
-    font-size: var(--fs-8);
+    font-size: var(--fs-9);
   }
   /* Phase 3R2: dead copy deleted — workspace base (later sheet) always
      overrode it; deleting that base would have un-deadened this rule. */
@@ -1062,7 +1062,7 @@ td select {
     font-size: var(--fs-10);
   }
   .date-label {
-    font-size: var(--fs-8);
+    font-size: var(--fs-9);
     letter-spacing: 1px;
   }
   .dashboard-search {
@@ -1117,7 +1117,7 @@ td select {
     font-size: var(--fs-10);
   }
   .person-mini > span:not(.avatar) {
-    font-size: var(--fs-8);
+    font-size: var(--fs-9);
   }
   .people-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));

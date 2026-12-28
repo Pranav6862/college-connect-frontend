@@ -42,10 +42,10 @@ export default function DashboardHero({ name, open }) {
       <section className="dashboard-hero p-[36px] bg-white border border-line rounded-[24px] shadow-sm mb-[24px]" aria-label="Workspace overview">
         <DepthMark className="dashboard-depth-mark" />
         <div className="hero-eyebrow flex justify-between items-center gap-[12px] mb-[24px]">
-          <span className="workspace-label inline-flex items-center gap-[8px] text-[11px] text-[#486143] font-semibold tracking-[1.2px]">
+          <span className="workspace-label inline-flex items-center gap-[8px] text-[13px] text-[#486143] font-semibold tracking-[1.2px]">
             <span /> YOUR CAMPUS WORKSPACE
           </span>
-          <span className="text-[11px] text-[#90978a] font-medium tracking-[1.2px] block mb-[11px]">
+          <span className="text-[13px] text-[#90978a] font-medium tracking-[1.2px] block mb-[11px]">
             {new Intl.DateTimeFormat("en", {
               weekday: "long",
               month: "short",

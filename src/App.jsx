@@ -318,7 +318,7 @@ export default function App() {
   // 4. The workspace shell.
   return (
     <>
-      <a className="fixed top-[-80px] left-[20px] z-[200] p-[12px_18px] bg-[var(--green)] text-white rounded-[4px] focus:top-[10px]" href="#main-content">
+      <a className="fixed top-[-80px] left-[20px] z-[200] p-[12px_18px] bg-[var(--green)] text-white rounded-[6px] focus:top-[10px]" href="#main-content">
         Skip to content
       </a>
       <div

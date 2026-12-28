@@ -35,7 +35,7 @@ export default function Teammates({ data, open }) {
     <>
       <Heading title="Find Teammates" />
       <div className="filter-panel rounded-[12px] border border-line bg-white p-[20px] mb-[20px] max-[700px]:p-[15px]">
-        <div className="search-field flex items-center gap-[10px] rounded-[4px] border border-line pl-[13px] text-[#8b9681]">
+        <div className="search-field flex items-center gap-[10px] rounded-[6px] border border-line pl-[13px] text-[#8b9681]">
           <Search size={18} />
           <Input
             aria-label="Search teammates"
@@ -92,7 +92,7 @@ export default function Teammates({ data, open }) {
             <strong>{p.role}</strong>
             <Tags items={p.skills} />
             <p>{p.interests}</p>
-            <div className="person-facts border-t border-line pt-[15px] flex justify-between gap-[10px] text-[12px] text-muted-foreground m-[20px_0]">
+            <div className="person-facts border-t border-line pt-[15px] flex justify-between gap-[10px] text-[13px] text-muted-foreground m-[20px_0]">
               <span>
                 <Clock size={15} />
                 {p.availability}

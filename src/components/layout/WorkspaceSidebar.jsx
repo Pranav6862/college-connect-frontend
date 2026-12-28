@@ -68,11 +68,11 @@ export default function WorkspaceSidebar({
         </span>
         <span>
           college<span className="font-normal">connect</span>
-          <small className="block !text-[10px] tracking-[1.45px] text-[#b4c9a8] font-medium mt-[7px]">CAMPUS COLLABORATION</small>
+          <small className="block !text-[13px] tracking-[1.45px] text-[#b4c9a8] font-medium mt-[7px]">CAMPUS COLLABORATION</small>
         </span>
       </Link>
       <div className="campus-switch flex gap-[10px] items-center p-[14px_12px] bg-[#244b3b] border border-[rgba(255,255,255,0.08)] rounded-[12px] mt-[36px]">
-        <span className="flex bg-white border border-line rounded-[4px] p-[7px] text-[#667260]">
+        <span className="flex bg-white border border-line rounded-[6px] p-[7px] text-[#667260]">
           <GraduationCap size={17} />
         </span>
         <div>
@@ -86,7 +86,7 @@ export default function WorkspaceSidebar({
           </span>
         </div>
       </div>
-      <div className="nav-label text-[12px] font-semibold tracking-[1.8px] text-[#aec6a4] m-[32px_14px_14px]">WORKSPACE</div>
+      <div className="nav-label text-[13px] font-semibold tracking-[1.8px] text-[#aec6a4] m-[32px_14px_14px]">WORKSPACE</div>
       <nav className="main-nav flex flex-col gap-[4px]" aria-label="Main navigation">
         {nav.map(({ id, path, icon: Icon, label }) => (
           <Link
@@ -117,7 +117,7 @@ export default function WorkspaceSidebar({
         </button>
       )}
       <div className="sidebar-bottom mt-auto pt-[36px]">
-        <div className="prototype-label flex items-center gap-[8px] text-[12px] tracking-[1.3px] text-[#b2c9a8] m-[0_9px_14px]">
+        <div className="prototype-label flex items-center gap-[8px] text-[13px] tracking-[1.3px] text-[#b2c9a8] m-[0_9px_14px]">
           <span />
           {data.remote ? "CONNECTED · POSTGRESQL" : "LOCAL PROTOTYPE"}
         </div>

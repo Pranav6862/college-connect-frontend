@@ -56,7 +56,7 @@ export const Avatar = ({ name = "", color = "", small = false }) => (
   <span
     className={cn(
       "avatar inline-flex h-[39px] w-[39px] shrink-0 items-center justify-center rounded-[50%] border border-line bg-[#ecefe7] text-[14px] font-semibold text-[#616e5b]",
-      small && "h-[27px] w-[27px] text-[11px]",
+      small && "h-[27px] w-[27px] text-[13px]",
       AVATAR_TONES[color],
     )}
   >
@@ -98,7 +98,7 @@ export const Tags = ({ items = [] }) => {
 export const StatusPill = ({ tone = "success", className, children }) => (
   <span
     className={cn(
-      "inline-flex items-center whitespace-nowrap px-[9px] py-[6px] rounded-[4px] text-[11px]",
+      "inline-flex items-center whitespace-nowrap px-[10px] py-[3px] rounded-[6px] text-[13px] font-medium",
       tone === "warn"
         ? "bg-warn-soft text-warn-deep"
         : "bg-success-soft text-success-deep",
@@ -113,7 +113,7 @@ export const StatusPill = ({ tone = "success", className, children }) => (
 export const CountBadge = ({ className, children }) => (
   <span
     className={cn(
-      "inline-flex items-center justify-center rounded-[4px] bg-badge-soft px-[6px] py-[2px] text-[10px] font-medium text-badge-ink",
+      "inline-flex items-center justify-center rounded-[6px] bg-badge-soft px-[7px] py-[2px] text-[13px] font-semibold text-badge-ink",
       className,
     )}
   >
@@ -177,8 +177,8 @@ export function ProjectCard({ project: p }) {
         <span className={`project-icon ${p.color} inline-flex h-[35px] w-[35px] flex-none basis-[35px] items-center justify-center rounded-[8px]`}>
           <Icon size={24} />
         </span>
-        <span className="text-[#586d49] text-[12px] font-medium leading-[1.4] flex-1 min-w-0">{p.category}</span>
-        <span className="status flex items-center gap-[5px] text-[12px] text-[#5c7545] font-medium whitespace-nowrap" data-status={p.status}>
+        <span className="text-[#586d49] text-[13px] font-medium leading-[1.4] flex-1 min-w-0">{p.category}</span>
+        <span className="status flex items-center gap-[5px] text-[13px] text-[#5c7545] font-medium whitespace-nowrap" data-status={p.status}>
           <i />
           {p.status}
         </span>

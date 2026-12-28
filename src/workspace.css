@@ -836,7 +836,7 @@ td select {
     margin-bottom: 23px;
   }
   .workspace-label {
-    font-size: var(--fs-8);
+    font-size: var(--fs-9);
     letter-spacing: 1.1px;
   }
   .hero-eyebrow .date-label {

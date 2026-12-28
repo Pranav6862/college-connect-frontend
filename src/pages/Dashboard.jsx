@@ -35,7 +35,7 @@ export default function Dashboard({ data, open }) {
         <div className="home-attention-links hidden">
           {pendingInvites > 0 && (
             <Link to="/applications?tab=invitations">
-              <span className="bg-[#f2eee0] text-[#b3995e] px-[5px] py-[2px] text-[11px] rounded-[4px]">{pendingInvites}</span>{" "}
+              <span className="inline-flex items-center justify-center rounded-[6px] bg-warn-soft px-[7px] py-[2px] text-[13px] font-semibold text-warn-deep">{pendingInvites}</span>{" "}
               {pendingInvites === 1 ? "Team invitation" : "Team invitations"}
               <ArrowRight size={14} />
             </Link>
@@ -185,7 +185,7 @@ export default function Dashboard({ data, open }) {
           <section className="attention-panel border border-line bg-white rounded-[12px] overflow-hidden mb-[28px]">
             <div className="section-heading flex items-center justify-between gap-[12px] mb-[16px]">
               <h2>Needs your attention</h2>
-              <span className="bg-[#f2eee0] text-[#b3995e] px-[5px] py-[2px] text-[11px] rounded-[4px]">
+              <span className="inline-flex items-center justify-center rounded-[6px] bg-warn-soft px-[7px] py-[2px] text-[13px] font-semibold text-warn-deep">
                 {data.invitations.filter((x) => x.status === "Pending").length +
                   data.applications.filter((x) => x.status === "Under review")
                     .length}
@@ -196,8 +196,8 @@ export default function Dashboard({ data, open }) {
               .slice(0, 1)
               .map((x) => (
                 <div className="attention-item p-[20px]" key={x.id}>
-                  <div className="flex items-center gap-2 text-[10px] tracking-[0.6px] text-[#8a7845] mb-[13px]">
-                    <span className="inline-flex bg-[#f7f4e9] p-[5px] rounded-[4px]">
+                  <div className="flex items-center gap-2 text-[13px] tracking-[0.6px] text-[#8a7845] mb-[13px]">
+                    <span className="inline-flex bg-warn-soft p-[6px] rounded-[6px] text-warn-deep">
                       <Users size={15} />
                     </span>
                     TEAM INVITATION
@@ -264,7 +264,7 @@ export default function Dashboard({ data, open }) {
               </span>
             </div>
             <div className="workshop-info [grid-row:2] [grid-column:2] min-w-0 pt-[1px]">
-              <span className="block text-[11px] uppercase font-semibold tracking-[0.6px] text-[#68745e] mb-[4px]">WORKSHOP</span>
+              <span className="block text-[13px] uppercase font-semibold tracking-[0.6px] text-[#68745e] mb-[4px]">WORKSHOP</span>
               <h3>
                 {data.workshops[0]?.title ||
                   (data.remote
@@ -286,7 +286,7 @@ export default function Dashboard({ data, open }) {
           </section>
         </aside>
       </div>
-      <footer className="page-footer flex justify-between border-t border-line mt-[27px] p-[16px_0_0] text-[#617554] text-[12px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[11px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col">
+      <footer className="page-footer flex justify-between border-t border-line mt-[27px] p-[16px_0_0] text-[#617554] text-[13px] [@media(max-width:700px)]:gap-[16px] [@media(max-width:700px)]:text-[13px] [@media(max-width:700px)]:leading-[1.6] [@media(max-width:390px)]:flex-col">
         <span>
           {data.remote
             ? "Connected account · Changes saved to PostgreSQL"

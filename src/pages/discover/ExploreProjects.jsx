@@ -40,7 +40,7 @@ export default function ExploreProjects({ data, open }) {
         </Button>
       </Heading>
       <div className="filter-panel rounded-[12px] border border-line bg-white p-[20px] mb-[20px] max-[700px]:p-[15px]">
-        <div className="search-field flex items-center gap-[10px] rounded-[4px] border border-line pl-[13px] text-[#8b9681]">
+        <div className="search-field flex items-center gap-[10px] rounded-[6px] border border-line pl-[13px] text-[#8b9681]">
           <Search size={18} />
           <Input
             aria-label="Search projects"
