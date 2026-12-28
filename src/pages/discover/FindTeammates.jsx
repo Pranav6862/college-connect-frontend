@@ -3,11 +3,13 @@ import { Link, useLocation } from "react-router-dom";
 import { Search, Clock } from "lucide-react";
 import useQueryState from "../../hooks/useQueryState";
 import { availablePeople } from "../../services/workspaceCatalog";
+import { getMemberSuggestions } from "../../services/memberMatching";
 import {
   Heading,
   Avatar,
   Tags,
   Empty,
+  StatusPill,
 } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,6 +25,7 @@ export default function Teammates({ data, open }) {
     "availability",
     "Any availability",
   );
+  const [projectId, setProjectId] = useQueryState("project", "");
   const result = people.filter(
     (p) =>
       (p.name + " " + p.skills.join(" ") + " " + p.interests)
@@ -31,10 +34,57 @@ export default function Teammates({ data, open }) {
       (role === "All roles" || p.role === role) &&
       (availability === "Any availability" || p.availability === availability),
   );
+  const requirements = data.requirements || [];
+  const selectedProject =
+    requirements.find((r) => String(r.id) === projectId) || null;
+  const suggestions = selectedProject
+    ? getMemberSuggestions(selectedProject, data, people).members
+    : [];
+  const suggestionById = new Map(suggestions.map((m) => [m.personId, m]));
+  const rankById = new Map(suggestions.map((m, i) => [m.personId, i]));
+  const ordered = selectedProject
+    ? [...result].sort((a, b) => {
+        const ra = rankById.has(a.id) ? rankById.get(a.id) : Infinity;
+        const rb = rankById.has(b.id) ? rankById.get(b.id) : Infinity;
+        return ra - rb;
+      })
+    : result;
   return (
     <>
       <Heading title="Find Teammates" description="Search students by name, skill, or interest to find your next teammate." />
+      {!requirements.length && (
+        <p className="text-[14px] text-muted-foreground leading-[1.6] m-[0_0_20px]">
+          <button
+            type="button"
+            className="text-brand font-semibold hover:underline"
+            onClick={() => open("requirement")}
+          >
+            Post a project requirement
+          </button>{" "}
+          to get project-specific teammate recommendations.
+        </p>
+      )}
       <div className="filter-panel rounded-[12px] border border-line bg-white p-[20px] mb-[20px] max-[700px]:p-[15px]">
+        {requirements.length > 0 && (
+          <div className="flex flex-wrap items-center gap-[10px] mb-[14px]">
+            <label htmlFor="teammate-project" className="text-[14px] font-medium">
+              Recommendations for
+            </label>
+            <select
+              id="teammate-project"
+              aria-label="Project for recommendations"
+              value={selectedProject ? String(selectedProject.id) : ""}
+              onChange={(e) => setProjectId(e.target.value)}
+            >
+              <option value="">All students</option>
+              {requirements.map((r) => (
+                <option key={r.id} value={String(r.id)}>
+                  {r.title}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
         <div className="search-field flex items-center gap-[10px] rounded-[6px] border border-line pl-[13px] text-[#6c7868]">
           <Search size={18} />
           <Input
@@ -75,9 +125,19 @@ export default function Teammates({ data, open }) {
           </select>
         </div>
       </div>
-      <div className="results-line flex items-center justify-between mt-[20px] mb-[18px] text-[14px] text-[#5d7053] max-[700px]:gap-[10px]">{result.length} students</div>
+      <div className="results-line flex items-center justify-between mt-[20px] mb-[18px] text-[14px] text-[#5d7053] max-[700px]:gap-[10px]">
+        <span>
+          {result.length} students
+          {selectedProject && suggestionById.size > 0 && (
+            <> · ranked for “{selectedProject.title}”</>
+          )}
+          {selectedProject && suggestionById.size === 0 && (
+            <> · no strong matches for “{selectedProject.title}” yet — showing all students</>
+          )}
+        </span>
+      </div>
       <div className="people-grid grid grid-cols-2 gap-5">
-        {result.map((p) => (
+        {ordered.map((p) => (
           <article className="panel rounded-[12px] border border-line bg-white mb-[28px] p-[24px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] person-card" key={p.id}>
             <Avatar name={p.initials} color={p.color} />
             <h2>
@@ -86,11 +146,19 @@ export default function Teammates({ data, open }) {
                 state={{ from: location.pathname + location.search }}
               >
                 {p.name}
-              </Link>
+              </Link>{" "}
+              {suggestionById.get(p.id) && (
+                <StatusPill>Recommended</StatusPill>
+              )}
             </h2>
             <p>{p.course}</p>
             <strong>{p.role}</strong>
             <Tags items={p.skills} />
+            {suggestionById.get(p.id) && (
+              <p className="text-[13px] leading-[1.6] text-muted-foreground">
+                {suggestionById.get(p.id).reasons[0]}
+              </p>
+            )}
             <p>{p.interests}</p>
             <div className="person-facts border-t border-line pt-[15px] flex justify-between gap-[10px] text-[13px] text-muted-foreground m-[20px_0]">
               <span>
@@ -103,7 +171,20 @@ export default function Teammates({ data, open }) {
               <Button asChild variant="secondary"><Link to={`/people/${p.id}`} state={{ from: location.pathname + location.search }}>
                 View profile
               </Link></Button>
-              <Button  onClick={() => open("invite", p)}>
+              <Button
+                onClick={() =>
+                  open(
+                    "invite",
+                    suggestionById.get(p.id)
+                      ? {
+                          ...p,
+                          project: selectedProject,
+                          role: suggestionById.get(p.id).role,
+                        }
+                      : p,
+                  )
+                }
+              >
                 Invite to team
               </Button>
             </div>

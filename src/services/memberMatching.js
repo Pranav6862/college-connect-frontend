@@ -51,8 +51,16 @@ const ROLE_GROUPS = [
   ["embedded"],
 ];
 
+const skillsOf = (person) =>
+  Array.isArray(person.skills)
+    ? person.skills
+    : String(person.skills || "")
+        .split(",")
+        .map((x) => x.trim())
+        .filter(Boolean);
+
 function roleFit(person, roles) {
-  const blob = `${person.role} ${(person.skills || []).join(" ")} ${person.interests || ""}`
+  const blob = `${person.role} ${skillsOf(person).join(" ")} ${person.interests || ""}`
     .toLowerCase()
     .replace(/-/g, " ");
   for (const role of roles || []) {
@@ -102,12 +110,12 @@ function exclusionsFor(project, data) {
     invitedIds.has(person.id);
 }
 
-function computedSuggestions(project, isExcluded) {
+function computedSuggestions(project, isExcluded, pool, isMockPool) {
   const required = new Set((project.skills || []).map(norm));
   const scored = [];
-  for (const person of people) {
+  for (const person of pool) {
     if (isExcluded(person)) continue;
-    const matched = (person.skills || []).filter((s) =>
+    const matched = skillsOf(person).filter((s) =>
       required.has(norm(s)),
     );
     const fitRole = roleFit(person, project.roles);
@@ -126,7 +134,9 @@ function computedSuggestions(project, isExcluded) {
       );
     if (interestsHit)
       reasons.push(`${person.interests} are their stated interests.`);
-    const evidence = communityPosts.find((p) => p.authorId === person.id);
+    const evidence = isMockPool
+      ? communityPosts.find((p) => p.authorId === person.id)
+      : undefined;
     scored.push({
       personId: person.id,
       role: fitRole || person.role,
@@ -147,9 +157,11 @@ function computedSuggestions(project, isExcluded) {
     }));
 }
 
-export function getMemberSuggestions(project, data) {
+export function getMemberSuggestions(project, data, peopleList) {
+  const pool = peopleList || people;
+  const isMockPool = pool === people;
   const isExcluded = exclusionsFor(project, data);
-  const fixtures = recommendedMembers[project.id];
+  const fixtures = isMockPool ? recommendedMembers[project.id] : null;
   if (fixtures) {
     return {
       kind: "project",
@@ -161,6 +173,6 @@ export function getMemberSuggestions(project, data) {
   }
   return {
     kind: "matched",
-    members: computedSuggestions(project, isExcluded),
+    members: computedSuggestions(project, isExcluded, pool, isMockPool),
   };
 }

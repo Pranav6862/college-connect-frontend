@@ -609,11 +609,11 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                 Message
                 <Textarea name="message" required />
               </label>
-              {data.remote && (
-                <FormHint>
-                  The recipient can accept or decline in their account.
-                </FormHint>
-              )}
+              <FormHint>
+                {data.remote
+                  ? "The recipient can accept or decline in their account."
+                  : "Prototype: invitations stay in this browser; no messages are delivered."}
+              </FormHint>
             </>
           )}
           {type === "exchange" && (
