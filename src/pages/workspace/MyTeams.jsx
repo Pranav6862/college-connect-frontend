@@ -42,7 +42,7 @@ export default function MyTeams({ data, open }) {
             </div>
             <StatusPill>{t.status}</StatusPill>
           </div>
-          <div className="team-details grid grid-cols-[1.5fr_1fr] gap-10 pt-5">
+          <div className="team-details grid grid-cols-[1.5fr_1fr] gap-10 pt-5 [@media(max-width:950px)]:grid-cols-[minmax(0,1fr)] [@media(max-width:950px)]:gap-[20px]">
             <div>
               <h3>Members & roles</h3>
               {teamParticipants(t, data.profile).map((member, index) => (

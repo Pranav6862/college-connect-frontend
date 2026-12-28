@@ -20,7 +20,7 @@ export default function MobileBottomNav({ nav, activeSection, pending }) {
         <Link
           key={id}
           to={path}
-          className={`flex flex-1 flex-col items-center justify-center gap-[5px] p-[8px_2px] min-h-[58px] text-[13px] leading-[1.3] rounded-[6px] text-center ${activeSection?.id === id ? "bg-[#e4efe6] text-[#1f5c42] font-semibold" : "text-muted"}`}
+          className={`flex flex-1 flex-col items-center justify-center gap-[5px] p-[8px_2px] min-h-[58px] text-[13px] leading-[1.3] rounded-[6px] text-center ${activeSection?.id === id ? "bg-[#e4efe6] text-[#1f5c42] font-semibold" : "text-muted-foreground"}`}
           aria-current={activeSection?.id === id ? "page" : undefined}
         >
           <span className="relative flex">

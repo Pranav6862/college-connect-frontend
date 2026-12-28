@@ -11,7 +11,7 @@ const Textarea = React.forwardRef(function Textarea({ className, ...props }, ref
       ref={ref}
       data-slot="textarea"
       className={cn(
-        "min-h-[42px] min-w-0 rounded-card border border-line bg-white px-3 py-[11px] text-[13px] text-ink outline-none",
+        "min-h-[42px] min-w-0 rounded-card border border-line bg-white px-3 py-[11px] text-[14px] text-ink outline-none",
         className,
       )}
       {...props}

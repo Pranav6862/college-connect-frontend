@@ -103,7 +103,7 @@ export default function SkillGaps({ data, open }) {
           Workshops
         </Link></Button>
       </Heading>
-      <div className="skill-gap-overview grid grid-cols-3 gap-4 mb-5">
+      <div className="skill-gap-overview grid grid-cols-3 gap-4 mb-5 [@media(max-width:850px)]:gap-[12px] [@media(max-width:500px)]:grid-cols-[minmax(0,1fr)] [@media(max-width:500px)]:gap-[10px]!">
         <div>
           <FolderKanban size={21} />
           <strong>
@@ -142,8 +142,8 @@ export default function SkillGaps({ data, open }) {
           </span>
         </div>
       </div>
-      <div className="filter-panel gap-filters flex gap-3 items-center">
-        <div className="search-field">
+      <div className="filter-panel rounded-[12px] border border-line bg-white p-[20px] mb-[20px] max-[700px]:p-[15px] gap-filters">
+        <div className="search-field flex items-center gap-[10px] rounded-[4px] border border-line pl-[13px] text-[#8b9681]">
           <Search size={18} />
           <Input
             aria-label="Search skill gaps"
@@ -177,7 +177,7 @@ export default function SkillGaps({ data, open }) {
       </div>
       <div className="results-line flex items-center justify-between mt-[20px] mb-[18px] text-[14px] text-[#5d7053] max-[700px]:gap-[10px]">{result.length} requested skills</div>
       {result.length ? (
-        <section className="panel gap-table p-[10px] px-[18px] w-full overflow-x-auto">
+        <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] gap-table">
           <table>
             <thead>
               <tr>
@@ -275,7 +275,7 @@ export default function SkillGaps({ data, open }) {
             </StatusPill>
           </div>
           <h3>Projects requesting {selected.name}</h3>
-          <div className="gap-source-list mb-[25px]">
+          <div className="gap-source-list">
             {selected.projects.map((p) => (
               <Link
                 to={`/projects/${p.id}`}
@@ -294,7 +294,7 @@ export default function SkillGaps({ data, open }) {
             ))}
           </div>
           <h3>Student representation (aggregate)</h3>
-          <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
+          <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
             {selected.suppressed
               ? "Representation is suppressed to protect small groups and complementary counts."
               : selected.supply === 0
@@ -305,7 +305,7 @@ export default function SkillGaps({ data, open }) {
             Individual profiles are not exposed by this report.
           </p>
           {data.remote && (
-            <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
+            <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
               Applicants without a self-declaration for the selected role:{" "}
               {selected.unmet === null ? "Suppressed" : selected.unmet}. Missing
               declarations are not proof of missing ability. Applicant counts
@@ -333,9 +333,9 @@ export default function SkillGaps({ data, open }) {
               .split(",")
               .some((s) => normalizeSkill(s) === selected.key),
           ) && (
-            <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">No workshop lists this skill yet.</p>
+            <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">No workshop lists this skill yet.</p>
           )}
-          <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
+          <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
             This is an aggregate planning report, not an individual skill
             assessment or vacancy count.
           </p>

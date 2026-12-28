@@ -30,7 +30,7 @@ function DemoRecommendedMembers({ project, data, open }) {
         </h2>
         <StatusPill>Curated preview</StatusPill>
       </div>
-      <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
+      <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
         {kind === "category"
           ? "Category-based example shortlist—not matched to your custom requirements. Review skills and open roles before inviting."
           : "Mock suggestions with visible evidence—not live AI matching. Availability is self-reported."}
@@ -57,7 +57,7 @@ function DemoRecommendedMembers({ project, data, open }) {
               i.status === "Sent",
           );
           return (
-            <article className="member-recommendation" key={person.id}>
+            <article className="member-recommendation border border-line rounded-[8px] p-[20px] mt-[16px] bg-[#fbfcf8]" key={person.id}>
               <div className="recommended-person flex items-center gap-3">
                 <Avatar name={person.initials} color={person.color} />
                 <div>

@@ -16,7 +16,7 @@ const Input = React.forwardRef(function Input({ className, type, ...props }, ref
       type={type}
       data-slot="input"
       className={cn(
-        "min-h-[42px] min-w-0 rounded-card border border-line bg-white px-3 py-[11px] text-[13px] text-ink outline-none",
+        "min-h-[42px] min-w-0 rounded-card border border-line bg-white px-3 py-[11px] text-[14px] text-ink outline-none",
         className,
       )}
       {...props}

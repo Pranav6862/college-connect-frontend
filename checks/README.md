@@ -373,3 +373,67 @@ fix before committing.
   API (fresh context renders the form); its utilities transcribe the CSS
   values verbatim and carry `!` where the `.panel` descendants are exposed.
   (Also noted: premium-depth.css `.account-depth-mark` is dead — no JSX.)
+- **UX readability pass (crowded/distracted feel):** Audit found the real
+  causes: 9–13px light-grey meta text (`--color-faint` #909986 = 2.8:1,
+  base `p` #737a74 = 4.1:1), body line-height `normal` (~1.15) inherited
+  everywhere, 40px page gutters, and the dashboard workshop card crushing
+  its text to one word per line (link auto-placed in grid col 3).
+  Changes: `--fs-*` ramp +1px at the small end (9→12, 10→13, 11→14, 12→15,
+  13→16; body 16px unchanged — deliberately moderate, no oversized type);
+  75 JSX `text-[10–13px]` literals +1px; Eyebrow 12→13px. Text colors
+  strengthened to ~6.7:1 on the canvas (`p` #617064/#737a74 → #4c5c48,
+  `--muted` same, sage #68745e→#55634c, faint #909986→#6d7a68 ≈4.5:1 on
+  white cards). Body line-height `normal`→1.5 (supersedes the Phase-4
+  restoration for body only; `p` stays 1.6, UA margins/weights untouched).
+  Page gutters up (main padding winners only: 40→44px desktop, 25→28px
+  ≤1100px, 17→20px ≤700px; the dead styles.css copies left as-is so they
+  stay dead). Global `:focus-visible` ring added in base.css (2px
+  var(--ring), offset 2px; component rings still win as utilities).
+  Workshop card restructured: heading spans all columns with the
+  "View workshop" link in the heading row, info spans cols 2–3
+  (text column ~60px → ~181px at 1440). Dead `.account-depth-mark`
+  decoration deleted. Verified: probe37 (body 16/1.5, gutters
+  44/28/20, workshop width at 3 widths, Tab focus ring on skip link)
+  and screenshots (home/projects/welcome/teams/account desktop +
+  home/account mobile) — readable, calm, no overflow/clipping; lint
+  clean. Welcome-page hero/animation untouched (brand moment, separate
+  from workspace density).
+- **Main-merge restoration:** Merging origin/main (3580936) auto-took main's
+  base-only utility strings for form-grid/posts-layout/landing-steps/
+  portfolio-grid/team-details/skill-gap-overview (no responsive variants),
+  resurrected ~167 lines of deleted styles.css bases (.app-body 239px,
+  .topbar, .breadcrumb, .search-field, …) that beat utilities — mobile
+  content was squeezed to 111px by the 239px margin — dropped the
+  topbar-divider ≤700px hide, and lost NativeLifecycle/mobile.css from
+  main.jsx. Restored: styles.css/workspace.css from 47b61de + UX edits
+  re-applied (diff vs 47b61de = only the UX lines + date-label color);
+  responsive variants added to the six grids (probe38/43: all track
+  counts/gaps correct at 1440/1000/900/800/500/390 incl. modal form-grid;
+  ≤500px skill-gap gap carries `!` because TW orders the ≤850px variant
+  later); JSX strings restored where main's relied on deleted CSS
+  (search-field, filter-panel ×2, gap-table section, member-recommendation,
+  post-author, DashboardHero date-label/heading-actions, UI Heading
+  actions, topbar divider); NativeLifecycle + mobile.css restored in
+  main.jsx keeping the env-gated Router. `.gap-table{padding:10px 18px}`
+  retained rule still wins over the section's p-[32px] utility — same as
+  pre-merge (verified identical rule at 47b61de), not a regression.
+- **Second main integration (full merge, main's design wins):** PR #1 merged
+  at 3580936; main then gained a parallel redesign (global design system,
+  React Bits/Bencho, UI/UX refinement, 9bdaaf4). Merging origin/main into
+  this branch conflicted in 15 design files; resolved favoring main's
+  design wholesale (its fs ramp/lh 1.65/darker sage-faint/focus ring
+  supersede the UX pass above). Ported back only functional items, each
+  probe-verified on the new design: landing-steps ≤700 variants (main's
+  LandingPage rewrite had dropped them; the other five grids' variants
+  survived auto-merge), topbar-divider ≤700px hide, main{} gutters
+  44/28/20px. Two main-side leftovers fixed: base.css body had both
+  `line-height:1.65` (new) and the Phase-4 `line-height:normal` in the
+  same rule — the stale declaration shadowed the new one; and styles.css
+  `.app-body{margin-left:260px}` unlayered beat the ≤700 `ml-0` utility,
+  squeezing mobile content to ~130px (rule deleted; utilities + token
+  now govern, 252px token wins on desktop). MobileBottomNav inactive tabs
+  used `text-muted` = main's near-white `--color-muted` surface token
+  (invisible on white) → `text-muted-foreground`. NativeLifecycle/
+  mobile.css survived the auto-merge in main.jsx. Verified: build+lint,
+  probe44/45 (grids, app-body, divider, body lh), screenshots home/
+  welcome/skill-gaps/account-mobile.

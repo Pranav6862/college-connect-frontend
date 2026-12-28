@@ -43,7 +43,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
           Review profile updates <CountBadge>{pending.length}</CountBadge>
         </h2>
       </div>
-      <p className="!text-[13px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
+      <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
         Choose what your activity adds to your profile. Reviewed updates are not
         verified skills.
       </p>
