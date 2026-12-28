@@ -488,3 +488,12 @@ fix before committing.
   requirements + applicants/recommendations links). Before/after
   screenshots @1440 verified; build+lint pass. Note: most other pages are
   title-only by design (Explore was the exception) — left as follow-up.
+- **Prototype-disclaimer removal:** Removed all user-facing "Prototype: ..."
+  notes (Recruitment page footer note; Forms media/invite/connect hints —
+  now render only in remote mode, avoiding empty margined hint paragraphs;
+  plus the "recommendation services are not connected" clause in the
+  Recommended Members empty state). Verified by DOM probe48 (no "Prototype"
+  text on Recruitment, invite modal, create-post modal; no empty hints) +
+  screenshots; build+lint pass. Deliberately kept: the Recommended Members
+  "not a live AI recommendation" sample-matching label (explicit earlier
+  requirement) and code comments (not user-facing).

@@ -454,11 +454,11 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   accept="image/png,image/jpeg,image/webp,video/mp4,.pdf,.txt"
                 />
               </label>
-              <FormHint>
-                {data.remote
-                  ? "PDF, PNG, JPEG, WebP, MP4 or UTF-8 text. Up to 10 MB per file; access follows post visibility."
-                  : "Prototype: only file names are saved, not file contents."}
-              </FormHint>
+              {data.remote && (
+                <FormHint>
+                  PDF, PNG, JPEG, WebP, MP4 or UTF-8 text. Up to 10 MB per file; access follows post visibility.
+                </FormHint>
+              )}
             </>
           )}
           {type === "requirement" && (
@@ -609,11 +609,11 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                 Message
                 <Textarea name="message" required />
               </label>
-              <FormHint>
-                {data.remote
-                  ? "The recipient can accept or decline in their account."
-                  : "Prototype: invitations stay in this browser; no messages are delivered."}
-              </FormHint>
+              {data.remote && (
+                <FormHint>
+                  The recipient can accept or decline in their account.
+                </FormHint>
+              )}
             </>
           )}
           {type === "exchange" && (
@@ -641,11 +641,11 @@ export default function Forms({ modal, close, data, update, notify, role }) {
                   placeholder="What would you like to work on together?"
                 />
               </label>
-              <FormHint>
-                {data.remote
-                  ? "Sent to the exchange owner’s account."
-                  : "Prototype: this request stays in your browser."}
-              </FormHint>
+              {data.remote && (
+                <FormHint>
+                  Sent to the exchange owner’s account.
+                </FormHint>
+              )}
             </>
           )}
           {type === "activity" && (
