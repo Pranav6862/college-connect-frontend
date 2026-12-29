@@ -812,3 +812,18 @@ fix before committing.
   pass. Flagged not-changed: MyProfile "Recent work" panel lists
   the same posts as the Activity timeline below it (product
   choice), legacy descendant CSS conversion remains deferred.
+
+- Workshop details + host editing (PR #27): workshop cards now
+  show an explicit details block with icons — formatted date
+  ("2 Nov 2026", was raw ISO in a tiny eyebrow), time, and place;
+  missing time/place render "Time/Location to be announced"
+  instead of silently absent. Seed workshop gains time 15:00 +
+  location Innovation Lab (matching the dashboard demo details;
+  existing saved data untouched). The posting person (host) now
+  gets an Edit workshop button in any view (isHost: host_id match
+  remote, host name match local) alongside Register; manage
+  actions (registrations/cancel/complete) and publishing stay
+  faculty/admin-gated as before. Verified by probe98 (seed card
+  details + no Edit for non-host student, minimal workshop
+  placeholders, host Edit in student view, edit prefill + save
+  updates card, mobile no-overflow) + screenshots; lint+build pass.
