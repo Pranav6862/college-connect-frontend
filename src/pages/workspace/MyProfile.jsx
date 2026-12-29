@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Button } from "../../components/ui/button";
 import { Link } from "react-router-dom";
-import { Pencil, ExternalLink, ArrowUpRight, Briefcase, Clock } from "lucide-react";
+import { Pencil, ExternalLink, Briefcase, Clock } from "lucide-react";
 import { ownParticipation } from "../../services/teamParticipation";
 import ProfileSuggestions from "../../components/ProfileSuggestions";
 import { LinkEditor, LinkList } from "../../components/ProfileLinks";
@@ -318,33 +318,10 @@ export default function MyProfile({ data, update, notify }) {
 
             {/* RIGHT: Activity and participation */}
             <div className="profile-animate profile-animate-3 flex flex-col gap-[20px]">
-              <section className="panel rounded-[16px] border border-line bg-white p-[32px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
-                <h2>Recent work</h2>
-                {data.posts.slice(0, 3).map((post) => (
-                  <Link
-                    className="activity-link block border-t border-line px-0 py-[18px] !transition-[background] !duration-[120ms] !ease-[ease]"
-                    to="/posts"
-                    key={post.id}
-                  >
-                    <h3>{post.title}</h3>
-                    <span className="text-muted-foreground text-[13px]">
-                      {post.date}
-                    </span>
-                  </Link>
-                ))}
-                {!data.posts.length && (
-                  <Link to="/posts">Add your first post</Link>
-                )}
-                <Button
-                  asChild
-                  variant="secondary"
-                  className="mt-[17px]"
-                >
-                  <Link to="/portfolio">
-                    View portfolio <ArrowUpRight size={15} />
-                  </Link>
-                </Button>
-              </section>
+              {/* No "Recent work" panel: it listed the same posts as
+                  the Activity & Learning timeline at the bottom of
+                  this column. Portfolio stays reachable via the
+                  My Portfolio tab. */}
 
               <section className="panel rounded-[16px] border border-line bg-white p-[32px] shadow-sm transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
                 <h2>Recorded project participation</h2>
