@@ -90,6 +90,7 @@ export default function WorkspaceSidebar({
       </nav>
       {role === "student" && (
         <button
+          aria-label="Create Post"
            className="sidebar-create flex items-center gap-[10px] m-[16px_4px_0] p-[14px_10px] border-t border-white/10 font-medium text-[14px] text-[#d9e3dc] hover:text-white rounded-[8px]"
           onClick={() => {
             onNavigate();

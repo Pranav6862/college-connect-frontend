@@ -118,9 +118,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
                 Add as
                 <select name="destination" className="w-full">
                   <option value="learning">Currently learning</option>
-                  <option value="teaching">
-                    Can offer help (self-declared)
-                  </option>
+                  <option value="teaching">Can offer help</option>
                   <option value="interest">Interest</option>
                 </select>
               </label>
@@ -142,7 +140,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
                   {s.destination === "learning"
                     ? "Currently learning"
                     : s.destination === "teaching"
-                      ? "Offers help (self-declared)"
+                      ? "Offers help"
                       : "Interest"}{" "}
                   · {s.post.title}
                 </p>

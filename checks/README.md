@@ -794,3 +794,21 @@ fix before committing.
   person page renders) + grep (no user-facing "verified" left in
   JSX; LiveRecommendations/TopicSuggestions are remote-mode only,
   covered by source+build) + screenshot; lint+build pass.
+
+- Full-app audit sweep + small fixes (PR #26): probed all 10 main
+  routes at 1440px and 390px — zero horizontal overflow, zero
+  page errors everywhere. One a11y gap found: the mobile
+  icon-only sidebar "Create Post" button had no accessible name
+  (text hidden by CSS at <=700px) — added aria-label="Create
+  Post" (desktop visible text unchanged). Also dropped the
+  "(self-declared)" suffix from the Skill Exchange destination
+  labels ("Can offer help" / "Offers help") for consistency with
+  PR #25's credibility wording pass; stored destination values
+  unchanged. Kept deliberately: "self-declared information" in the
+  recommendations basis sentence and the faculty SkillGaps
+  heading "self-declared student skills" (descriptive there).
+  Verified by probe97 (aria-label at 390px, desktop text intact,
+  teaching-destination reviewed label) + probe96 sweep; lint+build
+  pass. Flagged not-changed: MyProfile "Recent work" panel lists
+  the same posts as the Activity timeline below it (product
+  choice), legacy descendant CSS conversion remains deferred.
