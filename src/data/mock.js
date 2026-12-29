@@ -269,6 +269,8 @@ export const initial = {
       id: 1,
       title: "Intro to practical machine learning",
       date: "2026-11-02",
+      time: "15:00",
+      location: "Innovation Lab",
       skills: "Python, Machine learning",
       host: "Dr. Meera Nair",
     },

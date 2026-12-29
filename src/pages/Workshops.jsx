@@ -1,6 +1,18 @@
 import React, { useState } from "react";
-import { Heading, Modal, Empty, StatusPill, Eyebrow } from "../components/UI";
-import { Plus, Pencil } from "lucide-react";
+import { Heading, Modal, Empty, StatusPill } from "../components/UI";
+import { Plus, Pencil, CalendarDays, Clock, MapPin } from "lucide-react";
+
+/** "2026-11-02" -> "2 Nov 2026" (raw ISO kept if unparseable). */
+const formatWorkshopDate = (iso) => {
+  const d = new Date(`${iso}T00:00:00`);
+  return Number.isNaN(d.getTime())
+    ? iso
+    : d.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      });
+};
 import { Button } from "../components/ui/button";
 export default function Workshops({ data, update, open, role, notify }) {
   const [cancel, setCancel] = useState(null),
@@ -10,6 +22,9 @@ export default function Workshops({ data, update, open, role, notify }) {
   const canManage = (w) =>
     managing &&
     (!data.remote || w.host_id === data.user.id || role === "admin");
+  // The person who posted a workshop can edit it in any view.
+  const isHost = (w) =>
+    data.remote ? w.host_id === data.user.id : w.host === data.profile.name;
   const today = new Date().toLocaleDateString("en-CA");
   function registration(workshop) {
     const existing = registrations.find(
@@ -68,17 +83,27 @@ export default function Workshops({ data, update, open, role, notify }) {
         return (
           <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]" key={w.id}>
             <div className="section-heading flex items-center justify-between gap-[12px] mb-[20px]">
-              <div>
-                <Eyebrow>{w.date}{w.time ? ` · ${w.time}` : ""}</Eyebrow>
-                <h2>{w.title}</h2>
-              </div>
+              <h2>{w.title}</h2>
               <StatusPill>{status}</StatusPill>
             </div>
             <p>
               {w.host} · {w.skills}
             </p>
-            {w.location && <p>{w.location}</p>}
-            {w.description && <p>{w.description}</p>}
+            <div className="mt-[12px] flex flex-col gap-[6px] text-[14px] text-muted-foreground">
+              <span className="inline-flex items-center gap-[8px]">
+                <CalendarDays size={15} className="shrink-0 text-brand" />
+                {formatWorkshopDate(w.date)}
+              </span>
+              <span className="inline-flex items-center gap-[8px]">
+                <Clock size={15} className="shrink-0 text-brand" />
+                {w.time || "Time to be announced"}
+              </span>
+              <span className="inline-flex items-center gap-[8px]">
+                <MapPin size={15} className="shrink-0 text-brand" />
+                {w.location || "Location to be announced"}
+              </span>
+            </div>
+            {w.description && <p className="mt-[12px]">{w.description}</p>}
             <div className="button-row flex gap-2 items-center">
               {canManage(w) ? (
                 <>
@@ -123,6 +148,17 @@ export default function Workshops({ data, update, open, role, notify }) {
                   )}
                 </>
               ) : (
+                <>
+                {isHost(w) && (
+                  <Button
+                    variant="secondary"
+                    disabled={status !== "Scheduled"}
+                    onClick={() => open("workshop", w)}
+                  >
+                    <Pencil size={14} />
+                    Edit workshop
+                  </Button>
+                )}
                 <Button
                   variant={registered ? "secondary" : "default"}
                   disabled={
@@ -138,6 +174,7 @@ export default function Workshops({ data, update, open, role, notify }) {
                         ? "Cancel registration"
                         : "Register"}
                 </Button>
+                </>
               )}
             </div>
           </section>
