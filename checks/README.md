@@ -827,3 +827,17 @@ fix before committing.
   details + no Edit for non-host student, minimal workshop
   placeholders, host Edit in student view, edit prefill + save
   updates card, mobile no-overflow) + screenshots; lint+build pass.
+
+- Remove duplicated "Recent work" panel (PR #28): MyProfile's
+  right column listed the same posts twice — the Recent work
+  panel (latest titles) and the Activity & Learning timeline
+  below it. Removed the Recent work panel (with a comment
+  explaining why); posts remain fully listed in the timeline,
+  and the portfolio stays reachable via the My Portfolio tab
+  (verified in DOM) — the panel's View portfolio button was the
+  only other loss. Also: full-route overflow sweep at 1024/768px
+  (13 routes incl. project detail, applications, portfolio)
+  found zero horizontal overflow; text contrast rechecked on the
+  warm background (--muted/--color-sage #4d5751 = 6.9:1 on
+  #f7f6f1, ink 15.9:1 — no change needed). Verified by probes
+  99-101 + screenshot; lint+build pass.
