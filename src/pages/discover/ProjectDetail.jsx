@@ -137,7 +137,7 @@ export default function ProjectDetail({ data, open, role }) {
               {p.level}
             </div>
             {p.reason && <div className="text-sm text-muted-foreground bg-surface-soft rounded-lg p-[12px] mt-3 leading-6">{p.reason}</div>}
-            {!notStudent && (
+            {!notStudent && !owned && (
               <Button asChild variant="secondary" className="w-full"><Link style={{ marginBottom: 12 }} to={`/projects/${p.id}/skill-gaps`}>
                 Your Skill Gaps <ArrowUpRight size={15} />
               </Link></Button>

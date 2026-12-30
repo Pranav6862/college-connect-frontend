@@ -26,6 +26,24 @@ export default function StudentSkillGaps({ data, open }) {
     return () => { active = false; };
   }, [data.remote, p, selected, data.profile, data.posts, data.profileReviews, retry]);
   if (!p) return <Empty title="Project not found" />;
+  // Skill gaps compare the viewer's skills with the project's needs —
+  // meaningless for the project's own owner, who recruits instead.
+  const owned = data.remote
+    ? p.ownerId === data.user.id
+    : data.requirements.some((x) => x.id === p.id);
+  if (owned)
+    return (
+      <Empty title="This is your own project requirement">
+        <p>
+          Skill gaps compare your skills with a project's needs. For your
+          own requirement, review the students recommended for your roles
+          instead.
+        </p>
+        <Link to={`/projects/${p.id}#recommended-members`}>
+          View recommended members
+        </Link>
+      </Empty>
+    );
   if (data.remote && gapError) return <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]" role="alert"><p>{gapError}</p><Button  variant="secondary" onClick={() => setRetry((n) => n + 1)}>Retry skill gaps</Button></div>;
   if (data.remote && (!remoteGaps || remoteGaps.role !== selected || remoteGaps.projectId !== p.id)) return <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]" role="status">Loading skill gaps…</div>;
   const gaps = data.remote ? {
