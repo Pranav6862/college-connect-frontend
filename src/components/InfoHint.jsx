@@ -24,6 +24,11 @@ import { Info } from "lucide-react";
  *   anchors the right edge at every width — for icons that sit near
  *   the right edge of a narrow panel (heading fills the row) yet
  *   never within one tooltip-width of the viewport's left edge.
+ *   "endNarrowCenter": right-anchored normally, but centered at
+ *   <=380px — for icons that sit mid-screen on tiny viewports
+ *   (e.g. the right column of a 2-column form at 320px), where
+ *   right-anchoring runs off the left edge but the icon is far
+ *   enough from both edges for a centered tooltip to fit.
  *   Pick based on where the icon sits at each width.
  *   Place the hint just after a heading's text, not at a panel edge.
  * - Do not use inside an `overflow: hidden` ancestor (clips it).
@@ -36,6 +41,8 @@ export default function InfoHint({ label, text, align = "center" }) {
         ? "right-0"
         : align === "endAbove"
         ? "left-1/2 -translate-x-1/2 sm:left-auto sm:right-0 sm:translate-x-0"
+        : align === "endNarrowCenter"
+          ? "right-0 [@media(max-width:380px)]:right-auto [@media(max-width:380px)]:left-1/2 [@media(max-width:380px)]:-translate-x-1/2"
         : align === "end"
           ? "right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2"
         : "left-1/2 -translate-x-1/2";

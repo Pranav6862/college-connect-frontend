@@ -16,6 +16,16 @@ import {
   ROLE_SUGGESTIONS,
 } from "../../utils/options";
 
+// Short ⓘ tooltip per recommendation-affecting field (edit form).
+// Anchored by grid column in the map below: left column "start",
+// right column "end" — keeps every tooltip on-screen at all widths.
+const RECOMMENDATION_HINTS = {
+  role: "Matched with open project roles.",
+  skills: "Matched with skills projects need.",
+  interests: "Topics you want to explore.",
+  availability: "Matched with a project's weekly hours.",
+};
+
 export default function MyProfile({ data, update, notify }) {
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState(""),
@@ -78,15 +88,6 @@ export default function MyProfile({ data, update, notify }) {
             }
           }}
         >
-          <div className="mb-[20px] flex justify-end">
-            <span className="inline-flex items-center gap-[8px] text-[13px] font-medium text-muted-foreground">
-              What affects my recommendations
-              <InfoHint
-                align="endAlways"
-                text="Your skills, interests, role and availability, plus your posts, shape project and teammate suggestions. The more complete your profile, the better the matches."
-              />
-            </span>
-          </div>
           <div className="form-grid grid grid-cols-2 gap-4">
             {[
               ["name", "Full name"],
@@ -97,9 +98,23 @@ export default function MyProfile({ data, update, notify }) {
               ["interests", "Interests (comma separated)"],
               ["availability", "Weekly availability"],
               ["portfolio", "Portfolio URL"],
-            ].map(([key, label]) => (
+            ].map(([key, label], i) => (
               <label key={key}>
-                {label}
+                <span className="inline-flex flex-wrap items-center gap-[6px]">
+                  {label}
+                  {RECOMMENDATION_HINTS[key] && (
+                    <InfoHint
+                      align={
+                        key === "role"
+                          ? "endNarrowCenter"
+                          : i % 2 === 0
+                            ? "start"
+                            : "end"
+                      }
+                      text={RECOMMENDATION_HINTS[key]}
+                    />
+                  )}
+                </span>
                 {key === "year" ? (
                   <select name="year" defaultValue={yearValue} required>
                     {YEAR_OPTIONS.map((y) => (
@@ -147,7 +162,10 @@ export default function MyProfile({ data, update, notify }) {
             ))}
           </datalist>
           <label>
-            About you
+            <span className="inline-flex flex-wrap items-center gap-[6px]">
+              About you
+              <InfoHint align="start" text="Helps find similar projects." />
+            </span>
             <Textarea name="bio" defaultValue={p.bio} required />
           </label>
           <LinkEditor value={links} onChange={setLinks} />

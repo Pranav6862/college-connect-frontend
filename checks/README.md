@@ -874,3 +874,22 @@ fix before committing.
   empty-bio saves blocked with valueMissing, valid save +
   "Profile saved" toast, updated tooltip text, mobile clean);
   lint+build pass.
+
+- Per-field recommendation hints (PR #31): replaced the single
+  top-of-form ⓘ row (PR #29) with a small circled-i right after
+  each recommendation-affecting field label in the Edit Profile
+  form — Preferred role ("Matched with open project roles."),
+  Skills ("Matched with skills projects need."), Interests
+  ("Topics you want to explore."), Weekly availability
+  ("Matched with a project's weekly hours."), About you
+  ("Helps find similar projects."). Short texts keep tooltips
+  narrow; anchoring by grid column (left=start, right=end).
+  One edge case: at 320px the Preferred-role icon sits
+  mid-screen (right column of the 2-col form), so
+  right-anchoring ran off the left edge (left=-33) while
+  centering at 390px overflowed right — added InfoHint
+  align="endNarrowCenter" (right-anchored, centered <=380px)
+  for that field only. Probe105 verified all 5 tooltips
+  (exact text, hover-visible, within viewport) at
+  1440/390/320px, no overflow, mandatory flags unchanged;
+  screenshot clean; lint+build pass.
