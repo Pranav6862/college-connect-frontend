@@ -6,7 +6,7 @@ import { getMemberSuggestions } from "../../services/memberMatching";
 import { remove } from "../../services/api";
 import ApplicantReview from "../../components/ApplicantReview";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
-import { Heading, ProjectCard, StatusPill } from "../../components/UI";
+import { Heading, ProjectCard, StatusPill, Empty } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 
 export default function FacultyWorkspace({ data, open, update, notify, view, pending = false, role }) {
@@ -18,9 +18,14 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
   const location = useLocation();
   // Project removal, same owner flow as the student Recruitment page.
   const [removing, setRemoving] = useState(null);
-  // Local faculty preview lists the sample faculty project plus
-  // requirements not owned by the demo student (the student's own
-  // seeded requirement lives in their Recruitment workspace).
+  // The faculty grid lists workspace-posted requirements only (the
+  // seeded faculty project included). The sample catalog project is
+  // no longer paired into this grid: it has no owner actions, so
+  // side-by-side cards never aligned and left blank reserved space.
+  // It still lives in Explore Projects, and the applicants demo
+  // still draws its matched students from it. Locally, the demo
+  // student's own seeded requirement is excluded (it lives in the
+  // student Recruitment workspace).
   const listedRequirements = data.remote
     ? data.requirements
     : data.requirements.filter(
@@ -112,12 +117,9 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
             ))}
           </div>
         )
-      ) : (
+      ) : listedRequirements.length ? (
         <div className="explore-grid grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[16px] items-stretch">
-          {(data.remote
-            ? data.requirements
-            : [projects[0], ...listedRequirements]
-          ).map((p) => (
+          {listedRequirements.map((p) => (
             <div className="flex flex-col gap-[14px]" key={p.id}>
               <div className="flex-1 [&>*]:h-full">
                 <ProjectCard project={p} />
@@ -142,9 +144,8 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
                   secondary buttons there, same text links for Close and
                   Remove here. Faculty cards are narrower than the
                   full-width student card, so the two buttons stack on
-                  their own fixed-height rows (reserved empty on the
-                  sample project) instead of wrapping — card heights and
-                  action alignment stay equal across the row. */}
+                  their own fixed-height rows instead of wrapping — card
+                  heights and action alignment stay equal across the row. */}
               <div className="flex h-[42px] items-center">
                 {data.requirements.some((x) => x.id === p.id) && (
                   <Button asChild>
@@ -217,6 +218,14 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
             </div>
           ))}
         </div>
+      ) : (
+        <Empty title="No project requirements yet">
+          <p>Post a project requirement to recruit students for it.</p>
+          <Button onClick={() => open("requirement")}>
+            <Plus size={16} />
+            Post a Project Requirement
+          </Button>
+        </Empty>
       )}
       {removing && (
         <ConfirmationDialog
