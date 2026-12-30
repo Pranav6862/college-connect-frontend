@@ -1,9 +1,11 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import { Plus, ArrowRight } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { Plus, ArrowRight, Users } from "lucide-react";
 import { allProjects, allPeople } from "../../services/workspaceCatalog";
 import { getMemberSuggestions } from "../../services/memberMatching";
+import { remove } from "../../services/api";
 import ApplicantReview from "../../components/ApplicantReview";
+import ConfirmationDialog from "../../components/ConfirmationDialog";
 import { Heading, ProjectCard, StatusPill } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 
@@ -13,6 +15,9 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
   const [decisions, setDecisions] = useState(() =>
     JSON.parse(localStorage.getItem("cc-decisions") || "{}"),
   );
+  const location = useLocation();
+  // Project removal, same owner flow as the student Recruitment page.
+  const [removing, setRemoving] = useState(null);
   // Local faculty preview lists the sample faculty project plus
   // requirements not owned by the demo student (the student's own
   // seeded requirement lives in their Recruitment workspace).
@@ -132,38 +137,103 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
                   </Button>
                 )}
               </div>
-              <div className="flex h-[24px] items-start">
+              {/* Owner actions for projects posted from this workspace,
+                  mirroring the student Recruitment page. Each sits on its
+                  own fixed-height, non-wrapping row (reserved empty on the
+                  sample project) so card actions stay aligned and tidy at
+                  every width. */}
+              <div className="flex h-[24px] items-center">
                 {data.requirements.some((x) => x.id === p.id) && (
-                  <button
-                     className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
-                    onClick={() => {
-                      update(
-                        "requirements",
-                        data.requirements.map((x) =>
-                          x.id === p.id
-                            ? {
-                                ...x,
-                                status:
-                                  x.status === "Recruiting"
-                                    ? "In progress"
-                                    : "Recruiting",
-                              }
-                            : x,
-                        ),
-                      );
-                      notify("Recruitment status updated");
-                    }}
+                  <Link
+                    className="text-link inline-flex items-center gap-[8px] whitespace-nowrap p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
+                    to={`/projects/${p.id}?context=faculty#recommended-members`}
+                    state={{ from: location.pathname + location.search }}
                   >
-                    {p.status === "Recruiting"
-                      ? "Close recruitment"
-                      : "Reopen recruitment"}
-                  </button>
+                    <Users size={15} />
+                    View Recommended Members
+                  </Link>
+                )}
+              </div>
+              <div className="flex h-[24px] items-center">
+                {data.requirements.some((x) => x.id === p.id) && (
+                  <Link
+                    className="text-link inline-flex items-center gap-[8px] whitespace-nowrap p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
+                    to={`/projects/${p.id}?context=faculty`}
+                    state={{ from: location.pathname + location.search }}
+                  >
+                    View requirement
+                  </Link>
+                )}
+              </div>
+              <div className="flex h-[24px] items-center justify-between gap-x-3">
+                {data.requirements.some((x) => x.id === p.id) && (
+                  <>
+                    <button
+                       className="text-link inline-flex items-center gap-[8px] whitespace-nowrap p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
+                      disabled={p.status === "Completed"}
+                      onClick={() => {
+                        update(
+                          "requirements",
+                          data.requirements.map((x) =>
+                            x.id === p.id
+                              ? {
+                                  ...x,
+                                  status:
+                                    x.status === "Recruiting"
+                                      ? "In progress"
+                                      : "Recruiting",
+                                }
+                              : x,
+                          ),
+                        );
+                        notify(
+                          p.status === "Recruiting"
+                            ? "Recruitment closed"
+                            : "Recruitment reopened",
+                        );
+                      }}
+                    >
+                      {p.status === "Recruiting"
+                        ? "Close recruitment"
+                        : "Reopen recruitment"}
+                    </button>
+                    {p.status !== "Completed" && (
+                      <button
+                         className="text-link inline-flex items-center gap-[8px] whitespace-nowrap p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
+                        onClick={() => setRemoving(p)}
+                      >
+                        Remove project
+                      </button>
+                    )}
+                  </>
                 )}
               </div>
               </div>
             </div>
           ))}
         </div>
+      )}
+      {removing && (
+        <ConfirmationDialog
+          title="Remove this project?"
+          confirmLabel="Remove project"
+          onClose={() => setRemoving(null)}
+          onConfirm={async () => {
+            if (data.remote) await remove(`/projects/${removing.id}`);
+            await update("requirements", (rows) =>
+              (rows || []).filter((x) => x.id !== removing.id),
+            );
+          }}
+        >
+          <p>
+            <strong>{removing.title}</strong> will be withdrawn from the project
+            list. Applications, memberships and contributions stay in the
+            database, so nothing is lost.
+          </p>
+          <p className="text-muted-foreground text-sm">
+            A project with members can only be withdrawn by an administrator.
+          </p>
+        </ConfirmationDialog>
       )}
     </>
   );

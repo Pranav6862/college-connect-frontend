@@ -1009,3 +1009,21 @@ fix before committing.
   as faculty stamps Meera Nair, exact card/action alignment
   at 1440/1024, mobile clean, applicants + Accept, student
   regressions incl. PR37); screenshots clean; lint+build pass.
+- Faculty owner-action parity (PR #40): projects posted from
+  the faculty workspace were missing most owner actions that
+  students get on the Recruitment page. Faculty cards now
+  show the same set for workspace-owned projects — View
+  Recommended Members (anchored panel on the detail page),
+  View requirement, Edit requirement, Remove project (same
+  confirmation dialog/flow as Recruitment) and Close/Reopen
+  recruitment — each on its own fixed-height non-wrapping
+  row (reserved empty on the sample project) so card heights
+  and action alignment from PR #39 hold at 1440/1024/390.
+  Also fixes Remove project in local demo mode on both pages:
+  the DELETE request is now only sent when connected
+  (data.remote); previously it failed against the absent
+  backend and the local removal never ran. Verified by
+  probe122 (post as faculty -> all actions present and
+  working: recommendations panel lands with Rohan+Dev,
+  view/close/reopen/remove incl. Explore cleanup, student
+  Recruitment regression + local remove); lint+build pass.
