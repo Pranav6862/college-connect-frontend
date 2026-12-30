@@ -893,3 +893,12 @@ fix before committing.
   (exact text, hover-visible, within viewport) at
   1440/390/320px, no overflow, mandatory flags unchanged;
   screenshot clean; lint+build pass.
+
+- Recommendation weights in field hints (PR #32): Preferred
+  role tooltip now reads "...This is 15% of your recommendation
+  score." and Skills "...30%..." (factors L and K). The other
+  three hints keep plain wording: About+Interests share S (35%
+  combined, so a per-field % would mislead) and Availability's
+  5% stays unlabelled per the simple-text request. Verified by
+  probe106 (all 5 tooltips, exact text, within viewport at
+  1440/390/320px); lint+build pass.

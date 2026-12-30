@@ -20,8 +20,8 @@ import {
 // Anchored by grid column in the map below: left column "start",
 // right column "end" — keeps every tooltip on-screen at all widths.
 const RECOMMENDATION_HINTS = {
-  role: "Matched with open project roles.",
-  skills: "Matched with skills projects need.",
+  role: "Matched with open project roles. This is 15% of your recommendation score.",
+  skills: "Matched with skills projects need. This is 30% of your recommendation score.",
   interests: "Topics you want to explore.",
   availability: "Matched with a project's weekly hours.",
 };
