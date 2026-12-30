@@ -1103,3 +1103,19 @@ fix before committing.
   Explore; applicants + Accept intact; removing both shows
   the empty state; student regressions intact);
   lint+build pass.
+- Faculty cards redesigned like student Recruitment
+  (PR #45): replaced the explorer-grid ProjectCards and
+  stacked actions under them with the identical full-width
+  Recruitment card design used on the student side —
+  category eyebrow + status pill, linked title, summary,
+  skill tags, "Open roles … members · availability" line,
+  then one action row: primary View Recommended Members,
+  secondary View requirement / Edit requirement / Review
+  applicants (faculty-specific), text-link Remove project
+  and Close/Reopen recruitment. Same classes/components as
+  Recruitment.jsx, so both sides now present identically;
+  alignment fragility of the grid pairing is gone. Verified
+  by probe129 (full-width card + all actions/variants,
+  VRM/View/Edit/Close flows, applicants + Accept, remove ->
+  empty state, student regression, 390px clean);
+  screenshots match the student design; lint+build pass.

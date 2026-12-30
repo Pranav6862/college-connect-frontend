@@ -6,7 +6,7 @@ import { getMemberSuggestions } from "../../services/memberMatching";
 import { remove } from "../../services/api";
 import ApplicantReview from "../../components/ApplicantReview";
 import ConfirmationDialog from "../../components/ConfirmationDialog";
-import { Heading, ProjectCard, StatusPill, Empty } from "../../components/UI";
+import { Heading, StatusPill, Empty, Tags, Eyebrow } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 
 export default function FacultyWorkspace({ data, open, update, notify, view, pending = false, role }) {
@@ -118,106 +118,107 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
           </div>
         )
       ) : listedRequirements.length ? (
-        <div className="explore-grid grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[16px] items-stretch">
+        <>
+          {/* Same design as the student Project Recruitment list:
+              full-width cards, title/summary/skills/open roles, then
+              one action row (primary/secondary buttons, text links). */}
           {listedRequirements.map((p) => (
-            <div className="flex flex-col gap-[14px]" key={p.id}>
-              <div className="flex-1 [&>*]:h-full">
-                <ProjectCard project={p} />
+            <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] recruitment-card" key={p.id}>
+              <div className="section-heading flex items-center justify-between gap-[12px] mb-[20px]">
+                <div>
+                  <Eyebrow>{p.category}</Eyebrow>
+                  <h2>
+                    <Link
+                      to={`/projects/${p.id}?context=faculty`}
+                      state={{ from: location.pathname + location.search }}
+                    >
+                      {p.title}
+                    </Link>
+                  </h2>
+                </div>
+                <StatusPill>{p.status}</StatusPill>
               </div>
-              <div className="flex flex-col gap-[8px]">
-              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/faculty/applicants">
-                  Review applicants <ArrowRight size={15} />
-                </Link>
+              <p>{p.summary}</p>
+              <Tags items={p.skills} />
+              <div className="recruitment-roles mt-[20px] flex flex-wrap gap-[10px] text-[14px] text-[#5d6b54]">
+                <strong>Open roles</strong>
+                {p.roles.join(" · ")}
+                <span>
+                  {p.members}/{p.size} members · {p.availability}
+                </span>
+              </div>
+              <div className="recruitment-actions flex flex-wrap items-center gap-[12px] mt-[20px] pt-[20px] border-t border-line">
+                <Button asChild>
+                  <Link
+                    to={`/projects/${p.id}?context=faculty#recommended-members`}
+                    state={{ from: location.pathname + location.search }}
+                  >
+                    <Users size={16} />
+                    View Recommended Members
+                  </Link>
+                </Button>
+                <Button asChild variant="secondary">
+                  <Link
+                    to={`/projects/${p.id}?context=faculty`}
+                    state={{ from: location.pathname + location.search }}
+                  >
+                    View requirement
+                  </Link>
+                </Button>
                 {p.status !== "Completed" && (
                   <Button
                      variant="secondary"
-                     className="shrink-0"
                     onClick={() => open("requirement", p)}
                   >
                     Edit requirement
                   </Button>
                 )}
-              </div>
-              {/* Owner actions for projects posted from this workspace,
-                  mirroring the student Recruitment page: same primary /
-                  secondary buttons there, same text links for Close and
-                  Remove here. Faculty cards are narrower than the
-                  full-width student card, so the two buttons stack on
-                  their own fixed-height rows instead of wrapping — card
-                  heights and action alignment stay equal across the row. */}
-              <div className="flex h-[42px] items-center">
-                {data.requirements.some((x) => x.id === p.id) && (
-                  <Button asChild>
-                    <Link
-                      to={`/projects/${p.id}?context=faculty#recommended-members`}
-                      state={{ from: location.pathname + location.search }}
-                    >
-                      <Users size={16} />
-                      View Recommended Members
-                    </Link>
-                  </Button>
+                <Button asChild variant="secondary">
+                  <Link to="/faculty/applicants">
+                    Review applicants <ArrowRight size={15} />
+                  </Link>
+                </Button>
+                {p.status !== "Completed" && (
+                  <button
+                     className="text-link inline-flex items-center gap-[8px] whitespace-nowrap p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
+                    onClick={() => setRemoving(p)}
+                  >
+                    Remove project
+                  </button>
                 )}
+                <button
+                   className="text-link inline-flex items-center gap-[8px] whitespace-nowrap p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
+                  disabled={p.status === "Completed"}
+                  onClick={() => {
+                    update(
+                      "requirements",
+                      data.requirements.map((x) =>
+                        x.id === p.id
+                          ? {
+                              ...x,
+                              status:
+                                x.status === "Recruiting"
+                                  ? "In progress"
+                                  : "Recruiting",
+                            }
+                          : x,
+                      ),
+                    );
+                    notify(
+                      p.status === "Recruiting"
+                        ? "Recruitment closed"
+                        : "Recruitment reopened",
+                    );
+                  }}
+                >
+                  {p.status === "Recruiting"
+                    ? "Close recruitment"
+                    : "Reopen recruitment"}
+                </button>
               </div>
-              <div className="flex h-[42px] items-center">
-                {data.requirements.some((x) => x.id === p.id) && (
-                  <Button asChild variant="secondary">
-                    <Link
-                      to={`/projects/${p.id}?context=faculty`}
-                      state={{ from: location.pathname + location.search }}
-                    >
-                      View requirement
-                    </Link>
-                  </Button>
-                )}
-              </div>
-              <div className="flex h-[24px] items-center justify-between gap-x-3">
-                {data.requirements.some((x) => x.id === p.id) && (
-                  <>
-                    <button
-                       className="text-link inline-flex items-center gap-[8px] whitespace-nowrap p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
-                      disabled={p.status === "Completed"}
-                      onClick={() => {
-                        update(
-                          "requirements",
-                          data.requirements.map((x) =>
-                            x.id === p.id
-                              ? {
-                                  ...x,
-                                  status:
-                                    x.status === "Recruiting"
-                                      ? "In progress"
-                                      : "Recruiting",
-                                }
-                              : x,
-                          ),
-                        );
-                        notify(
-                          p.status === "Recruiting"
-                            ? "Recruitment closed"
-                            : "Recruitment reopened",
-                        );
-                      }}
-                    >
-                      {p.status === "Recruiting"
-                        ? "Close recruitment"
-                        : "Reopen recruitment"}
-                    </button>
-                    {p.status !== "Completed" && (
-                      <button
-                         className="text-link inline-flex items-center gap-[8px] whitespace-nowrap p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
-                        onClick={() => setRemoving(p)}
-                      >
-                        Remove project
-                      </button>
-                    )}
-                  </>
-                )}
-              </div>
-              </div>
-            </div>
+            </article>
           ))}
-        </div>
+        </>
       ) : (
         <Empty title="No project requirements yet">
           <p>Post a project requirement to recruit students for it.</p>
