@@ -205,7 +205,7 @@ export default function Recruitment({
           confirmLabel="Remove project"
           onClose={() => setRemoving(null)}
           onConfirm={async () => {
-            await remove(`/projects/${removing.id}`);
+            if (data.remote) await remove(`/projects/${removing.id}`);
             await update("requirements", (rows) =>
               (rows || []).filter((x) => x.id !== removing.id),
             );
