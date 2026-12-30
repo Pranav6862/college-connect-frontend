@@ -1048,3 +1048,19 @@ fix before committing.
   Verified by probe124 (all 11 rows numeric, Python 5/2/+3
   with Workshop planned (1), filters/modal/mobile);
   lint+build pass.
+- Faculty owner buttons match student Recruitment (PR #42):
+  PR #40 added the faculty owner actions as text links,
+  while the student Recruitment page uses proper buttons.
+  Faculty cards now use the identical controls — primary
+  "View Recommended Members" and secondary "View
+  requirement" Buttons (same components/variants as
+  Recruitment) — stacked on fixed-height reserved rows
+  because faculty grid cards are narrower than the
+  full-width student card (side-by-side buttons wrapped and
+  broke card alignment, caught by probe and fixed before
+  shipping). Close/Remove remain text links on both sides,
+  as in the student screenshot. Verified by probe125
+  (computed primary green background + variants, equal
+  366px cards with aligned action tops at 1440/1024, no
+  390px overflow, all click flows + student regression);
+  screenshots clean; lint+build pass.
