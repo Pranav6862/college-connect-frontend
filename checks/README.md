@@ -974,3 +974,14 @@ fix before committing.
   requirement yields the empty state (role-fit alone no longer
   qualifies Zoya); non-owned project shows no panel; mobile
   clean. Screenshot /tmp/recruit117.jpg. Lint+build pass.
+
+- Hide "Your Skill Gaps" from project owners (PR #38):
+  the gaps analysis compares the viewer's skills with the
+  project's needs, so for the owner (e.g. seeded "Project
+  Recruitment") it was backwards — telling Ethan he lacks
+  Python for his own Python requirement. ProjectDetail now
+  renders the button only for non-owner students, and
+  StudentSkillGaps guards direct URLs for owners with an
+  explainer linking to #recommended-members. Verified by
+  probe118 (owner button absent + direct-URL guard, non-owner
+  student unchanged, admin regression intact); lint+build pass.
