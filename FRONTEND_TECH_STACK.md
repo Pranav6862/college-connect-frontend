@@ -1,7 +1,7 @@
 # College Connect — Frontend Tech Stack (Presentation Guide)
 
 > One-line summary for your opening slide:
-> **"College Connect's frontend is a React 19 single-page application built with Vite 6, styled with Tailwind CSS v4, routed with React Router 7, and deployed as static files to GitHub Pages — with the same codebase also wrapped for mobile via Capacitor."**
+> **"College Connect's frontend is a React 19 single-page application built with Vite 6, styled with Tailwind CSS v4, routed with React Router 7, and deployed as static files to GitHub Pages. (It is frontend-only: the FastAPI backend and AI recommendation service live in a separate repository.)"**
 
 ---
 
@@ -19,7 +19,7 @@
 | Icons | **Lucide React** | 0.468 |
 | Animation | **GSAP** (+ `@gsap/react`), **Motion**, CSS transitions | 3.15 / 12.43 |
 | 3D graphics | **Three.js** | 0.187 |
-| Mobile | **Capacitor** (app, filesystem, file-transfer, keyboard, share, status-bar) | 8.x |
+| Mobile-ready | **Capacitor** bridge layer in `src/mobile/` (no native projects generated in this repo — see Slide 11) | 8.x |
 | Fonts | **Fraunces** (display) + **Sora** (UI) via Google Fonts | — |
 | Linting | **ESLint 9** (flat config) + react/react-hooks plugins | 9.39 |
 | Testing/audit | **Playwright + axe-playwright** | 1.64 / 2.2 |
@@ -41,7 +41,7 @@ Browser (SPA — React 19)
   └─ Service layer           → src/services/
         ├─ local demo mode   → localStorage store (no backend needed)
         └─ signed-in mode    → fetch → /api → FastAPI backend (separate repo)
-Mobile: Capacitor wraps the same built web app for Android/iOS
+Mobile: Capacitor bridge code present (`src/mobile/`) — native projects are NOT generated in this repo (see Slide 11)
 Deploy: Vite build → dist/ → GitHub Actions → GitHub Pages
 ```
 
@@ -134,11 +134,16 @@ src/services/
 - **CSS transitions** — the everyday micro-interactions (180ms card hovers)
 - **Say this:** *"Motion is layered: CSS for micro-interactions, GSAP/Motion for scroll storytelling, Three.js only on the landing visual — animation serves comprehension, not decoration everywhere."*
 
-## Slide 11 — Mobile: Capacitor 8
+## Slide 11 — Mobile readiness: Capacitor 8 (bridge code only)
 
-- **What:** Capacitor wraps the built web app (`dist/`) in a native shell — one codebase for web, Android, and iOS.
-- **In this repo (`src/mobile/`):** platform config (`config.js` — API URL switches web-relative vs native-absolute), lifecycle handling (`NativeLifecycle.jsx` — back button, app resume), native plugins: filesystem, file-transfer (evidence uploads), keyboard, share, status-bar, app.
-- **Say this:** *"We didn't build two apps. Capacitor packages the same React bundle natively, with a thin bridge layer for device capabilities like file uploads and sharing."*
+- **Honest status:** Capacitor **dependencies and a small bridge layer exist, but this repo contains no native app** — there is no `capacitor.config.*`, no `android/` or `ios/` folder, and nothing in the build produces a mobile app. As committed, this repo builds and deploys **purely as a website**.
+- **What is present (`src/mobile/`):**
+  - `config.js` — platform detection (`Capacitor.isNativePlatform()`) and API-origin validation for a future native build (requires an HTTPS `VITE_NATIVE_API_ORIGIN`)
+  - `NativeLifecycle.jsx` — app/keyboard/status-bar lifecycle hooks; a **no-op on web** (plugins are dynamically imported only on native)
+  - `files.js` — filesystem / file-transfer / share bridges for evidence uploads
+  - Plugins installed: `@capacitor/core`, `app`, `filesystem`, `file-transfer`, `keyboard`, `share`, `status-bar`
+- **Why it's still worth mentioning:** if a mobile app is ever needed, generating the native shells (`npx cap add android ios`) reuses this exact `dist/` bundle — no second codebase.
+- **Say this:** *"This repository is frontend-only — web-first. The Capacitor plumbing is in place so the same build could be wrapped natively later, but honestly, no mobile app is generated from this repo today."*
 
 ## Slide 12 — Quality & deployment
 
@@ -178,10 +183,10 @@ src/services/
 - **How does authentication work?** Server-set httpOnly session cookie + CSRF token attached to writes in `api.js`; the frontend never stores tokens in localStorage.
 - **Where is the AI?** Server-side (FastAPI repo): KeyBERT keyword extraction + `all-MiniLM-L6-v2` embeddings + cosine similarity with hybrid weights S35/K30/L15/A5/E15. The frontend sends profile/project text and renders the per-factor breakdown. Locally, a transparent skill-overlap matcher stands in.
 - **Why hash routing?** GitHub Pages has no server rewrites, so deep links would 404 with BrowserRouter. Hash routing (`#/projects/1`) works on any static host; locally we keep clean URLs.
-- **Is it responsive/mobile?** Yes — the same codebase is the mobile app (Capacitor) and the layout is verified at 320px–1440px widths.
+- **Is it responsive/mobile?** Responsive web, verified 320px–1440px. Capacitor bridge code exists (`src/mobile/`) but no native Android/iOS projects are generated in this repo — a mobile build would be a one-step addition reusing the same bundle.
 - **Security of route guards?** `canOpenRoute` is a UX convenience only — the FastAPI backend enforces every permission on every request.
 
 ## Cheat sheet (copy onto one slide)
 
-**React 19 · Vite 6 · React Router 7 · Tailwind CSS v4 · Radix UI · Lucide · GSAP/Motion · Three.js · Capacitor 8 · ESLint 9 · Playwright · GitHub Pages**
+**React 19 · Vite 6 · React Router 7 · Tailwind CSS v4 · Radix UI · Lucide · GSAP/Motion · Three.js · Capacitor-ready (bridge only) · ESLint 9 · Playwright · GitHub Pages**
 *Plain JavaScript · no Redux · no Axios · fetch-based service layer · localStorage demo mode ⇄ REST API · static SPA deployment.*
