@@ -1085,3 +1085,21 @@ fix before committing.
   recommendations panel). Verified by probe126 (28 checks
   across faculty/student incl. alignment, guards, picker
   scoping, remove); lint+build pass.
+- Faculty grid: posted projects only (PR #44): pairing
+  the sample catalog card (no owner actions, blank reserved
+  rows) beside owned cards looked unfinished and its card /
+  action rows did not sit evenly with the seeded posted
+  project. The faculty grid now lists workspace-posted
+  requirements only (remote already behaved this way); the
+  sample project remains in Explore Projects and still
+  supplies the Applicants demo suggestions. Adds a proper
+  "No project requirements yet" empty state with a Post
+  button when the list is empty. Every visible card now has
+  the identical full owner action set, so equal-height
+  stretch alignment holds regardless of description length.
+  Verified by probe128 (grid shows only Smart Campus Energy
+  initially; second long-summary post -> equal 486px cards
+  with aligned action tops at 1440 and 1100; sample still in
+  Explore; applicants + Accept intact; removing both shows
+  the empty state; student regressions intact);
+  lint+build pass.
