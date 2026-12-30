@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as api from "../services/api";
 import { splitSkills } from "../services/profileSignals";
+import { previewIdentity } from "../utils/previewIdentity";
 import { Modal, ErrorText } from "./UI";
 import { Button } from "./ui/button";
 import { makeFieldHelpers } from "./forms/helpers";
@@ -99,6 +100,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
         if (!item) navigate(`/student-posts#post-${saved?.id || p.id}`);
       }
       if (type === "requirement") {
+        const ownerIdentity = previewIdentity(data, role);
         const p = {
           ...item,
           ...f,
@@ -113,8 +115,8 @@ export default function Forms({ modal, close, data, update, notify, role }) {
             .filter(Boolean),
           size: Number(f.size),
           members: item?.members || 1,
-          owner: data.profile.name,
-          initials: "AM",
+          owner: ownerIdentity.name,
+          initials: ownerIdentity.initials,
           color: "sage",
           icon: "book",
           status: item?.status || "Recruiting",

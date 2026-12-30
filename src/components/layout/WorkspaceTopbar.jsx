@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Menu } from "lucide-react";
 import { Avatar } from "../UI";
-import initials from "../../utils/initials";
+import { previewIdentity } from "../../utils/previewIdentity";
 import Notifications from "../Notifications";
 
 /**
@@ -35,6 +35,7 @@ export default function WorkspaceTopbar({
   saving,
   dismissKey,
 }) {
+  const identity = previewIdentity(data, role);
   return (
     <header className="flex h-[72px] items-center justify-between gap-[14px] bg-white px-[36px] border-b border-line [@media(min-width:701px)_and_(max-width:1250px)]:px-[25px] [@media(max-width:700px)]:h-[60px] [@media(max-width:700px)]:px-[17px]">
       <button
@@ -82,9 +83,9 @@ export default function WorkspaceTopbar({
         />
         <Link
           to="/profile"
-          aria-label={`My profile — ${initials(data.profile.name)}`}
+          aria-label={`My profile — ${identity.initials}`}
         >
-          <Avatar name={initials(data.profile.name)} small />
+          <Avatar name={identity.initials} small />
         </Link>
       </div>
     </header>

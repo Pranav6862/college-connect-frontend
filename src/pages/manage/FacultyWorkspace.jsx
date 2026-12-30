@@ -2,16 +2,38 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Plus, ArrowRight } from "lucide-react";
 import { allProjects, allPeople } from "../../services/workspaceCatalog";
+import { getMemberSuggestions } from "../../services/memberMatching";
 import ApplicantReview from "../../components/ApplicantReview";
 import { Heading, ProjectCard, StatusPill } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 
-export default function FacultyWorkspace({ data, open, update, notify, view, pending = false }) {
+export default function FacultyWorkspace({ data, open, update, notify, view, pending = false, role }) {
   const people = allPeople(data),
     projects = allProjects(data);
   const [decisions, setDecisions] = useState(() =>
     JSON.parse(localStorage.getItem("cc-decisions") || "{}"),
   );
+  // Local faculty preview lists the sample faculty project plus
+  // requirements not owned by the demo student (the student's own
+  // seeded requirement lives in their Recruitment workspace).
+  const listedRequirements = data.remote
+    ? data.requirements
+    : data.requirements.filter(
+        (r) => role !== "faculty" || r.owner !== data.profile.name,
+      );
+  // Local demo applicants: students matched to the sample faculty
+  // project (curated suggestions), not the first catalog profiles.
+  const demoApplicants = (() => {
+    if (data.remote || !projects[0]) return people.slice(0, 3);
+    const { members } = getMemberSuggestions(projects[0], data, people);
+    const matched = members
+      .map((s) => {
+        const person = people.find((x) => x.id === s.personId);
+        return person ? { ...person, role: s.role || person.role } : null;
+      })
+      .filter(Boolean);
+    return matched.length ? matched : people.slice(0, 3);
+  })();
   function decision(id, status) {
     const next = { ...decisions, [id]: status };
     setDecisions(next);
@@ -55,7 +77,7 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
         ) : (
           <div className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
             <h2>Applicants</h2>
-            {people.slice(0, 3).map((p) => (
+            {demoApplicants.map((p) => (
               <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={p.id}>
                 <div>
                   <strong>{p.name}</strong>
@@ -89,22 +111,28 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
         <div className="explore-grid grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[16px] items-stretch">
           {(data.remote
             ? data.requirements
-            : [projects[0], ...data.requirements]
+            : [projects[0], ...listedRequirements]
           ).map((p) => (
-            <div key={p.id}>
-              <ProjectCard project={p} />
-              <div className="flex items-center justify-between gap-3 mt-[14px]">
+            <div className="flex flex-col gap-[14px]" key={p.id}>
+              <div className="flex-1 [&>*]:h-full">
+                <ProjectCard project={p} />
+              </div>
+              <div className="flex flex-col gap-[8px]">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                 <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to="/faculty/applicants">
                   Review applicants <ArrowRight size={15} />
                 </Link>
                 {p.status !== "Completed" && (
                   <Button
                      variant="secondary"
+                     className="shrink-0"
                     onClick={() => open("requirement", p)}
                   >
                     Edit requirement
                   </Button>
                 )}
+              </div>
+              <div className="flex h-[24px] items-start">
                 {data.requirements.some((x) => x.id === p.id) && (
                   <button
                      className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
@@ -131,6 +159,7 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
                       : "Reopen recruitment"}
                   </button>
                 )}
+              </div>
               </div>
             </div>
           ))}

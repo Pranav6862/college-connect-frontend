@@ -985,3 +985,27 @@ fix before committing.
   explainer linking to #recommended-members. Verified by
   probe118 (owner button absent + direct-URL guard, non-owner
   student unchanged, admin regression intact); lint+build pass.
+
+- Faculty page identity + alignment (PR #39): the local
+  faculty preview showed the demo student ("Ethan Parker",
+  EP avatar) in the shell because every preview role shares
+  the student demo profile. New previewIdentity() helper:
+  local faculty preview displays "Dr. Meera Nair / MN /
+  Faculty" and admin "Administrator / AD / Admin" in sidebar
+  footer + topbar avatar; remote/student unchanged. Posted
+  requirements now stamp the persona owner + derived initials
+  (was hardcoded "AM" for everyone — a real bug remotely too).
+  Faculty grid: demo student's own seeded requirement is no
+  longer listed as a faculty project; cards now stretch to
+  equal height in their row (flex-col cell + flex-1 h-full
+  card) with a two-row action area (Review applicants + Edit,
+  then Close/Reopen on a fixed-height row) so action rows
+  align across cards; this also fixes 390px horizontal
+  overflow (405px before). Local applicants view now lists
+  students matched to the sample faculty project (curated
+  suggestions) instead of the first catalog profiles, keeping
+  the Accept ("let them in") flow. Verified by probe120
+  across faculty/student/admin previews (identity, posting
+  as faculty stamps Meera Nair, exact card/action alignment
+  at 1440/1024, mobile clean, applicants + Accept, student
+  regressions incl. PR37); screenshots clean; lint+build pass.
