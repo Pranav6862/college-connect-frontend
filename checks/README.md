@@ -947,3 +947,12 @@ fix before committing.
   why each was chosen, where it lives in the repo, deliberate
   non-choices (no TS/Redux/Axios/SSR), a 60-second live-demo
   script and anticipated Q&A. Docs-only change; lint+build pass.
+
+- Correct Capacitor claim in tech guide (PR #36): audit found
+  @capacitor/* deps + src/mobile/ bridge (config/NativeLifecycle/
+  files) but NO capacitor.config.*, android/ or ios/ in repo —
+  no native build is produced; deployed site is pure web and repo
+  is frontend-only (backend separate). FRONTEND_TECH_STACK.md
+  Slide 11, opening line, architecture diagram, cheat sheet and
+  mobile Q&A reworded to "bridge code only / mobile-ready".
+  Docs-only; build passes.
