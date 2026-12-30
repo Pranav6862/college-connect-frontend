@@ -956,3 +956,21 @@ fix before committing.
   Slide 11, opening line, architecture diagram, cheat sheet and
   mobile Q&A reworded to "bridge code only / mobile-ready".
   Docs-only; build passes.
+
+- Demo seed "Project Recruitment" + skills-first matching
+  (PR #37): seeded a sample requirement (id 7, owner Ethan
+  Parker, skills [Python], roles Python/Backend developer,
+  per-role required/desired skills) so the owner-only
+  Recommended Members panel is visible in the demo
+  immediately; local store key bumped v2->v3 so existing demo
+  browsers re-seed and show it. memberMatching local fallback
+  now requires a listed-skill overlap before suggesting
+  (role fit/interests only boost), mirroring the remote
+  recommender's at-least-one-skill rule; curated fixtures for
+  the six sample projects unchanged. Verified by probe117:
+  Explore lists the project; owner detail suggests exactly
+  Rohan Das + Dev Patel (both Python) with skill-match
+  reasons and evidence posts; published Rust/Frontend demo
+  requirement yields the empty state (role-fit alone no longer
+  qualifies Zoya); non-owned project shows no panel; mobile
+  clean. Screenshot /tmp/recruit117.jpg. Lint+build pass.

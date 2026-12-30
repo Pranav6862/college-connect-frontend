@@ -263,7 +263,41 @@ export const initial = {
       availability: "Weekends",
     },
   ],
-  requirements: [],
+  requirements: [
+    {
+      // Demo seed owned by the demo student, so the owner-only
+      // Recommended Members panel shows immediately: only students
+      // whose listed skills include Python are suggested.
+      id: 7,
+      title: "Project Recruitment",
+      category: "Data Analysis",
+      summary:
+        "A campus initiative recruiting a small student team for a data-backed project. We are looking for Python developers to join the team.",
+      skills: ["Python"],
+      roles: ["Python developer", "Backend developer"],
+      roleRequirements: {
+        "Python developer": {
+          required: ["Python"],
+          desired: ["PostgreSQL"],
+          vacancies: 1,
+        },
+        "Backend developer": {
+          required: ["Python"],
+          desired: ["FastAPI"],
+          vacancies: 1,
+        },
+      },
+      size: 4,
+      members: 1,
+      owner: "Ethan Parker",
+      initials: "EP",
+      color: "sage",
+      icon: "book",
+      status: "Recruiting",
+      availability: "4–6 hours / week",
+      level: "All levels welcome",
+    },
+  ],
   workshops: [
     {
       id: 1,

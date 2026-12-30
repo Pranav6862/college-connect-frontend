@@ -9,8 +9,10 @@
  * The six sample projects keep their curated per-project fixtures
  * (explicit evidence and reasons, see data/community.js). Every other
  * project (e.g. a requirement posted in this prototype) is matched
- * locally from listed profile information: skill overlap with the
- * project's required skills, plus open-role fit. No AI scoring.
+ * locally from listed profile information: a listed skill must
+ * overlap the project's required skills — open-role fit and
+ * interests only boost students who already qualify on skills.
+ * No AI scoring.
  *
  * Exclusions (both paths): the project owner, current team members,
  * and students already invited to this project.
@@ -119,7 +121,8 @@ function computedSuggestions(project, isExcluded, pool, isMockPool) {
       required.has(norm(s)),
     );
     const fitRole = roleFit(person, project.roles);
-    if (!matched.length && !fitRole) continue;
+    // Skills-first: role fit alone never qualifies a suggestion.
+    if (!matched.length) continue;
     const interestsHit = interestOverlap(person, project);
     const reasons = [];
     if (matched.length)

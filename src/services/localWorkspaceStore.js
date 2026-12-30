@@ -7,7 +7,9 @@
  * copied into it.
  */
 import { initial } from "../data/mock";
-const KEY = "college-connect-v2";
+// v3: re-seeds the demo workspace with the "Project Recruitment"
+// sample requirement (PR #37); older saved demo data is discarded.
+const KEY = "college-connect-v3";
 export function loadData() {
   try {
     return {
