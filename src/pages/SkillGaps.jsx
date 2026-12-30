@@ -16,8 +16,8 @@ import { Input } from "@/components/ui/input";
 
 /**
  * How to display a gap value in the report table.
- * A suppressed row hides its numbers entirely, a shortage is shown as "+n",
- * and a balanced row shows "0" — three different meanings, so name them.
+ * A shortage is shown as "+n" and a balanced row shows "0".
+ * (Connected mode only: a small-group row hides its numbers as "—".)
  */
 function gapLabel(row) {
   if (row.suppressed) return "—";
@@ -49,6 +49,14 @@ export default function SkillGaps({ data, open }) {
     );
   const gaps = rows.filter((r) => r.gap > 0),
     zero = rows.filter((r) => r.supply === 0);
+  // Workshops already planned for a skill, so faculty can see at a glance
+  // whether one exists before planning another.
+  const relatedWorkshops = (row) =>
+    (data.workshops || []).filter((w) =>
+      (w.skills || "")
+        .split(",")
+        .some((s) => normalizeSkill(s) === row.key),
+    );
   const plan = (row) => {
     setSelectedKey(null);
     open("workshop", {
@@ -74,10 +82,10 @@ export default function SkillGaps({ data, open }) {
       ...rows.map((r) => [
         r.name,
         r.demand,
-        r.suppressed ? "Suppressed" : r.supply,
-        r.suppressed ? "Suppressed" : r.gap,
+        r.suppressed ? "—" : r.supply,
+        r.suppressed ? "—" : r.gap,
         r.status,
-        ...(data.remote ? [r.unmet === null ? "Suppressed" : r.unmet] : []),
+        ...(data.remote ? [r.unmet === null ? "—" : r.unmet] : []),
       ]),
     ]
       .map((r) => r.map(escape).join(","))
@@ -114,7 +122,7 @@ export default function SkillGaps({ data, open }) {
         <div>
           <Users size={21} />
           <strong>{gaps.length}</strong>
-          <span>Reportable demand-pressure signals</span>
+          <span>Skills where demand exceeds supply</span>
         </div>
         <div>
           <Info size={21} />
@@ -136,9 +144,9 @@ export default function SkillGaps({ data, open }) {
             not count as skill proficiency.
           </p>
           <span>
-            {data.remote ? "Campus cohort" : "Local demo cohort"} · Groups
-            smaller than 5 and their complements are suppressed · No individual
-            student drilldowns
+            {data.remote
+              ? "Campus cohort · Exact counts are hidden when fewer than 5 students are in a group, to protect privacy · No individual student drilldowns"
+              : "Local demo cohort · Sample counts are shown for every skill · No individual student drilldowns"}
           </span>
         </div>
       </div>
@@ -213,14 +221,18 @@ export default function SkillGaps({ data, open }) {
                   <td>
                     <button
                        className="border-b border-dotted border-[#8b9f7a] min-w-[27px] min-h-8 text-sm"
-                      aria-label={`${r.supply} students listing ${r.name}`}
+                      aria-label={
+                        r.suppressed
+                          ? `Student count for ${r.name} hidden (small group)`
+                          : `${r.supply} students listing ${r.name}`
+                      }
                       onClick={() => setSelectedKey(r.key)}
                     >
-                      {r.suppressed ? "Suppressed" : r.supply}
+                      {r.suppressed ? "—" : r.supply}
                     </button>
                   </td>
                   {data.remote && (
-                    <td>{r.unmet === null ? "Suppressed" : r.unmet}</td>
+                    <td>{r.unmet === null ? "—" : r.unmet}</td>
                   )}
                   <td>
                     <strong className={r.gap ? "gap-shortage" : ""}>
@@ -228,15 +240,22 @@ export default function SkillGaps({ data, open }) {
                     </strong>
                   </td>
                   <td>
-                    <StatusPill tone={r.gap ? "warn" : "success"}>
+                    <StatusPill tone={r.suppressed || r.gap ? "warn" : "success"}>
                       {r.status}
                     </StatusPill>
                   </td>
                   <td>
-                    <Button  variant="secondary" onClick={() => plan(r)}>
-                      <CalendarDays size={14} />
-                      Plan workshop
-                    </Button>
+                    <div className="flex flex-col items-start gap-[6px]">
+                      <Button  variant="secondary" onClick={() => plan(r)}>
+                        <CalendarDays size={14} />
+                        Plan workshop
+                      </Button>
+                      {relatedWorkshops(r).length > 0 && (
+                        <span className="text-[12px] text-[#5d7053]">
+                          Workshop planned ({relatedWorkshops(r).length})
+                        </span>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -270,7 +289,7 @@ export default function SkillGaps({ data, open }) {
               <strong>{selected.suppressed ? "—" : selected.supply}</strong>
               <span>Students listing skill</span>
             </div>
-            <StatusPill tone={selected.gap ? "warn" : "success"}>
+            <StatusPill tone={selected.suppressed || selected.gap ? "warn" : "success"}>
               {selected.status}
             </StatusPill>
           </div>
@@ -293,10 +312,10 @@ export default function SkillGaps({ data, open }) {
               </Link>
             ))}
           </div>
-          <h3>Student representation (aggregate)</h3>
+          <h3>Students listing this skill</h3>
           <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
             {selected.suppressed
-              ? "Representation is suppressed to protect small groups and complementary counts."
+              ? "Too few students list this skill to show an exact count."
               : selected.supply === 0
                 ? data.remote
                   ? "No student in this campus cohort lists this skill. This does not mean nobody is learning it."
@@ -307,19 +326,14 @@ export default function SkillGaps({ data, open }) {
           {data.remote && (
             <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
               Applicants without a self-declaration for the selected role:{" "}
-              {selected.unmet === null ? "Suppressed" : selected.unmet}. Missing
+              {selected.unmet === null ? "—" : selected.unmet}. Missing
               declarations are not proof of missing ability. Applicant counts
-              use a separate fixed campus cohort and the same small-cell
-              protections.
+              use a separate fixed campus cohort and the same privacy
+              protection for small groups.
             </p>
           )}
           <h3>Related workshops</h3>
-          {data.workshops
-            .filter((w) =>
-              (w.skills || "")
-                .split(",")
-                .some((s) => normalizeSkill(s) === selected.key),
-            )
+          {relatedWorkshops(selected)
             .map((w) => (
               <div className="list-row flex items-center justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={w.id}>
                 <Link to="/workshops" onClick={() => setSelectedKey(null)}>
@@ -328,12 +342,8 @@ export default function SkillGaps({ data, open }) {
                 <span>{w.date}</span>
               </div>
             ))}
-          {!data.workshops.some((w) =>
-            (w.skills || "")
-              .split(",")
-              .some((s) => normalizeSkill(s) === selected.key),
-          ) && (
-            <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">No workshop lists this skill yet.</p>
+          {relatedWorkshops(selected).length === 0 && (
+            <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">No workshop planned for this skill yet.</p>
           )}
           <p className="!text-[14px] !text-[#64745a] leading-[1.6] m-[0_0_20px]">
             This is an aggregate planning report, not an individual skill

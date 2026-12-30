@@ -211,12 +211,12 @@ export async function fetchWorkspace(knownSession) {
           : Math.max(0, r.projects_requesting - r.students_declaring),
       projects: mappedProjects.filter((p) => r.project_ids.includes(p.id)),
       status: r.representation_suppressed
-        ? "Small group — suppressed"
+        ? "Small group"
         : r.students_declaring === 0
           ? "No students listed"
           : r.projects_requesting > r.students_declaring
             ? "Demand exceeds supply"
-            : "Representation available",
+            : "Enough students listed",
     }));
   }
   if (user.role === "admin") users = await api.get("/admin/users");

@@ -1027,3 +1027,24 @@ fix before committing.
   working: recommendations panel lands with Rohan+Dev,
   view/close/reopen/remove incl. Explore cleanup, student
   Recruitment regression + local remove); lint+build pass.
+- Faculty Skill Gaps: remove "Suppressed" complexity
+  (PR #41): the local demo cohort has 5 sample students, so
+  the small-group rule hid almost every count — Python,
+  React, IoT, JavaScript and UI/UX all showed "Suppressed /
+  Small group — suppressed", which is hard to present. The
+  local builder now always shows the real sample counts
+  (supply, gap) with plain statuses ("No students listed" /
+  "Demand exceeds supply" / "Enough students listed"), so
+  faculty can see how many students list a skill and decide
+  if another workshop is needed. Every row keeps its Plan
+  workshop button, and rows with a related workshop now also
+  show "Workshop planned (n)" under it. Overview card and
+  method note reworded plainly ("Skills where demand exceeds
+  supply"; local note says sample counts are shown).
+  Connected mode is unchanged in substance — the backend
+  still hides exact counts for small groups — but the UI now
+  shows "—" with status "Small group" instead of the word
+  "Suppressed", and the detail modal explains it simply.
+  Verified by probe124 (all 11 rows numeric, Python 5/2/+3
+  with Workshop planned (1), filters/modal/mobile);
+  lint+build pass.
