@@ -2,9 +2,12 @@
  * skillGapReport.js — faculty aggregate skill-gap report (prototype side).
  *
  * Groups demand (skills projects ask for) against supply (skills students
- * declare) and suppresses groups smaller than MIN_REPORT_GROUP so a single
- * student cannot be identified. The connected version of this report is computed
- * by backend/app/reports.py; this file keeps the local demo consistent with it.
+ * declare). The local demo cohort is sample data, so every count is shown
+ * directly — faculty need the real numbers to decide whether another
+ * workshop is needed. The connected version of this report is computed by
+ * backend/app/reports.py and hides exact counts for very small groups
+ * (MIN_REPORT_GROUP) to protect student privacy on real data; that
+ * protection lives server-side, not in this demo builder.
  */
 import { projects, people } from "../data/mock";
 import { splitSkills, normalize } from "./profileSignals";
@@ -31,25 +34,19 @@ export function buildSkillGaps(data) {
       const count = profiles.filter((p) =>
         splitSkills(p.skills).some((s) => normalize(s) === row.key),
       ).length;
-      const absent = profiles.length - count;
-      const suppressed =
-        profiles.length < MIN_REPORT_GROUP ||
-        (count > 0 && count < MIN_REPORT_GROUP) ||
-        (absent > 0 && absent < MIN_REPORT_GROUP);
       return {
         ...row,
         demand: row.projects.length,
-        supply: suppressed ? null : count,
-        suppressed,
+        supply: count,
+        suppressed: false,
         cohort: profiles.length,
-        gap: suppressed ? null : Math.max(0, row.projects.length - count),
-        status: suppressed
-          ? "Small group — suppressed"
-          : count === 0
+        gap: Math.max(0, row.projects.length - count),
+        status:
+          count === 0
             ? "No students listed"
             : row.projects.length > count
               ? "Demand exceeds supply"
-              : "Representation available",
+              : "Enough students listed",
       };
     })
     .sort((a, b) => b.demand - a.demand || a.name.localeCompare(b.name));
