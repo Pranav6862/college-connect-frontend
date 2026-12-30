@@ -6,6 +6,7 @@ import { ownParticipation } from "../../services/teamParticipation";
 import ProfileSuggestions from "../../components/ProfileSuggestions";
 import { LinkEditor, LinkList } from "../../components/ProfileLinks";
 import ActivityProfile from "../../components/ActivityProfile";
+import InfoHint from "../../components/InfoHint";
 import { Heading, Avatar, AvailabilityBadge, ErrorText } from "../../components/UI";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -77,6 +78,15 @@ export default function MyProfile({ data, update, notify }) {
             }
           }}
         >
+          <div className="mb-[20px] flex justify-end">
+            <span className="inline-flex items-center gap-[8px] text-[13px] font-medium text-muted-foreground">
+              What affects my recommendations
+              <InfoHint
+                align="endAlways"
+                text="Your skills, interests, role and availability, plus your posts, shape project and teammate suggestions. Anything left empty is simply left out of scoring."
+              />
+            </span>
+          </div>
           <div className="form-grid grid grid-cols-2 gap-4">
             {[
               ["name", "Full name"],

@@ -841,3 +841,21 @@ fix before committing.
   warm background (--muted/--color-sage #4d5751 = 6.9:1 on
   #f7f6f1, ink 15.9:1 — no change needed). Verified by probes
   99-101 + screenshot; lint+build pass.
+
+- Edit-profile recommendation hint (PR #29): added a labelled
+  InfoHint row ("What affects my recommendations ⓘ") at the top
+  of the Edit Profile form — visible only while editing — with
+  simple text: "Your skills, interests, role and availability,
+  plus your posts, shape project and teammate suggestions.
+  Anything left empty is simply left out of scoring." Placement
+  note: first tried next to the heading's Cancel button, but the
+  page heading wraps at 320px (icon lands at the left edge and
+  the tooltip ran off-screen); moved inside the form's
+  top-right, which is stable at every width. Fields stay
+  optional by design (see PR body): missing factors are omitted
+  and weights renormalised server-side, with limitations shown;
+  mandatory bio/interests would invite filler text that degrades
+  semantic matching and would lock out students who have no
+  skills/interests yet. Verified by probes 102-103 (hover+focus
+  tooltip, exact text, within viewport at 1440/390/320, no
+  overflow, hint only in edit mode) + screenshots; lint+build pass.
