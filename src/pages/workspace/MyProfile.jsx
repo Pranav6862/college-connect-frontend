@@ -22,8 +22,10 @@ import {
 const RECOMMENDATION_HINTS = {
   role: "Matched with open project roles. This is 15% of your recommendation score.",
   skills: "Matched with skills projects need. This is 30% of your recommendation score.",
-  interests: "Topics you want to explore.",
-  availability: "Matched with a project's weekly hours.",
+  interests:
+    "Topics you want to explore. With your About, this is 35% of your recommendation score.",
+  availability:
+    "Matched with a project's weekly hours. This is 5% of your recommendation score.",
 };
 
 export default function MyProfile({ data, update, notify }) {
@@ -107,9 +109,11 @@ export default function MyProfile({ data, update, notify }) {
                       align={
                         key === "role"
                           ? "endNarrowCenter"
-                          : i % 2 === 0
-                            ? "start"
-                            : "end"
+                          : key === "interests"
+                            ? "endAbove"
+                            : i % 2 === 0
+                              ? "start"
+                              : "end"
                       }
                       text={RECOMMENDATION_HINTS[key]}
                     />
@@ -162,9 +166,12 @@ export default function MyProfile({ data, update, notify }) {
             ))}
           </datalist>
           <label>
-            <span className="inline-flex flex-wrap items-center gap-[6px]">
+            <span className="flex w-full items-center justify-between gap-[6px]">
               About you
-              <InfoHint align="start" text="Helps find similar projects." />
+              <InfoHint
+                align="endAlways"
+                text="Helps find similar projects. With your interests, this is 35% of your recommendation score."
+              />
             </span>
             <Textarea name="bio" defaultValue={p.bio} required />
           </label>
