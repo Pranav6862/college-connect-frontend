@@ -374,7 +374,7 @@ export default function Forms({ modal, close, data, update, notify, role }) {
             <ApplyForm item={item} text={text} />
           )}
           {type === "invite" && (
-            <InviteForm item={item} data={data} />
+            <InviteForm item={item} data={data} role={role} />
           )}
           {type === "exchange" && (
             <ExchangeForm item={item} field={field} text={text} />

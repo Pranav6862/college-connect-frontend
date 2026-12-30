@@ -9,7 +9,10 @@
 import { initial } from "../data/mock";
 // v3: re-seeds the demo workspace with the "Project Recruitment"
 // sample requirement (PR #37); older saved demo data is discarded.
-const KEY = "college-connect-v3";
+// v4: also seeds the faculty-posted "Smart Campus Energy"
+// requirement (PR #43) so the faculty workspace demo shows a
+// posted project with its owner actions; v3 demo data discarded.
+const KEY = "college-connect-v4";
 export function loadData() {
   try {
     return {

@@ -34,7 +34,13 @@ export default function Teammates({ data, open }) {
       (role === "All roles" || p.role === role) &&
       (availability === "Any availability" || p.availability === availability),
   );
-  const requirements = data.requirements || [];
+  // Locally the demo workspace also holds the faculty persona's posted
+  // requirement; teammate suggestions are for this student's own projects.
+  const requirements = data.remote
+    ? data.requirements || []
+    : (data.requirements || []).filter(
+        (r) => r.owner === data.profile.name,
+      );
   const selectedProject =
     requirements.find((r) => String(r.id) === projectId) || null;
   const suggestions = selectedProject

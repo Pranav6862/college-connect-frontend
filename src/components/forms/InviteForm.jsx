@@ -3,6 +3,7 @@ import { FormHint } from "../UI";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ROLE_SUGGESTIONS } from "../../utils/options";
+import { previewIdentity } from "../../utils/previewIdentity";
 /**
  * Invite-a-student modal body: pick a current team/project, a
  * proposed role (suggestions datalist, still free text), and a
@@ -13,7 +14,7 @@ import { ROLE_SUGGESTIONS } from "../../utils/options";
  * contract with that handler — rename them and the form breaks.
  */
 
-export default function InviteForm({item, data}) {
+export default function InviteForm({item, data, role}) {
   return (
     <>
         <>
@@ -30,8 +31,13 @@ export default function InviteForm({item, data}) {
                 ? data.requirements.filter((p) => p.status === "Recruiting")
                 : [
                     ...data.teams.filter((t) => t.status !== "Completed"),
+                    // Locally the demo workspace also holds the other
+                    // persona's posted requirement; only offer projects
+                    // owned by the current preview persona.
                     ...data.requirements.filter(
-                      (p) => p.status === "Recruiting",
+                      (p) =>
+                        p.status === "Recruiting" &&
+                        p.owner === previewIdentity(data, role).name,
                     ),
                   ]
               ).map((t) => (
