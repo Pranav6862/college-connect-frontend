@@ -138,31 +138,36 @@ export default function FacultyWorkspace({ data, open, update, notify, view, pen
                 )}
               </div>
               {/* Owner actions for projects posted from this workspace,
-                  mirroring the student Recruitment page. Each sits on its
-                  own fixed-height, non-wrapping row (reserved empty on the
-                  sample project) so card actions stay aligned and tidy at
-                  every width. */}
-              <div className="flex h-[24px] items-center">
+                  mirroring the student Recruitment page: same primary /
+                  secondary buttons there, same text links for Close and
+                  Remove here. Faculty cards are narrower than the
+                  full-width student card, so the two buttons stack on
+                  their own fixed-height rows (reserved empty on the
+                  sample project) instead of wrapping — card heights and
+                  action alignment stay equal across the row. */}
+              <div className="flex h-[42px] items-center">
                 {data.requirements.some((x) => x.id === p.id) && (
-                  <Link
-                    className="text-link inline-flex items-center gap-[8px] whitespace-nowrap p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
-                    to={`/projects/${p.id}?context=faculty#recommended-members`}
-                    state={{ from: location.pathname + location.search }}
-                  >
-                    <Users size={15} />
-                    View Recommended Members
-                  </Link>
+                  <Button asChild>
+                    <Link
+                      to={`/projects/${p.id}?context=faculty#recommended-members`}
+                      state={{ from: location.pathname + location.search }}
+                    >
+                      <Users size={16} />
+                      View Recommended Members
+                    </Link>
+                  </Button>
                 )}
               </div>
-              <div className="flex h-[24px] items-center">
+              <div className="flex h-[42px] items-center">
                 {data.requirements.some((x) => x.id === p.id) && (
-                  <Link
-                    className="text-link inline-flex items-center gap-[8px] whitespace-nowrap p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
-                    to={`/projects/${p.id}?context=faculty`}
-                    state={{ from: location.pathname + location.search }}
-                  >
-                    View requirement
-                  </Link>
+                  <Button asChild variant="secondary">
+                    <Link
+                      to={`/projects/${p.id}?context=faculty`}
+                      state={{ from: location.pathname + location.search }}
+                    >
+                      View requirement
+                    </Link>
+                  </Button>
                 )}
               </div>
               <div className="flex h-[24px] items-center justify-between gap-x-3">
