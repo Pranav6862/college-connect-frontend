@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { GraduationCap, Plus, Settings, X } from "lucide-react";
 import { Avatar } from "../UI";
-import initials from "../../utils/initials";
+import { previewIdentity } from "../../utils/previewIdentity";
 import { Button } from "../ui/button";
 
 /**
@@ -45,6 +45,7 @@ export default function WorkspaceSidebar({
   onRoleChange,
   signInLabel,
 }) {
+  const identity = previewIdentity(data, role);
   return (
     <aside
       id="workspace-navigation"
@@ -123,14 +124,12 @@ export default function WorkspaceSidebar({
           {signInLabel}
         </Link>
         <Link className="sidebar-profile flex items-center gap-[10px] bg-black/20 border-t border-white/10 m-[0_-18px] p-[18px]" to="/profile" onClick={onNavigate}>
-          <Avatar name={initials(data.profile.name)} color="sage" />
+          <Avatar name={identity.initials} color="sage" />
           <div className="min-w-0 flex-1">
-            <strong className="block text-[14px] font-semibold text-white truncate">{data.profile.name}</strong>
-            {(data.profile.course || data.profile.year) && (
+            <strong className="block text-[14px] font-semibold text-white truncate">{identity.name}</strong>
+            {identity.sub && (
               <span className="block text-[12px] text-[#b9c7be] leading-[1.4]">
-                {[data.profile.course, data.profile.year]
-                  .filter(Boolean)
-                  .join(" · ")}
+                {identity.sub}
               </span>
             )}
           </div>
