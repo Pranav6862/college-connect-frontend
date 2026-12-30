@@ -8,7 +8,7 @@ import { Heading, Avatar, Tags, Empty } from "../components/UI";
 import InfoHint from "../components/InfoHint";
 import { Button } from "../components/ui/button";
 import { Input } from "@/components/ui/input";
-export default function StudentPosts({ data, open }) {
+export default function StudentPosts({ data, open, role }) {
   const people = allPeople(data),
     communityPosts = campusActivity(data);
   const location = useLocation();
@@ -50,10 +50,12 @@ export default function StudentPosts({ data, open }) {
   return (
     <>
       <Heading title="Student Posts">
-        <Button  onClick={() => open("post")}>
-          <Plus size={16} />
-          Create Post
-        </Button>
+        {role === "student" && (
+          <Button  onClick={() => open("post")}>
+            <Plus size={16} />
+            Create Post
+          </Button>
+        )}
       </Heading>
       <div className="posts-layout grid grid-cols-[minmax(0,1fr)_270px] gap-6 [@media(max-width:1050px)]:grid-cols-[minmax(0,1fr)]">
         <div>

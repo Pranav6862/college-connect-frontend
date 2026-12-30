@@ -918,3 +918,23 @@ fix before committing.
   no valid anchor at 320px with a 230px tooltip). Probe107:
   all 5 tooltips exact + within viewport at 1440/390/320px,
   no overflow; mobile screenshot clean; lint+build pass.
+
+- Role audit: student-only actions no longer available to
+  admin/faculty (PR #34): local preview ignored the "View as"
+  role for Apply (remote already gated it), so admin could apply
+  to projects. Fixes: ProjectDetail Apply now gates on the
+  effective role in both modes ("Student applications only",
+  disabled) and "Your Skill Gaps" renders for students only;
+  SkillExchange create/connect/edit-exchange buttons and
+  StudentPosts "Create Post" are student-only (non-students get
+  read-only pages; Report untouched — remote-only by design);
+  MyApplications Withdraw/Decline/Accept gated to students;
+  local home "/" now routes faculty->FacultyWorkspace and
+  admin->AdminConsole like remote (both consoles have local
+  fallbacks; previously local preview landed on the student
+  Dashboard). Audited already-correct: workshop Register
+  (managers excluded), sidebar Create Post (student-only),
+  Invite-to-team (recruitment action, left as-is). Verified by
+  probes 108/111/112 across student/admin/faculty (Apply state,
+  hidden buttons, console landings, student regression, mobile
+  overflow); lint+build pass.

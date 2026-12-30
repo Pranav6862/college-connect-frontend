@@ -5,7 +5,7 @@ import { Heading, Empty, StatusPill, CountBadge } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../components/ui/tabs";
 
-export default function MyApplications({ data, update, notify, pending = false }) {
+export default function MyApplications({ data, update, notify, pending = false, role }) {
   const applications = data.remote
     ? data.applications.filter((a) => a.studentId === data.user.id)
     : data.applications;
@@ -48,7 +48,7 @@ export default function MyApplications({ data, update, notify, pending = false }
               <StatusPill tone={a.status === "Under review" ? "warn" : "success"}>
                 {a.status}
               </StatusPill>
-              {a.status === "Under review" && (
+              {role === "student" && a.status === "Under review" && (
                 <Button
                    variant="secondary"
                   disabled={pending}
@@ -76,7 +76,7 @@ export default function MyApplications({ data, update, notify, pending = false }
                 </p>
               </div>
               <StatusPill>{a.status}</StatusPill>
-              {a.status === "Pending" && (
+              {role === "student" && a.status === "Pending" && (
                 <div className="button-row flex gap-2 items-center">
                   <Button
                      variant="secondary"
