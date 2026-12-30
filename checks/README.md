@@ -859,3 +859,18 @@ fix before committing.
   skills/interests yet. Verified by probes 102-103 (hover+focus
   tooltip, exact text, within viewport at 1440/390/320, no
   overflow, hint only in edit mode) + screenshots; lint+build pass.
+
+- About + Interests mandatory (PR #30): Edit Profile form now
+  requires bio ("About you") and interests — they feed the
+  semantic factor (S, 35%), so every saved profile carries text
+  for matching. Skills/preferred-role/availability remain
+  optional, so a student with no skills yet can still save.
+  Tooltip from PR #29 reworded to stay accurate ("The more
+  complete your profile, the better the matches."). Note:
+  existing profiles saved with empty About/Interests will be
+  prompted to fill them on their next profile save (HTML5
+  validation, same pattern as name/course/year). Verified by
+  probe104 (required flags per field, empty-interests and
+  empty-bio saves blocked with valueMissing, valid save +
+  "Profile saved" toast, updated tooltip text, mobile clean);
+  lint+build pass.

@@ -83,7 +83,7 @@ export default function MyProfile({ data, update, notify }) {
               What affects my recommendations
               <InfoHint
                 align="endAlways"
-                text="Your skills, interests, role and availability, plus your posts, shape project and teammate suggestions. Anything left empty is simply left out of scoring."
+                text="Your skills, interests, role and availability, plus your posts, shape project and teammate suggestions. The more complete your profile, the better the matches."
               />
             </span>
           </div>
@@ -119,7 +119,7 @@ export default function MyProfile({ data, update, notify }) {
                   <Input
                     name={key}
                     defaultValue={p[key]}
-                    required={["name", "course", "year"].includes(key)}
+                    required={["name", "course", "year", "interests"].includes(key)}
                     type={key === "portfolio" ? "url" : "text"}
                     list={
                       key === "course"
@@ -148,7 +148,7 @@ export default function MyProfile({ data, update, notify }) {
           </datalist>
           <label>
             About you
-            <Textarea name="bio" defaultValue={p.bio} />
+            <Textarea name="bio" defaultValue={p.bio} required />
           </label>
           <LinkEditor value={links} onChange={setLinks} />
           <label className="checkbox-label !flex-row items-start !gap-[10px] !font-normal leading-[1.6] max-w-[60ch]">
