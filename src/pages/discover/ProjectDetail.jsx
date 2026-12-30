@@ -19,7 +19,7 @@ import {
 import { Eyebrow } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 
-export default function ProjectDetail({ data, open }) {
+export default function ProjectDetail({ data, open, role }) {
   const location = useLocation();
   const from = location.state?.from || "/projects";
   const { id } = useParams();
@@ -36,6 +36,10 @@ export default function ProjectDetail({ data, open }) {
       !data.remote ||
       p.roleRequirements[role].vacancies > p.roleRequirements[role].filled,
   );
+  // Applications are for students only — account role remotely, the
+  // "View as" preview role locally.
+  const notStudent =
+    data.remote ? data.user.role !== "student" : role !== "student";
   const applied = data.applications.some(
     (x) => x.projectId === p.id && x.status !== "Withdrawn",
   );
@@ -133,14 +137,16 @@ export default function ProjectDetail({ data, open }) {
               {p.level}
             </div>
             {p.reason && <div className="text-sm text-muted-foreground bg-surface-soft rounded-lg p-[12px] mt-3 leading-6">{p.reason}</div>}
-            <Button asChild variant="secondary" className="w-full"><Link style={{ marginBottom: 12 }} to={`/projects/${p.id}/skill-gaps`}>
-              Your Skill Gaps <ArrowUpRight size={15} />
-            </Link></Button>
+            {!notStudent && (
+              <Button asChild variant="secondary" className="w-full"><Link style={{ marginBottom: 12 }} to={`/projects/${p.id}/skill-gaps`}>
+                Your Skill Gaps <ArrowUpRight size={15} />
+              </Link></Button>
+            )}
             <Button
                className="w-full"
               disabled={
                 applied ||
-                (data.remote && data.user.role !== "student") ||
+                notStudent ||
                 p.members >= p.size ||
                 (data.remote && !openRoles.length) ||
                 (data.remote &&
@@ -157,7 +163,7 @@ export default function ProjectDetail({ data, open }) {
                 ? "You own this requirement"
                 : joined
                   ? "Already on this team"
-                  : data.remote && data.user.role !== "student"
+                  : notStudent
                     ? "Student applications only"
                     : data.remote && !openRoles.length
                       ? "No open roles"

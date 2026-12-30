@@ -7,7 +7,7 @@ import { Button } from "../../components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../components/ui/tabs";
 
-export default function SkillExchange({ data, open, update, notify }) {
+export default function SkillExchange({ data, open, update, notify, role }) {
   const [tab, setTab] = useQueryState("tab", "discover");
   const [q, setQ] = useQueryState("q", "");
   const [type, setType] = useQueryState("type", "All");
@@ -19,10 +19,12 @@ export default function SkillExchange({ data, open, update, notify }) {
   return (
     <>
       <Heading title="Skill Exchange">
-        <Button  onClick={() => open("exchange")}>
-          <Plus size={16} />
-          Offer or request help
-        </Button>
+        {role === "student" && (
+          <Button  onClick={() => open("exchange")}>
+            <Plus size={16} />
+            Offer or request help
+          </Button>
+        )}
       </Heading>
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList>
@@ -76,6 +78,7 @@ export default function SkillExchange({ data, open, update, notify }) {
                   <Clock size={14} />
                   {x.availability}
                 </p>
+                {role === "student" && (
                 <Button
                    variant="secondary" className="w-full"
                   disabled={
@@ -102,6 +105,7 @@ export default function SkillExchange({ data, open, update, notify }) {
                         : "Request saved"
                       : x.type === "Offering" ? "Request help" : "Offer help"}
                 </Button>
+                )}
               </article>
             ))}
           </div>

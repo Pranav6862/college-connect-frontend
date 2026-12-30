@@ -71,9 +71,9 @@ export default function AppRoutes({ props, data, role }) {
       <Route
         path="/"
         element={
-          data.remote && role === "faculty" ? (
+          role === "faculty" ? (
             <FacultyWorkspace {...props} />
-          ) : data.remote && role === "admin" ? (
+          ) : role === "admin" ? (
             <AdminConsole {...props} />
           ) : (
             <Dashboard {...props} />
