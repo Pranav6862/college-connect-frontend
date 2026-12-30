@@ -938,3 +938,12 @@ fix before committing.
   probes 108/111/112 across student/admin/faculty (Apply state,
   hidden buttons, console landings, student regression, mobile
   overflow); lint+build pass.
+
+- Presentation tech-stack guide (PR #35): added
+  FRONTEND_TECH_STACK.md at repo root — slide-by-slide
+  speaking notes covering every frontend technology with exact
+  versions (React 19, Vite 6, Router 7, Tailwind v4, Radix,
+  GSAP/Motion, Three.js, Capacitor 8, ESLint 9, Playwright),
+  why each was chosen, where it lives in the repo, deliberate
+  non-choices (no TS/Redux/Axios/SSR), a 60-second live-demo
+  script and anticipated Q&A. Docs-only change; lint+build pass.
