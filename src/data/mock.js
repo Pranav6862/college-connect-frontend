@@ -297,6 +297,42 @@ export const initial = {
       availability: "4–6 hours / week",
       level: "All levels welcome",
     },
+    {
+      // Demo seed posted by the faculty persona, so the faculty
+      // workspace shows a posted project with its full owner
+      // actions (View Recommended Members, Edit, Remove, Close)
+      // immediately — the faculty counterpart of the seeded
+      // student requirement above. Students see it in Explore
+      // Projects as a normal project they can apply to.
+      id: 8,
+      title: "Smart Campus Energy",
+      category: "Sustainability",
+      summary:
+        "Build a dashboard that monitors campus energy use and recommends savings. Python developers and IoT students are welcome to join the team.",
+      skills: ["Python", "IoT"],
+      roles: ["Python developer", "IoT developer"],
+      roleRequirements: {
+        "Python developer": {
+          required: ["Python"],
+          desired: ["PostgreSQL"],
+          vacancies: 1,
+        },
+        "IoT developer": {
+          required: ["IoT"],
+          desired: ["Arduino"],
+          vacancies: 1,
+        },
+      },
+      size: 4,
+      members: 1,
+      owner: "Dr. Meera Nair",
+      initials: "MN",
+      color: "sage",
+      icon: "leaf",
+      status: "Recruiting",
+      availability: "4–6 hours / week",
+      level: "All levels welcome",
+    },
   ],
   workshops: [
     {

@@ -10,6 +10,7 @@ import {
 import RecommendedMembers from "../../components/RecommendedMembers";
 import RepositoryCard from "../../components/RepositoryCard";
 import { allProjects } from "../../services/workspaceCatalog";
+import { previewIdentity } from "../../utils/previewIdentity";
 import {
   Heading,
   Avatar,
@@ -45,9 +46,14 @@ export default function ProjectDetail({ data, open, role }) {
   );
   // Recommended members are the project owner's recruitment tool, not
   // public project information — only render them for the owner.
+  // Locally the workspace holds both the demo student's and the faculty
+  // persona's posted requirements, so ownership is matched by the
+  // preview persona's name, not mere presence in the list.
   const owned = data.remote
     ? p.ownerId === data.user.id
-    : data.requirements.some((x) => x.id === p.id);
+    : data.requirements.some(
+        (x) => x.id === p.id && x.owner === previewIdentity(data, role).name,
+      );
   return (
     <>
       <Link className="inline-flex items-center gap-2 text-muted-foreground text-sm mb-[22px]" to={from}>
@@ -113,11 +119,7 @@ export default function ProjectDetail({ data, open, role }) {
         </section>
         <aside>
           <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
-            <h2>
-              {data.requirements.some((x) => x.id === p.id)
-                ? "Your recruitment"
-                : "Join the team"}
-            </h2>
+            <h2>{owned ? "Your recruitment" : "Join the team"}</h2>
             {owned && (
               <a className="flex items-center gap-2 text-sm text-brand border border-line p-3 rounded-lg bg-[#f2f6eb] mb-5" href="#recommended-members">
                 <Users size={16} />
@@ -153,13 +155,13 @@ export default function ProjectDetail({ data, open, role }) {
                   (p.members >= p.size ||
                     data.teams.some((t) => t.projectId === p.id))) ||
                 p.status !== "Recruiting" ||
-                data.requirements.some((x) => x.id === p.id)
+                owned
               }
               onClick={() =>
                 open("apply", data.remote ? { ...p, roles: openRoles } : p)
               }
             >
-              {data.requirements.some((x) => x.id === p.id)
+              {owned
                 ? "You own this requirement"
                 : joined
                   ? "Already on this team"

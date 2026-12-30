@@ -21,6 +21,12 @@ export default function Recruitment({
   const [removing, setRemoving] = useState(null);
 
   const people = allPeople(data);
+  // Locally the shared demo workspace also holds the faculty persona's
+  // posted requirement; "My Requirements" lists only this student's own.
+  // Connected mode returns only the signed-in user's projects already.
+  const myRequirements = data.remote
+    ? data.requirements
+    : data.requirements.filter((r) => r.owner === data.profile.name);
   const location = useLocation();
   const [tabKey, setTabKey] = useQueryState("tab", "requirements");
   // Radix derives element ids from `value`, so values must be ids (no spaces).
@@ -47,7 +53,7 @@ export default function Recruitment({
               {t.label}
               <CountBadge>
                 {t.value === "requirements"
-                  ? data.requirements.length
+                  ? myRequirements.length
                   : (data.sentInvitations || []).length}
               </CountBadge>
             </TabsTrigger>
@@ -63,8 +69,8 @@ export default function Recruitment({
         />
       )}
       {tab === "My Requirements" ? (
-        data.requirements.length ? (
-          data.requirements.map((p) => (
+        myRequirements.length ? (
+          myRequirements.map((p) => (
             <article className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px] recruitment-card" key={p.id}>
               <div className="section-heading flex items-center justify-between gap-[12px] mb-[20px]">
                 <div>

@@ -1064,3 +1064,24 @@ fix before committing.
   366px cards with aligned action tops at 1440/1024, no
   390px overflow, all click flows + student regression);
   screenshots clean; lint+build pass.
+- Seeded faculty-posted project (PR #43): the faculty
+  workspace demo only showed the sample catalog card, which
+  has no owner actions, so the PR #40/#42 buttons were
+  invisible until someone actually posted a project — unlike
+  the student side's seeded "Project Recruitment". Seeds a
+  faculty requirement (id 8, "Smart Campus Energy", owner
+  Dr. Meera Nair, Python/IoT) in mock requirements and bumps
+  the local store key v3 -> v4 so existing browsers re-seed.
+  Because the local workspace is shared across preview
+  personas, ownership is now matched by preview-persona name
+  (previewIdentity): ProjectDetail/StudentSkillGaps treat a
+  requirement as owned only when its owner matches the
+  current persona, student Recruitment and FindTeammates
+  list only the student's own, and the invite picker offers
+  only the current persona's projects. Faculty see the
+  seeded project with all owner buttons + Rohan/Dev
+  recommendations; students see it in Explore as a normal
+  project (Join the team, Apply, Your Skill Gaps, no
+  recommendations panel). Verified by probe126 (28 checks
+  across faculty/student incl. alignment, guards, picker
+  scoping, remove); lint+build pass.

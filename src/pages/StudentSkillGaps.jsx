@@ -6,8 +6,9 @@ import { allProjects } from "../services/workspaceCatalog";
 import { Heading, Empty, StatusPill } from "../components/UI";
 import useQueryState from "../hooks/useQueryState";
 import { studentGaps, mentionsSkill } from "../services/studentGapAnalysis";
+import { previewIdentity } from "../utils/previewIdentity";
 import { Button } from "../components/ui/button";
-export default function StudentSkillGaps({ data, open }) {
+export default function StudentSkillGaps({ data, open, role: previewRole }) {
   const { id } = useParams();
   const p = allProjects(data).find((p) => String(p.id) === id);
   const [role, setRole] = useQueryState("role", p?.roles[0] || "");
@@ -30,7 +31,9 @@ export default function StudentSkillGaps({ data, open }) {
   // meaningless for the project's own owner, who recruits instead.
   const owned = data.remote
     ? p.ownerId === data.user.id
-    : data.requirements.some((x) => x.id === p.id);
+    : data.requirements.some(
+        (x) => x.id === p.id && x.owner === previewIdentity(data, previewRole).name,
+      );
   if (owned)
     return (
       <Empty title="This is your own project requirement">
