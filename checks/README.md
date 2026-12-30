@@ -902,3 +902,19 @@ fix before committing.
   5% stays unlabelled per the simple-text request. Verified by
   probe106 (all 5 tooltips, exact text, within viewport at
   1440/390/320px); lint+build pass.
+
+- Weights in remaining field hints (PR #33): Interests now
+  "...With your About, this is 35% of your recommendation
+  score.", About "...With your interests, this is 35%...", and
+  Weekly availability "...This is 5%..." — so all five
+  recommendation inputs state their factor share (S 35% shared
+  by About+Interests, K 30% Skills, L 15% Preferred role,
+  A 5% Availability; E 15% is derived from activity, shown via
+  Activity sources on score cards). Anchoring adjustments for
+  the longer texts: Interests uses InfoHint "endAbove"
+  (centered <640px — right-anchoring would exit left at 320px),
+  and the About icon now trails at the right edge of its
+  full-width label row with "endAlways" (inline placement has
+  no valid anchor at 320px with a 230px tooltip). Probe107:
+  all 5 tooltips exact + within viewport at 1440/390/320px,
+  no overflow; mobile screenshot clean; lint+build pass.
