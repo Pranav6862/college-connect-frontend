@@ -1,0 +1,187 @@
+# College Connect — Frontend Tech Stack (Presentation Guide)
+
+> One-line summary for your opening slide:
+> **"College Connect's frontend is a React 19 single-page application built with Vite 6, styled with Tailwind CSS v4, routed with React Router 7, and deployed as static files to GitHub Pages — with the same codebase also wrapped for mobile via Capacitor."**
+
+---
+
+## Slide 1 — Tech stack at a glance
+
+| Layer | Technology | Version in this repo |
+|---|---|---|
+| UI library | **React + ReactDOM** | 19.0 |
+| Language | **JavaScript (ES Modules, JSX)** | `"type": "module"` in `package.json` |
+| Build tool / dev server | **Vite** (+ `@vitejs/plugin-react`) | 6.0 / 4.7 |
+| Routing | **React Router DOM** | 7.0 |
+| Styling | **Tailwind CSS** (utility-first) + custom CSS design system | 4.3.5 |
+| UI primitives | **Radix UI** (Dialog, Tabs) in shadcn-style wrappers | 1.9 |
+| Class utilities | **clsx + tailwind-merge + class-variance-authority** | 2.1 / 3.7 / 0.7 |
+| Icons | **Lucide React** | 0.468 |
+| Animation | **GSAP** (+ `@gsap/react`), **Motion**, CSS transitions | 3.15 / 12.43 |
+| 3D graphics | **Three.js** | 0.187 |
+| Mobile | **Capacitor** (app, filesystem, file-transfer, keyboard, share, status-bar) | 8.x |
+| Fonts | **Fraunces** (display) + **Sora** (UI) via Google Fonts | — |
+| Linting | **ESLint 9** (flat config) + react/react-hooks plugins | 9.39 |
+| Testing/audit | **Playwright + axe-playwright** | 1.64 / 2.2 |
+| Runtime requirement | **Node.js ≥ 22** | `engines` in `package.json` |
+
+**Say this:** *"We kept the stack deliberately lean — React, Router, Tailwind, Radix — and hand-rolled the rest in a small service layer. Everything you see is in `package.json`; there are no hidden frameworks."*
+
+---
+
+## Slide 2 — Architecture overview
+
+```
+Browser (SPA — React 19)
+  │
+  ├─ React Router            → URL ⇄ page (role-aware home, route guards)
+  ├─ Pages (role-based UI)   → student / faculty / admin experiences
+  ├─ Component layer         → Radix + Tailwind + custom shared UI
+  ├─ Forms/modal system      → all create & edit flows (Forms.jsx)
+  └─ Service layer           → src/services/
+        ├─ local demo mode   → localStorage store (no backend needed)
+        └─ signed-in mode    → fetch → /api → FastAPI backend (separate repo)
+Mobile: Capacitor wraps the same built web app for Android/iOS
+Deploy: Vite build → dist/ → GitHub Actions → GitHub Pages
+```
+
+**Say this:** *"It's a single-page application: one HTML page, React renders everything. The same bundle serves web and mobile. State flows down from `App.jsx` through one props contract — `data, update, open, notify, role` — and persistence is swapped between a local demo store and the real REST API without changing any page code."*
+
+---
+
+## Slide 3 — React 19
+
+- **What:** component-based UI library; function components + hooks (`useState`, `useEffect`, `useCallback`); JSX markup.
+- **Why:** component model maps perfectly to screens/cards/forms; huge ecosystem; team familiarity.
+- **In this repo:** `src/pages/` (one folder per audience: `discover/`, `workspace/`, `manage/`), `src/components/` for shared UI. No class components.
+- **Say this:** *"React's component model let us split the app by role and feature — a project card, a workshop card, a modal form are each small, testable units."*
+
+## Slide 4 — Vite 6 (build tool & dev server)
+
+- **What:** next-generation frontend tooling — instant dev server with hot module replacement, and a Rollup-based production bundler.
+- **Why over CRA/Webpack:** near-instant cold start and updates (esbuild pre-bundling + ESM-native dev serving); modern defaults.
+- **In this repo (`vite.config.js`):**
+  - `@vitejs/plugin-react` → JSX + Fast Refresh; `@tailwindcss/vite` → Tailwind
+  - `@` import alias → `src/` (`@/components/ui/input`)
+  - Dev proxy: `/api` → `http://127.0.0.1:8000` (backend) while developing
+  - `base` path from `BASE_URL` so the build works under the GitHub Pages sub-path `/college-connect-frontend/`
+  - `npm run dev` (develop) · `npm run build` (→ `dist/`) · `npm run lint`
+- **Say this:** *"Vite is our development engine and our production bundler. In development it hot-reloads in milliseconds; for deployment it tree-shakes everything into optimized static files in `dist/`."*
+
+## Slide 5 — React Router 7
+
+- **What:** declarative client-side routing — URL ⇄ component mapping without page reloads.
+- **In this repo:**
+  - All routes declared in one place: `src/AppRoutes.jsx` (the "table of contents" of the app)
+  - **Role-aware home:** `/` renders the student Dashboard, FacultyWorkspace, or AdminConsole depending on role
+  - **Route guards:** `canOpenRoute()` mirrors the server-side checks in the UI (defense in depth — the backend still enforces)
+  - `BrowserRouter` locally; **`HashRouter` when `VITE_ROUTER=hash`** (set by the deploy workflow) so deep links work on static GitHub Pages
+  - Custom `useQueryState` hook syncs tab/filter state with the URL
+- **Say this:** *"Routing is one file. The same URL decides both the page and, in preview mode, which role's workspace you're looking at."*
+
+## Slide 6 — Tailwind CSS v4 + design system
+
+- **What:** utility-first CSS — style with small classes (`flex`, `gap-[12px]`, `text-brand`) directly in JSX; v4 is CSS-first configured via `@theme`.
+- **In this repo (`src/tailwind.css`):**
+  - Layered imports: theme → preflight (reset) → base → utilities
+  - The project's palette (`--bg`, `--green`, `--ink`, `--border`…) is re-exposed as Tailwind theme tokens — **`bg-surface`, `text-ink`, `border-line`, `text-brand` resolve to the exact same values as the hand-written CSS. One palette, two ways to write it.**
+  - Legacy hand-written sheets (`styles.css`, `workspace.css`, `premium-depth.css`, `account.css`) remain for not-yet-migrated component CSS; the cascade order in `main.jsx` is deliberate and documented
+  - Typography: **Fraunces** serif for display headings, **Sora** sans for UI text (Google Fonts in `index.html`)
+- **Say this:** *"Tailwind v4 lets us style at the component level with a single source of truth for colour — change the token once in `:root` and every utility updates. The remaining legacy CSS is being migrated incrementally, verified pixel-identical at each step."*
+
+## Slide 7 — Radix UI + component layer
+
+- **What:** Radix provides **accessible, unstyled primitives** (focus management, keyboard navigation, ARIA semantics); we style them ourselves.
+- **In this repo (`src/components/ui/`):**
+  - `Dialog` → every modal in the app (create/edit forms, confirmations)
+  - `Tabs` → tabbed pages (Applications & Invitations, Skill Exchange)
+  - `Slot` → the Button's `asChild` pattern (a Link styled as a button)
+  - `Input` / `Textarea` / `Button` wrappers with **class-variance-authority** variants (default/secondary), composed via **`cn()` = clsx + tailwind-merge**
+- **Custom shared UI** (`src/components/UI.jsx`): `Heading`, `Avatar`, `StatusPill`, `Empty`, badges. Plus a JS-free CSS tooltip (`InfoHint`) used for field-level explanations.
+- **Icons:** Lucide React throughout — consistent stroke icons, tree-shaken.
+- **Say this:** *"Radix gives us accessibility for free — focus trapping, Escape-to-close, screen-reader semantics — while Tailwind controls the look. We own the visuals; Radix owns the behaviour correctness."*
+
+## Slide 8 — State management & forms
+
+- **No Redux/Zustand.** State lives in `App.jsx` and flows down **one props contract**: `{ data, update, open, notify, role, pending }`.
+- **Why:** the app's state is essentially one workspace document (profile, projects, posts, teams…) — a external store would add boilerplate without benefit at this scale. Props make data flow explicit and traceable.
+- **Forms are uncontrolled:** inputs carry `name` attributes; the central orchestrator (`src/components/Forms.jsx`) reads them with `FormData` in one `submit()` handler and calls `update()`. Presentational form bodies live in `src/components/forms/` — the `name` attributes are the contract.
+- **Custom hooks:** `useQueryState` (URL-synced state), `useMediaQuery` (responsive behaviour).
+- **Say this:** *"One `update()` function changes data; one `open()` function opens every modal. That's the whole write-path of the application — easy to audit, easy to secure."*
+
+## Slide 9 — Data layer & backend communication
+
+```
+src/services/
+├── api.js              ← single HTTP layer (fetch: cookies, CSRF, timeouts, errors)
+├── workspaceApi.js     ← backend snake_case ⇄ UI camelCase translation
+├── workspaceCatalog.js ← merges seed + remote projects/people
+├── localWorkspaceStore.js ← demo mode: localStorage persistence (key: college-connect-v2)
+├── memberMatching.js   ← local fallback matching (skill overlap + role fit)
+└── profileSignals.js   ← activity → suggested skills → review flow
+```
+
+- **Demo mode:** no backend needed — everything persists in `localStorage`; the "View as" sidebar switch previews Student/Faculty/Admin.
+- **Signed-in mode:** cookie session + CSRF token on writes (`api.js`): 15s normal timeout, 180s for AI recommendation calls; errors normalized to readable messages.
+- **Recommendations:** the AI (KeyBERT + SentenceTransformers `all-MiniLM-L6-v2` embeddings, cosine similarity, hybrid weights 35/30/15/5/15) runs **server-side** in the separate FastAPI backend; the frontend collects every input field (About, Interests, skills, preferred role, availability ↔ title, objective, required skills, open roles, experience level) and renders the score breakdown factor-by-factor. Locally, `memberMatching.js` provides a transparent skill-overlap fallback.
+- **Say this:** *"The service layer is the seam between demo and production — pages never know whether data comes from localStorage or PostgreSQL. The AI scoring itself is backend-side by design; the frontend's contract is collecting the right fields and explaining the score."*
+
+## Slide 10 — Animation & visual effects
+
+- **GSAP 3.15 + @gsap/react** — scroll-triggered reveals and text animations (`ScrollReveal`, `FadeContent`, `SplitText`, `CountUp` in `src/components/`)
+- **Motion 12** — declarative component animation
+- **Three.js 0.187** — the interactive 3D collaboration visual on the landing page (`src/components/experience/`)
+- **CSS transitions** — the everyday micro-interactions (180ms card hovers)
+- **Say this:** *"Motion is layered: CSS for micro-interactions, GSAP/Motion for scroll storytelling, Three.js only on the landing visual — animation serves comprehension, not decoration everywhere."*
+
+## Slide 11 — Mobile: Capacitor 8
+
+- **What:** Capacitor wraps the built web app (`dist/`) in a native shell — one codebase for web, Android, and iOS.
+- **In this repo (`src/mobile/`):** platform config (`config.js` — API URL switches web-relative vs native-absolute), lifecycle handling (`NativeLifecycle.jsx` — back button, app resume), native plugins: filesystem, file-transfer (evidence uploads), keyboard, share, status-bar, app.
+- **Say this:** *"We didn't build two apps. Capacitor packages the same React bundle natively, with a thin bridge layer for device capabilities like file uploads and sharing."*
+
+## Slide 12 — Quality & deployment
+
+- **ESLint 9** flat config (`eslint.config.js`) + `eslint-plugin-react` + `react-hooks` — catches hook/rule violations (`npm run lint`)
+- **Playwright + axe-playwright** — scripted browser audits (overflow, console errors, accessibility) run against every change
+- **Deployment:** `npm run build` → `dist/` → GitHub Actions → **GitHub Pages** (`BASE_URL` sub-path + hash routing for static hosting)
+- **Say this:** *"Every change is linted, built, and browser-tested before it ships, then deployed automatically as static files — there is no server to maintain for the frontend."*
+
+---
+
+## What we deliberately did **not** use (trade-offs to state proudly)
+
+| Not used | Why |
+|---|---|
+| **TypeScript** | Plain JS + ESLint kept velocity high; the props contract and service layer keep shapes consistent. (Migration path is open — Vite supports TS natively.) |
+| **Redux / Zustand** | One workspace document + props contract was sufficient; less boilerplate, clearer data flow for this team size |
+| **Axios** | Native `fetch` in one 200-line wrapper covers cookies/CSRF/timeouts — fewer dependencies |
+| **SSR/SSG (Next.js etc.)** | App is behind-role based and interactive; static SPA hosting on GitHub Pages is free and sufficient |
+| **styled-components / CSS-in-JS** | Tailwind utilities + token system won on consistency and zero runtime cost |
+
+---
+
+## 60-second live demo script
+
+1. `npm install && npm run dev` → app opens instantly, no backend needed
+2. Switch **View as: Administrator** in the sidebar → workspace changes by role (student actions like *Apply* disappear — try it)
+3. **Edit profile** → point at the ⓘ hints: each field that affects recommendations carries its score weight (Skills 30%, Role 15%, About+Interests 35%, Availability 5%)
+4. **Workshops** → create one with only required fields → notice "Time/Location to be announced"; switch back to Student view → as the poster you can still edit it
+5. `npm run build` → show the `dist/` folder — "this folder is the entire deployed website"
+
+---
+
+## Anticipated questions (with short answers)
+
+- **Why Vite instead of Create React App / webpack?** Instant cold start + HMR via esbuild/ESM; CRA is unmaintained; Vite's plugin ecosystem (React, Tailwind) is first-party.
+- **How is state managed without Redux?** Single `data` document in `App.jsx`, passed down as props; all writes go through one `update()`. Simple, traceable, and it makes the local/remote swap trivial.
+- **How does authentication work?** Server-set httpOnly session cookie + CSRF token attached to writes in `api.js`; the frontend never stores tokens in localStorage.
+- **Where is the AI?** Server-side (FastAPI repo): KeyBERT keyword extraction + `all-MiniLM-L6-v2` embeddings + cosine similarity with hybrid weights S35/K30/L15/A5/E15. The frontend sends profile/project text and renders the per-factor breakdown. Locally, a transparent skill-overlap matcher stands in.
+- **Why hash routing?** GitHub Pages has no server rewrites, so deep links would 404 with BrowserRouter. Hash routing (`#/projects/1`) works on any static host; locally we keep clean URLs.
+- **Is it responsive/mobile?** Yes — the same codebase is the mobile app (Capacitor) and the layout is verified at 320px–1440px widths.
+- **Security of route guards?** `canOpenRoute` is a UX convenience only — the FastAPI backend enforces every permission on every request.
+
+## Cheat sheet (copy onto one slide)
+
+**React 19 · Vite 6 · React Router 7 · Tailwind CSS v4 · Radix UI · Lucide · GSAP/Motion · Three.js · Capacitor 8 · ESLint 9 · Playwright · GitHub Pages**
+*Plain JavaScript · no Redux · no Axios · fetch-based service layer · localStorage demo mode ⇄ REST API · static SPA deployment.*
