@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 /**
  * SpotlightCard (React Bits, adapted)
@@ -23,13 +23,27 @@ export default function SpotlightCard({
   spotlightRadius = 300,
 }) {
   const divRef = useRef(null);
+  const rafRef = useRef(0);
+  const posRef = useRef(null);
 
+  useEffect(() => () => {
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+  }, []);
+
+  // rAF-throttled: at most one style write per frame, so fast mouse
+  // movement across the panel never forces layout thrash.
   const handleMouseMove = (e) => {
-    if (!divRef.current) return;
-    const rect = divRef.current.getBoundingClientRect();
-    divRef.current.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-    divRef.current.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
-    divRef.current.style.setProperty("--spot-opacity", "1");
+    posRef.current = [e.clientX, e.clientY];
+    if (rafRef.current) return;
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = 0;
+      const el = divRef.current;
+      if (!el || !posRef.current) return;
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty("--mouse-x", `${posRef.current[0] - rect.left}px`);
+      el.style.setProperty("--mouse-y", `${posRef.current[1] - rect.top}px`);
+      el.style.setProperty("--spot-opacity", "1");
+    });
   };
   const handleMouseLeave = () => {
     if (!divRef.current) return;

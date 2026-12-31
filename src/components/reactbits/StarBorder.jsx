@@ -36,7 +36,7 @@ export default function StarBorder({
     >
       <div
         aria-hidden="true"
-        className="rb-star-layer rb-rotate absolute -inset-[150%]"
+        className="rb-star-layer rb-rotate absolute -inset-[100%]"
         style={{
           background: `conic-gradient(from 0deg, transparent 0deg, ${color} 60deg, transparent 140deg, transparent 180deg, ${color} 240deg, transparent 320deg)`,
           animationDuration: `${speed}s`,

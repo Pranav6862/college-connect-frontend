@@ -106,7 +106,7 @@ export default function WorkspaceSidebar({
           className="w-[42px] h-[42px] text-[8px] text-[#7fae97]"
         />
       </div>
-      <nav className="main-nav flex flex-col gap-[6px]" aria-label="Main navigation">
+      <nav className="main-nav flex flex-col gap-[8px]" aria-label="Main navigation">
         {nav.map(({ id, path, icon: Icon, label }) => {
           const isActive = activeSection?.id === id;
           return (
@@ -181,9 +181,9 @@ export default function WorkspaceSidebar({
       )}
       <div className="sidebar-bottom mt-auto pt-[20px]">
         <label className="role-switch flex items-center justify-between gap-[8px] text-[12px] text-[#b3c2b8] m-[0_6px_14px]">
-          {data.remote ? "Account role" : "View as"}
+          <span className="shrink-0 whitespace-nowrap">{data.remote ? "Account role" : "View as"}</span>
           <select
-            className="!px-[8px] !py-[5px] !bg-[#1e382b] !text-white !border-white/15 !min-h-[34px] !text-[13px] rounded-full w-[112px]"
+            className="!px-[8px] !py-[5px] !bg-[#1e382b] !text-white !border-white/15 !min-h-[34px] !text-[13px] rounded-full flex-1 min-w-0"
             aria-label="View as role"
             disabled={!!data.remote}
             value={role}
@@ -197,20 +197,20 @@ export default function WorkspaceSidebar({
             <option value="admin">Administrator</option>
           </select>
         </label>
-        <Link to="/account" className="text-link inline-flex items-center gap-[8px] px-[6px] py-[4px] mb-[12px] text-[#cfd9d2] text-[13px] font-medium hover:text-white !transition-[color] !duration-[120ms] !ease-[ease]">
+        <Link to="/account" className="text-link inline-flex items-center gap-[8px] px-[6px] py-[4px] mb-[12px] text-[#cfd9d2] text-[12px] font-medium hover:text-white !transition-[color] !duration-[120ms] !ease-[ease]">
           {signInLabel}
         </Link>
         <SpotlightCard
-          className="rounded-[18px] m-[2px_2px_16px]"
+          className="rounded-[18px] m-[2px_0_16px]"
           spotlightColor="rgba(170, 240, 205, 0.14)"
           spotlightRadius={160}
         >
-          <Link className="sidebar-profile flex items-center gap-[10px] bg-white/5 border border-white/10 rounded-[18px] p-[12px_14px] hover:bg-white/10 transition-colors duration-200" to="/profile" onClick={onNavigate}>
+          <Link className="sidebar-profile flex items-center gap-[9px] bg-white/5 border border-white/10 rounded-[18px] p-[11px_12px] hover:bg-white/10 transition-colors duration-200" to="/profile" onClick={onNavigate}>
             <Avatar name={identity.initials} color="sage" />
             <div className="min-w-0 flex-1">
-              <strong className="block text-[14px] font-semibold text-white truncate">{identity.name}</strong>
+              <strong className="block text-[13px] font-semibold tracking-[-0.01em] text-[#f0f5e8] truncate">{identity.name}</strong>
               {identity.sub && (
-                <span className="block text-[12px] text-[#b9c7be] leading-[1.4]">
+                <span className="block text-[11px] text-[#9fb893] leading-[1.5] mt-[2px]">
                   {identity.sub}
                 </span>
               )}
@@ -218,7 +218,7 @@ export default function WorkspaceSidebar({
             {/* React Bits Magnet: the gear drifts toward the cursor.
                 padding widens the attraction area while the negative
                 margins cancel it out of layout. */}
-            <Magnet padding={6} magnetStrength={3} disabled={reduceMotion} innerClassName="shrink-0">
+            <Magnet padding={48} magnetStrength={4} disabled={reduceMotion} innerClassName="shrink-0">
               <Settings size={16} className="text-[#b9c7be] shrink-0 transition-transform duration-300 hover:rotate-45" />
             </Magnet>
           </Link>

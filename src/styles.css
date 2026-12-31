@@ -93,22 +93,10 @@
 /* (Legacy `.sidebar-profile > div { flex: 1 }` removed: the text
    column now carries Tailwind `flex-1 min-w-0`, and the rule was
    also (unintentionally) stretching the Magnet wrapper div.) */
-.sidebar-profile strong {
-  font-size: var(--fs-11);
-  display: block;
-  color: #f0f5e8;
-}
-.sidebar-profile div span {
-  font-size: var(--fs-8);
-  white-space: normal;
-  display: block;
-  color: #9fb893;
-  margin-top: 3px;
-  line-height: 1.5;
-}
-.sidebar-profile > svg {
-  color: #8fa889;
-}
+/* (Legacy `.sidebar-profile strong/div span` type rules removed: the
+   profile name/sub now carry explicit Tailwind sizes, which also lets
+   the card padding/gaps reclaim the width the name was truncating at.
+   The old `> svg` gear rule died with the Magnet wrapper.) */
 /* Phase 2: .avatar base + .avatar.small migrated to Tailwind utilities in
    components/UI.jsx (Avatar). The `avatar` class remains as a marker for
    the contextual sizing rules below (.card-bottom, .person-mini,
@@ -847,9 +835,8 @@ td select {
   }
 }
 @media (max-width: 1150px) {
-  .sidebar-profile div span {
-    font-size: var(--fs-9);
-  }
+  /* (≤1150px `.sidebar-profile div span` size override removed with the
+     legacy profile rules above; Tailwind sizes now apply at all widths.) */
   /* Phase 3R2: dead copy deleted — workspace base (later sheet) always
      overrode it; deleting that base would have un-deadened this rule. */
   main {
@@ -1926,6 +1913,28 @@ td select {
   /* Safari defaults SVG transform-origin to 0 0, which would swing
      the CircularText ring out of its box; pin it to the centre. */
   transform-origin: 50% 50%;
+  /* Promote rotating layers (CircularText ring, StarBorder light) to
+     their own compositor layer so the animation stays on the GPU. */
+  will-change: transform;
+}
+/* Slim, quiet scrollbar for the floating sidebar panel: replaces the
+   chunky native bar that read as a dark strip on the panel edge. */
+.sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+.sidebar::-webkit-scrollbar {
+  width: 5px;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 99px;
+}
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
 }
 @media (prefers-reduced-motion: reduce) {
   .rb-shiny-text,
