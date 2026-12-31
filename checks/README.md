@@ -1145,3 +1145,18 @@ fix before committing.
   select, glass profile card. Desktop + mobile drawer
   (285px, same floating panel), role switch and toggle
   verified in browser; zero console errors.
+- React Bits sidebar components (probe134, ALL PASS):
+  vendored src/components/reactbits/{ShinyText, StarBorder,
+  SpotlightCard, ClickSpark, Magnet, CircularText} and wired
+  into WorkspaceSidebar — shiny brand text, orbiting-light
+  StarBorder Create Post button, cursor spotlight on nav
+  items + profile card, click spark bursts over the panel,
+  Magnet settings gear, spinning CircularText ring at the
+  Workspace label row. All animations honour
+  prefers-reduced-motion (CSS guards + JS checks). Found
+  and removed a legacy `.sidebar-profile > div {flex:1}`
+  rule in styles.css that was stretching the Magnet
+  wrapper and truncating the profile name on mobile;
+  name now full-width again. Desktop/mobile geometry,
+  active-pill slide, role switch, drawer and Create Post
+  dialog verified; zero console errors.

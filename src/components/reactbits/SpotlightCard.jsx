@@ -1,0 +1,63 @@
+import { useRef } from "react";
+
+/**
+ * SpotlightCard (React Bits, adapted)
+ *
+ * A surface with a soft radial glow that follows the cursor: the
+ * overlay's gradient centre tracks --mouse-x/--mouse-y and fades in
+ * on hover. The overlay is purely decorative (pointer-events none)
+ * and sits behind positioned children, so it tints translucent
+ * surfaces without washing out text.
+ *
+ * Props
+ *   spotlightColor  rgba colour at the glow centre
+ *   spotlightRadius glow radius in px
+ *   className       applied to the outer element
+ *   style           applied to the outer element
+ */
+export default function SpotlightCard({
+  children,
+  className = "",
+  style,
+  spotlightColor = "rgba(255, 255, 255, 0.25)",
+  spotlightRadius = 300,
+}) {
+  const divRef = useRef(null);
+
+  const handleMouseMove = (e) => {
+    if (!divRef.current) return;
+    const rect = divRef.current.getBoundingClientRect();
+    divRef.current.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+    divRef.current.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+    divRef.current.style.setProperty("--spot-opacity", "1");
+  };
+  const handleMouseLeave = () => {
+    if (!divRef.current) return;
+    divRef.current.style.setProperty("--spot-opacity", "0");
+  };
+
+  return (
+    <div
+      ref={divRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={`rb-spotlight-card relative overflow-hidden ${className}`}
+      style={{
+        "--mouse-x": "50%",
+        "--mouse-y": "50%",
+        "--spot-opacity": 0,
+        ...style,
+      }}
+    >
+      <div
+        aria-hidden="true"
+        className="rb-spotlight-overlay pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500"
+        style={{
+          background: `radial-gradient(${spotlightRadius}px circle at var(--mouse-x) var(--mouse-y), ${spotlightColor}, transparent 100%)`,
+          opacity: "var(--spot-opacity, 0)",
+        }}
+      />
+      {children}
+    </div>
+  );
+}
