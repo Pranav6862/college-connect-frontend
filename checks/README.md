@@ -1135,3 +1135,13 @@ fix before committing.
   works; Create Post -> My Posts + profile Activity
   timeline. Zero real console errors across the sweep;
   no console.log/TODO in src; lint+build pass.
+- Sidebar redesign (probe133, all PASS): floating curved
+  panel (14px insets, 26px corners, layered radial/linear
+  green gradient, footprint = old 252px sidebar minus
+  insets so content margin is unchanged); white active
+  nav pill springs between items via Motion layoutId
+  (static fallback under reduced-motion); pill nav rows
+  with hover nudge, glass Create Post button, pill role
+  select, glass profile card. Desktop + mobile drawer
+  (285px, same floating panel), role switch and toggle
+  verified in browser; zero console errors.

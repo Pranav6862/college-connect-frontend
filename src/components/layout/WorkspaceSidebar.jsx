@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "motion/react";
 import { GraduationCap, Plus, Settings, X } from "lucide-react";
 import { Avatar } from "../UI";
 import { previewIdentity } from "../../utils/previewIdentity";
@@ -46,6 +47,7 @@ export default function WorkspaceSidebar({
   signInLabel,
 }) {
   const identity = previewIdentity(data, role);
+  const reduceMotion = useReducedMotion();
   return (
     <aside
       id="workspace-navigation"
@@ -54,7 +56,15 @@ export default function WorkspaceSidebar({
       role={drawerOpen ? "dialog" : undefined}
       aria-modal={drawerOpen ? true : undefined}
       aria-label="Workspace navigation"
-      className={`sidebar ${drawerOpen ? "is-open" : ""} fixed top-0 bottom-0 left-0 w-[var(--sidebar-width)] bg-forest border-0 text-[#e4ebe6] p-[26px_18px_0] flex flex-col z-[30] overflow-y-auto [@media(max-width:700px)]:w-[285px] [@media(max-width:700px)]:max-w-[calc(100vw-40px)] [@media(max-width:700px)]:pt-[29px]`}
+      // Floating curved panel: inset by 14px on every side inside the
+      // --sidebar-width footprint (app-body margin is unchanged), deep
+      // radius, soft shadow, and a layered green gradient with glow
+      // pools so the panel reads designed rather than a flat slab.
+      style={{
+        backgroundImage:
+          "radial-gradient(480px circle at 0% 0%, rgba(126, 211, 166, 0.20), transparent 62%), radial-gradient(420px circle at 110% 100%, rgba(94, 156, 214, 0.12), transparent 60%), linear-gradient(165deg, #1f4a35 0%, #173a2a 48%, #0f261b 100%)",
+      }}
+      className={`sidebar ${drawerOpen ? "is-open" : ""} fixed top-[14px] bottom-[14px] left-[14px] w-[calc(var(--sidebar-width)-28px)] rounded-[26px] border border-white/10 shadow-[0_20px_55px_rgba(13,34,24,0.35)] text-[#e4ebe6] p-[24px_14px_0] flex flex-col z-[30] overflow-y-auto overflow-x-hidden [@media(max-width:700px)]:w-[285px] [@media(max-width:700px)]:max-w-[calc(100vw-28px)] [@media(max-width:700px)]:pt-[26px] [@media(max-width:700px)]:h-auto!`}
     >
       <Button
          variant="ghost" className="icon-button sidebar-close hidden items-center justify-center w-[34px] h-[34px] min-w-[34px] min-h-[38px] rounded-[8px] border border-line bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease]"
@@ -64,35 +74,63 @@ export default function WorkspaceSidebar({
         <X size={20} />
       </Button>
       <Link className="brand flex items-center gap-[10px] px-[6px] py-0 text-[20px] font-semibold tracking-[-0.02em] text-white whitespace-nowrap" to="/">
-        <span className="inline-flex items-center justify-center bg-brand rounded-lg w-[34px] h-[34px] text-white">
+        <span className="inline-flex items-center justify-center bg-gradient-to-br from-[#3d9970] to-[#14532d] shadow-[0_8px_20px_rgba(0,0,0,0.35)] rounded-[12px] w-[36px] h-[36px] text-white shrink-0">
           <GraduationCap size={20} />
         </span>
         <span>
           college<span className="font-normal text-[#b9c7be]">connect</span>
         </span>
       </Link>
-      <div className="nav-label text-[12px] font-medium text-[#9eb0a5] m-[28px_10px_10px]">Workspace</div>
-      <nav className="main-nav flex flex-col gap-[4px]" aria-label="Main navigation">
-        {nav.map(({ id, path, icon: Icon, label }) => (
-          <Link
-            key={id}
-            to={path}
-            onClick={onNavigate}
-            className={`${activeSection?.id === id ? "active" : ""} flex items-center gap-[12px] text-[15px] text-[#cfd9d2] p-[11px_14px] rounded-[8px] min-h-[44px] border border-transparent !transition-[background,color] !duration-[120ms] !ease-[ease]`}
-            aria-current={activeSection?.id === id ? "page" : undefined}
-          >
-            <Icon size={18} />
-            <span>{label}</span>
-            {id === "teams" && pending > 0 && (
-              <span className="ml-auto bg-white/15 text-white rounded-[6px] px-[7px] py-[2px] text-xs font-semibold">{pending}</span>
-            )}
-          </Link>
-        ))}
+      <div className="nav-label text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9eb0a5] m-[28px_14px_10px]">Workspace</div>
+      <nav className="main-nav flex flex-col gap-[6px]" aria-label="Main navigation">
+        {nav.map(({ id, path, icon: Icon, label }) => {
+          const isActive = activeSection?.id === id;
+          return (
+            <Link
+              key={id}
+              to={path}
+              onClick={onNavigate}
+              className={`${isActive ? "active" : ""} relative isolate flex items-center text-[15px] text-[#cfd9d2] p-[11px_14px] rounded-[14px] min-h-[46px] border border-transparent !transition-[background,color,transform] !duration-[200ms] hover:translate-x-[3px]`}
+              aria-current={isActive ? "page" : undefined}
+            >
+              {/* Sliding active pill (Motion layout animation): the white
+                  capsule springs between items as the section changes.
+                  Falls back to a static pill under reduced-motion. The
+                  legacy .active CSS keeps the colour/weight in sync. */}
+              {isActive &&
+                (reduceMotion ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-[14px] bg-white shadow-[0_8px_20px_rgba(0,0,0,0.28)]"
+                  />
+                ) : (
+                  <motion.span
+                    aria-hidden="true"
+                    layoutId="sidebar-active-pill"
+                    className="absolute inset-0 rounded-[14px] bg-white shadow-[0_8px_20px_rgba(0,0,0,0.28)]"
+                    transition={{
+                      type: "spring",
+                      stiffness: 480,
+                      damping: 42,
+                      mass: 0.9,
+                    }}
+                  />
+                ))}
+              <span className="relative z-10 flex flex-1 items-center gap-[12px] min-w-0">
+                <Icon size={18} />
+                <span>{label}</span>
+                {id === "teams" && pending > 0 && (
+                  <span className={`ml-auto rounded-full px-[8px] py-[2px] text-xs font-semibold ${isActive ? "bg-[#14532d]/10 text-[#14532d]" : "bg-white/15 text-white"}`}>{pending}</span>
+                )}
+              </span>
+            </Link>
+          );
+        })}
       </nav>
       {role === "student" && (
         <button
           aria-label="Create Post"
-           className="sidebar-create flex items-center gap-[10px] m-[16px_4px_0] p-[14px_10px] border-t border-white/10 font-medium text-[14px] text-[#d9e3dc] hover:text-white rounded-[8px]"
+           className="sidebar-create flex items-center gap-[10px] m-[16px_2px_0] p-[12px_14px] border border-white/10 bg-white/5 font-medium text-[14px] text-[#d9e3dc] hover:text-white hover:bg-white/10 transition-colors duration-200 rounded-[14px]"
           onClick={() => {
             onNavigate();
             onOpenModal("post");
@@ -106,7 +144,7 @@ export default function WorkspaceSidebar({
         <label className="role-switch flex items-center justify-between gap-[8px] text-[12px] text-[#b3c2b8] m-[0_6px_14px]">
           {data.remote ? "Account role" : "View as"}
           <select
-            className="!px-[8px] !py-[5px] !bg-[#1e382b] !text-white !border-white/15 !min-h-[34px] !text-[13px] rounded-[6px] w-[124px]"
+            className="!px-[8px] !py-[5px] !bg-[#1e382b] !text-white !border-white/15 !min-h-[34px] !text-[13px] rounded-full w-[112px]"
             aria-label="View as role"
             disabled={!!data.remote}
             value={role}
@@ -123,7 +161,7 @@ export default function WorkspaceSidebar({
         <Link to="/account" className="text-link inline-flex items-center gap-[8px] px-[6px] py-[4px] mb-[12px] text-[#cfd9d2] text-[13px] font-medium hover:text-white !transition-[color] !duration-[120ms] !ease-[ease]">
           {signInLabel}
         </Link>
-        <Link className="sidebar-profile flex items-center gap-[10px] bg-black/20 border-t border-white/10 m-[0_-18px] p-[18px]" to="/profile" onClick={onNavigate}>
+        <Link className="sidebar-profile flex items-center gap-[10px] bg-white/5 border border-white/10 rounded-[18px] m-[2px_2px_16px] p-[12px_14px] hover:bg-white/10 transition-colors duration-200" to="/profile" onClick={onNavigate}>
           <Avatar name={identity.initials} color="sage" />
           <div className="min-w-0 flex-1">
             <strong className="block text-[14px] font-semibold text-white truncate">{identity.name}</strong>
@@ -133,7 +171,7 @@ export default function WorkspaceSidebar({
               </span>
             )}
           </div>
-          <Settings size={16} className="text-[#b9c7be]" />
+          <Settings size={16} className="text-[#b9c7be] shrink-0 transition-transform duration-300 hover:rotate-45" />
         </Link>
       </div>
     </aside>
