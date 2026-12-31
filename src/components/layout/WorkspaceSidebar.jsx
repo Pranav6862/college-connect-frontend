@@ -5,6 +5,12 @@ import { GraduationCap, Plus, Settings, X } from "lucide-react";
 import { Avatar } from "../UI";
 import { previewIdentity } from "../../utils/previewIdentity";
 import { Button } from "../ui/button";
+import ShinyText from "../reactbits/ShinyText";
+import StarBorder from "../reactbits/StarBorder";
+import SpotlightCard from "../reactbits/SpotlightCard";
+import ClickSpark from "../reactbits/ClickSpark";
+import Magnet from "../reactbits/Magnet";
+import CircularText from "../reactbits/CircularText";
 
 /**
  * WorkspaceSidebar
@@ -66,6 +72,10 @@ export default function WorkspaceSidebar({
       }}
       className={`sidebar ${drawerOpen ? "is-open" : ""} fixed top-[14px] bottom-[14px] left-[14px] w-[calc(var(--sidebar-width)-28px)] rounded-[26px] border border-white/10 shadow-[0_20px_55px_rgba(13,34,24,0.35)] text-[#e4ebe6] p-[24px_14px_0] flex flex-col z-[30] overflow-y-auto overflow-x-hidden [@media(max-width:700px)]:w-[285px] [@media(max-width:700px)]:max-w-[calc(100vw-28px)] [@media(max-width:700px)]:pt-[26px] [@media(max-width:700px)]:h-auto!`}
     >
+      {/* React Bits ClickSpark: a soft burst of sparks on any click in
+          the panel. Layout-neutral (display:contents wrapper); the
+          canvas itself is pointer-events-none over the panel. */}
+      <ClickSpark sparkColor="#a7e8c5" sparkSize={7} sparkRadius={16} sparkCount={8} duration={450} easing="easeOut">
       <Button
          variant="ghost" className="icon-button sidebar-close hidden items-center justify-center w-[34px] h-[34px] min-w-[34px] min-h-[38px] rounded-[8px] border border-line bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease]"
         aria-label="Close navigation"
@@ -77,17 +87,36 @@ export default function WorkspaceSidebar({
         <span className="inline-flex items-center justify-center bg-gradient-to-br from-[#3d9970] to-[#14532d] shadow-[0_8px_20px_rgba(0,0,0,0.35)] rounded-[12px] w-[36px] h-[36px] text-white shrink-0">
           <GraduationCap size={20} />
         </span>
-        <span>
-          college<span className="font-normal text-[#b9c7be]">connect</span>
+        <span role="img" aria-label="collegeconnect">
+          <span aria-hidden="true" className="contents">
+            <ShinyText text="college" className="font-bold" color="#eafff3" shineColor="#ffffff" speed={4.5} />
+            <ShinyText text="connect" className="font-normal" color="#9fc4ae" shineColor="#eafff3" speed={4.5} />
+          </span>
         </span>
       </Link>
-      <div className="nav-label text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9eb0a5] m-[28px_14px_10px]">Workspace</div>
+      <div className="flex items-center justify-between m-[24px_14px_10px]">
+        <div className="nav-label text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9eb0a5]">Workspace</div>
+        {/* React Bits CircularText: slow-spinning ring badge, parked at
+            the right end of the section label row (the brand row itself
+            is full-width, so the ring lives here instead). */}
+        <CircularText
+          text="College Connect • Student Workspace • "
+          onHover="pause"
+          spinDuration={18}
+          className="w-[42px] h-[42px] text-[8px] text-[#7fae97]"
+        />
+      </div>
       <nav className="main-nav flex flex-col gap-[6px]" aria-label="Main navigation">
         {nav.map(({ id, path, icon: Icon, label }) => {
           const isActive = activeSection?.id === id;
           return (
-            <Link
+            <SpotlightCard
               key={id}
+              className="rounded-[14px]"
+              spotlightColor="rgba(170, 240, 205, 0.16)"
+              spotlightRadius={120}
+            >
+            <Link
               to={path}
               onClick={onNavigate}
               className={`${isActive ? "active" : ""} relative isolate flex items-center text-[15px] text-[#cfd9d2] p-[11px_14px] rounded-[14px] min-h-[46px] border border-transparent !transition-[background,color,transform] !duration-[200ms] hover:translate-x-[3px]`}
@@ -124,13 +153,23 @@ export default function WorkspaceSidebar({
                 )}
               </span>
             </Link>
+            </SpotlightCard>
           );
         })}
       </nav>
       {role === "student" && (
-        <button
+        /* React Bits StarBorder: a highlight orbits the border. The
+           outer element is the real <button> (same click behaviour);
+           the travelling light shows through the 1.5px rim. */
+        <StarBorder
+          as="button"
+          type="button"
           aria-label="Create Post"
-           className="sidebar-create flex items-center gap-[10px] m-[16px_2px_0] p-[12px_14px] border border-white/10 bg-white/5 font-medium text-[14px] text-[#d9e3dc] hover:text-white hover:bg-white/10 transition-colors duration-200 rounded-[14px]"
+          color="#8fe3b8"
+          speed={5}
+          thickness={1.5}
+          className="sidebar-create block w-full m-[16px_2px_0] rounded-[16px] cursor-pointer text-left"
+          contentClassName="relative z-10 flex items-center gap-[10px] px-[14px] py-[12px] rounded-[14.5px] bg-[#153626] font-medium text-[14px] text-[#d9e3dc] transition-colors duration-200 hover:bg-[#1b4430] hover:text-white"
           onClick={() => {
             onNavigate();
             onOpenModal("post");
@@ -138,7 +177,7 @@ export default function WorkspaceSidebar({
         >
           <Plus size={17} />
           Create Post
-        </button>
+        </StarBorder>
       )}
       <div className="sidebar-bottom mt-auto pt-[20px]">
         <label className="role-switch flex items-center justify-between gap-[8px] text-[12px] text-[#b3c2b8] m-[0_6px_14px]">
@@ -161,19 +200,31 @@ export default function WorkspaceSidebar({
         <Link to="/account" className="text-link inline-flex items-center gap-[8px] px-[6px] py-[4px] mb-[12px] text-[#cfd9d2] text-[13px] font-medium hover:text-white !transition-[color] !duration-[120ms] !ease-[ease]">
           {signInLabel}
         </Link>
-        <Link className="sidebar-profile flex items-center gap-[10px] bg-white/5 border border-white/10 rounded-[18px] m-[2px_2px_16px] p-[12px_14px] hover:bg-white/10 transition-colors duration-200" to="/profile" onClick={onNavigate}>
-          <Avatar name={identity.initials} color="sage" />
-          <div className="min-w-0 flex-1">
-            <strong className="block text-[14px] font-semibold text-white truncate">{identity.name}</strong>
-            {identity.sub && (
-              <span className="block text-[12px] text-[#b9c7be] leading-[1.4]">
-                {identity.sub}
-              </span>
-            )}
-          </div>
-          <Settings size={16} className="text-[#b9c7be] shrink-0 transition-transform duration-300 hover:rotate-45" />
-        </Link>
+        <SpotlightCard
+          className="rounded-[18px] m-[2px_2px_16px]"
+          spotlightColor="rgba(170, 240, 205, 0.14)"
+          spotlightRadius={160}
+        >
+          <Link className="sidebar-profile flex items-center gap-[10px] bg-white/5 border border-white/10 rounded-[18px] p-[12px_14px] hover:bg-white/10 transition-colors duration-200" to="/profile" onClick={onNavigate}>
+            <Avatar name={identity.initials} color="sage" />
+            <div className="min-w-0 flex-1">
+              <strong className="block text-[14px] font-semibold text-white truncate">{identity.name}</strong>
+              {identity.sub && (
+                <span className="block text-[12px] text-[#b9c7be] leading-[1.4]">
+                  {identity.sub}
+                </span>
+              )}
+            </div>
+            {/* React Bits Magnet: the gear drifts toward the cursor.
+                padding widens the attraction area while the negative
+                margins cancel it out of layout. */}
+            <Magnet padding={6} magnetStrength={3} disabled={reduceMotion} innerClassName="shrink-0">
+              <Settings size={16} className="text-[#b9c7be] shrink-0 transition-transform duration-300 hover:rotate-45" />
+            </Magnet>
+          </Link>
+        </SpotlightCard>
       </div>
+      </ClickSpark>
     </aside>
   );
 }

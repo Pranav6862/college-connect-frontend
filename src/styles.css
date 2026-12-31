@@ -90,10 +90,9 @@
 .main-nav a.active svg {
   stroke-width: 2;
 }
-.sidebar-profile > div {
-  flex: 1;
-  min-width: 0;
-}
+/* (Legacy `.sidebar-profile > div { flex: 1 }` removed: the text
+   column now carries Tailwind `flex-1 min-w-0`, and the rule was
+   also (unintentionally) stretching the Magnet wrapper div.) */
 .sidebar-profile strong {
   font-size: var(--fs-11);
   display: block;
@@ -1903,3 +1902,31 @@ td select {
 @media(max-width:700px){#profile-updates .list-row{align-items:flex-start;flex-wrap:wrap}.profile-review-form{flex-direction:column;align-items:stretch}.profile-review-form .primary{align-self:stretch}}
 .learning-path>p{font-size:var(--fs-12)}.panel h2>svg{vertical-align:middle;margin-right:6px}
 .member-contribution legend{font-size:var(--fs-13);font-weight:600;padding:0 6px}.team-details>div>.secondary+.secondary{margin-top:10px}
+
+/* React Bits ambient animations (sidebar): shine sweep + slow rotation.
+   Both are decorative, so prefers-reduced-motion stops them entirely;
+   the JS-driven pieces (ClickSpark, Magnet) check the same preference. */
+@keyframes rb-shine {
+  from { background-position: 200% center; }
+  to { background-position: -200% center; }
+}
+.rb-shiny-text {
+  animation-name: rb-shine;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes rb-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.rb-rotate {
+  animation-name: rb-rotate;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rb-shiny-text,
+  .rb-rotate {
+    animation: none !important;
+  }
+}
