@@ -1175,3 +1175,21 @@ fix before committing.
   screenshot could not be reproduced at any width — the
   dashboard grid already uses minmax(0,...) + stacking
   breakpoints; likely a cropped/off-screen window).
+- Sidebar minute-polish pass (probe140, ALL PASS): lag
+  fixes — Magnet rewritten to rAF-throttled direct-DOM
+  transforms (was setState on every mousemove),
+  SpotlightCard rAF-throttled, StarBorder layer reduced
+  (-150% → -100% inset), .rb-rotate gets will-change.
+  The "black thing on the side" was the panel's hard
+  drop shadow + chunky native scrollbar: shadow softened
+  (0 14px 38px / 26%) and the aside gets a slim styled
+  scrollbar. Spacing/details: nav gap 6→8px; "View as"
+  label no longer wraps (shrink-0 label, flex-1 select);
+  sign-in link 12px (one line); legacy .sidebar-profile
+  type rules deleted (incl. ≤1150px override) with
+  Tailwind sizes preserving the exact rendered values,
+  card padding/gaps trimmed so the profile name fits
+  fully on desktop + mobile (was truncating); Magnet
+  padding 6→48 / strength 3→4 now that the legacy flex
+  rule is gone (pull verified: +8.5px toward cursor,
+  springs back to origin).

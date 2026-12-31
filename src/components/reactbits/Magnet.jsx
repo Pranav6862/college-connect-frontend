@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 /**
  * Magnet (React Bits, adapted)
@@ -7,6 +7,10 @@ import { useEffect, useRef, useState } from "react";
  * nearby and spring back on leave. The visible padding is cancelled
  * by an equal negative margin, so layout is unchanged. Disabled
  * automatically under prefers-reduced-motion.
+ *
+ * Performance: pointer tracking is rAF-throttled and writes the
+ * inner element's transform directly (no React state), so moving
+ * the mouse across the page never triggers re-renders.
  *
  * Props
  *   padding            attraction area in px around the children
@@ -27,57 +31,67 @@ export default function Magnet({
   wrapperClassName = "",
   innerClassName = "",
 }) {
-  const [isActive, setIsActive] = useState(false);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const ref = useRef(null);
+  const wrapRef = useRef(null);
+  const innerRef = useRef(null);
 
   useEffect(() => {
     if (disabled) return undefined;
+    if (!wrapRef.current || !innerRef.current) return undefined;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
 
-    const handleMouseMove = (e) => {
-      if (!ref.current) return;
-      const { left, top, width, height } = ref.current.getBoundingClientRect();
+    let raf = 0;
+    let lastEvent = null;
+    let hovering = false;
+
+    const apply = () => {
+      raf = 0;
+      const wrap = wrapRef.current;
+      const inner = innerRef.current;
+      if (!wrap || !inner || !lastEvent) return;
+      const { left, top, width, height } = wrap.getBoundingClientRect();
       const centerX = left + width / 2;
       const centerY = top + height / 2;
-      const distX = Math.abs(centerX - e.clientX);
-      const distY = Math.abs(centerY - e.clientY);
+      const distX = Math.abs(centerX - lastEvent.clientX);
+      const distY = Math.abs(centerY - lastEvent.clientY);
       if (distX < width / 2 + padding && distY < height / 2 + padding) {
-        setIsActive(true);
-        setPosition({
-          x: (e.clientX - centerX) / magnetStrength,
-          y: (e.clientY - centerY) / magnetStrength,
-        });
-      } else {
-        setIsActive(false);
-        setPosition({ x: 0, y: 0 });
+        if (!hovering) {
+          hovering = true;
+          inner.style.transition = activeTransition;
+        }
+        inner.style.transform = `translate3d(${(lastEvent.clientX - centerX) / magnetStrength}px, ${(lastEvent.clientY - centerY) / magnetStrength}px, 0)`;
+      } else if (hovering) {
+        hovering = false;
+        inner.style.transition = inactiveTransition;
+        inner.style.transform = "translate3d(0px, 0px, 0)";
       }
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [padding, disabled, magnetStrength]);
+    const onMouseMove = (e) => {
+      lastEvent = e;
+      if (!raf) raf = requestAnimationFrame(apply);
+    };
+
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
+    return () => {
+      window.removeEventListener("mousemove", onMouseMove);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [padding, disabled, magnetStrength, activeTransition, inactiveTransition]);
 
   return (
     <div
-      ref={ref}
+      ref={wrapRef}
       className={wrapperClassName}
-      style={{
-        position: "relative",
-        padding,
-        margin: -padding,
-        ...(disabled ? {} : { cursor: "inherit" }),
-      }}
+      style={{ position: "relative", padding, margin: -padding }}
     >
       <div
+        ref={innerRef}
         className={innerClassName}
         style={{
-          transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
-          transition: isActive ? activeTransition : inactiveTransition,
-          willChange: "transform",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          willChange: "transform",
         }}
       >
         {children}
