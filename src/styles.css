@@ -1923,6 +1923,9 @@ td select {
   animation-name: rb-rotate;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
+  /* Safari defaults SVG transform-origin to 0 0, which would swing
+     the CircularText ring out of its box; pin it to the centre. */
+  transform-origin: 50% 50%;
 }
 @media (prefers-reduced-motion: reduce) {
   .rb-shiny-text,

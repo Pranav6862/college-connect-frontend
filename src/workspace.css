@@ -575,9 +575,10 @@ td select {
   :root {
     --sidebar-width: 224px;
   }
-  .workspace-v2 .brand {
-    font-size: var(--fs-17);
-  }
+  /* (Legacy `.workspace-v2 .brand { font-size: var(--fs-17) }` removed:
+     it outranked the Tailwind brand size and kept the wordmark wide
+     enough to clip at the panel edge on wider font stacks. The brand
+     Link now carries its own text-[16px] utility.) */
   main {
     padding: 28px 28px 24px;
   }
