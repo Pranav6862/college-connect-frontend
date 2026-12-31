@@ -104,7 +104,7 @@ export default function Workshops({ data, update, open, role, notify }) {
               </span>
             </div>
             {w.description && <p className="mt-[12px]">{w.description}</p>}
-            <div className="button-row flex gap-2 items-center">
+            <div className="button-row flex flex-wrap gap-2 items-center">
               {canManage(w) ? (
                 <>
                   <Button

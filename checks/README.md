@@ -1119,3 +1119,19 @@ fix before committing.
   VRM/View/Edit/Close flows, applicants + Accept, remove ->
   empty state, student regression, 390px clean);
   screenshots match the student design; lint+build pass.
+- Frontend wrap-up audit (PR #46): full sweep of every
+  route (27 URLs) as student/faculty/admin at desktop
+  1440px and mobile 390px checking page overflow, empty
+  mains, not-found text, broken images and console/page
+  errors. Exactly one defect found and fixed: faculty
+  Workshops overflowed on mobile (699px > 390px) because
+  the manage buttons (Edit workshop, Registrations &
+  attendance, Cancel, Mark completed) sat on one nowrap
+  row — the workshop button row now wraps. Rebuilt/
+  retested: probe131 (mobile buttons inside card, desktop
+  row unchanged, student Register flow intact). Journey
+  probe132: apply to Smart Campus Energy -> Application
+  sent + listed Under review; seeded Accept invitation
+  works; Create Post -> My Posts + profile Activity
+  timeline. Zero real console errors across the sweep;
+  no console.log/TODO in src; lint+build pass.
