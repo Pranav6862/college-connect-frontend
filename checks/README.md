@@ -1160,3 +1160,18 @@ fix before committing.
   name now full-width again. Desktop/mobile geometry,
   active-pill slide, role switch, drawer and Create Post
   dialog verified; zero console errors.
+- Brand/ring fixes from user screenshot (probe139, ALL
+  PASS): wordmark was clipping at the panel edge on wider
+  font stacks (only ~9px slack at 20px, and a legacy
+  `.workspace-v2 .brand {font-size: var(--fs-17)}` rule in
+  workspace.css outranked the Tailwind size ≤1250px) —
+  removed that rule, brand now 16px/34px tile → 23px slack
+  desktop, 84px mobile. `.rb-rotate` gained
+  `transform-origin: 50% 50%` (Safari defaults SVG origin
+  to 0 0, swinging the CircularText ring out of view);
+  ring rotation verified via computed transforms. Home
+  horizontal-overflow sweep @1024-1536px and inner pages
+  @1370px: zero overflow (the right-edge cut in the user
+  screenshot could not be reproduced at any width — the
+  dashboard grid already uses minmax(0,...) + stacking
+  breakpoints; likely a cropped/off-screen window).

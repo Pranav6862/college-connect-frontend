@@ -83,9 +83,9 @@ export default function WorkspaceSidebar({
       >
         <X size={20} />
       </Button>
-      <Link className="brand flex items-center gap-[10px] px-[6px] py-0 text-[20px] font-semibold tracking-[-0.02em] text-white whitespace-nowrap" to="/">
-        <span className="inline-flex items-center justify-center bg-gradient-to-br from-[#3d9970] to-[#14532d] shadow-[0_8px_20px_rgba(0,0,0,0.35)] rounded-[12px] w-[36px] h-[36px] text-white shrink-0">
-          <GraduationCap size={20} />
+      <Link className="brand flex items-center gap-[8px] px-[6px] py-0 text-[16px] font-semibold tracking-[-0.02em] text-white whitespace-nowrap" to="/">
+        <span className="inline-flex items-center justify-center bg-gradient-to-br from-[#3d9970] to-[#14532d] shadow-[0_8px_20px_rgba(0,0,0,0.35)] rounded-[11px] w-[34px] h-[34px] text-white shrink-0">
+          <GraduationCap size={18} />
         </span>
         <span role="img" aria-label="collegeconnect">
           <span aria-hidden="true" className="contents">
