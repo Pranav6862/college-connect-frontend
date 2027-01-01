@@ -64,13 +64,6 @@ function formatFetchedAt(ts) {
       });
 }
 
-function formatDate(value) {
-  const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? null
-    : date.toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" });
-}
-
 const LINK_CLASS =
   "text-link inline-flex items-center gap-[6px] p-0 text-brand text-[14px] font-semibold shrink-0";
 
@@ -98,6 +91,10 @@ export default function GitHubProfileCard({
   );
   const [refreshing, setRefreshing] = useState(false);
   const [refreshError, setRefreshError] = useState(false);
+  // Languages beyond the first six stay behind a "+N more" chip so
+  // a long language list never stretches/crowds the card; expanding
+  // reveals the rest (including their + Add actions on own profile).
+  const [showAllLanguages, setShowAllLanguages] = useState(false);
   // Latest onLanguages callback without retriggering the fetch
   // effect when the parent passes a new inline function.
   const onLanguagesRef = useRef(onLanguages);
@@ -107,6 +104,7 @@ export default function GitHubProfileCard({
 
   useEffect(() => {
     setAdded(new Set());
+    setShowAllLanguages(false);
     if (!username) {
       setState({ status: "idle", data: null, kind: null });
       return undefined;
@@ -285,7 +283,10 @@ export default function GitHubProfileCard({
                 Languages in recent repositories
               </h3>
               <div className="flex flex-wrap gap-[8px] mt-[8px]">
-                {data.languages.map(({ language, count }) => {
+                {(showAllLanguages
+                  ? data.languages
+                  : data.languages.slice(0, 6)
+                ).map(({ language, count }) => {
                   const isDeclared =
                     declared.has(language.trim().toLowerCase()) ||
                     added.has(language);
@@ -293,18 +294,20 @@ export default function GitHubProfileCard({
                   return (
                     <span
                       key={language}
-                      className="inline-flex items-center gap-[5px] rounded-[10px] bg-[var(--surface-soft)] px-[12px] py-[6px] text-[13px] font-medium text-[var(--muted)] border border-[var(--border)]"
+                      className="inline-flex max-w-full items-center gap-[5px] rounded-[10px] bg-[var(--surface-soft)] px-[12px] py-[6px] text-[13px] font-medium text-[var(--muted)] border border-[var(--border)]"
                     >
                       {isDeclared && (
-                        <Check size={12} className="text-[var(--green)]" />
+                        <Check size={12} className="shrink-0 text-[var(--green)]" />
                       )}
-                      {language} · {count}{" "}
-                      {count === 1 ? "repo" : "repos"}
+                      <span className="min-w-0 truncate">
+                        {language} · {count}{" "}
+                        {count === 1 ? "repo" : "repos"}
+                      </span>
                       {canAdd && (
                         <button
                           type="button"
                           aria-label={`Add ${language} to my skills`}
-                          className="inline-flex items-center gap-[2px] ml-[4px] p-0 border-0 bg-transparent text-brand font-semibold cursor-pointer text-[12.5px]"
+                          className="inline-flex shrink-0 items-center gap-[2px] ml-[4px] p-0 border-0 bg-transparent text-brand font-semibold cursor-pointer text-[12.5px]"
                           onClick={() => {
                             onAddSkill(language);
                             setAdded((prev) => new Set(prev).add(language));
@@ -316,6 +319,18 @@ export default function GitHubProfileCard({
                     </span>
                   );
                 })}
+                {data.languages.length > 6 && (
+                  <button
+                    type="button"
+                    aria-expanded={showAllLanguages}
+                    onClick={() => setShowAllLanguages((v) => !v)}
+                    className="inline-flex items-center rounded-[10px] bg-[var(--surface-soft)] px-[12px] py-[6px] text-[13px] font-medium text-[var(--muted)] border border-[var(--border)] cursor-pointer hover:text-brand"
+                  >
+                    {showAllLanguages
+                      ? "Show less"
+                      : `+${data.languages.length - 6} more`}
+                  </button>
+                )}
               </div>
             </div>
           )}
@@ -330,31 +345,32 @@ export default function GitHubProfileCard({
               </p>
             ) : data.repos.length ? (
               <ul className="list-none p-0 m-[4px_0_0]">
+                {/* One clean row per repo: name left, stars right.
+                    Description/language/date live on GitHub itself —
+                    clicking through shows everything, so the card
+                    stays uncluttered however many repos there are.
+                    (The Create Post picker keeps the richer details,
+                    where choosing a repo actually needs them.) */}
                 {data.repos.map((repo) => (
                   <li
                     key={repo.name}
-                    className="border-t border-[var(--border)] py-[12px] first:border-t-0"
+                    className="border-t border-[var(--border)] py-[10px] first:border-t-0"
                   >
                     <a
-                      className={LINK_CLASS}
+                      className={`${LINK_CLASS} w-full min-w-0 justify-between`}
                       href={repo.url}
                       target="_blank"
                       rel="noreferrer noopener"
                     >
-                      {repo.name} <ExternalLink size={13} />
+                      <span className="inline-flex min-w-0 items-center gap-[6px]">
+                        <span className="truncate">{repo.name}</span>
+                        <ExternalLink size={13} className="shrink-0" />
+                      </span>
+                      <span className="inline-flex shrink-0 items-center gap-[5px] text-[13px] font-normal text-muted-foreground">
+                        <Star size={13} />
+                        {repo.stars}
+                      </span>
                     </a>
-                    {repo.description && (
-                      <p className="text-[13.5px] leading-[1.55] mt-[3px] mb-0 line-clamp-2">
-                        {repo.description}
-                      </p>
-                    )}
-                    <p className="flex flex-wrap items-center gap-[6px] text-[13px] mt-[4px] mb-0">
-                      {repo.language && <span>{repo.language} ·</span>}
-                      <Star size={12} /> {repo.stars}
-                      {formatDate(repo.updatedAt) && (
-                        <span>· Updated {formatDate(repo.updatedAt)}</span>
-                      )}
-                    </p>
                   </li>
                 ))}
               </ul>

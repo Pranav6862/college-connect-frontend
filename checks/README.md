@@ -1379,3 +1379,21 @@ fix before committing.
   never edits your profile." in edit preview). No
   behavior change. Lint/build pass; probe152 ALL PASS
   (Last fetched still shown, refresh untouched skills).
+- Minimal GitHub repo rows + many-languages cap
+  (user request): profile-card repository list is
+  now one clean line per repo — name ↗ left, ☆ stars
+  right, nothing else (description/language/date
+  removed; one click on GitHub shows everything).
+  Long names truncate (min-w-0) so stars stay
+  aligned and rows never break, incl. 390px.
+  Languages (skills case): first 6 chips shown,
+  "+N more"/"Show less" expander reveals the rest
+  with their + Add intact; chips are max-w-full with
+  truncating label + shrink-0 +Add/✓ so long names
+  cannot overflow. Create Post picker intentionally
+  keeps richer repo details (choosing needs them).
+  Lint/build pass; probe153 ALL PASS (9 languages:
+  collapsed +3 more, expand reveals Java/TypeScript
+  +Add, collapse again, no desc/Updated in rows,
+  5 single-line rows, mobile truncate/no-overflow);
+  probe152 ALL PASS (no regression).
