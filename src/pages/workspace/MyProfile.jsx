@@ -1,11 +1,15 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Button } from "../../components/ui/button";
 import { Link } from "react-router-dom";
-import { Pencil, ExternalLink, Briefcase, Clock } from "lucide-react";
+import { Pencil, ExternalLink, Briefcase, Clock, Github } from "lucide-react";
 import { ownParticipation } from "../../services/teamParticipation";
 import ProfileSuggestions from "../../components/ProfileSuggestions";
 import { LinkEditor, LinkList } from "../../components/ProfileLinks";
 import GitHubProfileCard from "../../components/GitHubProfileCard";
+import {
+  fetchGitHubProfile,
+  githubUsernameFromLinks,
+} from "../../services/githubProfile";
 import ActivityProfile from "../../components/ActivityProfile";
 import InfoHint from "../../components/InfoHint";
 import { Heading, Avatar, AvailabilityBadge, ErrorText } from "../../components/UI";
@@ -38,6 +42,28 @@ export default function MyProfile({ data, update, notify }) {
     data.profile.open_to_projects !== false,
   );
   const p = data.profile;
+  // Languages detected on the linked public GitHub account (shared
+  // 5-min cache with GitHubProfileCard). Only used to mark matching
+  // declared-skill chips with a small GitHub logo — the assurance
+  // that this skill is also seen in real public code. Never writes.
+  const [ghLanguages, setGhLanguages] = useState([]);
+  const ghUsername = githubUsernameFromLinks(p.links);
+  useEffect(() => {
+    if (!ghUsername) {
+      setGhLanguages([]);
+      return undefined;
+    }
+    const controller = new AbortController();
+    fetchGitHubProfile(ghUsername, { signal: controller.signal })
+      .then((d) => setGhLanguages(d.languages.map((l) => l.language)))
+      .catch(() => {
+        if (!controller.signal.aborted) setGhLanguages([]);
+      });
+    return () => controller.abort();
+  }, [ghUsername]);
+  const ghLanguageSet = new Set(
+    ghLanguages.map((l) => l.trim().toLowerCase()),
+  );
   const YEAR_OPTIONS = ["Year 1", "Year 2", "Year 3", "Year 4"];
   const yearValue = YEAR_OPTIONS.includes(p.year)
     ? p.year
@@ -275,6 +301,16 @@ export default function MyProfile({ data, update, notify }) {
                           >
                             <span className="h-[5px] w-[5px] rounded-[50%] bg-[var(--green)]" />
                             {skill}
+                            {ghLanguageSet.has(skill.trim().toLowerCase()) && (
+                              <span
+                                title="Seen in this student's public GitHub repositories"
+                                role="img"
+                                aria-label="From GitHub: seen in public repositories"
+                                className="inline-flex"
+                              >
+                                <Github size={12} aria-hidden />
+                              </span>
+                            )}
                           </span>
                         ))}
                       </div>

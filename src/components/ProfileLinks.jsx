@@ -10,7 +10,7 @@
  * to invent a URL. Labels are optional too: a bare URL displays its hostname.
  */
 import React from "react";
-import { ExternalLink, Plus, X } from "lucide-react";
+import { ExternalLink, Github, Plus, X } from "lucide-react";
 import { Button } from "./ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -116,6 +116,9 @@ export function LinkList({ links = [] }) {
       {valid.map((link) => (
         <li key={link.url}>
           <a href={link.url} target="_blank" rel="noreferrer noopener">
+            {/github\.com/i.test(link.url) && (
+              <Github size={14} aria-hidden />
+            )}
             {link.label || hostOf(link.url)}
             <ExternalLink size={13} />
           </a>

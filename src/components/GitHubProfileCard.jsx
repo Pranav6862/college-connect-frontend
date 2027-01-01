@@ -178,14 +178,26 @@ export default function GitHubProfileCard({
         <>
           <div className="flex items-center gap-[16px] mt-[14px]">
             {profile.avatarUrl && (
-              <img
-                src={profile.avatarUrl}
-                alt={`${profile.name} on GitHub`}
-                width="56"
-                height="56"
-                loading="lazy"
-                className="w-[56px] h-[56px] rounded-[50%] border border-line object-cover shrink-0"
-              />
+              <span className="relative shrink-0">
+                <img
+                  src={profile.avatarUrl}
+                  alt={`${profile.name} on GitHub`}
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                  className="w-[56px] h-[56px] rounded-[50%] border border-line object-cover"
+                />
+                {/* Small GitHub logo badge: marks this identity block
+                    as imported live from GitHub, automatically, so
+                    viewers get the assurance at a glance. */}
+                <span
+                  title="Imported live from GitHub"
+                  className="absolute -bottom-[2px] -right-[2px] w-[20px] h-[20px] rounded-[50%] bg-[#1f2328] text-white border border-white flex items-center justify-center shadow-xs"
+                >
+                  <Github size={11} aria-hidden />
+                  <span className="sr-only">Imported live from GitHub</span>
+                </span>
+              </span>
             )}
             <div className="min-w-0">
               <p className="!text-[16px] font-semibold !text-[var(--ink)] m-0">

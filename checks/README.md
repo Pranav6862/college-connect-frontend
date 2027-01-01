@@ -1321,3 +1321,23 @@ fix before committing.
   import prefills all fields; publish → post in
   Activity & Learning + Skills explored + repo link
   on /posts; no overflow/errors); modal screenshot.
+- Small GitHub logo marks imported items automatically
+  (user follow-up): beyond the existing "Live from
+  GitHub" chip (PR #59 — needs pull + hard refresh to
+  see locally), the GitHub logo now appears on: the
+  card avatar (corner badge), the Links-list GitHub
+  entry, own-profile declared-skill chips whose skill
+  matches a language detected on the linked public
+  account (MyProfile fetches via the shared cached
+  service; labelled "Seen in public GitHub
+  repositories"), and GitHub repository links on
+  posts ("View GitHub repository"). Meaning stays
+  precise: retrieved/linked live from GitHub, never
+  identity-verified (OAuth is backend phase).
+  Probe151 ALL PASS (intercepted api.github.com):
+  chip + avatar badge lucide-github present; skill
+  marks {React:false, JavaScript:true, CSS:false}
+  then Python:true after +Add (React/CSS preserved);
+  links-list logo present; imported post repo link
+  GitHub-marked; no overflow/errors. Screenshots
+  confirm chip states.
