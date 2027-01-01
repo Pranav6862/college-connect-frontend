@@ -81,6 +81,7 @@ const reposCache = new Map();
 export function clearGitHubProfileCache() {
   cache.clear();
   reposCache.clear();
+  statusCache.clear();
 }
 
 async function fetchJson(fetchImpl, url, signal) {
@@ -146,23 +147,31 @@ function normalizeRepo(repo) {
  */
 export async function fetchGitHubRepositories(
   username,
-  { fetchImpl = (...args) => fetch(...args), signal, limit = 30 } = {},
+  {
+    fetchImpl = (...args) => fetch(...args),
+    signal,
+    limit = 30,
+    includeForks = false,
+  } = {},
 ) {
   const key = String(username || "").toLowerCase();
   const cached = reposCache.get(key);
   if (cached && Date.now() - cached.at < CACHE_TTL_MS) {
-    return cached.data.slice(0, limit);
+    // Cache holds every fetched repository (forks included); the
+    // fork filter is applied per call so the import picker's
+    // "Include forks" toggle (off by default) is instant.
+    return cached.data
+      .filter((repo) => includeForks || !repo.fork)
+      .slice(0, limit);
   }
   const rawRepos = await fetchJson(
     fetchImpl,
     `${API}/users/${encodeURIComponent(username)}/repos?type=owner&sort=updated&direction=desc&per_page=${limit}`,
     signal,
   );
-  const repos = (Array.isArray(rawRepos) ? rawRepos : [])
-    .map(normalizeRepo)
-    .filter((repo) => !repo.fork);
+  const repos = (Array.isArray(rawRepos) ? rawRepos : []).map(normalizeRepo);
   reposCache.set(key, { at: Date.now(), data: repos });
-  return repos;
+  return repos.filter((repo) => includeForks || !repo.fork);
 }
 
 /**
@@ -210,7 +219,77 @@ export async function fetchGitHubProfile(
     repos: repos.slice(0, 5),
     languages: summarizeLanguages(repos),
     reposError,
+    // When this snapshot was fetched (survives cache hits) so the
+    // UI can honestly show "last fetched …" and offer a refresh.
+    fetchedAt: Date.now(),
   };
-  cache.set(key, { at: Date.now(), data });
+  cache.set(key, { at: data.fetchedAt, data });
   return data;
+}
+
+/**
+ * Force-refresh a profile: drop the cached snapshot for this user
+ * (profile + repositories) and fetch again. Display data only —
+ * callers must not let a refresh alter anything the student
+ * declared themselves (skills, posts, experience are untouched).
+ */
+export async function refreshGitHubProfile(
+  username,
+  { fetchImpl = (...args) => fetch(...args), signal } = {},
+) {
+  const key = String(username || "").toLowerCase();
+  cache.delete(key);
+  reposCache.delete(key);
+  return fetchGitHubProfile(username, { fetchImpl, signal });
+}
+
+/** Parse "owner/repo" from a github.com repository URL (any sub-path). */
+export function parseGitHubRepoRef(input) {
+  if (!input) return null;
+  const match = String(input).match(/github\.com\/([^/?#\s]+)\/([^/?#\s]+)/i);
+  if (!match) return null;
+  const [, owner, repo] = match;
+  if (!USERNAME_RE.test(owner) || !/^[A-Za-z0-9._-]+$/.test(repo)) return null;
+  return { owner, repo };
+}
+
+const statusCache = new Map();
+
+/**
+ * Availability of one public repository: "available" |
+ * "unavailable" (GitHub confirms 404 — deleted or private) |
+ * "unknown" (rate-limit/network/other — never claim unavailable
+ * on guesswork). Cached 5 minutes for confirmed answers only.
+ * Display-only: callers keep the student's post and link intact
+ * either way; an unavailable repository changes nothing about
+ * the post's own skills/evidence.
+ */
+export async function fetchGitHubRepoStatus(
+  refOrUrl,
+  { fetchImpl = (...args) => fetch(...args), signal } = {},
+) {
+  const ref =
+    refOrUrl && typeof refOrUrl === "object"
+      ? refOrUrl
+      : parseGitHubRepoRef(refOrUrl);
+  if (!ref?.owner || !ref?.repo) return "unknown";
+  const key = `${ref.owner}/${ref.repo}`.toLowerCase();
+  const cached = statusCache.get(key);
+  if (cached && Date.now() - cached.at < CACHE_TTL_MS) return cached.status;
+  try {
+    await fetchJson(
+      fetchImpl,
+      `${API}/repos/${encodeURIComponent(ref.owner)}/${encodeURIComponent(ref.repo)}`,
+      signal,
+    );
+    statusCache.set(key, { at: Date.now(), status: "available" });
+    return "available";
+  } catch (error) {
+    if (error?.name === "AbortError") throw error;
+    if (error instanceof GitHubProfileError && error.kind === "not_found") {
+      statusCache.set(key, { at: Date.now(), status: "unavailable" });
+      return "unavailable";
+    }
+    return "unknown";
+  }
 }

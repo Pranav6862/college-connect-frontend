@@ -1341,3 +1341,30 @@ fix before committing.
   links-list logo present; imported post repo link
   GitHub-marked; no overflow/errors. Screenshots
   confirm chip states.
+- GitHub picker filters, refresh, deleted-repo care
+  (user request, recommendation-safe): Create Post
+  import is now a searchable/selectable list —
+  search by repository name, All repositories /
+  Recently updated (pushed <90 days), Include forks
+  toggle off by default (service caches full list,
+  forks filtered per call; profile card unchanged).
+  Card gains "Refresh GitHub data": bypasses the
+  5-min cache (refreshGitHubProfile), updates
+  last-fetched time (fetchedAt shown in footnote),
+  reports fresh languages to skill-chip marking via
+  onLanguages; declared skills/posts/experience are
+  never altered by a refresh (probe-verified equal
+  before/after), and a failed refresh keeps the
+  previous snapshot. Deleted/private repos: MyPosts
+  checks each GitHub-linked post (deduped, cached;
+  404→unavailable, rate-limit/network→unknown with
+  no note) and keeps the post, its skills/evidence
+  use, and the original link intact with an
+  "unavailable" note; RepositoryCard wording updated
+  to the same guarantee. Node checks ALL PASS
+  (includeForks, cache-hit vs refresh refetch,
+  fetchedAt stability, repo-ref parsing, status
+  tri-state); probe152 ALL PASS (filters, refresh
+  with skills untouched, publish via picker,
+  alphaGone→note+post kept+link preserved). Picker
+  checkbox min-height nit fixed (!min-h-[16px]).

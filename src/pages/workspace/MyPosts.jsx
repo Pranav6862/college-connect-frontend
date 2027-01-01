@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Plus,
@@ -11,6 +11,10 @@ import {
 import EvidenceFiles from "../../components/EvidenceFiles";
 import useQueryState from "../../hooks/useQueryState";
 import { isFeatured } from "../../services/teamParticipation";
+import {
+  fetchGitHubRepoStatus,
+  parseGitHubRepoRef,
+} from "../../services/githubProfile";
 import { Heading, Empty, Tags } from "../../components/UI";
 import { Button } from "../../components/ui/button";
 
@@ -19,6 +23,57 @@ export default function MyPosts({ data, open, update, notify }) {
   const posts = data.posts.filter(
     (p) => cat === "All categories" || p.category === cat,
   );
+
+  // Availability of GitHub repositories linked from posts, for
+  // display only. A repository that was deleted or made private
+  // NEVER removes or alters the student's post: the post, its
+  // skills (and any suggestion/evidence use), and the original
+  // link all stay exactly as published — we only add a note when
+  // GitHub confirms 404. Rate-limit/network answers stay
+  // "unknown" and show nothing, so posts are never falsely marked.
+  const repoKeyFor = (url) => {
+    const ref = parseGitHubRepoRef(url);
+    return ref ? `${ref.owner}/${ref.repo}`.toLowerCase() : null;
+  };
+  const [repoStatus, setRepoStatus] = useState({});
+  const postsKey = posts.map((p) => p.url || "").join("|");
+  useEffect(() => {
+    const refs = [
+      ...new Map(
+        posts.flatMap((p) => {
+          const ref = parseGitHubRepoRef(p.url);
+          return ref ? [[`${ref.owner}/${ref.repo}`.toLowerCase(), ref]] : [];
+        }),
+      ).values(),
+    ];
+    if (!refs.length) return undefined;
+    const controller = new AbortController();
+    Promise.all(
+      refs.map(async (ref) => {
+        const key = `${ref.owner}/${ref.repo}`.toLowerCase();
+        try {
+          return [key, await fetchGitHubRepoStatus(ref, { signal: controller.signal })];
+        } catch {
+          return [key, "unknown"];
+        }
+      }),
+    ).then((entries) => {
+      if (controller.signal.aborted) return;
+      setRepoStatus((prev) => {
+        let changed = false;
+        const next = { ...prev };
+        for (const [key, status] of entries) {
+          if (next[key] !== status) {
+            next[key] = status;
+            changed = true;
+          }
+        }
+        return changed ? next : prev;
+      });
+    });
+    return () => controller.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [postsKey]);
   return (
     <>
       <Heading title="My Posts">
@@ -105,22 +160,34 @@ export default function MyPosts({ data, open, update, notify }) {
                 .filter(Boolean)}
             />
             {p.url && (
-              <a
-                className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
-                target="_blank"
-                rel="noreferrer"
-                href={p.url}
-              >
-                {/github\.com/i.test(p.url) ? (
-                  <>
-                    <Github size={15} aria-hidden /> View GitHub repository
-                  </>
-                ) : (
-                  <>
-                    View work <ExternalLink size={15} />
-                  </>
+              <>
+                <a
+                  className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]"
+                  target="_blank"
+                  rel="noreferrer"
+                  href={p.url}
+                >
+                  {/github\.com/i.test(p.url) ? (
+                    <>
+                      <Github size={15} aria-hidden /> View GitHub repository
+                    </>
+                  ) : (
+                    <>
+                      View work <ExternalLink size={15} />
+                    </>
+                  )}
+                </a>
+                {repoStatus[repoKeyFor(p.url)] === "unavailable" && (
+                  <p className="flex items-start gap-[6px] text-muted-foreground text-[13px] leading-[1.55] mt-[6px] mb-0">
+                    <Github size={13} aria-hidden className="shrink-0 mt-[2px]" />
+                    <span>
+                      Repository unavailable — it may have been deleted
+                      or made private. Your post is kept exactly as
+                      published, and the link above is preserved.
+                    </span>
+                  </p>
                 )}
-              </a>
+              </>
             )}
             {data.remote && <EvidenceFiles files={p.files} own />}
             {!data.remote && p.attachments?.length > 0 && (

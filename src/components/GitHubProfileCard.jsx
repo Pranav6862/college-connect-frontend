@@ -30,10 +30,11 @@
  *                  and the only way GitHub data reaches matching).
  *                  Omit on profiles viewed by others (read-only).
  */
-import React, { useEffect, useState } from "react";
-import { Github, Star, ExternalLink, Plus, Check } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { Github, Star, ExternalLink, Plus, Check, RefreshCw } from "lucide-react";
 import {
   fetchGitHubProfile,
+  refreshGitHubProfile,
   githubUsernameFromLinks,
 } from "../services/githubProfile";
 
@@ -48,6 +49,19 @@ function errorMessage(username, kind) {
     default:
       return "GitHub returned an unexpected response.";
   }
+}
+
+function formatFetchedAt(ts) {
+  const date = new Date(ts);
+  return Number.isNaN(date.getTime())
+    ? ""
+    : date.toLocaleString("en", {
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+      });
 }
 
 function formatDate(value) {
@@ -69,6 +83,7 @@ export default function GitHubProfileCard({
   debounceMs = 0,
   declaredSkills = [],
   onAddSkill = null,
+  onLanguages = null,
 }) {
   const username = usernameProp || githubUsernameFromLinks(links);
   const [state, setState] = useState({ status: "idle", data: null, kind: null });
@@ -81,6 +96,14 @@ export default function GitHubProfileCard({
       .map((s) => String(s).trim().toLowerCase())
       .filter(Boolean),
   );
+  const [refreshing, setRefreshing] = useState(false);
+  const [refreshError, setRefreshError] = useState(false);
+  // Latest onLanguages callback without retriggering the fetch
+  // effect when the parent passes a new inline function.
+  const onLanguagesRef = useRef(onLanguages);
+  useEffect(() => {
+    onLanguagesRef.current = onLanguages;
+  }, [onLanguages]);
 
   useEffect(() => {
     setAdded(new Set());
@@ -92,11 +115,13 @@ export default function GitHubProfileCard({
     const timer = setTimeout(() => {
       setState({ status: "loading", data: null, kind: null });
       fetchGitHubProfile(username, { signal: controller.signal })
-        .then((data) =>
-          setState({ status: "ok", data, kind: null }),
-        )
+        .then((data) => {
+          setState({ status: "ok", data, kind: null });
+          onLanguagesRef.current?.(data.languages);
+        })
         .catch((error) => {
           if (error?.name === "AbortError") return;
+          onLanguagesRef.current?.([]);
           setState({
             status: "error",
             data: null,
@@ -109,6 +134,29 @@ export default function GitHubProfileCard({
       controller.abort();
     };
   }, [username, debounceMs]);
+
+  // Manual refresh: bypasses the 5-minute cache and refetches.
+  // Display data only — declared skills (typed or +Added), posts,
+  // and experience records are never touched by a refresh.
+  const handleRefresh = async () => {
+    if (!username || refreshing) return;
+    setRefreshing(true);
+    setRefreshError(false);
+    try {
+      const data = await refreshGitHubProfile(username);
+      setState({ status: "ok", data, kind: null });
+      onLanguagesRef.current?.(data.languages);
+    } catch (error) {
+      if (error?.name !== "AbortError") {
+        // Keep showing the previously fetched snapshot (and its
+        // language marks) — a failed refresh never blanks the card.
+        if (state.status !== "ok") onLanguagesRef.current?.([]);
+        setRefreshError(true);
+      }
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   if (!username) return null;
 
@@ -138,17 +186,33 @@ export default function GitHubProfileCard({
             </span>
           )}
         </div>
-        {profile && (
-          <a
-            className={LINK_CLASS}
-            href={profile.url}
-            target="_blank"
-            rel="noreferrer noopener"
+        <div className="flex items-center gap-[14px] flex-wrap">
+          <button
+            type="button"
+            onClick={handleRefresh}
+            disabled={refreshing || status === "loading"}
+            className="text-link inline-flex items-center gap-[6px] p-0 text-brand text-[13px] font-semibold disabled:opacity-60 cursor-pointer"
           >
-            View GitHub profile <ExternalLink size={14} />
-          </a>
-        )}
+            <RefreshCw size={13} />{" "}
+            {refreshing ? "Refreshing…" : "Refresh GitHub data"}
+          </button>
+          {profile && (
+            <a
+              className={LINK_CLASS}
+              href={profile.url}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              View GitHub profile <ExternalLink size={14} />
+            </a>
+          )}
+        </div>
       </div>
+      {refreshError && (
+        <p className="text-muted-foreground text-[13px] mt-[6px] mb-0">
+          Refresh failed — showing the previously fetched data.
+        </p>
+      )}
 
       {status === "loading" && (
         <p role="status" className="text-muted-foreground text-sm mt-[10px]">
@@ -307,6 +371,7 @@ export default function GitHubProfileCard({
             Connect — languages are the primary language of each recent
             repository.
             {hint ? ` ${hint}` : ""}
+            {data.fetchedAt ? ` Last fetched ${formatFetchedAt(data.fetchedAt)}.` : ""}
           </p>
         </>
       )}

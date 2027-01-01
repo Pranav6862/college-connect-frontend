@@ -56,12 +56,21 @@ export default function PostForm({item, field, text, data, category, setCategory
   const [ghRepos, setGhRepos] = useState([]);
   const [ghState, setGhState] = useState("idle");
   const [ghKind, setGhKind] = useState(null);
+  const [ghQuery, setGhQuery] = useState("");
+  const [ghMode, setGhMode] = useState("all");
+  const [ghIncludeForks, setGhIncludeForks] = useState(false);
+  const [ghSelected, setGhSelected] = useState(null);
 
   useEffect(() => {
     if (!githubUsername) return undefined;
     const controller = new AbortController();
     setGhState("loading");
-    fetchGitHubRepositories(githubUsername, { signal: controller.signal })
+    // Fetch forks too; the picker excludes them by default and
+    // the toggle is then instant (service caches the full list).
+    fetchGitHubRepositories(githubUsername, {
+      signal: controller.signal,
+      includeForks: true,
+    })
       .then((repos) => {
         setGhRepos(repos);
         setGhState("ok");
@@ -74,9 +83,35 @@ export default function PostForm({item, field, text, data, category, setCategory
     return () => controller.abort();
   }, [githubUsername]);
 
-  const importRepo = (event) => {
-    const repo = ghRepos.find((r) => r.name === event.target.value);
+  const formatRepoDate = (value) => {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime())
+      ? null
+      : date.toLocaleDateString("en", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        });
+  };
+
+  const visibleRepos = ghRepos.filter((repo) => {
+    if (!ghIncludeForks && repo.fork) return false;
+    if (ghMode === "recent") {
+      const t = repo.updatedAt ? new Date(repo.updatedAt).getTime() : NaN;
+      if (Number.isNaN(t) || Date.now() - t > 90 * 24 * 60 * 60 * 1000)
+        return false;
+    }
+    const q = ghQuery.trim().toLowerCase();
+    return (
+      !q ||
+      repo.name.toLowerCase().includes(q) ||
+      (repo.description || "").toLowerCase().includes(q)
+    );
+  });
+
+  const importRepo = (repo, event) => {
     if (!repo) return;
+    setGhSelected(repo.name);
     setCategory("Project showcase");
     const form = event.currentTarget.closest("form");
     const setVal = (name, value) => {
@@ -99,34 +134,39 @@ export default function PostForm({item, field, text, data, category, setCategory
             Student Posts and your Activity & Learning profile.
           </p>
           {githubUsername && (
-            <label>
-              <span className="inline-flex items-center gap-[6px]">
+            <div role="group" aria-label="Import from GitHub">
+              <span className="inline-flex items-center gap-[6px] font-medium">
                 <Github size={15} /> Import from GitHub (optional)
               </span>
-              <select
-                aria-label="Import a GitHub repository"
-                defaultValue=""
-                disabled={ghState === "loading"}
-                onChange={importRepo}
-              >
-                <option value="" disabled>
-                  {ghState === "loading"
-                    ? "Loading your public repositories…"
-                    : "Choose a public repository to prefill this post"}
-                </option>
-                {ghRepos.map((repo) => (
-                  <option key={repo.name} value={repo.name}>
-                    {repo.name}
-                    {repo.language ? ` — ${repo.language}` : ""}
-                  </option>
-                ))}
-              </select>
-              <FormHint>
-                Prefills the title, description, primary skill and
-                repository link from @{githubUsername}. Review and edit
-                everything before posting — nothing is posted
-                automatically.
-              </FormHint>
+              <div className="flex flex-wrap items-center gap-[8px] mt-[8px]">
+                <Input
+                  aria-label="Search repositories by name"
+                  placeholder="Search by repository name"
+                  value={ghQuery}
+                  onChange={(e) => setGhQuery(e.target.value)}
+                  className="flex-1 min-w-[180px] h-[42px]"
+                />
+                <select
+                  aria-label="Repository filter"
+                  value={ghMode}
+                  onChange={(e) => setGhMode(e.target.value)}
+                >
+                  <option value="all">All repositories</option>
+                  <option value="recent">Recently updated</option>
+                </select>
+                <label className="checkbox-label !flex-row items-center !gap-[8px] !font-normal">
+                  <input
+                    type="checkbox"
+                    checked={ghIncludeForks}
+                    onChange={(e) => setGhIncludeForks(e.target.checked)}
+                    className="!w-[16px] h-[16px] !min-h-[16px] flex-shrink-0 [accent-color:var(--green)]"
+                  />
+                  Include forks
+                </label>
+              </div>
+              {ghState === "loading" && (
+                <FormHint>Loading your public repositories…</FormHint>
+              )}
               {ghState === "error" && (
                 <FormHint>
                   {ghKind === "rate_limited"
@@ -136,7 +176,62 @@ export default function PostForm({item, field, text, data, category, setCategory
                       : "Could not load GitHub repositories. You can still fill this form in manually."}
                 </FormHint>
               )}
-            </label>
+              {ghState === "ok" &&
+                (visibleRepos.length ? (
+                  <ul className="list-none p-0 m-[10px_0_0] flex flex-col gap-[6px] max-h-[224px] overflow-y-auto pr-[2px]">
+                    {visibleRepos.map((repo) => (
+                      <li key={repo.name}>
+                        <button
+                          type="button"
+                          aria-pressed={ghSelected === repo.name}
+                          onClick={(e) => importRepo(repo, e)}
+                          className={`w-full text-left rounded-[10px] border px-[12px] py-[10px] cursor-pointer transition-[border-color,background] duration-150 ${
+                            ghSelected === repo.name
+                              ? "border-[var(--green)] bg-[var(--green-light)]"
+                              : "border-line bg-white hover:border-[var(--border-strong)]"
+                          }`}
+                        >
+                          <span className="font-semibold text-[var(--green-dark)]">
+                            {repo.name}
+                          </span>
+                          {repo.fork && (
+                            <span className="text-muted-foreground text-[13px]">
+                              {" "}
+                              (fork)
+                            </span>
+                          )}
+                          {repo.language && (
+                            <span className="text-[13px]"> · {repo.language}</span>
+                          )}
+                          {formatRepoDate(repo.updatedAt) && (
+                            <span className="text-muted-foreground text-[13px]">
+                              {" "}
+                              · Updated {formatRepoDate(repo.updatedAt)}
+                            </span>
+                          )}
+                          {repo.description && (
+                            <span className="block text-muted-foreground text-[13px] leading-[1.5] mt-[3px] line-clamp-2">
+                              {repo.description}
+                            </span>
+                          )}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <FormHint>
+                    No repositories match — try a different search or
+                    filter.
+                  </FormHint>
+                ))}
+              <FormHint>
+                Selecting a repository prefills the title, description,
+                primary skill and repository link from @{githubUsername}.
+                Review and edit everything before posting — nothing is
+                posted automatically.
+                {ghSelected ? ` Selected: ${ghSelected}.` : ""}
+              </FormHint>
+            </div>
           )}
           {field("title", "Title", { required: true, maxLength: 120 })}
           <label>
