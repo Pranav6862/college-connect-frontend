@@ -9,7 +9,6 @@ import ShinyText from "../reactbits/ShinyText";
 import StarBorder from "../reactbits/StarBorder";
 import SpotlightCard from "../reactbits/SpotlightCard";
 import ClickSpark from "../reactbits/ClickSpark";
-import Magnet from "../reactbits/Magnet";
 import CircularText from "../reactbits/CircularText";
 
 /**
@@ -205,7 +204,7 @@ export default function WorkspaceSidebar({
           spotlightColor="rgba(170, 240, 205, 0.14)"
           spotlightRadius={160}
         >
-          <Link className="sidebar-profile flex items-center gap-[9px] bg-white/5 border border-white/10 rounded-[18px] p-[11px_12px] hover:bg-white/10 transition-colors duration-200" to="/profile" onClick={onNavigate}>
+          <Link className="group sidebar-profile flex items-center gap-[9px] bg-white/5 border border-white/10 rounded-[18px] p-[11px_12px] hover:bg-white/10 transition-colors duration-200" to="/profile" onClick={onNavigate}>
             <Avatar name={identity.initials} color="sage" />
             <div className="min-w-0 flex-1">
               <strong className="block text-[13px] font-semibold tracking-[-0.01em] text-[#f0f5e8] truncate">{identity.name}</strong>
@@ -215,12 +214,9 @@ export default function WorkspaceSidebar({
                 </span>
               )}
             </div>
-            {/* React Bits Magnet: the gear drifts toward the cursor.
-                padding widens the attraction area while the negative
-                margins cancel it out of layout. */}
-            <Magnet padding={48} magnetStrength={4} disabled={reduceMotion} innerClassName="shrink-0">
-              <Settings size={16} className="text-[#b9c7be] shrink-0 transition-transform duration-300 hover:rotate-45" />
-            </Magnet>
+            {/* Gear: no magnet drift — just a quarter-turn rotation
+                while the profile row is pressed (group-active). */}
+            <Settings size={16} className="text-[#b9c7be] shrink-0 transition-transform duration-300 group-active:rotate-[24deg]" />
           </Link>
         </SpotlightCard>
       </div>

@@ -1222,3 +1222,12 @@ fix before committing.
   clipped unreachable). Gate verified flipping at
   739/740px; profile visible at tall, reachable by
   scroll at short; mobile drawer unaffected.
+- Gear press-rotation replaces Magnet (user request):
+  Magnet wrapper removed from the profile gear (and the
+  now-unused reactbits/Magnet.jsx deleted); the gear
+  simply rotates 24deg while the profile row is pressed
+  via `group-active:rotate-[24deg]` (24deg chosen so the
+  end state is visibly turned regardless of gear-tooth
+  pitch). Verified computed `rotate` property:
+  none → 24deg (pressed) → none (released); name still
+  fits; no page errors.
