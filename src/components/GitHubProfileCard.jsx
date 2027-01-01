@@ -29,6 +29,15 @@
  *                  declared Skills (user-confirmed, never automatic,
  *                  and the only way GitHub data reaches matching).
  *                  Omit on profiles viewed by others (read-only).
+ *   showcaseRepos  repo names (max 3) the owner chose to show on
+ *                  their profile; null/undefined = default first 3
+ *                  most recent. Only these names are stored (with
+ *                  the profile) — fetched GitHub data itself is not.
+ *   onShowcaseChange  edit-preview only: checkbox handler in the
+ *                  repository list (choose up to 3, replacing the
+ *                  defaults). Omit everywhere else (read-only).
+ *                  The card then always shows at most 3 repos —
+ *                  no expander, no adding beyond the chosen 3.
  */
 import React, { useEffect, useRef, useState } from "react";
 import { Github, Star, ExternalLink, Plus, Check, RefreshCw } from "lucide-react";
@@ -67,6 +76,9 @@ function formatFetchedAt(ts) {
 const LINK_CLASS =
   "text-link inline-flex items-center gap-[6px] p-0 text-brand text-[14px] font-semibold shrink-0";
 
+// At most this many repositories ever show on the card.
+const GITHUB_SHOWCASE_LIMIT = 3;
+
 export default function GitHubProfileCard({
   username: usernameProp,
   links,
@@ -77,6 +89,8 @@ export default function GitHubProfileCard({
   declaredSkills = [],
   onAddSkill = null,
   onLanguages = null,
+  showcaseRepos = null,
+  onShowcaseChange = null,
 }) {
   const username = usernameProp || githubUsernameFromLinks(links);
   const [state, setState] = useState({ status: "idle", data: null, kind: null });
@@ -95,11 +109,6 @@ export default function GitHubProfileCard({
   // a long language list never stretches/crowds the card; expanding
   // reveals the rest (including their + Add actions on own profile).
   const [showAllLanguages, setShowAllLanguages] = useState(false);
-  // Repositories show the 3 most recent first; a small
-  // "+N more repositories" expander reveals the rest (up to the
-  // 5 fetched). No profile setting/pinning needed — most-recent
-  // order from GitHub, clean card by default, nothing hidden.
-  const [showAllRepos, setShowAllRepos] = useState(false);
   // Latest onLanguages callback without retriggering the fetch
   // effect when the parent passes a new inline function.
   const onLanguagesRef = useRef(onLanguages);
@@ -110,7 +119,6 @@ export default function GitHubProfileCard({
   useEffect(() => {
     setAdded(new Set());
     setShowAllLanguages(false);
-    setShowAllRepos(false);
     if (!username) {
       setState({ status: "idle", data: null, kind: null });
       return undefined;
@@ -171,6 +179,40 @@ export default function GitHubProfileCard({
 
   const { status, data, kind } = state;
   const profile = data?.profile;
+
+  // Which repositories show: exactly the owner's chosen few
+  // (max GITHUB_SHOWCASE_LIMIT), or the first 3 most recent when
+  // nothing was chosen (showcaseRepos null). In chooser mode
+  // (edit preview) every fetched repo (max 5) is listed with a
+  // checkbox instead, so a choice can replace a default.
+  const allRepos = data?.repos || [];
+  const isChooser = Boolean(onShowcaseChange);
+  const effectiveShowcase = Array.isArray(showcaseRepos)
+    ? showcaseRepos
+    : allRepos.slice(0, GITHUB_SHOWCASE_LIMIT).map((r) => r.name);
+  const chosenRepos = allRepos.filter((r) =>
+    effectiveShowcase.includes(r.name),
+  );
+  const displayedRepos = isChooser
+    ? allRepos
+    : chosenRepos.length > 0 ||
+        (Array.isArray(showcaseRepos) && showcaseRepos.length === 0)
+      ? chosenRepos
+      : // Stale choice (username changed / chosen repo left the
+        // recent list): fall back to the first 3, never blank.
+        allRepos.slice(0, GITHUB_SHOWCASE_LIMIT);
+  const toggleShowcaseRepo = (repo) => {
+    if (!isChooser) return;
+    const next = new Set(effectiveShowcase);
+    if (next.has(repo.name)) next.delete(repo.name);
+    else {
+      if (next.size >= GITHUB_SHOWCASE_LIMIT) return;
+      next.add(repo.name);
+    }
+    onShowcaseChange(
+      allRepos.filter((r) => next.has(r.name)).map((r) => r.name),
+    );
+  };
 
   return (
     <section className={wrapper} aria-label={title}>
@@ -349,32 +391,62 @@ export default function GitHubProfileCard({
               <p className="text-muted-foreground text-sm mt-[6px]">
                 Repository details could not be loaded right now.
               </p>
-            ) : data.repos.length ? (
+            ) : displayedRepos.length ? (
               <>
+              {isChooser && (
+                <p className="text-muted-foreground text-[12.5px] mt-[6px] mb-0">
+                  {effectiveShowcase.length >= GITHUB_SHOWCASE_LIMIT
+                    ? "3 selected — deselect one to choose a different repository."
+                    : "Choose up to 3 repositories to show on your profile."}
+                </p>
+              )}
               <ul className="list-none p-0 m-[4px_0_0]">
-                {/* One clean row per repo: name left, stars right.
-                    Description/language/date live on GitHub itself —
-                    clicking through shows everything, so the card
-                    stays uncluttered however many repos there are.
-                    (The Create Post picker keeps the richer details,
-                    where choosing a repo actually needs them.)
-                    Only the 3 most recent show by default; the
-                    expander below reveals the rest (max 5 fetched)
-                    — no overlap, just two more neat rows. */}
-                {(showAllRepos ? data.repos : data.repos.slice(0, 3)).map((repo) => (
+                {/* One clean row per repo: name + its fetched
+                    primary language beside it, on the left;
+                    ☆ stars on the right. Nothing else — clicking
+                    through shows everything on GitHub. At most 3
+                    ever show (chosen, or first 3 by default);
+                    in edit preview every fetched repo gets a
+                    checkbox so the choice can replace a default.
+                    (The Create Post picker keeps richer details,
+                    where choosing a repo to import needs them.) */}
+                {displayedRepos.map((repo) => {
+                  const checked = effectiveShowcase.includes(repo.name);
+                  const disabled =
+                    isChooser &&
+                    !checked &&
+                    effectiveShowcase.length >= GITHUB_SHOWCASE_LIMIT;
+                  return (
                   <li
                     key={repo.name}
-                    className="border-t border-[var(--border)] py-[10px] first:border-t-0"
+                    className="flex items-center gap-[10px] border-t border-[var(--border)] py-[10px] first:border-t-0"
                   >
+                    {isChooser && (
+                      <span className="inline-flex shrink-0 items-center">
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          disabled={disabled}
+                          aria-label={`Show ${repo.name} on my profile`}
+                          onChange={() => toggleShowcaseRepo(repo)}
+                          className="!w-[16px] !min-h-[16px] h-[16px] shrink-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 [accent-color:var(--green)]"
+                        />
+                      </span>
+                    )}
                     <a
-                      className={`${LINK_CLASS} w-full min-w-0 justify-between`}
+                      className="text-link inline-flex min-w-0 flex-1 items-center justify-between gap-[16px] p-0 text-brand text-[14px] font-semibold"
                       href={repo.url}
                       target="_blank"
                       rel="noreferrer noopener"
                     >
-                      <span className="inline-flex min-w-0 items-center gap-[6px]">
+                      <span className="inline-flex min-w-0 items-center gap-[8px]">
                         <span className="truncate">{repo.name}</span>
                         <ExternalLink size={13} className="shrink-0" />
+                        {repo.language && (
+                          <span className="shrink-0 whitespace-nowrap text-[12.5px] font-normal text-muted-foreground">
+                            {repo.language}
+                          </span>
+                        )}
                       </span>
                       <span className="inline-flex shrink-0 items-center gap-[5px] text-[13px] font-normal text-muted-foreground">
                         <Star size={13} />
@@ -382,24 +454,17 @@ export default function GitHubProfileCard({
                       </span>
                     </a>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
-              {data.repos.length > 3 && (
-                <button
-                  type="button"
-                  aria-expanded={showAllRepos}
-                  onClick={() => setShowAllRepos((v) => !v)}
-                  className="mt-[10px] inline-flex items-center p-0 border-0 bg-transparent text-brand text-[13px] font-semibold cursor-pointer hover:underline"
-                >
-                  {showAllRepos
-                    ? "Show less"
-                    : `+${data.repos.length - 3} more repositories`}
-                </button>
-              )}
               </>
             ) : (
               <p className="text-muted-foreground text-sm mt-[6px]">
-                No public repositories yet.
+                {Array.isArray(showcaseRepos) &&
+                showcaseRepos.length === 0 &&
+                data.repos.length
+                  ? "No repositories chosen to show."
+                  : "No public repositories yet."}
               </p>
             )}
           </div>
