@@ -381,7 +381,7 @@ export default function MyProfile({ data, update, notify }) {
                 links={p.links}
                 showcaseRepos={p.githubShowcaseRepos}
                 declaredSkills={p.skills}
-                hint="+ Add a language to save it as a Skill — then it counts in matching."
+                hint="+ Add a language as a Skill — it then counts in matching."
                 onLanguages={(languages) =>
                   setGhLanguages(languages.map((l) => l.language))
                 }
