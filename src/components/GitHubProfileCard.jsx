@@ -123,9 +123,21 @@ export default function GitHubProfileCard({
   return (
     <section className={wrapper} aria-label={title}>
       <div className="flex items-center justify-between flex-wrap gap-[10px]">
-        <h2 className="flex items-center gap-[8px]">
-          <Github size={18} /> {title}
-        </h2>
+        <div className="flex items-center gap-[10px] flex-wrap">
+          <h2 className="flex items-center gap-[8px]">
+            <Github size={18} /> {title}
+          </h2>
+          {/* Trust signal, stated precisely: this data was retrieved
+              live from that public account just now — it is not typed
+              in by the student. It does NOT verify identity (anyone
+              can link any public username); a "verified" badge would
+              require GitHub OAuth sign-in, a backend-phase feature. */}
+          {status === "ok" && (
+            <span className="inline-flex items-center gap-[5px] rounded-full bg-[var(--green-light)] border border-[var(--border)] text-[var(--green-dark)] px-[10px] py-[3px] text-[12px] font-semibold">
+              <Github size={12} /> Live from GitHub
+            </span>
+          )}
+        </div>
         {profile && (
           <a
             className={LINK_CLASS}

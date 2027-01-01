@@ -1301,3 +1301,23 @@ fix before committing.
   across reload, no overflow/errors. Screenshot
   github149-before shows + Add vs ✓ states. Stance
   updated in FRONTEND_TECH_STACK.md.
+- GitHub trust chip + Create Post import (user
+  follow-up): card shows a "Live from GitHub" chip
+  only after a successful fetch — certifies data was
+  retrieved live from that public account, NOT
+  identity verification (that needs GitHub OAuth,
+  backend phase; documented in FRONTEND_TECH_STACK.md).
+  New fetchGitHubRepositories service fn (own repos,
+  forks excluded, 5-min cache; profile fetch now
+  shares it). Create Post (new posts only, GitHub
+  linked) gains an "Import from GitHub" picker:
+  choosing a repo prefills title/description/primary
+  skill/URL and switches type to Project showcase for
+  the student to review and publish — no automatic
+  posting or skill-adding (rationale documented).
+  Verified: node checks ALL PASS (repositories fn,
+  fork exclusion, 404 kind, profile reposError
+  degradation); probe150 ALL PASS (chip present;
+  import prefills all fields; publish → post in
+  Activity & Learning + Skills explored + repo link
+  on /posts; no overflow/errors); modal screenshot.

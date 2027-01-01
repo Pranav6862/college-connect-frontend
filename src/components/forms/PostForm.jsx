@@ -1,7 +1,12 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { Github } from "lucide-react";
 import TopicSuggestions from "../TopicSuggestions";
 import { FormHint } from "../UI";
 import { Input } from "@/components/ui/input";
+import {
+  fetchGitHubRepositories,
+  githubUsernameFromLinks,
+} from "../../services/githubProfile";
 /**
  * Create/edit post modal body. Category-driven progressive disclosure:
  * link + media only for showcase-style posts, status only where
@@ -38,6 +43,54 @@ const SHOW_STATUS_CATEGORIES = [
   "Hackathon / competition",
 ];
 export default function PostForm({item, field, text, data, category, setCategory}) {
+  // Assisted import, never automatic posting: when creating a NEW
+  // post and the student has linked GitHub on their profile, offer
+  // their recent public repositories. Choosing one prefills this
+  // form (title/description/primary skill/repository link) and
+  // switches to a showcase category; the student reviews, edits,
+  // and publishes — different repositories become different posts
+  // only by their choice. Editing an existing post shows no import.
+  const githubUsername = !item
+    ? githubUsernameFromLinks(data.profile?.links)
+    : null;
+  const [ghRepos, setGhRepos] = useState([]);
+  const [ghState, setGhState] = useState("idle");
+  const [ghKind, setGhKind] = useState(null);
+
+  useEffect(() => {
+    if (!githubUsername) return undefined;
+    const controller = new AbortController();
+    setGhState("loading");
+    fetchGitHubRepositories(githubUsername, { signal: controller.signal })
+      .then((repos) => {
+        setGhRepos(repos);
+        setGhState("ok");
+      })
+      .catch((error) => {
+        if (error?.name === "AbortError") return;
+        setGhKind(error?.kind || "error");
+        setGhState("error");
+      });
+    return () => controller.abort();
+  }, [githubUsername]);
+
+  const importRepo = (event) => {
+    const repo = ghRepos.find((r) => r.name === event.target.value);
+    if (!repo) return;
+    setCategory("Project showcase");
+    const form = event.currentTarget.closest("form");
+    const setVal = (name, value) => {
+      const el = form?.querySelector(`[name="${name}"]`);
+      if (el && value) el.value = value;
+    };
+    setVal("title", repo.name);
+    setVal("description", repo.description || repo.name);
+    if (repo.language) setVal("skills", repo.language);
+    // The URL field only renders for showcase categories; fill it
+    // once the category switch has re-rendered the form.
+    requestAnimationFrame(() => setVal("url", repo.url));
+  };
+
   return (
     <>
         <>
@@ -45,6 +98,46 @@ export default function PostForm({item, field, text, data, category, setCategory
             Share personal work or learning. This post will appear in
             Student Posts and your Activity & Learning profile.
           </p>
+          {githubUsername && (
+            <label>
+              <span className="inline-flex items-center gap-[6px]">
+                <Github size={15} /> Import from GitHub (optional)
+              </span>
+              <select
+                aria-label="Import a GitHub repository"
+                defaultValue=""
+                disabled={ghState === "loading"}
+                onChange={importRepo}
+              >
+                <option value="" disabled>
+                  {ghState === "loading"
+                    ? "Loading your public repositories…"
+                    : "Choose a public repository to prefill this post"}
+                </option>
+                {ghRepos.map((repo) => (
+                  <option key={repo.name} value={repo.name}>
+                    {repo.name}
+                    {repo.language ? ` — ${repo.language}` : ""}
+                  </option>
+                ))}
+              </select>
+              <FormHint>
+                Prefills the title, description, primary skill and
+                repository link from @{githubUsername}. Review and edit
+                everything before posting — nothing is posted
+                automatically.
+              </FormHint>
+              {ghState === "error" && (
+                <FormHint>
+                  {ghKind === "rate_limited"
+                    ? "GitHub's public API rate limit has been reached. You can still fill this form in manually."
+                    : ghKind === "not_found"
+                      ? "That GitHub user was not found. Check the GitHub link on your profile, or fill this form in manually."
+                      : "Could not load GitHub repositories. You can still fill this form in manually."}
+                </FormHint>
+              )}
+            </label>
+          )}
           {field("title", "Title", { required: true, maxLength: 120 })}
           <label>
             Type of post
