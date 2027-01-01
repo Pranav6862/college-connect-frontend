@@ -22,18 +22,20 @@ export function activitySuggestions(data) {
   const known = new Set(splitSkills(data.profile.skills).map(normalize));
   return data.posts
     .filter((p) => p.recommendationUse !== false)
-    .flatMap((post) =>
-      splitSkills(post.skills)
+    .flatMap((post) => {
+      // The revision fingerprint depends only on the post, so it
+      // is built once per post — not once per suggested skill.
+      const revision = JSON.stringify([
+        post.title,
+        post.description,
+        post.category,
+        post.skills,
+        post.intent,
+      ]);
+      return splitSkills(post.skills)
         .filter((skill) => !known.has(normalize(skill)))
         .map((skill) => {
           const id = `${post.id}:${normalize(skill)}`;
-          const revision = JSON.stringify([
-            post.title,
-            post.description,
-            post.category,
-            post.skills,
-            post.intent,
-          ]);
           const saved = data.profileReviews?.[id];
           return {
             id,
@@ -42,8 +44,8 @@ export function activitySuggestions(data) {
             revision,
             review: saved?.revision === revision ? saved : null,
           };
-        }),
-    );
+        });
+    });
 }
 export function reviewedSignals(data) {
   return activitySuggestions(data)

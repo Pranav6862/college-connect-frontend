@@ -1653,3 +1653,35 @@ fix before committing.
   owner's OLDER chosen repo, no Refresh/+Add;
   stale-choice edit pruned to checked defaults),
   probe162 regression 27/27. Lint/build pass.
+- Data/recommendations optimisation + duplicate/
+  unnecessary alignment + mobile sweep (user:
+  "optimise databse tables, database and all for
+  everything, espicaly for ai remocdetaion and all,
+  fix the alignement on duplivate or unecsary
+  stuff, optimsse for mobile"; frontend-only repo —
+  real DB/AI live in the backend phase, so this
+  optimises the local store + matching engines and
+  documents the backend table design in
+  FRONTEND_TECH_STACK Slide 9): (1) Local store
+  saveData now persists durable records only —
+  strips remote/user/catalog/sessionTransport,
+  posts[].pendingFiles transient upload husks, and
+  empty default collections (loadData re-derives);
+  round-trip check165 12/12. (2) Remote PUT /profile
+  now sends githubShowcaseRepos (was silently
+  dropped in signed-in mode; server spreads flow
+  it back). (3) memberMatching: compiled-regex
+  cache, per-person skills parsed once, project
+  interest-haystack built once (was per person);
+  profileSignals: revision fingerprint once per
+  post (was per skill); ProfileSuggestions derives
+  Accepted from the same pass instead of calling
+  activitySuggestions twice — golden165 outputs
+  BYTE-IDENTICAL before/after (16 member cases +
+  signals + evidence). (4) Review-panel rows wrap
+  when squeezed (flex-[1_1_120px]): measured 1024px
+  overlap of skill name with Dismiss/Review FIXED;
+  390px now skill/title full-width with actions on
+  their own row; 1440px side-by-side retained.
+  probe164 geometry + screenshots, probe162
+  regression 27/27. Lint/build pass.

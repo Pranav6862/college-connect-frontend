@@ -32,10 +32,19 @@ const norm = (s) =>
   })[String(s || "").trim().toLowerCase()] ||
   String(s || "").trim().toLowerCase();
 
-const hasTerm = (text, term) =>
-  new RegExp(`(^|[^a-z])${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z]|$)`).test(
-    text,
-  );
+// Compiled once per term — role fitting used to rebuild the same
+// RegExp for every person × role × group on every render.
+const termRegexps = new Map();
+const hasTerm = (text, term) => {
+  let re = termRegexps.get(term);
+  if (!re) {
+    re = new RegExp(
+      `(^|[^a-z])${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z]|$)`,
+    );
+    termRegexps.set(term, re);
+  }
+  return re.test(text);
+};
 
 // Synonym groups for open-role fit (role text vs. profile text).
 const ROLE_GROUPS = [
@@ -61,8 +70,8 @@ const skillsOf = (person) =>
         .map((x) => x.trim())
         .filter(Boolean);
 
-function roleFit(person, roles) {
-  const blob = `${person.role} ${skillsOf(person).join(" ")} ${person.interests || ""}`
+function roleFit(person, roles, personSkills) {
+  const blob = `${person.role} ${(personSkills || skillsOf(person)).join(" ")} ${person.interests || ""}`
     .toLowerCase()
     .replace(/-/g, " ");
   for (const role of roles || []) {
@@ -76,8 +85,8 @@ function roleFit(person, roles) {
   return null;
 }
 
-function interestOverlap(person, project) {
-  const haystack = [
+function projectHaystack(project) {
+  return [
     project.title,
     project.category,
     ...(project.skills || []),
@@ -86,6 +95,9 @@ function interestOverlap(person, project) {
   ]
     .join(" ")
     .toLowerCase();
+}
+
+function interestOverlap(person, haystack) {
   return String(person.interests || "")
     .toLowerCase()
     .replace(/[^a-z0-9 ]/g, " ")
@@ -114,16 +126,18 @@ function exclusionsFor(project, data) {
 
 function computedSuggestions(project, isExcluded, pool, isMockPool) {
   const required = new Set((project.skills || []).map(norm));
+  const haystack = projectHaystack(project);
   const scored = [];
   for (const person of pool) {
     if (isExcluded(person)) continue;
-    const matched = skillsOf(person).filter((s) =>
-      required.has(norm(s)),
-    );
-    const fitRole = roleFit(person, project.roles);
+    // Parse/normalise each profile once per pass (was: skillsOf
+    // ran again inside roleFit for every candidate).
+    const personSkills = skillsOf(person);
+    const matched = personSkills.filter((s) => required.has(norm(s)));
+    const fitRole = roleFit(person, project.roles, personSkills);
     // Skills-first: role fit alone never qualifies a suggestion.
     if (!matched.length) continue;
-    const interestsHit = interestOverlap(person, project);
+    const interestsHit = interestOverlap(person, haystack);
     const reasons = [];
     if (matched.length)
       reasons.push(

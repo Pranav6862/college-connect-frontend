@@ -1,19 +1,21 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Pencil } from "lucide-react";
-import {
-  activitySuggestions,
-  reviewedSignals,
-} from "../services/profileSignals";
+import { activitySuggestions } from "../services/profileSignals";
 import { Button } from "./ui/button";
 import { Input } from "@/components/ui/input";
 import { CountBadge } from "./UI";
 import InfoHint from "./InfoHint";
 export default function ProfileSuggestions({ data, update, notify }) {
   const [editing, setEditing] = useState(null);
+  // One computation per render — reviewedSignals() recomputes
+  // activitySuggestions internally, so derive Accepted from the
+  // same pass (identical mapping to reviewedSignals).
   const suggestions = activitySuggestions(data);
   const pending = suggestions.filter((s) => !s.review);
-  const accepted = reviewedSignals(data);
+  const accepted = suggestions
+    .filter((s) => s.review?.status === "Accepted")
+    .map((s) => ({ ...s, skill: s.review.skill, destination: s.review.destination }));
   function save(
     suggestion,
     status,
@@ -55,9 +57,13 @@ export default function ProfileSuggestions({ data, update, notify }) {
       )}
       {pending.map((s) => (
         <div className="list-row border-b border-line py-[18px] text-[16px]" key={s.id}>
-          <div className="flex items-start justify-between gap-[16px]">
-            <div className="min-w-0">
-              <strong>{s.skill}</strong>
+          {/* Wrap when squeezed (narrow rail/mobile): the skill
+              text keeps a readable column and the actions drop
+              to their own row instead of overlapping the title —
+              measured overlap at 1024px before this fix. */}
+          <div className="flex items-start justify-between gap-[12px] flex-wrap">
+            <div className="min-w-0 flex-[1_1_120px]">
+              <strong className="break-words">{s.skill}</strong>
               <p>
                 <Link className="text-link inline-flex items-center gap-[8px] p-0 text-brand text-[14px] font-semibold !transition-[color] !duration-[120ms] !ease-[ease]" to={`/posts#post-${s.post.id}`}>
                   {s.post.title}
@@ -133,9 +139,9 @@ export default function ProfileSuggestions({ data, update, notify }) {
         <>
           <h3>Reviewed activity updates</h3>
           {accepted.map((s) => (
-            <div className="list-row flex items-start justify-between gap-[16px] py-[18px] px-0 border-b border-line text-[16px]" key={s.id}>
-              <div className="min-w-0">
-                <strong>{s.skill}</strong>
+            <div className="list-row flex items-start justify-between gap-[12px] flex-wrap py-[18px] px-0 border-b border-line text-[16px]" key={s.id}>
+              <div className="min-w-0 flex-[1_1_120px]">
+                <strong className="break-words">{s.skill}</strong>
                 <p>
                   {s.destination === "learning"
                     ? "Currently learning"
