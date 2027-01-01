@@ -1208,3 +1208,17 @@ fix before committing.
   false). Mobile account form-first layout verified as
   pre-existing intentional grid placement (form row 1),
   no overflow.
+- Sidebar strip round 2 (probe142, ALL PASS): user crop
+  showed the edge band persisting on macOS/Safari — root
+  cause: on wider font stacks the panel content (~655px
+  + variance) slightly exceeds the panel at their window
+  height, so the aside overflows and Safari paints its
+  native overlay thumb despite scrollbar hiding. Fix:
+  `@media (min-width:701px) and (min-height:740px)` sets
+  `.sidebar { overflow-y: hidden }` — at normal heights
+  the panel is not a scroll container at all, so no
+  browser can paint a strip; shorter windows keep
+  overflow-y:auto (scrollable, scrollbar hidden, nothing
+  clipped unreachable). Gate verified flipping at
+  739/740px; profile visible at tall, reachable by
+  scroll at short; mobile drawer unaffected.
