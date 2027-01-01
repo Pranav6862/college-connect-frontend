@@ -192,7 +192,7 @@ export default function MyProfile({ data, update, notify }) {
             variant="embedded"
             title="GitHub preview"
             debounceMs={800}
-            hint="If these languages match your skills, add them in Skills above — GitHub never edits your profile for you."
+            hint="Add matching languages in Skills above — GitHub never edits your profile."
           />
           <label className="checkbox-label !flex-row items-start !gap-[10px] !font-normal leading-[1.6] max-w-[60ch]">
             <input
@@ -366,7 +366,7 @@ export default function MyProfile({ data, update, notify }) {
               <GitHubProfileCard
                 links={p.links}
                 declaredSkills={p.skills}
-                hint="Use + Add on a language to include it in your Skills — it then counts like any declared skill in matching."
+                hint="+ Add a language to save it as a Skill — then it counts in matching."
                 onLanguages={(languages) =>
                   setGhLanguages(languages.map((l) => l.language))
                 }

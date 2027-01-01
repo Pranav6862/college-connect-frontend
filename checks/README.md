@@ -1368,3 +1368,14 @@ fix before committing.
   with skills untouched, publish via picker,
   alphaGone→note+post kept+link preserved). Picker
   checkbox min-height nit fixed (!min-h-[16px]).
+- Shortened/structured GitHub card footnote
+  (user request): the long paragraph is now three
+  short lines — "Live from GitHub · Public data only
+  — nothing stored here. Last fetched …", "Languages:
+  primary language of recent repos.", and the
+  shortened hint ("+ Add a language to save it as a
+  Skill — then it counts in matching." on own profile;
+  "Add matching languages in Skills above — GitHub
+  never edits your profile." in edit preview). No
+  behavior change. Lint/build pass; probe152 ALL PASS
+  (Last fetched still shown, refresh untouched skills).
