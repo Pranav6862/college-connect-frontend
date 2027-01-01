@@ -46,6 +46,7 @@ import {
   refreshGitHubProfile,
   githubUsernameFromLinks,
 } from "../services/githubProfile";
+import InfoHint from "./InfoHint";
 
 function errorMessage(username, kind) {
   switch (kind) {
@@ -69,7 +70,6 @@ function formatFetchedAt(ts) {
         day: "numeric",
         hour: "2-digit",
         minute: "2-digit",
-        second: "2-digit",
       });
 }
 
@@ -331,8 +331,16 @@ export default function GitHubProfileCard({
 
           {data.languages.length > 0 && (
             <div className="mt-[18px]">
-              <h3 className="text-[14px] font-semibold !text-[var(--ink)] m-0">
+              <h3 className="flex items-center gap-[8px] text-[14px] font-semibold !text-[var(--ink)] m-0">
                 Languages in recent repositories
+                {/* Definition lives here (contextual ⓘ) instead of
+                    as a footnote line — keeps the footnote to one
+                    compact metadata line. Scope is deliberately
+                    broader than the showcased 3 (see service). */}
+                <InfoHint
+                  align="end"
+                  text="Main programming language of each recent repository — across all recent repos, not just the 3 shown."
+                />
               </h3>
               <div className="flex flex-wrap gap-[8px] mt-[8px]">
                 {(showAllLanguages
@@ -487,33 +495,26 @@ export default function GitHubProfileCard({
             )}
           </div>
 
+          {/* Compact footnote: ONE metadata line (trust · privacy
+              · freshness, no seconds) plus the guidance hint only
+              where it applies. The Languages definition/scope
+              lives in the ⓘ next to its heading above, so this
+              block never reads as a paragraph/disclaimer. */}
           <div className="mt-[14px] text-[12.5px] leading-[1.55] text-muted-foreground space-y-[3px]">
             <p className="m-0 flex flex-wrap items-center gap-x-[6px] gap-y-[2px]">
               <Github size={13} aria-hidden className="shrink-0" />
               <span className="font-semibold text-foreground">
                 Live from GitHub
               </span>
-              <span>Public data only — nothing stored here.</span>
+              <span>
+                · Public data only — nothing stored here
+                {data.fetchedAt ? "" : "."}
+              </span>
+              {data.fetchedAt && (
+                <span>· Last fetched {formatFetchedAt(data.fetchedAt)}.</span>
+              )}
             </p>
-            {/* Languages scope is deliberately BROADER than the
-                showcased repositories: summarizeLanguages() runs
-                over every fetched recent repo (up to 30, forks
-                excluded), while the repo list shows only the
-                owner's chosen 3. Limiting languages to those 3
-                would hide real skills merely because a repo was
-                not showcased. All footnote sub-lines share the
-                same pl-[19px] indent so their text starts in one
-                aligned column under the line-1 text. */}
-            <p className="m-0 pl-[19px]">
-              Languages: primary language across recent repos, not
-              just the 3 shown.
-            </p>
-            {data.fetchedAt && (
-              <p className="m-0 pl-[19px]">
-                Last fetched {formatFetchedAt(data.fetchedAt)}.
-              </p>
-            )}
-            {hint && <p className="m-0 pl-[19px]">{hint}</p>}
+            {hint && <p className="m-0">{hint}</p>}
           </div>
         </>
       )}

@@ -1495,3 +1495,25 @@ fix before committing.
   colors differ, single-repo view, simulated
   legacy [] -> first-3 in view+edit, mobile pill/
   no overflow); probes155+156 ALL PASS.
+- Clean compact GitHub footnote (user: "does not
+  look clean"): the 4-line indented footnote block
+  is replaced by ONE metadata line — "Live from
+  GitHub · Public data only — nothing stored here
+  · Last fetched Jan 1, 07:56 AM." (seconds
+  dropped from formatFetchedAt) — plus the guidance
+  hint line only where it applies (own profile
+  hint shortened to "+ Add a language as a Skill —
+  it then counts in matching."). The Languages
+  definition/scope ("main programming language of
+  each recent repository — across all recent
+  repos, not just the 3 shown") moved to a circled-i
+  InfoHint tooltip on the "Languages in recent
+  repositories" heading (align="end"), so the
+  footnote never reads as a disclaimer paragraph.
+  Lint/build pass; probe158 ALL PASS (single meta
+  line, no-seconds timestamp, exactly meta+hint
+  footnote paragraphs, meta/hint same left edge,
+  tooltip text + hover opacity 1, broad Go chip,
+  exactly-3 showcase, mobile no-seconds/no
+  overflow); probes152+157 ALL PASS. Probes154/156
+  footnote-line expectations superseded by design.
