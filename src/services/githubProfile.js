@@ -187,27 +187,36 @@ export async function fetchGitHubRepositories(
       .filter((repo) => includeForks || !repo.fork)
       .slice(0, limit);
   }
+  // Always fetch GitHub's maximum page (100) in ONE call, whatever
+  // this caller asked for: a page costs one API call regardless
+  // of per_page, and the shared cache then serves the picker
+  // (30) and the profile card (100) alike — in any visit order.
+  // (Previously the first caller's limit was cached, so opening
+  // Create Post before the profile silently capped the chooser
+  // and the language summary at 30 repos.)
   const rawRepos = await fetchJson(
     fetchImpl,
-    `${API}/users/${encodeURIComponent(username)}/repos?type=owner&sort=updated&direction=desc&per_page=${limit}`,
+    `${API}/users/${encodeURIComponent(username)}/repos?type=owner&sort=updated&direction=desc&per_page=100`,
     signal,
   );
   const repos = (Array.isArray(rawRepos) ? rawRepos : []).map(normalizeRepo);
   reposCache.set(key, { at: Date.now(), data: repos });
-  return repos.filter((repo) => includeForks || !repo.fork);
+  return repos
+    .filter((repo) => includeForks || !repo.fork)
+    .slice(0, limit);
 }
 
 /**
  * Fetch a public GitHub profile and its recent own repositories.
  * Resolves to { profile, repos, allRepos, languages } where repos
- * excludes forks (newest first, at most 5 shown by callers; each
- * carries `languages` — every language in that repo by bytes,
- * fetched for the top-5 candidates only, primary-language
- * fallback on any per-repo failure), allRepos is the full
- * fetched list (up to 100) for the Edit chooser, and languages
- * is the primary-language summary across ALL fetched
- * repositories. Rejects with GitHubProfileError for displayable
- * failure states.
+ * excludes forks (newest first; only the top 3 are pre-enriched
+ * with `languages` — every language in that repo by bytes,
+ * primary-language fallback on any per-repo failure — because
+ * only those 3 display by default; older repos enrich on demand
+ * when chosen), allRepos is the full fetched list (up to 100)
+ * for the Edit chooser, and languages is the primary-language
+ * summary across ALL fetched repositories. Rejects with
+ * GitHubProfileError for displayable failure states.
  */
 export async function fetchGitHubProfile(
   username,
@@ -238,7 +247,7 @@ export async function fetchGitHubProfile(
   try {
     // One list call at per_page=100 (GitHub's max) so the Edit
     // chooser can offer ANY repo — including older ones beyond
-    // the recent top 5 — not just the recently active few. The
+    // the recent few — not just the recently active ones. The
     // shared repos cache slices per caller (picker asks 30).
     repos = await fetchGitHubRepositories(username, {
       fetchImpl,
@@ -250,14 +259,17 @@ export async function fetchGitHubProfile(
     reposError = error instanceof GitHubProfileError ? error.kind : "error";
   }
 
-  // Enrich only the top-5 candidate repos (the ≤3 that can show
-  // plus the chooser's spare candidates) with their full language
-  // breakdown, in parallel. Per-repo failures (rate limit,
-  // deleted in between, timeout) degrade that row to its primary
-  // language; a caller abort still propagates. Deliberately NOT
-  // fetched for all 30 repos: that would multiply unauthenticated
-  // API calls (60/hour/IP) for data the card never displays.
-  const topRepos = repos.slice(0, 5);
+  // Enrich only the top-3 candidate repos (the ones that display
+  // by default) with their full language breakdown, in parallel.
+  // Per-repo failures (rate limit, deleted in between, timeout)
+  // degrade that row to its primary language; a caller abort
+  // still propagates. Deliberately NOT fetched per repo beyond
+  // these: that would multiply unauthenticated API calls
+  // (60/hour/IP) for data the card may never display — the 4th
+  // repo onward enriches on demand the moment it is chosen
+  // (fetchGitHubRepoLanguages), so a cold profile load costs
+  // 2 list/profile calls + 3 language calls, not 5+.
+  const topRepos = repos.slice(0, 3);
   let enrichedRepos = topRepos;
   if (!reposError && topRepos.length) {
     const owner = encodeURIComponent(profile.login || username);
@@ -285,7 +297,7 @@ export async function fetchGitHubProfile(
   }
 
   // Full candidate list for the chooser: every fetched repo in
-  // recent-activity order, with the enriched top-5 swapped in.
+  // recent-activity order, with the enriched top-3 swapped in.
   // Older entries carry no `languages` yet — the card enriches
   // them on demand (fetchGitHubRepoLanguages) once selected, so
   // picking an old repo never costs calls for unpicked ones.
@@ -297,7 +309,7 @@ export async function fetchGitHubProfile(
     repos: enrichedRepos,
     allRepos,
     // Decisive scope choice: languages summarize ALL fetched
-    // recent repos (up to 30, forks excluded), NOT just the
+    // recent repos (up to 100, forks excluded), NOT just the
     // sliced/shown ones — the card showcases max 3 repos, but
     // languages are broader evidence and the "+ Add" pool.
     languages: summarizeLanguages(repos),
@@ -312,7 +324,7 @@ export async function fetchGitHubProfile(
 
 /**
  * Fetch every language in ONE repository (used on demand when an
- * older repo beyond the enriched top-5 is selected/shown, so
+ * older repo beyond the enriched top-3 is selected/shown, so
  * unpicked repos cost no API calls). Cached 5 minutes per
  * owner/repo. Any failure degrades to the primary language.
  */

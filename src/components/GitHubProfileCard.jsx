@@ -192,9 +192,17 @@ export default function GitHubProfileCard({
   // a default too; the heading pill always states the count.
   const allRepos = data?.allRepos || data?.repos || [];
   const isChooser = Boolean(onShowcaseChange);
+  // Prune saved choices to repos that exist on THIS account: a
+  // stale set (e.g. the GitHub link was changed to a different
+  // username after choosing) must fall back to the defaults —
+  // otherwise the chooser pill claims "3 of 3 selected" with no
+  // box checked and no way to check one (deadlock).
+  const validShowcase = (
+    Array.isArray(showcaseRepos) ? showcaseRepos : []
+  ).filter((name) => allRepos.some((r) => r.name === name));
   const effectiveShowcase =
-    Array.isArray(showcaseRepos) && showcaseRepos.length > 0
-      ? showcaseRepos
+    validShowcase.length > 0
+      ? validShowcase
       : allRepos.slice(0, GITHUB_SHOWCASE_LIMIT).map((r) => r.name);
   const chosenRepos = allRepos.filter((r) =>
     effectiveShowcase.includes(r.name),
@@ -238,7 +246,7 @@ export default function GitHubProfileCard({
     ? allRepos.filter((r) => r.name.toLowerCase().includes(repoSearchLower))
     : allRepos;
 
-  // On-demand enrichment: repos beyond the pre-enriched top-5
+  // On-demand enrichment: repos beyond the pre-enriched top-3
   // fetch their full language list the moment they are shown
   // (profile view) or ticked (chooser), then patch into place.
   // Unpicked older repos cost no API calls. The login guard
@@ -329,16 +337,22 @@ export default function GitHubProfileCard({
           )}
         </div>
         <div className="flex items-center gap-[14px] flex-wrap">
-          <button
-            type="button"
-            onClick={handleRefresh}
-            disabled={refreshing || status === "loading"}
-            aria-label="Refresh GitHub data"
-            className="text-link inline-flex items-center gap-[6px] p-0 text-brand text-[13px] font-semibold disabled:opacity-60 cursor-pointer"
-          >
-            <RefreshCw size={13} />{" "}
-            {refreshing ? "Refreshing…" : "Refresh"}
-          </button>
+          {/* Refresh is an owner action (own panel + edit
+              preview). On a visitor's read-only embedded view it
+              only burns the visitor's API quota — the snapshot
+              was just fetched for the page load anyway. */}
+          {(variant !== "embedded" || isChooser) && (
+            <button
+              type="button"
+              onClick={handleRefresh}
+              disabled={refreshing || status === "loading"}
+              aria-label="Refresh GitHub data"
+              className="text-link inline-flex items-center gap-[6px] p-0 text-brand text-[13px] font-semibold disabled:opacity-60 cursor-pointer"
+            >
+              <RefreshCw size={13} />{" "}
+              {refreshing ? "Refreshing…" : "Refresh"}
+            </button>
+          )}
           {profile && (
             <a
               className="text-link inline-flex items-center gap-[6px] p-0 text-brand text-[13px] font-semibold shrink-0"

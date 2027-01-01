@@ -1626,3 +1626,30 @@ fix before committing.
   27/27 PASS incl. dedupe asserted and an all-added
   scenario (hint hidden, zero +Add buttons, footnote
   intact). Lint/build pass.
+- Whole-feature audit for every profile (user:
+  "have you applied the feature to every other
+  profiles that will be made in the future,
+  optimise everything for the database and all,
+  fix anything that is there"): SAME card component
+  already served own panel + Edit chooser + visitor
+  embedded (PersonProfile passes links +
+  githubShowcaseRepos; only link + <=3 names are
+  ever stored, fetched data never persists — 5-min
+  memory caches only). Fixes: (1) repos cache now
+  always fetches per_page=100 once and slices per
+  caller — picker-first visits no longer cap the
+  profile at 30 (was a real order bug). (2)
+  Pre-enrichment top-5 -> top-3 (only defaults
+  display; rest enrich on demand): cold load =
+  user+list+3 language calls. (3) Saved showcase
+  pruned to repos existing on the current account
+  — stale names (GitHub link changed) fall back to
+  defaults instead of a "3 of 3" pill with nothing
+  checkable. (4) Refresh hidden on read-only
+  embedded visitor views (owner surfaces only).
+  check-github6 15/15 (picker-first order, call
+  counts, cache/on-demand/refresh), probe163 15/15
+  (own cold=3 lang calls; visitor sees only the
+  owner's OLDER chosen repo, no Refresh/+Add;
+  stale-choice edit pruned to checked defaults),
+  probe162 regression 27/27. Lint/build pass.
