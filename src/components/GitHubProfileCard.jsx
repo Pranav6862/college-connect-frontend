@@ -219,6 +219,19 @@ export default function GitHubProfileCard({
     );
   };
 
+  // Is any fetched language still addable by the owner? The
+  // footnote "+ Add a language…" guidance only shows while it is
+  // true — once every language is a declared Skill, the hint is
+  // stale (user screenshot). Views without onAddSkill (edit
+  // preview, read-only) keep their hint unconditionally.
+  const hasAddableLanguage =
+    Boolean(onAddSkill) &&
+    (data?.languages || []).some(
+      (l) =>
+        !declared.has(l.language.trim().toLowerCase()) &&
+        !added.has(l.language),
+    );
+
   // Chooser candidates after search (name substring, recent first).
   const repoSearchLower = repoSearch.trim().toLowerCase();
   const filteredCandidates = repoSearchLower
@@ -634,11 +647,14 @@ export default function GitHubProfileCard({
             )}
           </div>
 
-          {/* Compact footnote: ONE metadata line (trust · privacy
-              · freshness, no seconds) plus the guidance hint only
-              where it applies. The Languages definition/scope
-              lives in the ⓘ next to its heading above, so this
-              block never reads as a paragraph/disclaimer. */}
+          {/* Compact footnote: ONE metadata line (privacy ·
+              freshness, no seconds) plus the guidance hint only
+              where it applies. The "Live from GitHub" trust mark
+              lives in the header chip above — repeating it here
+              only crowded the card (user feedback). The Languages
+              definition/scope lives in the ⓘ next to its heading
+              above, so this block never reads as a
+              paragraph/disclaimer. */}
           <div className="mt-[14px] text-[12.5px] leading-[1.55] text-muted-foreground space-y-[3px]">
             {/* Unbreakable segments with trailing "·" separators:
                 a wrap can only fall BETWEEN segments, so no line
@@ -650,12 +666,6 @@ export default function GitHubProfileCard({
                 aria-hidden
                 className="mr-[6px] inline align-[-2px]"
               />
-              <span className="whitespace-nowrap">
-                <span className="font-semibold text-foreground">
-                  Live from GitHub
-                </span>
-                {" ·"}
-              </span>{" "}
               <span className="whitespace-nowrap">
                 Public data only — nothing stored here
                 {data.fetchedAt ? " ·" : "."}
@@ -669,7 +679,9 @@ export default function GitHubProfileCard({
                 </>
               )}
             </p>
-            {hint && <p className="m-0">{hint}</p>}
+            {hint && (!onAddSkill || hasAddableLanguage) && (
+              <p className="m-0">{hint}</p>
+            )}
           </div>
         </>
       )}
