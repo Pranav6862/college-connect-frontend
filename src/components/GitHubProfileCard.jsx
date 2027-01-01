@@ -95,6 +95,11 @@ export default function GitHubProfileCard({
   // a long language list never stretches/crowds the card; expanding
   // reveals the rest (including their + Add actions on own profile).
   const [showAllLanguages, setShowAllLanguages] = useState(false);
+  // Repositories show the 3 most recent first; a small
+  // "+N more repositories" expander reveals the rest (up to the
+  // 5 fetched). No profile setting/pinning needed — most-recent
+  // order from GitHub, clean card by default, nothing hidden.
+  const [showAllRepos, setShowAllRepos] = useState(false);
   // Latest onLanguages callback without retriggering the fetch
   // effect when the parent passes a new inline function.
   const onLanguagesRef = useRef(onLanguages);
@@ -105,6 +110,7 @@ export default function GitHubProfileCard({
   useEffect(() => {
     setAdded(new Set());
     setShowAllLanguages(false);
+    setShowAllRepos(false);
     if (!username) {
       setState({ status: "idle", data: null, kind: null });
       return undefined;
@@ -344,14 +350,18 @@ export default function GitHubProfileCard({
                 Repository details could not be loaded right now.
               </p>
             ) : data.repos.length ? (
+              <>
               <ul className="list-none p-0 m-[4px_0_0]">
                 {/* One clean row per repo: name left, stars right.
                     Description/language/date live on GitHub itself —
                     clicking through shows everything, so the card
                     stays uncluttered however many repos there are.
                     (The Create Post picker keeps the richer details,
-                    where choosing a repo actually needs them.) */}
-                {data.repos.map((repo) => (
+                    where choosing a repo actually needs them.)
+                    Only the 3 most recent show by default; the
+                    expander below reveals the rest (max 5 fetched)
+                    — no overlap, just two more neat rows. */}
+                {(showAllRepos ? data.repos : data.repos.slice(0, 3)).map((repo) => (
                   <li
                     key={repo.name}
                     className="border-t border-[var(--border)] py-[10px] first:border-t-0"
@@ -374,6 +384,19 @@ export default function GitHubProfileCard({
                   </li>
                 ))}
               </ul>
+              {data.repos.length > 3 && (
+                <button
+                  type="button"
+                  aria-expanded={showAllRepos}
+                  onClick={() => setShowAllRepos((v) => !v)}
+                  className="mt-[10px] inline-flex items-center p-0 border-0 bg-transparent text-brand text-[13px] font-semibold cursor-pointer hover:underline"
+                >
+                  {showAllRepos
+                    ? "Show less"
+                    : `+${data.repos.length - 3} more repositories`}
+                </button>
+              )}
+              </>
             ) : (
               <p className="text-muted-foreground text-sm mt-[6px]">
                 No public repositories yet.
@@ -388,12 +411,12 @@ export default function GitHubProfileCard({
                 Live from GitHub
               </span>
               <span>Public data only — nothing stored here.</span>
-              {data.fetchedAt && (
-                <span>Last fetched {formatFetchedAt(data.fetchedAt)}.</span>
-              )}
             </p>
             <p className="m-0 pl-[19px]">
               Languages: primary language of recent repos.
+              {data.fetchedAt
+                ? ` Last fetched ${formatFetchedAt(data.fetchedAt)}.`
+                : ""}
             </p>
             {hint && <p className="m-0 pl-[19px]">{hint}</p>}
           </div>
