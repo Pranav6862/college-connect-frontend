@@ -1286,3 +1286,18 @@ fix before committing.
   skills unchanged, 404 fallback link, mobile no
   overflow); live API endpoints return HTTP 200.
   Decision documented in FRONTEND_TECH_STACK.md.
+- GitHub useful case completed (user follow-up): on
+  the owner's own profile card, each retrieved language
+  not yet in declared Skills shows a "+ Add" button;
+  pressing it (user-confirmed, never automatic)
+  appends the language to declared Skills, after which
+  it counts normally in skill matching (Skills 30%)
+  and the chip shows ✓. Declared languages show ✓
+  with no button; other students' profiles and the
+  edit preview stay read-only. Probe149 ALL PASS with
+  intercepted api.github.com: Python offered + Add,
+  JavaScript (declared) not; after click Python is a
+  declared skill chip, others preserved, persists
+  across reload, no overflow/errors. Screenshot
+  github149-before shows + Add vs ✓ states. Stance
+  updated in FRONTEND_TECH_STACK.md.
