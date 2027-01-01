@@ -1685,3 +1685,25 @@ fix before committing.
   their own row; 1440px side-by-side retained.
   probe164 geometry + screenshots, probe162
   regression 27/27. Lint/build pass.
+- Backend-contract audit against the real backend
+  repo (user: "implement all of the databse and
+  backend accordingly"; backend lives in the
+  separate `College-connect` repo — FastAPI +
+  PostgreSQL, sql/001-004 incl. github_repos cache,
+  recommendations/ai/auth modules — verified via
+  GitHub API read-only): CRITICAL catch — backend
+  schemas use extra="forbid", so PR76's
+  githubShowcaseRepos in PUT /profile would 422
+  and break remote saves. Fixed: field removed
+  from the PUT body with an exact backend
+  follow-up note (migration 005 + schema field +
+  response; then send snake_case one-liner);
+  forward-compatible read mappings added in
+  fetchWorkspace + applySavedProfile
+  (github_showcase_repos -> githubShowcaseRepos,
+  null until backend returns it). projectBody vs
+  backend Project/Role schemas verified
+  field-for-field (title/summary/category/skills/
+  capacity/roles required+desired+vacancies).
+  Stack doc Slide 9 corrected to backend reality.
+  Local demo unaffected. Lint/build pass.
