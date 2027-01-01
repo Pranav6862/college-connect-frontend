@@ -1231,3 +1231,16 @@ fix before committing.
   pitch). Verified computed `rotate` property:
   none → 24deg (pressed) → none (released); name still
   fits; no page errors.
+- Top navbar joins the floating design (user correction:
+  the strip beside the sidebar was the leftover white
+  top bar, not a scrollbar). WorkspaceTopbar is now a
+  rounded floating bar in the sidebar panel's family:
+  14px top/right insets (top aligns with the sidebar's
+  top, right inset mirrors its left inset), 20px radius,
+  full border, soft shadow; left inset 0 expanded /
+  14px collapsed / 12px mobile with 16px radius.
+  Earlier speculative sidebar trim/gate/ring edits from
+  the scrollbar misdiagnosis were not shipped. Probe144:
+  geometry verified expanded/collapsed/mobile, menu
+  toggle and mobile drawer intact, screenshots clean,
+  no page errors.
