@@ -16,15 +16,22 @@
  * stays the student's own edit.
  *
  * Props
- *   username   explicit GitHub username (wins over links)
- *   links      profile links to derive the username from
- *   variant    "panel" (own profile) | "embedded" (inside a panel/form)
- *   title      heading text ("GitHub", or "GitHub preview" while editing)
- *   hint       extra sentence for the footnote (edit-form guidance)
- *   debounceMs delay before fetching (edit preview: while typing)
+ *   username       explicit GitHub username (wins over links)
+ *   links          profile links to derive the username from
+ *   variant        "panel" (own profile) | "embedded" (inside a panel/form)
+ *   title          heading text ("GitHub", or "GitHub preview" while editing)
+ *   hint           extra sentence for the footnote (edit-form guidance)
+ *   debounceMs     delay before fetching (edit preview: while typing)
+ *   declaredSkills own profile only: skills already declared, so
+ *                  languages among them show a ✓ instead of "+ Add"
+ *   onAddSkill     own profile only: confirmed-add handler — clicking
+ *                  "+ Add" on a language appends it to the student's
+ *                  declared Skills (user-confirmed, never automatic,
+ *                  and the only way GitHub data reaches matching).
+ *                  Omit on profiles viewed by others (read-only).
  */
 import React, { useEffect, useState } from "react";
-import { Github, Star, ExternalLink } from "lucide-react";
+import { Github, Star, ExternalLink, Plus, Check } from "lucide-react";
 import {
   fetchGitHubProfile,
   githubUsernameFromLinks,
@@ -60,11 +67,23 @@ export default function GitHubProfileCard({
   title = "GitHub",
   hint = "",
   debounceMs = 0,
+  declaredSkills = [],
+  onAddSkill = null,
 }) {
   const username = usernameProp || githubUsernameFromLinks(links);
   const [state, setState] = useState({ status: "idle", data: null, kind: null });
+  const [added, setAdded] = useState(() => new Set());
+  const declared = new Set(
+    (Array.isArray(declaredSkills)
+      ? declaredSkills
+      : String(declaredSkills || "").split(",")
+    )
+      .map((s) => String(s).trim().toLowerCase())
+      .filter(Boolean),
+  );
 
   useEffect(() => {
+    setAdded(new Set());
     if (!username) {
       setState({ status: "idle", data: null, kind: null });
       return undefined;
@@ -178,15 +197,37 @@ export default function GitHubProfileCard({
                 Languages in recent repositories
               </h3>
               <div className="flex flex-wrap gap-[8px] mt-[8px]">
-                {data.languages.map(({ language, count }) => (
-                  <span
-                    key={language}
-                    className="inline-flex items-center rounded-[10px] bg-[var(--surface-soft)] px-[12px] py-[6px] text-[13px] font-medium text-[var(--muted)] border border-[var(--border)]"
-                  >
-                    {language} · {count}{" "}
-                    {count === 1 ? "repo" : "repos"}
-                  </span>
-                ))}
+                {data.languages.map(({ language, count }) => {
+                  const isDeclared =
+                    declared.has(language.trim().toLowerCase()) ||
+                    added.has(language);
+                  const canAdd = Boolean(onAddSkill) && !isDeclared;
+                  return (
+                    <span
+                      key={language}
+                      className="inline-flex items-center gap-[5px] rounded-[10px] bg-[var(--surface-soft)] px-[12px] py-[6px] text-[13px] font-medium text-[var(--muted)] border border-[var(--border)]"
+                    >
+                      {isDeclared && (
+                        <Check size={12} className="text-[var(--green)]" />
+                      )}
+                      {language} · {count}{" "}
+                      {count === 1 ? "repo" : "repos"}
+                      {canAdd && (
+                        <button
+                          type="button"
+                          aria-label={`Add ${language} to my skills`}
+                          className="inline-flex items-center gap-[2px] ml-[4px] p-0 border-0 bg-transparent text-brand font-semibold cursor-pointer text-[12.5px]"
+                          onClick={() => {
+                            onAddSkill(language);
+                            setAdded((prev) => new Set(prev).add(language));
+                          }}
+                        >
+                          <Plus size={12} /> Add
+                        </button>
+                      )}
+                    </span>
+                  );
+                })}
               </div>
             </div>
           )}

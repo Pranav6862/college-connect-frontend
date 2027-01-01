@@ -345,7 +345,28 @@ export default function MyProfile({ data, update, notify }) {
                   link in Portfolio & Links above. Identity/outbound
                   content stays in this left column; the Activity
                   timeline on the right is untouched. */}
-              <GitHubProfileCard links={p.links} />
+              <GitHubProfileCard
+                links={p.links}
+                declaredSkills={p.skills}
+                hint="Use + Add on a language to include it in your Skills — it then counts like any declared skill in matching."
+                onAddSkill={(language) => {
+                  const current = p.skills
+                    .split(",")
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+                  if (
+                    current.some(
+                      (s) => s.toLowerCase() === language.toLowerCase(),
+                    )
+                  )
+                    return;
+                  update("profile", {
+                    ...data.profile,
+                    skills: [...current, language].join(", "),
+                  });
+                  notify(`Added ${language} to your skills`);
+                }}
+              />
 
               {/* An empty profile is worse than a prompt. */}
               {!hasContent && (
