@@ -1576,3 +1576,26 @@ fix before committing.
   enriched live -> Save -> profile shows zeta
   not gamma, no-match, mobile ancient search);
   probes155+159 ALL PASS.
+- Header/footnote alignment polish (user: "fix algin
+  make it clean non corwded" + header & footnote
+  screenshots): root cause found in GitHubProfileCard
+  header — the h2 kept a legacy ~17px margin-bottom
+  (its h3 siblings all had m-0), so flex centred the
+  margin box and title/chip/actions sat ~9px apart
+  vertically; fixed with m-0 + leading-none (all four
+  centres now identical). Crowding: visible label
+  "Refresh GitHub data" -> "Refresh" (full text kept
+  as aria-label), View-profile link unified to 13px
+  (was 14px vs Refresh 13px), header gaps made
+  explicit (gap-x 16 / gap-y 8) — at the ~662px
+  desktop card everything now fits one line with
+  actions flush right; narrower widths wrap actions
+  together as a clean second row. Footnote rebuilt
+  as unbreakable segments with trailing separators
+  so wraps fall only BETWEEN segments (no leading
+  "·", no "at 01:49 PM."/"AM." widows) at every
+  width; fetched time drops the leading-zero hour
+  ("Jan 1, 8:24 AM"). probe162 ALL PASS (19 checks:
+  shared header centre, unified 13px actions,
+  segment-intact footnote + no leading-· lines at
+  1440/1024/390, no overflow). Lint/build pass.

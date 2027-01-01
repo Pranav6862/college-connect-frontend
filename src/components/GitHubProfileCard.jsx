@@ -69,7 +69,7 @@ function formatFetchedAt(ts) {
     : date.toLocaleString("en", {
         month: "short",
         day: "numeric",
-        hour: "2-digit",
+        hour: "numeric",
         minute: "2-digit",
       });
 }
@@ -299,9 +299,9 @@ export default function GitHubProfileCard({
 
   return (
     <section className={wrapper} aria-label={title}>
-      <div className="flex items-center justify-between flex-wrap gap-[10px]">
+      <div className="flex items-center justify-between flex-wrap gap-x-[16px] gap-y-[8px]">
         <div className="flex items-center gap-[10px] flex-wrap">
-          <h2 className="flex items-center gap-[8px]">
+          <h2 className="m-0 flex items-center gap-[8px] leading-none">
             <Github size={18} /> {title}
           </h2>
           {/* Trust signal, stated precisely: this data was retrieved
@@ -320,19 +320,20 @@ export default function GitHubProfileCard({
             type="button"
             onClick={handleRefresh}
             disabled={refreshing || status === "loading"}
+            aria-label="Refresh GitHub data"
             className="text-link inline-flex items-center gap-[6px] p-0 text-brand text-[13px] font-semibold disabled:opacity-60 cursor-pointer"
           >
             <RefreshCw size={13} />{" "}
-            {refreshing ? "Refreshing…" : "Refresh GitHub data"}
+            {refreshing ? "Refreshing…" : "Refresh"}
           </button>
           {profile && (
             <a
-              className={LINK_CLASS}
+              className="text-link inline-flex items-center gap-[6px] p-0 text-brand text-[13px] font-semibold shrink-0"
               href={profile.url}
               target="_blank"
               rel="noreferrer noopener"
             >
-              View GitHub profile <ExternalLink size={14} />
+              View GitHub profile <ExternalLink size={13} />
             </a>
           )}
         </div>
@@ -635,24 +636,33 @@ export default function GitHubProfileCard({
               lives in the ⓘ next to its heading above, so this
               block never reads as a paragraph/disclaimer. */}
           <div className="mt-[14px] text-[12.5px] leading-[1.55] text-muted-foreground space-y-[3px]">
-            {/* Natural text flow (not flex segments) so when the
-                line wraps, the "·" separators stay mid-line or at
-                a line end — never leading a wrapped line. */}
+            {/* Unbreakable segments with trailing "·" separators:
+                a wrap can only fall BETWEEN segments, so no line
+                ever starts with "·" and the fetched date/time
+                never splits off into a widow fragment. */}
             <p className="m-0">
               <Github
                 size={13}
                 aria-hidden
                 className="mr-[6px] inline align-[-2px]"
               />
-              <span className="font-semibold text-foreground">
-                Live from GitHub
-              </span>
-              <span>
-                {" · "}Public data only — nothing stored here
-                {data.fetchedAt ? " · " : "."}
+              <span className="whitespace-nowrap">
+                <span className="font-semibold text-foreground">
+                  Live from GitHub
+                </span>
+                {" ·"}
+              </span>{" "}
+              <span className="whitespace-nowrap">
+                Public data only — nothing stored here
+                {data.fetchedAt ? " ·" : "."}
               </span>
               {data.fetchedAt && (
-                <span>Last fetched {formatFetchedAt(data.fetchedAt)}.</span>
+                <>
+                  {" "}
+                  <span className="whitespace-nowrap">
+                    Last fetched {formatFetchedAt(data.fetchedAt)}.
+                  </span>
+                </>
               )}
             </p>
             {hint && <p className="m-0">{hint}</p>}
