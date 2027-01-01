@@ -1542,3 +1542,15 @@ fix before committing.
   ALL PASS (alpha +1, beta fallback, gamma +3,
   title full list, chooser delta Rust·Python,
   mobile name untruncated/single-line/no overflow).
+- Footnote wrap polish (user audit screenshot):
+  metadata line is now natural text flow instead
+  of flex segments, so when it wraps the "·"
+  separators stay mid-line/end-of-line — a wrapped
+  line never starts with "·" (character-level
+  measured: desktop lines end "...Last fetched " /
+  start "Jan 1..."; mobile 3 lines start L/—/1).
+  Audit also re-verified: star column right edges
+  pixel-equal (925.1 desktop / 349 mobile), first
+  chip-row tops equal, meta/hint share left edge,
+  no overflow. Lint/build pass; probe160 ALL PASS;
+  probe158 ALL PASS.
