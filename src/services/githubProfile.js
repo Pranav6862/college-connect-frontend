@@ -76,9 +76,11 @@ export class GitHubProfileError extends Error {
 }
 
 const cache = new Map();
+const reposCache = new Map();
 
 export function clearGitHubProfileCache() {
   cache.clear();
+  reposCache.clear();
 }
 
 async function fetchJson(fetchImpl, url, signal) {
@@ -134,6 +136,36 @@ function normalizeRepo(repo) {
 }
 
 /**
+ * Fetch a user's own public repositories, newest activity first,
+ * forks excluded. Used by the profile card (language summary,
+ * recent list) and by Create Post's "import a repository" picker,
+ * which prefills a new post from the chosen repository — the
+ * student still reviews and publishes it themselves; repositories
+ * are never turned into posts automatically. Cached 5 minutes
+ * like the profile fetch.
+ */
+export async function fetchGitHubRepositories(
+  username,
+  { fetchImpl = (...args) => fetch(...args), signal, limit = 30 } = {},
+) {
+  const key = String(username || "").toLowerCase();
+  const cached = reposCache.get(key);
+  if (cached && Date.now() - cached.at < CACHE_TTL_MS) {
+    return cached.data.slice(0, limit);
+  }
+  const rawRepos = await fetchJson(
+    fetchImpl,
+    `${API}/users/${encodeURIComponent(username)}/repos?type=owner&sort=updated&direction=desc&per_page=${limit}`,
+    signal,
+  );
+  const repos = (Array.isArray(rawRepos) ? rawRepos : [])
+    .map(normalizeRepo)
+    .filter((repo) => !repo.fork);
+  reposCache.set(key, { at: Date.now(), data: repos });
+  return repos;
+}
+
+/**
  * Fetch a public GitHub profile and its recent own repositories.
  * Resolves to { profile, repos, languages } where repos excludes
  * forks (newest first, at most 5 shown by callers) and languages is
@@ -167,14 +199,7 @@ export async function fetchGitHubProfile(
   let repos = [];
   let reposError = null;
   try {
-    const rawRepos = await fetchJson(
-      fetchImpl,
-      `${API}/users/${encodeURIComponent(username)}/repos?type=owner&sort=updated&direction=desc&per_page=30`,
-      signal,
-    );
-    repos = (Array.isArray(rawRepos) ? rawRepos : [])
-      .map(normalizeRepo)
-      .filter((repo) => !repo.fork);
+    repos = await fetchGitHubRepositories(username, { fetchImpl, signal });
   } catch (error) {
     if (error?.name === "AbortError") throw error;
     reposError = error instanceof GitHubProfileError ? error.kind : "error";
