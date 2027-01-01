@@ -6,6 +6,7 @@ import {
   Trash2,
   ExternalLink,
   ArrowUpRight,
+  Github,
 } from "lucide-react";
 import EvidenceFiles from "../../components/EvidenceFiles";
 import useQueryState from "../../hooks/useQueryState";
@@ -110,7 +111,15 @@ export default function MyPosts({ data, open, update, notify }) {
                 rel="noreferrer"
                 href={p.url}
               >
-                View work <ExternalLink size={15} />
+                {/github\.com/i.test(p.url) ? (
+                  <>
+                    <Github size={15} aria-hidden /> View GitHub repository
+                  </>
+                ) : (
+                  <>
+                    View work <ExternalLink size={15} />
+                  </>
+                )}
               </a>
             )}
             {data.remote && <EvidenceFiles files={p.files} own />}
