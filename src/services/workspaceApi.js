@@ -231,7 +231,14 @@ export async function fetchWorkspace(knownSession) {
     sessionTransport:
       session.transport || (session.preview_session ? "preview" : "cookie"),
     user,
-    profile: { ...profile, skills: profile.skills.join(", ") },
+    profile: {
+      ...profile,
+      skills: profile.skills.join(", "),
+      // Forward-compatible: present once the backend returns
+      // github_showcase_repos; null (first-3 default) until then.
+      githubShowcaseRepos:
+        profile.github_showcase_repos ?? profile.githubShowcaseRepos ?? null,
+    },
     posts: ownPosts,
     requirements: mappedProjects.filter((p) => p.ownerId === user.id),
     catalog: {
@@ -315,7 +322,12 @@ export function applySavedProfile(data, saved) {
   return {
     ...data,
     user: { ...data.user, name: saved.name },
-    profile: { ...saved, skills: saved.skills.join(", ") },
+    profile: {
+      ...saved,
+      skills: saved.skills.join(", "),
+      githubShowcaseRepos:
+        saved.github_showcase_repos ?? saved.githubShowcaseRepos ?? null,
+    },
     posts: data.posts.map((post) => ({ ...post, authorName: saved.name })),
     requirements: data.requirements.map(ownedProject),
     catalog: {
@@ -390,11 +402,15 @@ export async function persistField(key, next, previous, data) {
       bio: next.bio || "",
       portfolio: next.portfolio || "",
       links: next.links || [],
-      // Owner-chosen GitHub showcase repo names (max 3, null =
-      // first-3 default). Without this the remote save silently
-      // dropped the choice — local mode kept it only by accident
-      // of whole-workspace persistence.
-      githubShowcaseRepos: next.githubShowcaseRepos || null,
+      // NOTE: githubShowcaseRepos is deliberately NOT sent yet.
+      // The backend Profile schema uses extra="forbid" and has no
+      // showcase column (verified against the College-connect
+      // backend repo) — sending the field would 422 and break
+      // every remote profile save. Backend follow-up (exact):
+      // migration adding profiles.github_showcase_repos, a
+      // `github_showcase_repos` schema field (max 3 names), and
+      // returning it in profile responses; then send it here as
+      // snake_case. Reads already map it (see profile builds).
       // Not "|| true": an explicit false must survive, otherwise unchecking the
       // box could never be saved.
       open_to_projects: next.open_to_projects !== false,
