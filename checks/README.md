@@ -1707,3 +1707,22 @@ fix before committing.
   capacity/roles required+desired+vacancies).
   Stack doc Slide 9 corrected to backend reality.
   Local demo unaffected. Lint/build pass.
+- PR #78 (in-repo backend): implemented the database + backend
+  inside this repo under `backend/` (per user direction,
+  superseding the separate-repo stance): FastAPI + SQLAlchemy,
+  26 normalized tables (shared skills dimension + join tables,
+  DB-enforced uniqueness), PostgreSQL migrations sql/001-005
+  (005 adds profiles.github_showcase_repos — the exact
+  follow-up PR #77 specified), extra="forbid" schemas mirroring
+  the frontend bodies field-for-field, server-side sessions +
+  CSRF (+ X-CC-Preview-Session header transport), hybrid
+  recommendations returning the exact LiveRecommendations shape
+  (semantic .35/skills .30/role .15/availability .05/
+  experience .15, >=1 required-skill hard gate), GitHub preview
+  with 24h per-repo cache, admin moderation, faculty skill
+  gaps. Frontend flip: persistField now sends
+  github_showcase_repos snake_case (safe against this backend;
+  null = first-three default). Purely additive — live demo
+  unaffected. Verified: backend pytest 15/15 contract tests,
+  frontend lint/build, end-to-end through the Vite /api proxy.
+  Stack doc updated (backend now in-repo).

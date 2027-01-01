@@ -16,3 +16,13 @@ npm-debug.log*
 
 # visual baseline screenshots (regenerable: node checks/visual-baseline.mjs)
 checks/screenshots/
+
+# backend (in-repo FastAPI service)
+backend/*.db
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/__pycache__/
+backend/app/__pycache__/
+backend/tests/__pycache__/
+backend/.venv/
+*.egg-info/
