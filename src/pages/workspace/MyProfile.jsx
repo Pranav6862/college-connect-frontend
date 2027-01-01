@@ -94,7 +94,12 @@ export default function MyProfile({ data, update, notify }) {
                 ...data.profile,
                 ...Object.fromEntries(new FormData(e.currentTarget)),
                 links,
-                githubShowcaseRepos,
+                // Empty = no explicit choice = first-3 default.
+                githubShowcaseRepos:
+                  Array.isArray(githubShowcaseRepos) &&
+                  githubShowcaseRepos.length > 0
+                    ? githubShowcaseRepos
+                    : null,
                 open_to_projects: openToProjects,
               });
               setEditing(false);

@@ -182,21 +182,25 @@ export default function GitHubProfileCard({
 
   // Which repositories show: exactly the owner's chosen few
   // (max GITHUB_SHOWCASE_LIMIT), or the first 3 most recent when
-  // nothing was chosen (showcaseRepos null). In chooser mode
-  // (edit preview) every fetched repo (max 5) is listed with a
-  // checkbox instead, so a choice can replace a default.
+  // nothing was chosen. "Nothing chosen" covers both null and a
+  // legacy empty array, so the showcase is never blank while
+  // repositories exist — and the chooser's last checked box is
+  // locked, so a new empty state cannot be created either. In
+  // chooser mode (edit preview) every fetched repo (max 5) is
+  // listed with a checkbox instead, so a choice can replace a
+  // default; the heading pill always states "N of 3 selected".
   const allRepos = data?.repos || [];
   const isChooser = Boolean(onShowcaseChange);
-  const effectiveShowcase = Array.isArray(showcaseRepos)
-    ? showcaseRepos
-    : allRepos.slice(0, GITHUB_SHOWCASE_LIMIT).map((r) => r.name);
+  const effectiveShowcase =
+    Array.isArray(showcaseRepos) && showcaseRepos.length > 0
+      ? showcaseRepos
+      : allRepos.slice(0, GITHUB_SHOWCASE_LIMIT).map((r) => r.name);
   const chosenRepos = allRepos.filter((r) =>
     effectiveShowcase.includes(r.name),
   );
   const displayedRepos = isChooser
     ? allRepos
-    : chosenRepos.length > 0 ||
-        (Array.isArray(showcaseRepos) && showcaseRepos.length === 0)
+    : chosenRepos.length > 0
       ? chosenRepos
       : // Stale choice (username changed / chosen repo left the
         // recent list): fall back to the first 3, never blank.
@@ -384,9 +388,17 @@ export default function GitHubProfileCard({
           )}
 
           <div className="mt-[18px]">
-            <h3 className="text-[14px] font-semibold !text-[var(--ink)] m-0">
-              Recent public repositories
-            </h3>
+            <div className="flex items-center justify-between gap-[12px]">
+              <h3 className="text-[14px] font-semibold !text-[var(--ink)] m-0">
+                Recent public repositories
+              </h3>
+              {isChooser && data.repos.length > 0 && (
+                <span className="shrink-0 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--surface-soft)] px-[10px] py-[3px] text-[12px] font-semibold text-[var(--muted)]">
+                  {effectiveShowcase.length} of {GITHUB_SHOWCASE_LIMIT}{" "}
+                  selected
+                </span>
+              )}
+            </div>
             {data.reposError ? (
               <p className="text-muted-foreground text-sm mt-[6px]">
                 Repository details could not be loaded right now.
@@ -397,7 +409,9 @@ export default function GitHubProfileCard({
                 <p className="text-muted-foreground text-[12.5px] mt-[6px] mb-0">
                   {effectiveShowcase.length >= GITHUB_SHOWCASE_LIMIT
                     ? "3 selected — deselect one to choose a different repository."
-                    : "Choose up to 3 repositories to show on your profile."}
+                    : effectiveShowcase.length === 1 && data.repos.length > 1
+                      ? "1 selected — choose another repository first to replace this one."
+                      : "Choose up to 3 repositories to show on your profile."}
                 </p>
               )}
               <ul className="list-none p-0 m-[4px_0_0]">
@@ -412,10 +426,14 @@ export default function GitHubProfileCard({
                     where choosing a repo to import needs them.) */}
                 {displayedRepos.map((repo) => {
                   const checked = effectiveShowcase.includes(repo.name);
+                  // Lock both ends: no 4th row at 3 selected, and
+                  // the final selected repo cannot be deselected
+                  // (the showcase is never empty while repos exist).
                   const disabled =
                     isChooser &&
-                    !checked &&
-                    effectiveShowcase.length >= GITHUB_SHOWCASE_LIMIT;
+                    ((!checked &&
+                      effectiveShowcase.length >= GITHUB_SHOWCASE_LIMIT) ||
+                      (checked && effectiveShowcase.length <= 1));
                   return (
                   <li
                     key={repo.name}
@@ -434,7 +452,11 @@ export default function GitHubProfileCard({
                       </span>
                     )}
                     <a
-                      className="text-link inline-flex min-w-0 flex-1 items-center justify-between gap-[16px] p-0 text-brand text-[14px] font-semibold"
+                      className={`inline-flex min-w-0 flex-1 items-center justify-between gap-[16px] p-0 text-[14px] ${
+                        isChooser && !checked
+                          ? "text-[var(--ink)] font-medium hover:underline"
+                          : "text-link text-brand font-semibold"
+                      }`}
                       href={repo.url}
                       target="_blank"
                       rel="noreferrer noopener"
@@ -460,11 +482,7 @@ export default function GitHubProfileCard({
               </>
             ) : (
               <p className="text-muted-foreground text-sm mt-[6px]">
-                {Array.isArray(showcaseRepos) &&
-                showcaseRepos.length === 0 &&
-                data.repos.length
-                  ? "No repositories chosen to show."
-                  : "No public repositories yet."}
+                No public repositories yet.
               </p>
             )}
           </div>
