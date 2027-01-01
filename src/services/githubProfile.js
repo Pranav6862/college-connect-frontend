@@ -217,6 +217,10 @@ export async function fetchGitHubProfile(
   const data = {
     profile,
     repos: repos.slice(0, 5),
+    // Decisive scope choice: languages summarize ALL fetched
+    // recent repos (up to 30, forks excluded), NOT just the
+    // sliced/shown ones — the card showcases max 3 repos, but
+    // languages are broader evidence and the "+ Add" pool.
     languages: summarizeLanguages(repos),
     reposError,
     // When this snapshot was fetched (survives cache hits) so the
