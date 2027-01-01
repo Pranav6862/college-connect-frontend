@@ -5,6 +5,7 @@ import { Pencil, ExternalLink, Briefcase, Clock } from "lucide-react";
 import { ownParticipation } from "../../services/teamParticipation";
 import ProfileSuggestions from "../../components/ProfileSuggestions";
 import { LinkEditor, LinkList } from "../../components/ProfileLinks";
+import GitHubProfileCard from "../../components/GitHubProfileCard";
 import ActivityProfile from "../../components/ActivityProfile";
 import InfoHint from "../../components/InfoHint";
 import { Heading, Avatar, AvailabilityBadge, ErrorText } from "../../components/UI";
@@ -176,6 +177,15 @@ export default function MyProfile({ data, update, notify }) {
             <Textarea name="bio" defaultValue={p.bio} required />
           </label>
           <LinkEditor value={links} onChange={setLinks} />
+          {/* Live public preview of the GitHub link above: shows
+              exactly what visitors will see, before saving. */}
+          <GitHubProfileCard
+            links={links}
+            variant="embedded"
+            title="GitHub preview"
+            debounceMs={800}
+            hint="If these languages match your skills, add them in Skills above — GitHub never edits your profile for you."
+          />
           <label className="checkbox-label !flex-row items-start !gap-[10px] !font-normal leading-[1.6] max-w-[60ch]">
             <input
               className="!w-[16px] h-[16px] flex-shrink-0 mt-[2px] [accent-color:var(--green)]"
@@ -330,6 +340,12 @@ export default function MyProfile({ data, update, notify }) {
                   </div>
                 </section>
               )}
+
+              {/* Public GitHub presence, derived from the GitHub
+                  link in Portfolio & Links above. Identity/outbound
+                  content stays in this left column; the Activity
+                  timeline on the right is untouched. */}
+              <GitHubProfileCard links={p.links} />
 
               {/* An empty profile is worse than a prompt. */}
               {!hasContent && (

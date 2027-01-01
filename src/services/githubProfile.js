@@ -1,0 +1,191 @@
+/**
+ * githubProfile.js — public GitHub profile data for profile pages.
+ *
+ * College Connect reads only PUBLIC information through the GitHub REST
+ * API (api.github.com/users/{username}), directly from the browser:
+ * no access token exists in this frontend (tokens must never ship in
+ * client code), nothing GitHub returns is stored, and unauthenticated
+ * requests are limited by GitHub to 60/hour per visitor IP — a
+ * successful fetch is therefore cached in memory for 5 minutes.
+ *
+ * This is deliberately separate from RepositoryCard: a post's linked
+ * repository is previewed server-side in remote mode, while a
+ * profile's GitHub account is public by definition and can be read
+ * here in both local and remote modes. GitHub languages are display
+ * evidence only — they are never written to a profile's skills and
+ * never feed the recommendation score (see FRONTEND_TECH_STACK.md).
+ */
+
+const API = "https://api.github.com";
+const CACHE_TTL_MS = 5 * 60 * 1000;
+const TIMEOUT_MS = 12000;
+
+// GitHub usernames: 1–39 chars, alphanumerics and single hyphens,
+// not starting or ending with a hyphen.
+const USERNAME_RE = /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/;
+
+/**
+ * Extract a GitHub username from what a student typed: a profile URL
+ * (https://github.com/name, www.github.com/name, a repo URL's owner),
+ * a bare "github.com/name", "@name", or a plain username. Returns
+ * null for anything that is not recognisably a GitHub username.
+ */
+export function extractGitHubUsername(input) {
+  if (!input) return null;
+  const raw = String(input).trim().replace(/^@/, "");
+  if (!raw) return null;
+
+  const urlMatch = raw.match(/github\.com\/([^/?#\s]+)/i);
+  const candidate = urlMatch ? urlMatch[1] : raw;
+  if (/[\s/]/.test(candidate)) return null;
+  return USERNAME_RE.test(candidate) ? candidate : null;
+}
+
+/**
+ * Find the GitHub username among a profile's links. A link labelled
+ * anything like "GitHub" wins; otherwise the first URL that resolves
+ * to a github.com username is used.
+ */
+export function githubUsernameFromLinks(links = []) {
+  const valid = (links || []).filter((link) => link?.url);
+  const labelled = valid.find((link) => /git\s*hub/i.test(link.label || ""));
+  return (
+    extractGitHubUsername(labelled?.url) ||
+    valid.map((link) => extractGitHubUsername(link.url)).find(Boolean) ||
+    null
+  );
+}
+
+/** Count primary languages across repositories, most-used first. */
+export function summarizeLanguages(repos = []) {
+  const counts = new Map();
+  for (const repo of repos) {
+    if (repo?.language) counts.set(repo.language, (counts.get(repo.language) || 0) + 1);
+  }
+  return [...counts.entries()]
+    .map(([language, count]) => ({ language, count }))
+    .sort((a, b) => b.count - a.count || a.language.localeCompare(b.language));
+}
+
+export class GitHubProfileError extends Error {
+  constructor(kind, message) {
+    super(message);
+    this.name = "GitHubProfileError";
+    this.kind = kind; // not_found | rate_limited | unreachable | error
+  }
+}
+
+const cache = new Map();
+
+export function clearGitHubProfileCache() {
+  cache.clear();
+}
+
+async function fetchJson(fetchImpl, url, signal) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const onAbort = () => controller.abort();
+  signal?.addEventListener?.("abort", onAbort, { once: true });
+  try {
+    const response = await fetchImpl(url, {
+      signal: controller.signal,
+      headers: { Accept: "application/vnd.github+json" },
+    });
+    if (response.status === 404) {
+      throw new GitHubProfileError("not_found", "GitHub user not found.");
+    }
+    if (response.status === 403 || response.status === 429) {
+      throw new GitHubProfileError(
+        "rate_limited",
+        "GitHub API rate limit reached.",
+      );
+    }
+    if (!response.ok) {
+      throw new GitHubProfileError(
+        "error",
+        `GitHub returned an unexpected response (${response.status}).`,
+      );
+    }
+    return await response.json();
+  } catch (error) {
+    if (error instanceof GitHubProfileError) throw error;
+    if (error?.name === "AbortError") {
+      if (signal?.aborted) throw error; // caller cancelled; not an error state
+      throw new GitHubProfileError("unreachable", "Could not reach GitHub.");
+    }
+    throw new GitHubProfileError("unreachable", "Could not reach GitHub.");
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener?.("abort", onAbort);
+  }
+}
+
+function normalizeRepo(repo) {
+  return {
+    name: repo.name,
+    url: repo.html_url,
+    description: repo.description || "",
+    language: repo.language || null,
+    stars: repo.stargazers_count ?? 0,
+    forks: repo.forks_count ?? 0,
+    updatedAt: repo.pushed_at || repo.updated_at || null,
+    fork: Boolean(repo.fork),
+  };
+}
+
+/**
+ * Fetch a public GitHub profile and its recent own repositories.
+ * Resolves to { profile, repos, languages } where repos excludes
+ * forks (newest first, at most 5 shown by callers) and languages is
+ * the primary-language summary across those repositories. Rejects
+ * with GitHubProfileError for displayable failure states.
+ */
+export async function fetchGitHubProfile(
+  username,
+  { fetchImpl = (...args) => fetch(...args), signal } = {},
+) {
+  const key = String(username || "").toLowerCase();
+  const cached = cache.get(key);
+  if (cached && Date.now() - cached.at < CACHE_TTL_MS) return cached.data;
+
+  const rawUser = await fetchJson(
+    fetchImpl,
+    `${API}/users/${encodeURIComponent(username)}`,
+    signal,
+  );
+  const profile = {
+    login: rawUser.login,
+    name: rawUser.name || rawUser.login,
+    avatarUrl: rawUser.avatar_url || "",
+    bio: rawUser.bio || "",
+    url: rawUser.html_url || `https://github.com/${rawUser.login}`,
+    publicRepos: rawUser.public_repos ?? 0,
+    followers: rawUser.followers ?? 0,
+    following: rawUser.following ?? 0,
+  };
+
+  let repos = [];
+  let reposError = null;
+  try {
+    const rawRepos = await fetchJson(
+      fetchImpl,
+      `${API}/users/${encodeURIComponent(username)}/repos?type=owner&sort=updated&direction=desc&per_page=30`,
+      signal,
+    );
+    repos = (Array.isArray(rawRepos) ? rawRepos : [])
+      .map(normalizeRepo)
+      .filter((repo) => !repo.fork);
+  } catch (error) {
+    if (error?.name === "AbortError") throw error;
+    reposError = error instanceof GitHubProfileError ? error.kind : "error";
+  }
+
+  const data = {
+    profile,
+    repos: repos.slice(0, 5),
+    languages: summarizeLanguages(repos),
+    reposError,
+  };
+  cache.set(key, { at: Date.now(), data });
+  return data;
+}

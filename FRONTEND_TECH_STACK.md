@@ -154,6 +154,18 @@ src/services/
 
 ---
 
+## GitHub profile integration (public API, frontend-only)
+
+**Decision — where it lives:** identity content, not activity content. A student's public GitHub presence (`GitHubProfileCard`) sits in the left identity column of My Profile under **Portfolio & Links**, and inside the identity panel under Links on another student's profile. The right-hand Activity & Learning timeline, posts, and team records are untouched — GitHub data never mixes into them.
+
+**How a student connects it:** no new field. In **Edit profile → Links**, add a link labelled “GitHub” with URL `https://github.com/<username>` (a bare username or repo URL also resolves). `services/githubProfile.js` derives the username, and a **live preview** under the Links editor shows exactly what visitors will see before saving.
+
+**Data flow:** the browser calls the public GitHub REST API directly — `GET /users/{username}` and `GET /users/{username}/repos?type=owner&sort=updated&per_page=30` — showing avatar/name/bio, public-repo and follower counts, primary-language counts across recent own repositories (forks excluded), and the 5 most recently updated repositories. Nothing is stored in College Connect; successful fetches are cached in memory for 5 minutes only. **No GitHub token exists in this frontend** (tokens must never ship in client code); unauthenticated API use is limited to 60 requests/hour per visitor, and failures (user not found, rate limit, offline) degrade gracefully to the plain saved link plus a short message. This is separate from a post's linked-repository preview (`RepositoryCard`), which is a server-side feature in remote mode.
+
+**Recommendation stance (deliberate):** GitHub is **not** a scoring input in the frontend. Declared Skills (30%), Preferred role (15%), About+Interests (35%), Availability (5%) and experience keep their weights, and GitHub languages are never auto-written into Skills — the same rule as `RepositoryCard`'s suggested skills for posts (“nothing is written until the student acts”). Languages are shown as public *evidence* next to declared skills; a student who recognises them adds them under Skills in Edit profile. The planned backend AI phase can later cache and verify GitHub activity server-side and use repo languages/activity as weak supporting evidence (alongside posts), never overriding declared skills.
+
+---
+
 ## What we deliberately did **not** use (trade-offs to state proudly)
 
 | Not used | Why |

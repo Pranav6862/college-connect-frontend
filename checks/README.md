@@ -1266,3 +1266,23 @@ fix before committing.
   → 6 of 8 projects (same as the old skill filter);
   team-size + reset intact; legacy ?skill= URL loads
   fine; PR55 rightmost toggle intact; no errors.
+- GitHub profile integration (public API): students add
+  a GitHub link in the existing Links editor; the
+  username is derived (services/githubProfile.js:
+  URL/bare/@/plain forms, label-preferring link search)
+  and GitHubProfileCard fetches public data live from
+  api.github.com (users + owner repos, forks excluded,
+  top-5 recent, primary-language counts, 5-min cache,
+  typed not_found/rate_limited/unreachable errors).
+  Placement: own profile left column under Portfolio &
+  Links, embedded under Links on PersonProfile, live
+  preview in the edit form — Activity/posts untouched,
+  skills/scoring unchanged (evidence only; backend
+  phase may use as supporting evidence later).
+  Verified: node unit checks ALL PASS (parsing,
+  aggregation, fake-fetch success/404/403/network);
+  probe148 ALL PASS with intercepted api.github.com
+  fixtures (preview → save → card, fork excluded,
+  skills unchanged, 404 fallback link, mobile no
+  overflow); live API endpoints return HTTP 200.
+  Decision documented in FRONTEND_TECH_STACK.md.

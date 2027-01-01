@@ -1,0 +1,250 @@
+/**
+ * GitHubProfileCard.jsx — a profile's public GitHub presence.
+ *
+ * Shown on profile views when the student has added a GitHub link
+ * (Links editor, label "GitHub"): avatar, bio, public activity facts,
+ * languages across recent repositories, and the recent repositories
+ * themselves — fetched live from the public GitHub REST API by
+ * services/githubProfile.js. Nothing is stored and no token is used.
+ *
+ * Placement is deliberate: the identity/outbound side of the profile
+ * (own profile: under "Portfolio & Links"; another student's: inside
+ * the identity panel under Links; edit form: as a live preview under
+ * the Links editor) — never in the Activity/posts column, and never
+ * written into profile skills or recommendation scoring. Languages
+ * here are public evidence a visitor can read; adding them to Skills
+ * stays the student's own edit.
+ *
+ * Props
+ *   username   explicit GitHub username (wins over links)
+ *   links      profile links to derive the username from
+ *   variant    "panel" (own profile) | "embedded" (inside a panel/form)
+ *   title      heading text ("GitHub", or "GitHub preview" while editing)
+ *   hint       extra sentence for the footnote (edit-form guidance)
+ *   debounceMs delay before fetching (edit preview: while typing)
+ */
+import React, { useEffect, useState } from "react";
+import { Github, Star, ExternalLink } from "lucide-react";
+import {
+  fetchGitHubProfile,
+  githubUsernameFromLinks,
+} from "../services/githubProfile";
+
+function errorMessage(username, kind) {
+  switch (kind) {
+    case "not_found":
+      return `GitHub user "${username}" was not found. Check the username in the GitHub link.`;
+    case "rate_limited":
+      return "GitHub's public API rate limit (60 requests/hour without sign-in) has been reached. Please try again later.";
+    case "unreachable":
+      return "Could not reach GitHub. Check your connection and try again.";
+    default:
+      return "GitHub returned an unexpected response.";
+  }
+}
+
+function formatDate(value) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? null
+    : date.toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" });
+}
+
+const LINK_CLASS =
+  "text-link inline-flex items-center gap-[6px] p-0 text-brand text-[14px] font-semibold shrink-0";
+
+export default function GitHubProfileCard({
+  username: usernameProp,
+  links,
+  variant = "panel",
+  title = "GitHub",
+  hint = "",
+  debounceMs = 0,
+}) {
+  const username = usernameProp || githubUsernameFromLinks(links);
+  const [state, setState] = useState({ status: "idle", data: null, kind: null });
+
+  useEffect(() => {
+    if (!username) {
+      setState({ status: "idle", data: null, kind: null });
+      return undefined;
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      setState({ status: "loading", data: null, kind: null });
+      fetchGitHubProfile(username, { signal: controller.signal })
+        .then((data) =>
+          setState({ status: "ok", data, kind: null }),
+        )
+        .catch((error) => {
+          if (error?.name === "AbortError") return;
+          setState({
+            status: "error",
+            data: null,
+            kind: error?.kind || "error",
+          });
+        });
+    }, debounceMs);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [username, debounceMs]);
+
+  if (!username) return null;
+
+  const wrapper =
+    variant === "embedded"
+      ? "mt-[20px] pt-[20px] border-t border-[var(--border)]"
+      : "panel rounded-[16px] border border-line bg-white p-[32px] shadow-sm max-[700px]:p-[20px]";
+
+  const { status, data, kind } = state;
+  const profile = data?.profile;
+
+  return (
+    <section className={wrapper} aria-label={title}>
+      <div className="flex items-center justify-between flex-wrap gap-[10px]">
+        <h2 className="flex items-center gap-[8px]">
+          <Github size={18} /> {title}
+        </h2>
+        {profile && (
+          <a
+            className={LINK_CLASS}
+            href={profile.url}
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            View GitHub profile <ExternalLink size={14} />
+          </a>
+        )}
+      </div>
+
+      {status === "loading" && (
+        <p role="status" className="text-muted-foreground text-sm mt-[10px]">
+          Loading public GitHub profile…
+        </p>
+      )}
+
+      {status === "error" && (
+        <>
+          <p className="text-muted-foreground text-sm mt-[10px]">
+            {errorMessage(username, kind)}
+          </p>
+          <p className="mt-[8px]">
+            <a
+              className={LINK_CLASS}
+              href={`https://github.com/${username}`}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              github.com/{username} <ExternalLink size={14} />
+            </a>
+          </p>
+        </>
+      )}
+
+      {status === "ok" && profile && (
+        <>
+          <div className="flex items-center gap-[16px] mt-[14px]">
+            {profile.avatarUrl && (
+              <img
+                src={profile.avatarUrl}
+                alt={`${profile.name} on GitHub`}
+                width="56"
+                height="56"
+                loading="lazy"
+                className="w-[56px] h-[56px] rounded-[50%] border border-line object-cover shrink-0"
+              />
+            )}
+            <div className="min-w-0">
+              <p className="!text-[16px] font-semibold !text-[var(--ink)] m-0">
+                {profile.name}{" "}
+                <span className="font-normal text-muted-foreground">
+                  @{profile.login}
+                </span>
+              </p>
+              {profile.bio && <p className="mt-[2px] mb-0">{profile.bio}</p>}
+              <p className="mt-[4px] mb-0 text-[13px]">
+                {profile.publicRepos} public{" "}
+                {profile.publicRepos === 1 ? "repository" : "repositories"}{" "}
+                · {profile.followers} followers · {profile.following} following
+              </p>
+            </div>
+          </div>
+
+          {data.languages.length > 0 && (
+            <div className="mt-[18px]">
+              <h3 className="text-[14px] font-semibold !text-[var(--ink)] m-0">
+                Languages in recent repositories
+              </h3>
+              <div className="flex flex-wrap gap-[8px] mt-[8px]">
+                {data.languages.map(({ language, count }) => (
+                  <span
+                    key={language}
+                    className="inline-flex items-center rounded-[10px] bg-[var(--surface-soft)] px-[12px] py-[6px] text-[13px] font-medium text-[var(--muted)] border border-[var(--border)]"
+                  >
+                    {language} · {count}{" "}
+                    {count === 1 ? "repo" : "repos"}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="mt-[18px]">
+            <h3 className="text-[14px] font-semibold !text-[var(--ink)] m-0">
+              Recent public repositories
+            </h3>
+            {data.reposError ? (
+              <p className="text-muted-foreground text-sm mt-[6px]">
+                Repository details could not be loaded right now.
+              </p>
+            ) : data.repos.length ? (
+              <ul className="list-none p-0 m-[4px_0_0]">
+                {data.repos.map((repo) => (
+                  <li
+                    key={repo.name}
+                    className="border-t border-[var(--border)] py-[12px] first:border-t-0"
+                  >
+                    <a
+                      className={LINK_CLASS}
+                      href={repo.url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                    >
+                      {repo.name} <ExternalLink size={13} />
+                    </a>
+                    {repo.description && (
+                      <p className="text-[13.5px] leading-[1.55] mt-[3px] mb-0 line-clamp-2">
+                        {repo.description}
+                      </p>
+                    )}
+                    <p className="flex flex-wrap items-center gap-[6px] text-[13px] mt-[4px] mb-0">
+                      {repo.language && <span>{repo.language} ·</span>}
+                      <Star size={12} /> {repo.stars}
+                      {formatDate(repo.updatedAt) && (
+                        <span>· Updated {formatDate(repo.updatedAt)}</span>
+                      )}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-muted-foreground text-sm mt-[6px]">
+                No public repositories yet.
+              </p>
+            )}
+          </div>
+
+          <p className="text-[13px] leading-[1.6] mt-[16px] mb-0">
+            Fetched live from GitHub&apos;s public API. Only public
+            information is shown, and nothing is stored in College
+            Connect — languages are the primary language of each recent
+            repository.
+            {hint ? ` ${hint}` : ""}
+          </p>
+        </>
+      )}
+    </section>
+  );
+}
