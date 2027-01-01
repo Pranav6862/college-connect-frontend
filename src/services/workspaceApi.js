@@ -390,6 +390,11 @@ export async function persistField(key, next, previous, data) {
       bio: next.bio || "",
       portfolio: next.portfolio || "",
       links: next.links || [],
+      // Owner-chosen GitHub showcase repo names (max 3, null =
+      // first-3 default). Without this the remote save silently
+      // dropped the choice — local mode kept it only by accident
+      // of whole-workspace persistence.
+      githubShowcaseRepos: next.githubShowcaseRepos || null,
       // Not "|| true": an explicit false must survive, otherwise unchecking the
       // box could never be saved.
       open_to_projects: next.open_to_projects !== false,

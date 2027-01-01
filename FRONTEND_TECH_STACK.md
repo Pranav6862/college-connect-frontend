@@ -116,7 +116,7 @@ src/services/
 ├── api.js              ← single HTTP layer (fetch: cookies, CSRF, timeouts, errors)
 ├── workspaceApi.js     ← backend snake_case ⇄ UI camelCase translation
 ├── workspaceCatalog.js ← merges seed + remote projects/people
-├── localWorkspaceStore.js ← demo mode: localStorage persistence (key: college-connect-v2)
+├── localWorkspaceStore.js ← demo mode: localStorage persistence (key: college-connect-v4)
 ├── memberMatching.js   ← local fallback matching (skill overlap + role fit)
 └── profileSignals.js   ← activity → suggested skills → review flow
 ```
@@ -124,6 +124,7 @@ src/services/
 - **Demo mode:** no backend needed — everything persists in `localStorage`; the "View as" sidebar switch previews Student/Faculty/Admin.
 - **Signed-in mode:** cookie session + CSRF token on writes (`api.js`): 15s normal timeout, 180s for AI recommendation calls; errors normalized to readable messages.
 - **Recommendations:** the AI (KeyBERT + SentenceTransformers `all-MiniLM-L6-v2` embeddings, cosine similarity, hybrid weights 35/30/15/5/15) runs **server-side** in the separate FastAPI backend; the frontend collects every input field (About, Interests, skills, preferred role, availability ↔ title, objective, required skills, open roles, experience level) and renders the score breakdown factor-by-factor. Locally, `memberMatching.js` provides a transparent skill-overlap fallback.
+- **Database-ready shape (backend phase — Jan 2027, to be implemented):** the frontend already sends de-duplicated skill arrays and persists only durable records locally (session/transient keys stripped on save; matching engines compute each profile/post fingerprint once). Backend tables mirror this shape: `profiles` (links + `github_showcase_repos` names), `profile_skills` / `post_skills` / `requirement_skills` (one normalized row per skill, unique per owner — enables a skill→students reverse index for recommendations), `posts` + `post_files`, `project_requirements` + roles, `teams`/`team_members` (unique), `invitations` (unique pending), `notifications`, `profile_reviews` (unique post+skill with revision fingerprint). Recommendation inputs stay indexed columns, never buried JSON, so overlap queries are index scans; AI embeddings (Feb 2027) are stored per profile/post and recomputed only when that record changes.
 - **Say this:** *"The service layer is the seam between demo and production — pages never know whether data comes from localStorage or PostgreSQL. The AI scoring itself is backend-side by design; the frontend's contract is collecting the right fields and explaining the score."*
 
 ## Slide 10 — Animation & visual effects

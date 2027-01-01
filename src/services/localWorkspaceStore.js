@@ -27,9 +27,49 @@ export function loadData() {
     return initial;
   }
 }
+// Persist only durable workspace state. Session/transport keys
+// (remote, user, catalog, sessionTransport) and transient upload
+// queues (posts[].pendingFiles — File objects serialise to empty
+// husks that are useless after a reload) are stripped, as are the
+// empty default collections (loadData re-creates them). This keeps
+// the stored payload to real records only — the same rows the
+// backend phase will table-ise — instead of re-saving derived and
+// one-off state on every edit.
+function persistable(data) {
+  const {
+    remote: _remote,
+    user: _user,
+    catalog: _catalog,
+    sessionTransport: _sessionTransport,
+    profileReviews,
+    connections,
+    registrations,
+    sentInvitations,
+    posts,
+    ...rest
+  } = data || {};
+  const out = { ...rest };
+  const keepIfNonEmpty = (key, value) => {
+    const empty = Array.isArray(value) ? value.length === 0 : !value || Object.keys(value).length === 0;
+    if (!empty) out[key] = value;
+  };
+  keepIfNonEmpty("profileReviews", profileReviews);
+  keepIfNonEmpty("connections", connections);
+  keepIfNonEmpty("registrations", registrations);
+  keepIfNonEmpty("sentInvitations", sentInvitations);
+  if (Array.isArray(posts)) {
+    out.posts = posts.map((post) => {
+      if (!post || typeof post !== "object" || !("pendingFiles" in post)) return post;
+      const { pendingFiles: _pendingFiles, ...durable } = post;
+      return durable;
+    });
+  }
+  return out;
+}
+
 export function saveData(data) {
   try {
-    localStorage.setItem(KEY, JSON.stringify(data));
+    localStorage.setItem(KEY, JSON.stringify(persistable(data)));
     return true;
   } catch {
     return false;
