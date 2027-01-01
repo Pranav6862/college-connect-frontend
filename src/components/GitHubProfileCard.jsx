@@ -533,17 +533,24 @@ export default function GitHubProfileCard({
               lives in the ⓘ next to its heading above, so this
               block never reads as a paragraph/disclaimer. */}
           <div className="mt-[14px] text-[12.5px] leading-[1.55] text-muted-foreground space-y-[3px]">
-            <p className="m-0 flex flex-wrap items-center gap-x-[6px] gap-y-[2px]">
-              <Github size={13} aria-hidden className="shrink-0" />
+            {/* Natural text flow (not flex segments) so when the
+                line wraps, the "·" separators stay mid-line or at
+                a line end — never leading a wrapped line. */}
+            <p className="m-0">
+              <Github
+                size={13}
+                aria-hidden
+                className="mr-[6px] inline align-[-2px]"
+              />
               <span className="font-semibold text-foreground">
                 Live from GitHub
               </span>
               <span>
-                · Public data only — nothing stored here
-                {data.fetchedAt ? "" : "."}
+                {" · "}Public data only — nothing stored here
+                {data.fetchedAt ? " · " : "."}
               </span>
               {data.fetchedAt && (
-                <span>· Last fetched {formatFetchedAt(data.fetchedAt)}.</span>
+                <span>Last fetched {formatFetchedAt(data.fetchedAt)}.</span>
               )}
             </p>
             {hint && <p className="m-0">{hint}</p>}
