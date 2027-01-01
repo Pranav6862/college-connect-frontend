@@ -1554,3 +1554,25 @@ fix before committing.
   chip-row tops equal, meta/hint share left edge,
   no overflow. Lint/build pass; probe160 ALL PASS;
   probe158 ALL PASS.
+- Choose ANY repo incl. older ones (user: "only
+  able to select the recent top... what if I want
+  something older or any other"): profile fetch
+  now lists up to 100 repos in ONE list call
+  (allRepos alongside the enriched top-5 repos;
+  chips summarize primary across all fetched).
+  Edit chooser = search box ("Search repositories
+  by name") + scrollable 320px list of every
+  candidate (recent first), no-match message;
+  profile view unchanged (max 3 rows, no search).
+  Older repos' full languages enrich ON DEMAND
+  via fetchGitHubRepoLanguages (5-min per-repo
+  cache, primary fallback) the moment they are
+  ticked/shown — unpicked repos cost no calls.
+  Lint/build pass; check-github5 ALL PASS
+  (allRepos=8, top5-only enrichment calls,
+  on-demand older sorted/cache/403-fallback);
+  probe161 ALL PASS (8 candidates, scroll region
+  320px/auto, zeta search -> tick -> Go·Shell
+  enriched live -> Save -> profile shows zeta
+  not gamma, no-match, mobile ancient search);
+  probes155+159 ALL PASS.

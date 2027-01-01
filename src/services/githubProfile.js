@@ -98,10 +98,12 @@ export class GitHubProfileError extends Error {
 
 const cache = new Map();
 const reposCache = new Map();
+const languagesCache = new Map();
 
 export function clearGitHubProfileCache() {
   cache.clear();
   reposCache.clear();
+  languagesCache.clear();
   statusCache.clear();
 }
 
@@ -197,13 +199,15 @@ export async function fetchGitHubRepositories(
 
 /**
  * Fetch a public GitHub profile and its recent own repositories.
- * Resolves to { profile, repos, languages } where repos excludes
- * forks (newest first, at most 5 shown by callers; each carries
- * `languages` — every language in that repo by bytes, fetched
- * for the top-5 candidates only, primary-language fallback on
- * any per-repo failure) and languages is the primary-language
- * summary across ALL fetched repositories. Rejects with
- * GitHubProfileError for displayable failure states.
+ * Resolves to { profile, repos, allRepos, languages } where repos
+ * excludes forks (newest first, at most 5 shown by callers; each
+ * carries `languages` — every language in that repo by bytes,
+ * fetched for the top-5 candidates only, primary-language
+ * fallback on any per-repo failure), allRepos is the full
+ * fetched list (up to 100) for the Edit chooser, and languages
+ * is the primary-language summary across ALL fetched
+ * repositories. Rejects with GitHubProfileError for displayable
+ * failure states.
  */
 export async function fetchGitHubProfile(
   username,
@@ -232,7 +236,15 @@ export async function fetchGitHubProfile(
   let repos = [];
   let reposError = null;
   try {
-    repos = await fetchGitHubRepositories(username, { fetchImpl, signal });
+    // One list call at per_page=100 (GitHub's max) so the Edit
+    // chooser can offer ANY repo — including older ones beyond
+    // the recent top 5 — not just the recently active few. The
+    // shared repos cache slices per caller (picker asks 30).
+    repos = await fetchGitHubRepositories(username, {
+      fetchImpl,
+      signal,
+      limit: 100,
+    });
   } catch (error) {
     if (error?.name === "AbortError") throw error;
     reposError = error instanceof GitHubProfileError ? error.kind : "error";
@@ -272,9 +284,18 @@ export async function fetchGitHubProfile(
     );
   }
 
+  // Full candidate list for the chooser: every fetched repo in
+  // recent-activity order, with the enriched top-5 swapped in.
+  // Older entries carry no `languages` yet — the card enriches
+  // them on demand (fetchGitHubRepoLanguages) once selected, so
+  // picking an old repo never costs calls for unpicked ones.
+  const enrichedByName = new Map(enrichedRepos.map((r) => [r.name, r]));
+  const allRepos = repos.map((r) => enrichedByName.get(r.name) || r);
+
   const data = {
     profile,
     repos: enrichedRepos,
+    allRepos,
     // Decisive scope choice: languages summarize ALL fetched
     // recent repos (up to 30, forks excluded), NOT just the
     // sliced/shown ones — the card showcases max 3 repos, but
@@ -290,6 +311,36 @@ export async function fetchGitHubProfile(
 }
 
 /**
+ * Fetch every language in ONE repository (used on demand when an
+ * older repo beyond the enriched top-5 is selected/shown, so
+ * unpicked repos cost no API calls). Cached 5 minutes per
+ * owner/repo. Any failure degrades to the primary language.
+ */
+export async function fetchGitHubRepoLanguages(
+  username,
+  repoName,
+  { fetchImpl = (...args) => fetch(...args), signal, primaryLanguage = null } = {},
+) {
+  const key = `${String(username || "").toLowerCase()}/${String(repoName || "").toLowerCase()}`;
+  const cached = languagesCache.get(key);
+  if (cached && Date.now() - cached.at < CACHE_TTL_MS) return cached.data;
+  let languages;
+  try {
+    const languageBytes = await fetchJson(
+      fetchImpl,
+      `${API}/repos/${encodeURIComponent(username)}/${encodeURIComponent(repoName)}/languages`,
+      signal,
+    );
+    languages = summarizeRepoLanguages(languageBytes, primaryLanguage);
+  } catch (error) {
+    if (error?.name === "AbortError") throw error;
+    languages = summarizeRepoLanguages(null, primaryLanguage);
+  }
+  languagesCache.set(key, { at: Date.now(), data: languages });
+  return languages;
+}
+
+/**
  * Force-refresh a profile: drop the cached snapshot for this user
  * (profile + repositories) and fetch again. Display data only —
  * callers must not let a refresh alter anything the student
@@ -302,6 +353,9 @@ export async function refreshGitHubProfile(
   const key = String(username || "").toLowerCase();
   cache.delete(key);
   reposCache.delete(key);
+  for (const langKey of [...languagesCache.keys()]) {
+    if (langKey.startsWith(`${key}/`)) languagesCache.delete(langKey);
+  }
   return fetchGitHubProfile(username, { fetchImpl, signal });
 }
 

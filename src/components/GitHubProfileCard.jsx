@@ -43,6 +43,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Github, Star, ExternalLink, Plus, Check, RefreshCw } from "lucide-react";
 import {
   fetchGitHubProfile,
+  fetchGitHubRepoLanguages,
   refreshGitHubProfile,
   githubUsernameFromLinks,
 } from "../services/githubProfile";
@@ -109,6 +110,11 @@ export default function GitHubProfileCard({
   // a long language list never stretches/crowds the card; expanding
   // reveals the rest (including their + Add actions on own profile).
   const [showAllLanguages, setShowAllLanguages] = useState(false);
+  // Chooser search (edit preview only): filters the full fetched
+  // repo list (up to 100) by name so older repos are reachable
+  // without dumping every row into the form.
+  const [repoSearch, setRepoSearch] = useState("");
+  const enrichingRef = useRef(new Set());
   // Latest onLanguages callback without retriggering the fetch
   // effect when the parent passes a new inline function.
   const onLanguagesRef = useRef(onLanguages);
@@ -119,6 +125,7 @@ export default function GitHubProfileCard({
   useEffect(() => {
     setAdded(new Set());
     setShowAllLanguages(false);
+    setRepoSearch("");
     if (!username) {
       setState({ status: "idle", data: null, kind: null });
       return undefined;
@@ -170,13 +177,6 @@ export default function GitHubProfileCard({
     }
   };
 
-  if (!username) return null;
-
-  const wrapper =
-    variant === "embedded"
-      ? "mt-[20px] pt-[20px] border-t border-[var(--border)]"
-      : "panel rounded-[16px] border border-line bg-white p-[32px] shadow-sm max-[700px]:p-[20px]";
-
   const { status, data, kind } = state;
   const profile = data?.profile;
 
@@ -186,10 +186,11 @@ export default function GitHubProfileCard({
   // legacy empty array, so the showcase is never blank while
   // repositories exist — and the chooser's last checked box is
   // locked, so a new empty state cannot be created either. In
-  // chooser mode (edit preview) every fetched repo (max 5) is
-  // listed with a checkbox instead, so a choice can replace a
-  // default; the heading pill always states "N of 3 selected".
-  const allRepos = data?.repos || [];
+  // chooser mode (edit preview) the full fetched list (up to
+  // 100, most recent first) is listed with a checkbox behind a
+  // search box + scrollable region, so older repos can replace
+  // a default too; the heading pill always states the count.
+  const allRepos = data?.allRepos || data?.repos || [];
   const isChooser = Boolean(onShowcaseChange);
   const effectiveShowcase =
     Array.isArray(showcaseRepos) && showcaseRepos.length > 0
@@ -217,6 +218,84 @@ export default function GitHubProfileCard({
       allRepos.filter((r) => next.has(r.name)).map((r) => r.name),
     );
   };
+
+  // Chooser candidates after search (name substring, recent first).
+  const repoSearchLower = repoSearch.trim().toLowerCase();
+  const filteredCandidates = repoSearchLower
+    ? allRepos.filter((r) => r.name.toLowerCase().includes(repoSearchLower))
+    : allRepos;
+
+  // On-demand enrichment: repos beyond the pre-enriched top-5
+  // fetch their full language list the moment they are shown
+  // (profile view) or ticked (chooser), then patch into place.
+  // Unpicked older repos cost no API calls. The login guard
+  // prevents a slow response for a previous username from
+  // patching the current snapshot.
+  const wantedNamesKey = (
+    isChooser ? effectiveShowcase : displayedRepos.map((r) => r.name)
+  ).join("\u0000");
+  useEffect(() => {
+    if (!username || status !== "ok" || !data) return;
+    const wanted = new Set(wantedNamesKey.split("\u0000").filter(Boolean));
+    const targets = allRepos.filter(
+      (r) =>
+        wanted.has(r.name) &&
+        !r.languages &&
+        !enrichingRef.current.has(`${username.toLowerCase()}/${r.name.toLowerCase()}`),
+    );
+    if (!targets.length) return;
+    targets.forEach((r) =>
+      enrichingRef.current.add(`${username.toLowerCase()}/${r.name.toLowerCase()}`),
+    );
+    Promise.all(
+      targets.map(async (repo) => {
+        try {
+          const languages = await fetchGitHubRepoLanguages(
+            username,
+            repo.name,
+            { primaryLanguage: repo.language },
+          );
+          return { name: repo.name, languages };
+        } catch {
+          return null;
+        }
+      }),
+    ).then((results) => {
+      const byName = new Map(
+        results.filter(Boolean).map((p) => [p.name, p.languages]),
+      );
+      if (!byName.size) return;
+      setState((prev) => {
+        if (
+          prev.status !== "ok" ||
+          !prev.data ||
+          prev.data.profile?.login?.toLowerCase() !== username.toLowerCase()
+        ) {
+          return prev;
+        }
+        const patchList = (list) =>
+          list?.map((r) =>
+            byName.has(r.name) ? { ...r, languages: byName.get(r.name) } : r,
+          );
+        return {
+          ...prev,
+          data: {
+            ...prev.data,
+            repos: patchList(prev.data.repos),
+            allRepos: patchList(prev.data.allRepos),
+          },
+        };
+      });
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [username, status, wantedNamesKey]);
+
+  if (!username) return null;
+
+  const wrapper =
+    variant === "embedded"
+      ? "mt-[20px] pt-[20px] border-t border-[var(--border)]"
+      : "panel rounded-[16px] border border-line bg-white p-[32px] shadow-sm max-[700px]:p-[20px]";
 
   return (
     <section className={wrapper} aria-label={title}>
@@ -400,7 +479,7 @@ export default function GitHubProfileCard({
               <h3 className="text-[14px] font-semibold !text-[var(--ink)] m-0">
                 Recent public repositories
               </h3>
-              {isChooser && data.repos.length > 0 && (
+              {isChooser && allRepos.length > 0 && (
                 <span className="shrink-0 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--surface-soft)] px-[10px] py-[3px] text-[12px] font-semibold text-[var(--muted)]">
                   {effectiveShowcase.length} of {GITHUB_SHOWCASE_LIMIT}{" "}
                   selected
@@ -414,14 +493,31 @@ export default function GitHubProfileCard({
             ) : displayedRepos.length ? (
               <>
               {isChooser && (
+                <>
                 <p className="text-muted-foreground text-[12.5px] mt-[6px] mb-0">
                   {effectiveShowcase.length >= GITHUB_SHOWCASE_LIMIT
                     ? "3 selected — deselect one to choose a different repository."
-                    : effectiveShowcase.length === 1 && data.repos.length > 1
+                    : effectiveShowcase.length === 1 && allRepos.length > 1
                       ? "1 selected — choose another repository first to replace this one."
                       : "Choose up to 3 repositories to show on your profile."}
                 </p>
+                <input
+                  type="search"
+                  value={repoSearch}
+                  onChange={(e) => setRepoSearch(e.target.value)}
+                  placeholder="Search your repositories"
+                  aria-label="Search repositories by name"
+                  className="mt-[10px] w-full"
+                />
+                </>
               )}
+              <div
+                className={
+                  isChooser
+                    ? "mt-[8px] max-h-[320px] overflow-y-auto pr-[6px] [scrollbar-width:thin]"
+                    : undefined
+                }
+              >
               <ul className="list-none p-0 m-[4px_0_0]">
                 {/* One clean row per repo: name + ALL its fetched
                     languages beside it (top 3 by bytes, then +N;
@@ -433,7 +529,7 @@ export default function GitHubProfileCard({
                     checkbox so the choice can replace a default.
                     (The Create Post picker keeps richer details,
                     where choosing a repo to import needs them.) */}
-                {displayedRepos.map((repo) => {
+                {(isChooser ? filteredCandidates : displayedRepos).map((repo) => {
                   const checked = effectiveShowcase.includes(repo.name);
                   const repoLanguages =
                     repo.languages?.length > 0
@@ -519,6 +615,12 @@ export default function GitHubProfileCard({
                   );
                 })}
               </ul>
+              {isChooser && filteredCandidates.length === 0 && (
+                <p className="text-muted-foreground text-sm py-[10px] m-0">
+                  No repositories match “{repoSearch.trim()}”.
+                </p>
+              )}
+              </div>
               </>
             ) : (
               <p className="text-muted-foreground text-sm mt-[6px]">
