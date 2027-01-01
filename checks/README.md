@@ -1244,3 +1244,12 @@ fix before committing.
   geometry verified expanded/collapsed/mobile, menu
   toggle and mobile drawer intact, screenshots clean,
   no page errors.
+- Explore Projects filter toggle moved to the right end
+  (user request): the More/Fewer filters button sat
+  mid-row (third of five controls) in ExploreProjects.jsx;
+  it is now last in the filter row and pinned with
+  ml-auto so it stays rightmost when the row wraps or
+  Reset filters appears. Probe146 ALL PASS at
+  1440/1280/1024/390 in collapsed, expanded, and
+  reset-visible states; filtering still works
+  (skill=Python → 6 of 8 projects); screenshots clean.

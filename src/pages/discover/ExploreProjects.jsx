@@ -82,15 +82,6 @@ export default function ExploreProjects({ data, open }) {
               ),
             )}
           </select>
-          <button
-            type="button"
-            className="inline-flex min-h-[46px] items-center gap-[6px] px-[12px] py-[8px] rounded-[8px] border border-line bg-surface-soft text-ink text-[13px] font-medium hover:bg-brand-soft"
-            aria-expanded={showMore}
-            onClick={() => setShowMore((v) => !v)}
-          >
-            <SlidersHorizontal size={14} />
-            {showMore ? "Fewer filters" : "More filters"}
-          </button>
           {showMore && (
             <>
               <Input
@@ -123,6 +114,18 @@ export default function ExploreProjects({ data, open }) {
               Reset filters
             </button>
           )}
+          {/* Disclosure toggle sits last, pinned to the right edge
+              (ml-auto) so it stays the rightmost control even when
+              the row wraps or Reset filters appears. */}
+          <button
+            type="button"
+            className="inline-flex ml-auto min-h-[46px] items-center gap-[6px] px-[12px] py-[8px] rounded-[8px] border border-line bg-surface-soft text-ink text-[13px] font-medium hover:bg-brand-soft"
+            aria-expanded={showMore}
+            onClick={() => setShowMore((v) => !v)}
+          >
+            <SlidersHorizontal size={14} />
+            {showMore ? "Fewer filters" : "More filters"}
+          </button>
         </div>
       </div>
       <div className="results-line flex items-center justify-between mt-[20px] mb-[18px] text-[14px] text-[#5d7053] max-[700px]:gap-[10px]">
