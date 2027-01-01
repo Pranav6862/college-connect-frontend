@@ -1397,3 +1397,32 @@ fix before committing.
   +Add, collapse again, no desc/Updated in rows,
   5 single-line rows, mobile truncate/no-overflow);
   probe152 ALL PASS (no regression).
+- Review panel below Activity; repos default 3;
+  structured edit-preview footnote (user request):
+  ProfileSuggestions ("Review profile updates N")
+  moved from bottom of the left column to the right
+  column directly below Activity & Learning — the
+  suggestions are generated from those posts, so
+  reading order is posts -> suggested updates; on
+  mobile it now lands at the page end instead of
+  interrupting between columns. Its ⓘ hint switched
+  align="end" -> "endAlways" (in the narrower right
+  column the heading fills the row and a centered
+  tooltip spilled 6px off the 1440px viewport —
+  probe-caught, now anchored right like Activity's).
+  GitHub card: repositories show first 3 most-recent
+  by default with a "+N more repositories"/"Show
+  less" expander (max 5 fetched; user-chosen/pinned
+  repos deliberately NOT built — needs profile
+  storage/settings, remains documented future
+  backend work; no complication for the student).
+  Footnote (incl. Edit Profile preview) restructured
+  to short lines: "Live from GitHub · Public data
+  only — nothing stored here." / "Languages: primary
+  language of recent repos. Last fetched …." / hint
+  — old long paragraph sentences gone everywhere.
+  Lint/build pass; probe154 ALL PASS (preview
+  footnote lines/no old text, repos 3->expand 4->
+  collapse 3, review panel below+same-column as
+  Activity on desktop & stacked mobile, no overflow,
+  no console errors); probe152 ALL PASS.

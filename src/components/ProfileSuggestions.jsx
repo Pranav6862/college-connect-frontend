@@ -44,7 +44,7 @@ export default function ProfileSuggestions({ data, update, notify }) {
           <h2>
             Review profile updates <CountBadge>{pending.length}</CountBadge>
           </h2>
-          <InfoHint align="end" text="Choose what your activity adds to your profile." />
+          <InfoHint align="endAlways" text="Choose what your activity adds to your profile." />
         </div>
       </div>
       {pending.length === 0 && (

@@ -399,14 +399,6 @@ export default function MyProfile({ data, update, notify }) {
                 </section>
               )}
 
-              {/* Reviewable profile updates — bottom of the left
-                  column, so each column flows continuously with no
-                  dead band under the shorter column. */}
-              <ProfileSuggestions
-                data={data}
-                update={update}
-                notify={notify}
-              />
             </div>
 
             {/* RIGHT: Activity and participation */}
@@ -458,6 +450,21 @@ export default function MyProfile({ data, update, notify }) {
                   .split(",")
                   .map((s) => s.trim())
                   .filter(Boolean)}
+              />
+
+              {/* Reviewable profile updates — below Activity &
+                  Learning in this (right) column: the suggestions
+                  are generated from the activity posts directly
+                  above, so the reading order is posts → what they
+                  suggest for your profile. On mobile (single
+                  stacked column) this also lands at the very end
+                  of the page, after everything it refers to. The
+                  left column now ends cleanly with the GitHub
+                  card above. */}
+              <ProfileSuggestions
+                data={data}
+                update={update}
+                notify={notify}
               />
             </div>
           </div>
