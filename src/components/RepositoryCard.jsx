@@ -12,7 +12,8 @@ import { get, post } from "../services/api";
 
 const MESSAGES = {
   none: "",
-  not_found: "Repository not found, or it is private.",
+  not_found:
+    "Repository unavailable — it may have been deleted or made private. The project and the original link above are kept as published.",
   rate_limited: "GitHub rate limit reached. Try again later.",
   unreachable: "Could not reach GitHub.",
   error: "GitHub returned an unexpected response.",

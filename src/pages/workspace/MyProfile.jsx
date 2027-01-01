@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Button } from "../../components/ui/button";
 import { Link } from "react-router-dom";
 import { Pencil, ExternalLink, Briefcase, Clock, Github } from "lucide-react";
@@ -6,10 +6,6 @@ import { ownParticipation } from "../../services/teamParticipation";
 import ProfileSuggestions from "../../components/ProfileSuggestions";
 import { LinkEditor, LinkList } from "../../components/ProfileLinks";
 import GitHubProfileCard from "../../components/GitHubProfileCard";
-import {
-  fetchGitHubProfile,
-  githubUsernameFromLinks,
-} from "../../services/githubProfile";
 import ActivityProfile from "../../components/ActivityProfile";
 import InfoHint from "../../components/InfoHint";
 import { Heading, Avatar, AvailabilityBadge, ErrorText } from "../../components/UI";
@@ -42,25 +38,11 @@ export default function MyProfile({ data, update, notify }) {
     data.profile.open_to_projects !== false,
   );
   const p = data.profile;
-  // Languages detected on the linked public GitHub account (shared
-  // 5-min cache with GitHubProfileCard). Only used to mark matching
-  // declared-skill chips with a small GitHub logo — the assurance
-  // that this skill is also seen in real public code. Never writes.
+  // Languages detected on the linked public GitHub account,
+  // reported by GitHubProfileCard on every successful fetch
+  // (including manual refreshes). Only used to mark matching
+  // declared-skill chips with a small GitHub logo — never writes.
   const [ghLanguages, setGhLanguages] = useState([]);
-  const ghUsername = githubUsernameFromLinks(p.links);
-  useEffect(() => {
-    if (!ghUsername) {
-      setGhLanguages([]);
-      return undefined;
-    }
-    const controller = new AbortController();
-    fetchGitHubProfile(ghUsername, { signal: controller.signal })
-      .then((d) => setGhLanguages(d.languages.map((l) => l.language)))
-      .catch(() => {
-        if (!controller.signal.aborted) setGhLanguages([]);
-      });
-    return () => controller.abort();
-  }, [ghUsername]);
   const ghLanguageSet = new Set(
     ghLanguages.map((l) => l.trim().toLowerCase()),
   );
@@ -385,6 +367,9 @@ export default function MyProfile({ data, update, notify }) {
                 links={p.links}
                 declaredSkills={p.skills}
                 hint="Use + Add on a language to include it in your Skills — it then counts like any declared skill in matching."
+                onLanguages={(languages) =>
+                  setGhLanguages(languages.map((l) => l.language))
+                }
                 onAddSkill={(language) => {
                   const current = p.skills
                     .split(",")
