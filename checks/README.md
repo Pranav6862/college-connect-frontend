@@ -1193,3 +1193,18 @@ fix before committing.
   padding 6→48 / strength 3→4 now that the legacy flex
   rule is gone (pull verified: +8.5px toward cursor,
   springs back to origin).
+- Sidebar strip + Account polish (probe141): the
+  right-edge "black strip" was the native overlay
+  scrollbar (Safari ignores thin scrollbar styling and
+  renders a glossy thumb on the panel edge) — .sidebar
+  scrollbar now fully hidden (scrollbar-width: none +
+  ::-webkit-scrollbar display:none; wheel/touch scroll
+  unaffected), strip confirmed gone at forced-overflow
+  height. Account page: "Better together." unified to
+  the headline dark green #214a35 (was washed olive
+  #6b8554); floating artwork tile repositioned
+  (right -45→-26px, top -12→4px) so it sits on the sheet
+  instead of crowding the eyebrow row (overlap check
+  false). Mobile account form-first layout verified as
+  pre-existing intentional grid placement (form row 1),
+  no overflow.

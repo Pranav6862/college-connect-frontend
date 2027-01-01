@@ -1917,24 +1917,17 @@ td select {
      their own compositor layer so the animation stays on the GPU. */
   will-change: transform;
 }
-/* Slim, quiet scrollbar for the floating sidebar panel: replaces the
-   chunky native bar that read as a dark strip on the panel edge. */
+/* No visible scrollbar on the floating sidebar panel. Safari/Chrome
+   on macOS render a glossy overlay thumb that ignores thin styling
+   and reads as a dark strip glued to the panel's right edge; the
+   panel still scrolls via wheel/trackpad/touch when it overflows. */
 .sidebar {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  scrollbar-width: none;
 }
 .sidebar::-webkit-scrollbar {
-  width: 5px;
-}
-.sidebar::-webkit-scrollbar-track {
-  background: transparent;
-}
-.sidebar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
-  border-radius: 99px;
-}
-.sidebar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.28);
+  display: none;
+  width: 0;
+  height: 0;
 }
 @media (prefers-reduced-motion: reduce) {
   .rb-shiny-text,
