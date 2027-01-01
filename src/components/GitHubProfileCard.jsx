@@ -477,8 +477,12 @@ export default function GitHubProfileCard({
 
           <div className="mt-[18px]">
             <div className="flex items-center justify-between gap-[12px]">
+              {/* Heading deliberately drops "Recent": the rows are
+                  the owner's chosen repositories (max 3), which may
+                  be older repos picked via search — not necessarily
+                  the most recent ones. */}
               <h3 className="text-[14px] font-semibold !text-[var(--ink)] m-0">
-                Recent public repositories
+                Public repositories
               </h3>
               {isChooser && allRepos.length > 0 && (
                 <span className="shrink-0 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--surface-soft)] px-[10px] py-[3px] text-[12px] font-semibold text-[var(--muted)]">
