@@ -8,7 +8,7 @@
 // Pure discovery logic: URL state and rendering stay in the page; no API calls.
 export function discoverProjects(
   projects,
-  { q, category, status, skill, size, sort },
+  { q, category, status, skill = "", size, sort },
 ) {
   const query = q.trim().toLowerCase();
   const selectedSkill = skill.trim().toLowerCase();
