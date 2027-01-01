@@ -1599,3 +1599,14 @@ fix before committing.
   shared header centre, unified 13px actions,
   segment-intact footnote + no leading-· lines at
   1440/1024/390, no overflow). Lint/build pass.
+- Repositories heading renamed "Recent public
+  repositories" -> "Public repositories" (user:
+  "rename or update or remove... cause it is non
+  recent"): since the searchable chooser (PR #71)
+  the shown rows are the owner's chosen repos,
+  which may be older ones — "Recent" misled. The
+  "Languages in recent repositories" heading stays:
+  that summary genuinely covers the fetched
+  recent-first list (its ⓘ says so). probe162
+  21/21 PASS incl. new heading assertions at
+  1440/390; lint/build pass.
