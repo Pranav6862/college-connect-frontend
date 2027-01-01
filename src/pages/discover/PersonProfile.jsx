@@ -5,6 +5,7 @@ import ActivityProfile from "../../components/ActivityProfile";
 import { allPeople, campusActivity } from "../../services/workspaceCatalog";
 import { Avatar, Tags, Empty, AvailabilityBadge } from "../../components/UI";
 import { LinkList } from "../../components/ProfileLinks";
+import GitHubProfileCard from "../../components/GitHubProfileCard";
 import { Button } from "../../components/ui/button";
 
 export default function PersonProfile({ data, open }) {
@@ -80,6 +81,9 @@ export default function PersonProfile({ data, open }) {
               <LinkList links={p.links} />
             </>
           )}
+          {/* Public GitHub presence from their GitHub link, inside
+              this identity panel — posts/Activity below unaffected. */}
+          <GitHubProfileCard links={p.links} variant="embedded" />
         </section>
         <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
           <h2>Project interests</h2>

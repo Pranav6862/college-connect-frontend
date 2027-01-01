@@ -51,6 +51,9 @@ export function LinkEditor({ value = [], onChange }) {
       <p className="text-muted-foreground text-[13.12px]">
         Your website, GitHub, LinkedIn or anything else you want people to see.
         Leave these blank if you would rather not share them.
+        Tip: label a link “GitHub” with the URL
+        https://github.com/your-username and your public repositories will
+        appear on your profile, fetched live from GitHub.
       </p>
       {rows.map((row, index) => (
         <div className="link-row grid grid-cols-[minmax(120px,1fr)_minmax(180px,2fr)_auto] gap-[8px] items-center mb-[8px]" key={index}>
