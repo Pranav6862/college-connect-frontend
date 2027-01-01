@@ -1475,3 +1475,23 @@ fix before committing.
   NON-showcased repos while exactly 3 repos show,
   alignment lefts all equal, review under Activity,
   mobile equal/no overflow); probe152 ALL PASS.
+- Professional chooser state clarity (user reply
+  to all-unchecked screenshot): the Edit preview
+  chooser now always states its state — heading
+  pill "N of 3 selected" (edit only), selected
+  repos green/bold vs candidates plain ink, and
+  the LAST selected checkbox locks (min 1 shown;
+  hint "choose another first to replace this
+  one") so an accidentally-empty showcase cannot
+  be created. Legacy empty-array selections are
+  normalized to the default first-3 everywhere
+  (card effectiveShowcase + save handler stores
+  null for empty), so a previously saved []
+  profile shows first-3 checked again instead of
+  all-unchecked. Footnote already aligned/own-line
+  from PR66 (user screenshot was PR65 build).
+  Lint/build pass; probe157 ALL PASS (pill counts,
+  min-1 lock + switch flow, selected/candidate
+  colors differ, single-repo view, simulated
+  legacy [] -> first-3 in view+edit, mobile pill/
+  no overflow); probes155+156 ALL PASS.
