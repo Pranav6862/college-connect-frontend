@@ -67,6 +67,27 @@ export function summarizeLanguages(repos = []) {
     .sort((a, b) => b.count - a.count || a.language.localeCompare(b.language));
 }
 
+/**
+ * Normalize one repository's language map ({ language: bytes }
+ * from GET /repos/{owner}/{repo}/languages) into a byte-sorted
+ * list. Any failure or unexpected shape falls back to the
+ * repo's primary language alone, so a failed extra call never
+ * blanks a row — it just shows the one language we already had.
+ */
+export function summarizeRepoLanguages(languageBytes, primaryLanguage = null) {
+  const fallback = primaryLanguage
+    ? [{ language: primaryLanguage, bytes: 0 }]
+    : [];
+  if (!languageBytes || typeof languageBytes !== "object" || Array.isArray(languageBytes)) {
+    return fallback;
+  }
+  const entries = Object.entries(languageBytes)
+    .filter(([name, bytes]) => name && Number.isFinite(bytes) && bytes > 0)
+    .map(([language, bytes]) => ({ language, bytes }))
+    .sort((a, b) => b.bytes - a.bytes || a.language.localeCompare(b.language));
+  return entries.length ? entries : fallback;
+}
+
 export class GitHubProfileError extends Error {
   constructor(kind, message) {
     super(message);
@@ -177,9 +198,12 @@ export async function fetchGitHubRepositories(
 /**
  * Fetch a public GitHub profile and its recent own repositories.
  * Resolves to { profile, repos, languages } where repos excludes
- * forks (newest first, at most 5 shown by callers) and languages is
- * the primary-language summary across those repositories. Rejects
- * with GitHubProfileError for displayable failure states.
+ * forks (newest first, at most 5 shown by callers; each carries
+ * `languages` — every language in that repo by bytes, fetched
+ * for the top-5 candidates only, primary-language fallback on
+ * any per-repo failure) and languages is the primary-language
+ * summary across ALL fetched repositories. Rejects with
+ * GitHubProfileError for displayable failure states.
  */
 export async function fetchGitHubProfile(
   username,
@@ -214,9 +238,43 @@ export async function fetchGitHubProfile(
     reposError = error instanceof GitHubProfileError ? error.kind : "error";
   }
 
+  // Enrich only the top-5 candidate repos (the ≤3 that can show
+  // plus the chooser's spare candidates) with their full language
+  // breakdown, in parallel. Per-repo failures (rate limit,
+  // deleted in between, timeout) degrade that row to its primary
+  // language; a caller abort still propagates. Deliberately NOT
+  // fetched for all 30 repos: that would multiply unauthenticated
+  // API calls (60/hour/IP) for data the card never displays.
+  const topRepos = repos.slice(0, 5);
+  let enrichedRepos = topRepos;
+  if (!reposError && topRepos.length) {
+    const owner = encodeURIComponent(profile.login || username);
+    enrichedRepos = await Promise.all(
+      topRepos.map(async (repo) => {
+        try {
+          const languageBytes = await fetchJson(
+            fetchImpl,
+            `${API}/repos/${owner}/${encodeURIComponent(repo.name)}/languages`,
+            signal,
+          );
+          return {
+            ...repo,
+            languages: summarizeRepoLanguages(languageBytes, repo.language),
+          };
+        } catch (error) {
+          if (error?.name === "AbortError") throw error;
+          return {
+            ...repo,
+            languages: summarizeRepoLanguages(null, repo.language),
+          };
+        }
+      }),
+    );
+  }
+
   const data = {
     profile,
-    repos: repos.slice(0, 5),
+    repos: enrichedRepos,
     // Decisive scope choice: languages summarize ALL fetched
     // recent repos (up to 30, forks excluded), NOT just the
     // sliced/shown ones — the card showcases max 3 repos, but

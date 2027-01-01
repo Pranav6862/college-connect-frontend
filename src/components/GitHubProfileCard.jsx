@@ -339,7 +339,7 @@ export default function GitHubProfileCard({
                     broader than the showcased 3 (see service). */}
                 <InfoHint
                   align="end"
-                  text="Main programming language of each recent repository — across all recent repos, not just the 3 shown."
+                  text="Main programming language of each recent repository — across all recent repos, not just the 3 shown. Each repo row lists every language in that repo."
                 />
               </h3>
               <div className="flex flex-wrap gap-[8px] mt-[8px]">
@@ -423,10 +423,11 @@ export default function GitHubProfileCard({
                 </p>
               )}
               <ul className="list-none p-0 m-[4px_0_0]">
-                {/* One clean row per repo: name + its fetched
-                    primary language beside it, on the left;
-                    ☆ stars on the right. Nothing else — clicking
-                    through shows everything on GitHub. At most 3
+                {/* One clean row per repo: name + ALL its fetched
+                    languages beside it (top 3 by bytes, then +N;
+                    full list in the title), on the left; ☆ stars
+                    on the right. Nothing else — clicking through
+                    shows everything on GitHub. At most 3 repos
                     ever show (chosen, or first 3 by default);
                     in edit preview every fetched repo gets a
                     checkbox so the choice can replace a default.
@@ -434,6 +435,25 @@ export default function GitHubProfileCard({
                     where choosing a repo to import needs them.) */}
                 {displayedRepos.map((repo) => {
                   const checked = effectiveShowcase.includes(repo.name);
+                  const repoLanguages =
+                    repo.languages?.length > 0
+                      ? repo.languages
+                      : repo.language
+                        ? [{ language: repo.language, bytes: 0 }]
+                        : [];
+                  const shownLanguages = repoLanguages
+                    .slice(0, 3)
+                    .map((l) => l.language)
+                    .join(" · ");
+                  const extraLanguages = repoLanguages.length - 3;
+                  // Narrow screens show 2 languages (+N accordingly)
+                  // so the repo name itself never has to truncate
+                  // just to fit a third language beside it.
+                  const shownLanguagesNarrow = repoLanguages
+                    .slice(0, 2)
+                    .map((l) => l.language)
+                    .join(" · ");
+                  const extraLanguagesNarrow = repoLanguages.length - 2;
                   // Lock both ends: no 4th row at 3 selected, and
                   // the final selected repo cannot be deselected
                   // (the showcase is never empty while repos exist).
@@ -470,11 +490,23 @@ export default function GitHubProfileCard({
                       rel="noreferrer noopener"
                     >
                       <span className="inline-flex min-w-0 items-center gap-[8px]">
-                        <span className="truncate">{repo.name}</span>
+                        <span title={repo.name} className="truncate">{repo.name}</span>
                         <ExternalLink size={13} className="shrink-0" />
-                        {repo.language && (
-                          <span className="shrink-0 whitespace-nowrap text-[12.5px] font-normal text-muted-foreground">
-                            {repo.language}
+                        {shownLanguages && (
+                          <span
+                            title={repoLanguages.map((l) => l.language).join(", ")}
+                            className="min-w-0 truncate whitespace-nowrap text-[12.5px] font-normal text-muted-foreground [flex-shrink:2]"
+                          >
+                            <span className="hidden min-[480px]:inline">
+                              {shownLanguages}
+                              {extraLanguages > 0 ? ` +${extraLanguages}` : ""}
+                            </span>
+                            <span className="min-[480px]:hidden">
+                              {shownLanguagesNarrow}
+                              {extraLanguagesNarrow > 0
+                                ? ` +${extraLanguagesNarrow}`
+                                : ""}
+                            </span>
                           </span>
                         )}
                       </span>
