@@ -13,20 +13,18 @@ export default function ExploreProjects({ data, open }) {
   const [q, setQ] = useQueryState("q", "");
   const [category, setCategory] = useQueryState("category", "All categories");
   const [status, setStatus] = useQueryState("status", "All statuses");
-  const [skill, setSkill] = useQueryState("skill", "");
   const [size, setSize] = useQueryState("size", "Any team size");
   const [sort, setSort] = useQueryState(
     "sort",
     data.remote ? "Newest" : "Default order",
   );
   const [showMore, setShowMore] = useState(
-    () => Boolean(skill || size !== "Any team size"),
+    () => Boolean(size !== "Any team size"),
   );
   const hasActiveFilters =
     q.trim() !== "" ||
     category !== "All categories" ||
     status !== "All statuses" ||
-    skill.trim() !== "" ||
     size !== "Any team size" ||
     sort !== (data.remote ? "Newest" : "Default order");
   let all = allProjects(data);
@@ -34,7 +32,6 @@ export default function ExploreProjects({ data, open }) {
     q,
     category,
     status,
-    skill,
     size,
     sort,
   });
@@ -82,27 +79,21 @@ export default function ExploreProjects({ data, open }) {
               ),
             )}
           </select>
+          {/* No separate Skill filter: the search box above already
+              matches project skills (title + summary + skills), so a
+              second skill field only duplicated it. */}
           {showMore && (
-            <>
-              <Input
-                className="h-[46px]"
-                aria-label="Filter skills"
-                placeholder="Skill, e.g. React"
-                value={skill}
-                onChange={(e) => setSkill(e.target.value)}
-              />
-              <select
-                aria-label="Team size"
-                value={size}
-                onChange={(e) => setSize(e.target.value)}
-              >
-                {["Any team size", "Small teams (2–4)", "Larger teams (5+)"].map(
-                  (x) => (
-                    <option key={x}>{x}</option>
-                  ),
-                )}
-              </select>
-            </>
+            <select
+              aria-label="Team size"
+              value={size}
+              onChange={(e) => setSize(e.target.value)}
+            >
+              {["Any team size", "Small teams (2–4)", "Larger teams (5+)"].map(
+                (x) => (
+                  <option key={x}>{x}</option>
+                ),
+              )}
+            </select>
           )}
           {hasActiveFilters && (
             <button

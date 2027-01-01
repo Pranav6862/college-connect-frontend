@@ -1253,3 +1253,16 @@ fix before committing.
   1440/1280/1024/390 in collapsed, expanded, and
   reset-visible states; filtering still works
   (skill=Python → 6 of 8 projects); screenshots clean.
+- Duplicate Skill filter removed from Explore Projects
+  (user request): the top search box already matches
+  title + summary + skills in discoverProjects, so the
+  separate "Skill, e.g. React" field under More filters
+  was redundant. Field, its ?skill= URL state, and its
+  plumbing removed from ExploreProjects.jsx; the pure
+  discoverProjects skill parameter kept (default "")
+  for compatibility. Probe147 ALL PASS: no Skill input
+  collapsed/expanded/mobile; expanded row is
+  Category/Status/Team size/Fewer; top search "Python"
+  → 6 of 8 projects (same as the old skill filter);
+  team-size + reset intact; legacy ?skill= URL loads
+  fine; PR55 rightmost toggle intact; no errors.
