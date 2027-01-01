@@ -1610,3 +1610,19 @@ fix before committing.
   recent-first list (its ⓘ says so). probe162
   21/21 PASS incl. new heading assertions at
   1440/390; lint/build pass.
+- Footnote de-duplicated (user: "Live from GitHub ·
+  Public data only — nothing stored here ·, why
+  bellow, when we have it at the up"): the header
+  chip already carries the "Live from GitHub" trust
+  mark, so the footnote drops that segment and is
+  now privacy · freshness only ("Public data only —
+  nothing stored here · Last fetched …") — one line
+  at desktop card width, segment-wrapped cleanly
+  below that. Same audit found stale guidance: the
+  "+ Add a language as a Skill…" hint now renders
+  only while a language is still addable
+  (hasAddableLanguage; views without onAddSkill —
+  edit preview/read-only — keep their hint). probe162
+  27/27 PASS incl. dedupe asserted and an all-added
+  scenario (hint hidden, zero +Add buttons, footnote
+  intact). Lint/build pass.
