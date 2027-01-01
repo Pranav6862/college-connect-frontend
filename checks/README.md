@@ -1517,3 +1517,28 @@ fix before committing.
   exactly-3 showcase, mobile no-seconds/no
   overflow); probes152+157 ALL PASS. Probes154/156
   footnote-line expectations superseded by design.
+- All languages per repo beside its name (user:
+  "why is there only one skill, add all"):
+  fetchGitHubProfile now enriches the top-5
+  candidate repos with GET /repos/{owner}/{repo}/
+  /languages (all languages by bytes, parallel,
+  cached with the profile snapshot; per-repo
+  failures/403/404/timeouts fall back to that
+  repo's primary language only; caller abort
+  still propagates). Card rows show top-3
+  languages beside the repo name + "+N" (full
+  list in title hover), narrow screens show 2 +N
+  so short names never truncate for a 3rd language;
+  name/lang spans truncate (lang shrink x2), stars
+  always shrink-0 right-aligned. Deliberately NOT
+  fetched for all 30 repos (unauthenticated
+  60/hr/IP budget); Languages chips remain the
+  primary-across-30 summary, tooltip now also
+  states rows list every language in the repo.
+  Lint/build pass; check-github4 ALL PASS
+  (normalizer sorting/fallbacks, 403->primary,
+  exactly 1 call/repo, cache no-network);
+  check-github3+probe155+158 ALL PASS; probe159
+  ALL PASS (alpha +1, beta fallback, gamma +3,
+  title full list, chooser delta Rust·Python,
+  mobile name untruncated/single-line/no overflow).
