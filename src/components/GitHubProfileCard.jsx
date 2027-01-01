@@ -365,14 +365,22 @@ export default function GitHubProfileCard({
             )}
           </div>
 
-          <p className="text-[13px] leading-[1.6] mt-[16px] mb-0">
-            Fetched live from GitHub&apos;s public API. Only public
-            information is shown, and nothing is stored in College
-            Connect — languages are the primary language of each recent
-            repository.
-            {hint ? ` ${hint}` : ""}
-            {data.fetchedAt ? ` Last fetched ${formatFetchedAt(data.fetchedAt)}.` : ""}
-          </p>
+          <div className="mt-[14px] text-[12.5px] leading-[1.55] text-muted-foreground space-y-[3px]">
+            <p className="m-0 flex flex-wrap items-center gap-x-[6px] gap-y-[2px]">
+              <Github size={13} aria-hidden className="shrink-0" />
+              <span className="font-semibold text-foreground">
+                Live from GitHub
+              </span>
+              <span>Public data only — nothing stored here.</span>
+              {data.fetchedAt && (
+                <span>Last fetched {formatFetchedAt(data.fetchedAt)}.</span>
+              )}
+            </p>
+            <p className="m-0 pl-[19px]">
+              Languages: primary language of recent repos.
+            </p>
+            {hint && <p className="m-0 pl-[19px]">{hint}</p>}
+          </div>
         </>
       )}
     </section>
