@@ -70,7 +70,7 @@ export default function Account({ data, ...props }) {
                 <br />
                 Great people.
                 <br />
-                <span className="text-[#6b8554]">Better together.</span>
+                Better together.
               </h2>
               <p className="max-w-[290px] text-[14px] leading-[1.65] text-[#5e6d54]! m-[0_0_28px] [@media(max-width:700px)]:max-w-[57%] [@media(max-width:700px)]:m-[9px_0_0] [@media(max-width:700px)]:text-[13px]">
                 Find your collaborators, build something meaningful, and make
