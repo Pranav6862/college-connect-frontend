@@ -1426,3 +1426,30 @@ fix before committing.
   collapse 3, review panel below+same-column as
   Activity on desktop & stacked mobile, no overflow,
   no console errors); probe152 ALL PASS.
+- Exactly-3 chosen repos + language beside each
+  (user correction superseding the PR #64 expander
+  and PR #63 language removal): profile card now
+  shows AT MOST 3 repository rows, always — the
+  expander is removed ("only 3 to show, no adding").
+  Which 3 is the owner's choice: in Edit Profile's
+  GitHub preview each fetched repo (max 5) has a
+  checkbox (max 3 checked; unchecked boxes disable
+  at 3 with hint "3 selected — deselect one to
+  choose a different repository", unchecked chosen
+  choice replaces a default on Save). Selection is
+  stored as repo NAMES only in profile field
+  githubShowcaseRepos (null = first 3 most recent;
+  [] = none chosen; stale names with no match fall
+  back to first 3) and saved with the profile like
+  links — no fetched GitHub data is stored. Passed
+  through MyProfile (view), PersonProfile (others),
+  and edit preview. Each row now shows the fetched
+  primary language BESIDE the repo name (muted,
+  shrink-0) with ☆ stars right — the per-repo skill
+  the user asked for; long names truncate, language
+  + stars never wrap/overlap (390px verified).
+  Lint/build pass; probe155 ALL PASS (chooser
+  defaults/disabled/hints, replace gamma->delta,
+  stored [alpha,beta,delta] persists after reload,
+  mobile epsilon long-name truncate, no expander,
+  no overflow); probe152 ALL PASS.

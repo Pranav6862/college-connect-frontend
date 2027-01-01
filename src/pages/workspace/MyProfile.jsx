@@ -34,6 +34,12 @@ export default function MyProfile({ data, update, notify }) {
   const [error, setError] = useState(""),
     [saving, setSaving] = useState(false);
   const [links, setLinks] = useState(() => data.profile.links || []);
+  // Owner's chosen GitHub showcase repos (names, max 3);
+  // null = first 3 most recent by default. Saved with the
+  // profile like links; only names, never fetched GitHub data.
+  const [githubShowcaseRepos, setGithubShowcaseRepos] = useState(
+    () => data.profile.githubShowcaseRepos ?? null,
+  );
   const [openToProjects, setOpenToProjects] = useState(
     data.profile.open_to_projects !== false,
   );
@@ -88,6 +94,7 @@ export default function MyProfile({ data, update, notify }) {
                 ...data.profile,
                 ...Object.fromEntries(new FormData(e.currentTarget)),
                 links,
+                githubShowcaseRepos,
                 open_to_projects: openToProjects,
               });
               setEditing(false);
@@ -193,6 +200,8 @@ export default function MyProfile({ data, update, notify }) {
             title="GitHub preview"
             debounceMs={800}
             hint="Add matching languages in Skills above — GitHub never edits your profile."
+            showcaseRepos={githubShowcaseRepos}
+            onShowcaseChange={(next) => setGithubShowcaseRepos(next)}
           />
           <label className="checkbox-label !flex-row items-start !gap-[10px] !font-normal leading-[1.6] max-w-[60ch]">
             <input
@@ -365,6 +374,7 @@ export default function MyProfile({ data, update, notify }) {
                   timeline on the right is untouched. */}
               <GitHubProfileCard
                 links={p.links}
+                showcaseRepos={p.githubShowcaseRepos}
                 declaredSkills={p.skills}
                 hint="+ Add a language to save it as a Skill — then it counts in matching."
                 onLanguages={(languages) =>

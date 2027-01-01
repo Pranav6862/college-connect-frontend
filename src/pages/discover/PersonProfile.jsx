@@ -83,7 +83,7 @@ export default function PersonProfile({ data, open }) {
           )}
           {/* Public GitHub presence from their GitHub link, inside
               this identity panel — posts/Activity below unaffected. */}
-          <GitHubProfileCard links={p.links} variant="embedded" />
+          <GitHubProfileCard links={p.links} showcaseRepos={p.githubShowcaseRepos} variant="embedded" />
         </section>
         <section className="panel rounded-[12px] border border-line bg-white p-[32px] mb-[28px] shadow-xs transition-[border-color,box-shadow] duration-[180ms] max-[700px]:p-[20px]">
           <h2>Project interests</h2>
