@@ -1892,7 +1892,7 @@ td select {
 
 /* React Bits ambient animations (sidebar): shine sweep + slow rotation.
    Both are decorative, so prefers-reduced-motion stops them entirely;
-   the JS-driven pieces (ClickSpark, Magnet) check the same preference. */
+   the JS-driven piece (ClickSpark) checks the same preference. */
 @keyframes rb-shine {
   from { background-position: 200% center; }
   to { background-position: -200% center; }
