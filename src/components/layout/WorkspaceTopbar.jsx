@@ -37,7 +37,14 @@ export default function WorkspaceTopbar({
 }) {
   const identity = previewIdentity(data, role);
   return (
-    <header className="flex h-[72px] items-center justify-between gap-[14px] bg-white px-[36px] border-b border-line [@media(min-width:701px)_and_(max-width:1250px)]:px-[25px] [@media(max-width:700px)]:h-[60px] [@media(max-width:700px)]:px-[17px]">
+    /* Floating bar, same family as the floating sidebar panel: inset
+       14px from the top/right edges (top aligns with the sidebar's top,
+       right inset mirrors its left inset), rounded corners, full border
+       and a soft shadow — so no hard square edge is left sitting next
+       to the panel. Left inset is 0 while expanded (the app-body offset
+       already leaves the 14px channel beside the panel), 14px when the
+       desktop sidebar is collapsed, 12px on mobile. */
+    <header className={`flex h-[72px] items-center justify-between gap-[14px] bg-white px-[36px] border border-line rounded-[20px] shadow-[0_10px_30px_rgba(13,34,24,0.08)] mt-[14px] mr-[14px] ${desktopCollapsed && !smallScreen ? "ml-[14px]" : "ml-0"} [@media(min-width:701px)_and_(max-width:1250px)]:px-[25px] [@media(max-width:700px)]:h-[60px] [@media(max-width:700px)]:px-[17px] [@media(max-width:700px)]:mt-[12px] [@media(max-width:700px)]:mr-[12px] [@media(max-width:700px)]:ml-[12px] [@media(max-width:700px)]:rounded-[16px]`}>
       <button
         className={`icon-button ${smallScreen ? "mobile-menu" : "desktop-menu"} inline-flex shrink-0 items-center justify-center w-[36px] h-[36px] min-w-[36px] min-h-[36px] rounded-[8px] border border-line bg-white cursor-pointer !transition-[background] !duration-[120ms] !ease-[ease]`}
         aria-label={
