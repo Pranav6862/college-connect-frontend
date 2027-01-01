@@ -402,15 +402,10 @@ export async function persistField(key, next, previous, data) {
       bio: next.bio || "",
       portfolio: next.portfolio || "",
       links: next.links || [],
-      // NOTE: githubShowcaseRepos is deliberately NOT sent yet.
-      // The backend Profile schema uses extra="forbid" and has no
-      // showcase column (verified against the College-connect
-      // backend repo) — sending the field would 422 and break
-      // every remote profile save. Backend follow-up (exact):
-      // migration adding profiles.github_showcase_repos, a
-      // `github_showcase_repos` schema field (max 3 names), and
-      // returning it in profile responses; then send it here as
-      // snake_case. Reads already map it (see profile builds).
+      // The in-repo backend (backend/, migration 005) stores
+      // `github_showcase_repos`: repo names only, max 3, null =
+      // first-three default. Safe to send as snake_case.
+      github_showcase_repos: next.githubShowcaseRepos || null,
       // Not "|| true": an explicit false must survive, otherwise unchecking the
       // box could never be saved.
       open_to_projects: next.open_to_projects !== false,

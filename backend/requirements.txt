@@ -1,0 +1,7 @@
+fastapi>=0.110
+uvicorn>=0.29
+SQLAlchemy>=2.0
+pydantic>=2.0
+python-multipart>=0.0.9
+# PostgreSQL in production (SQLite is the zero-config dev default):
+psycopg2-binary>=2.9
