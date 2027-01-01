@@ -477,12 +477,24 @@ export default function GitHubProfileCard({
               </span>
               <span>Public data only — nothing stored here.</span>
             </p>
+            {/* Languages scope is deliberately BROADER than the
+                showcased repositories: summarizeLanguages() runs
+                over every fetched recent repo (up to 30, forks
+                excluded), while the repo list shows only the
+                owner's chosen 3. Limiting languages to those 3
+                would hide real skills merely because a repo was
+                not showcased. All footnote sub-lines share the
+                same pl-[19px] indent so their text starts in one
+                aligned column under the line-1 text. */}
             <p className="m-0 pl-[19px]">
-              Languages: primary language of recent repos.
-              {data.fetchedAt
-                ? ` Last fetched ${formatFetchedAt(data.fetchedAt)}.`
-                : ""}
+              Languages: primary language across recent repos, not
+              just the 3 shown.
             </p>
+            {data.fetchedAt && (
+              <p className="m-0 pl-[19px]">
+                Last fetched {formatFetchedAt(data.fetchedAt)}.
+              </p>
+            )}
             {hint && <p className="m-0 pl-[19px]">{hint}</p>}
           </div>
         </>

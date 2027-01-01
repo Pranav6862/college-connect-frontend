@@ -1453,3 +1453,25 @@ fix before committing.
   stored [alpha,beta,delta] persists after reload,
   mobile epsilon long-name truncate, no expander,
   no overflow); probe152 ALL PASS.
+- Languages scope decisive choice + footnote
+  alignment (user request): Languages summarize
+  ALL fetched recent repos (up to 30 own non-fork)
+  in githubProfile service — deliberately NOT
+  limited to the 3 showcased/chosen repos (showcase
+  = curated display; languages = broader evidence
+  and the +Add pool). Footnote copy now states it
+  ("primary language across recent repos, not just
+  the 3 shown") and Last fetched is its own
+  pl-[19px] line so Languages / Last fetched / hint
+  text all start in one aligned column (probe-
+  measured pixel-equal desktop+mobile; fixes the
+  flush-left Last fetched line in the user's
+  screenshot, which was also pre-PR64/65 layout —
+  no per-repo language, Review not yet moved).
+  Review profile updates verified directly below
+  Activity & Learning in the right column (same
+  left edge/width). Lint/build pass; probe156
+  ALL PASS (Go/Java/C++ chips + Go +Add from
+  NON-showcased repos while exactly 3 repos show,
+  alignment lefts all equal, review under Activity,
+  mobile equal/no overflow); probe152 ALL PASS.
