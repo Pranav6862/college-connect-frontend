@@ -1726,3 +1726,11 @@ fix before committing.
   unaffected. Verified: backend pytest 15/15 contract tests,
   frontend lint/build, end-to-end through the Vite /api proxy.
   Stack doc updated (backend now in-repo).
+- Verification note (post PR #78): sidebar collapse re-verified
+  live in Chromium (probe-sidebar, 11/11): desktop hamburger
+  hides the sidebar (display:none, app-body margin-left 0),
+  label flips Hide/Show sidebar with aria-expanded, persists
+  in sessionStorage across reload, re-expands on second click.
+  The old sidebar133-collapsed.jpg was captured before the
+  toggle effect settled (it shows the expanded sidebar) —
+  timing artifact, not a bug. Caveat closed.
